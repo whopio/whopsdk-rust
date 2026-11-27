@@ -71,6 +71,9 @@ pub struct UpdateVariantsRequest {
     /// The maximum number of units available for purchase. Ignored when unlimited_stock is true.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stock: Option<i64>,
+    /// The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stock_adjustment: Option<i64>,
     /// A comparison price displayed with a strikethrough for the initial price.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub strike_through_initial_price: Option<f64>,
@@ -126,6 +129,7 @@ pub struct UpdateVariantsRequestBuilder {
     sku: Option<String>,
     split_pay_required_payments: Option<i64>,
     stock: Option<i64>,
+    stock_adjustment: Option<i64>,
     strike_through_initial_price: Option<f64>,
     strike_through_renewal_price: Option<f64>,
     three_ds_level: Option<UpdateVariantsRequestThreeDsLevel>,
@@ -254,6 +258,11 @@ impl UpdateVariantsRequestBuilder {
         self
     }
 
+    pub fn stock_adjustment(mut self, value: i64) -> Self {
+        self.stock_adjustment = Some(value);
+        self
+    }
+
     pub fn strike_through_initial_price(mut self, value: f64) -> Self {
         self.strike_through_initial_price = Some(value);
         self
@@ -315,6 +324,7 @@ impl UpdateVariantsRequestBuilder {
             sku: self.sku,
             split_pay_required_payments: self.split_pay_required_payments,
             stock: self.stock,
+            stock_adjustment: self.stock_adjustment,
             strike_through_initial_price: self.strike_through_initial_price,
             strike_through_renewal_price: self.strike_through_renewal_price,
             three_ds_level: self.three_ds_level,
