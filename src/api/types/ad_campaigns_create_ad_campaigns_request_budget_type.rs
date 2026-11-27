@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`.
+/// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreateAdCampaignsRequestBudgetType {

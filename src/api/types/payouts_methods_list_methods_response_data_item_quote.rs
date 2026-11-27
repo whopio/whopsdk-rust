@@ -17,7 +17,7 @@ pub struct ListMethodsResponseDataItemQuote {
     /// Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub instant: Option<ListMethodsResponseDataItemQuoteInstant>,
-    /// Why instant delivery is unavailable for this method. `minimum_crypto_sales_not_met` means the account has not reached the total sales required for instant cryptocurrency payouts. `null` when this restriction does not apply.
+    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub instant_unavailable_reason:
         Option<ListMethodsResponseDataItemQuoteInstantUnavailableReason>,

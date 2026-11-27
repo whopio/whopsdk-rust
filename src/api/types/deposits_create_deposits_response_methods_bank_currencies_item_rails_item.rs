@@ -8,6 +8,7 @@ pub enum CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
     Sepa,
     Fps,
     Chaps,
+    Swift,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -21,6 +22,7 @@ impl Serialize for CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
             Self::Sepa => serializer.serialize_str("sepa"),
             Self::Fps => serializer.serialize_str("fps"),
             Self::Chaps => serializer.serialize_str("chaps"),
+            Self::Swift => serializer.serialize_str("swift"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -35,6 +37,7 @@ impl<'de> Deserialize<'de> for CreateDepositsResponseMethodsBankCurrenciesItemRa
             "sepa" => Ok(Self::Sepa),
             "fps" => Ok(Self::Fps),
             "chaps" => Ok(Self::Chaps),
+            "swift" => Ok(Self::Swift),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -48,6 +51,7 @@ impl fmt::Display for CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
             Self::Sepa => write!(f, "sepa"),
             Self::Fps => write!(f, "fps"),
             Self::Chaps => write!(f, "chaps"),
+            Self::Swift => write!(f, "swift"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CreateResolutionCenterCasesRequest {
+    /// The customer's answers to the questions for this `reason`. Every required question needs an answer, and a question the reason does not ask is refused.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub answers: Option<Vec<CreateResolutionCenterCasesRequestAnswersItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub attachments: Option<Vec<CreateResolutionCenterCasesRequestAttachmentsItem>>,
     /// The customer's explanation.
@@ -23,6 +26,7 @@ impl CreateResolutionCenterCasesRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct CreateResolutionCenterCasesRequestBuilder {
+    answers: Option<Vec<CreateResolutionCenterCasesRequestAnswersItem>>,
     attachments: Option<Vec<CreateResolutionCenterCasesRequestAttachmentsItem>>,
     message: Option<String>,
     reason: Option<CreateResolutionCenterCasesRequestReason>,
@@ -30,6 +34,11 @@ pub struct CreateResolutionCenterCasesRequestBuilder {
 }
 
 impl CreateResolutionCenterCasesRequestBuilder {
+    pub fn answers(mut self, value: Vec<CreateResolutionCenterCasesRequestAnswersItem>) -> Self {
+        self.answers = Some(value);
+        self
+    }
+
     pub fn attachments(
         mut self,
         value: Vec<CreateResolutionCenterCasesRequestAttachmentsItem>,
@@ -60,6 +69,7 @@ impl CreateResolutionCenterCasesRequestBuilder {
     /// - [`receipt_id`](CreateResolutionCenterCasesRequestBuilder::receipt_id)
     pub fn build(self) -> Result<CreateResolutionCenterCasesRequest, BuildError> {
         Ok(CreateResolutionCenterCasesRequest {
+            answers: self.answers,
             attachments: self.attachments,
             message: self
                 .message

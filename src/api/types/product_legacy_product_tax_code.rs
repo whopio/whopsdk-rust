@@ -6,7 +6,7 @@ pub struct ProductLegacyProductTaxCode {
     /// The unique identifier for the product tax code.
     #[serde(default)]
     pub id: String,
-    /// Human-readable name of this tax classification, such as 'Digital - SaaS'.
+    /// Human-readable name of this tax classification, such as 'Services'.
     #[serde(default)]
     pub name: String,
     /// Broad product category this tax code covers, such as physical goods or digital services.

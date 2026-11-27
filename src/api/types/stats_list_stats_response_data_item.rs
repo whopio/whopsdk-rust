@@ -2,12 +2,18 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ListStatsResponseDataItem {
+    /// Supported breakdown_by values when they differ from the filter properties.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub breakdowns: Option<Vec<String>>,
     /// A short description of what the metric measures.
     #[serde(default)]
     pub description: String,
-    /// The metric's key. Pass it to GET /stats/{metric} to query its values.
+    /// The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
     #[serde(default)]
     pub key: String,
+    /// The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modes: Option<Vec<String>>,
     /// Human-readable display name for the metric.
     #[serde(default)]
     pub name: String,
@@ -30,8 +36,10 @@ impl ListStatsResponseDataItem {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ListStatsResponseDataItemBuilder {
+    breakdowns: Option<Vec<String>>,
     description: Option<String>,
     key: Option<String>,
+    modes: Option<Vec<String>>,
     name: Option<String>,
     properties: Option<Vec<String>>,
     unit: Option<ListStatsResponseDataItemUnit>,
@@ -39,6 +47,11 @@ pub struct ListStatsResponseDataItemBuilder {
 }
 
 impl ListStatsResponseDataItemBuilder {
+    pub fn breakdowns(mut self, value: Vec<String>) -> Self {
+        self.breakdowns = Some(value);
+        self
+    }
+
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
         self
@@ -46,6 +59,11 @@ impl ListStatsResponseDataItemBuilder {
 
     pub fn key(mut self, value: impl Into<String>) -> Self {
         self.key = Some(value.into());
+        self
+    }
+
+    pub fn modes(mut self, value: Vec<String>) -> Self {
+        self.modes = Some(value);
         self
     }
 
@@ -78,10 +96,12 @@ impl ListStatsResponseDataItemBuilder {
     /// - [`unit`](ListStatsResponseDataItemBuilder::unit)
     pub fn build(self) -> Result<ListStatsResponseDataItem, BuildError> {
         Ok(ListStatsResponseDataItem {
+            breakdowns: self.breakdowns,
             description: self
                 .description
                 .ok_or_else(|| BuildError::missing_field("description"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
+            modes: self.modes,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             properties: self
                 .properties

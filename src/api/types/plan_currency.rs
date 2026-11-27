@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Three-letter ISO currency code for this plan's prices.
+/// Three-letter ISO 4217 code of the currency every price on this variant is stated in, lowercase: the variant's own currency, or the `presentment_currency` the read asked for when the variant can be converted into it.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum PlanCurrency {
@@ -94,6 +94,7 @@ pub enum PlanCurrency {
     Awg,
     WhopUsd,
     Xau,
+    Hnl,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -192,6 +193,7 @@ impl Serialize for PlanCurrency {
             Self::Awg => serializer.serialize_str("awg"),
             Self::WhopUsd => serializer.serialize_str("whop_usd"),
             Self::Xau => serializer.serialize_str("xau"),
+            Self::Hnl => serializer.serialize_str("hnl"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -291,6 +293,7 @@ impl<'de> Deserialize<'de> for PlanCurrency {
             "awg" => Ok(Self::Awg),
             "whop_usd" => Ok(Self::WhopUsd),
             "xau" => Ok(Self::Xau),
+            "hnl" => Ok(Self::Hnl),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -389,6 +392,7 @@ impl fmt::Display for PlanCurrency {
             Self::Awg => write!(f, "awg"),
             Self::WhopUsd => write!(f, "whop_usd"),
             Self::Xau => write!(f, "xau"),
+            Self::Hnl => write!(f, "hnl"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

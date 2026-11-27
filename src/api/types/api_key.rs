@@ -20,6 +20,9 @@ pub struct ApiKey {
     /// Whether this is the resource's default API key. Default keys cannot be updated or deleted, only rotated.
     #[serde(default)]
     pub is_default_for_resource: bool,
+    /// When the API key last authenticated a request, as an ISO 8601 timestamp. Recorded at most once an hour, so it can trail the latest request by up to an hour. `null` means the key has not been used since this field was introduced.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_used_at: Option<String>,
     /// Human-readable name identifying the API key, or `null` when none was set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -53,6 +56,7 @@ pub struct ApiKeyBuilder {
     id: Option<String>,
     ip_allowlist: Option<Vec<String>>,
     is_default_for_resource: Option<bool>,
+    last_used_at: Option<String>,
     name: Option<String>,
     obfuscated_secret_key: Option<String>,
     secret_key: Option<String>,
@@ -93,6 +97,11 @@ impl ApiKeyBuilder {
 
     pub fn is_default_for_resource(mut self, value: bool) -> Self {
         self.is_default_for_resource = Some(value);
+        self
+    }
+
+    pub fn last_used_at(mut self, value: impl Into<String>) -> Self {
+        self.last_used_at = Some(value.into());
         self
     }
 
@@ -144,6 +153,7 @@ impl ApiKeyBuilder {
             is_default_for_resource: self
                 .is_default_for_resource
                 .ok_or_else(|| BuildError::missing_field("is_default_for_resource"))?,
+            last_used_at: self.last_used_at,
             name: self.name,
             obfuscated_secret_key: self
                 .obfuscated_secret_key

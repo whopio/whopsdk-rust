@@ -22,6 +22,9 @@ pub struct CourseListItem {
     /// A brief summary of the course content and objectives. Null if no description has been set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// The parent experience that this course belongs to.
+    #[serde(default)]
+    pub experience: CourseListItemExperience,
     /// The unique identifier for the course.
     #[serde(default)]
     pub id: String,
@@ -87,6 +90,7 @@ pub struct CourseListItemBuilder {
     cover_image: Option<String>,
     created_at: Option<DateTime<FixedOffset>>,
     description: Option<String>,
+    experience: Option<CourseListItemExperience>,
     id: Option<String>,
     language: Option<Languages>,
     latest_lesson_created_at: Option<DateTime<FixedOffset>>,
@@ -132,6 +136,11 @@ impl CourseListItemBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn experience(mut self, value: CourseListItemExperience) -> Self {
+        self.experience = Some(value);
         self
     }
 
@@ -215,6 +224,7 @@ impl CourseListItemBuilder {
     /// - [`chapters_count`](CourseListItemBuilder::chapters_count)
     /// - [`completed_lessons_count`](CourseListItemBuilder::completed_lessons_count)
     /// - [`created_at`](CourseListItemBuilder::created_at)
+    /// - [`experience`](CourseListItemBuilder::experience)
     /// - [`id`](CourseListItemBuilder::id)
     /// - [`language`](CourseListItemBuilder::language)
     /// - [`lesson_unlock_days`](CourseListItemBuilder::lesson_unlock_days)
@@ -238,6 +248,9 @@ impl CourseListItemBuilder {
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             description: self.description,
+            experience: self
+                .experience
+                .ok_or_else(|| BuildError::missing_field("experience"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             language: self
                 .language

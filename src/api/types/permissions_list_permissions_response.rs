@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ListPermissionsResponse {
     #[serde(default)]
-    pub data: Vec<ListPermissionsResponseDataItem>,
+    pub data: Vec<PermissionGrant>,
 }
 
 impl ListPermissionsResponse {
@@ -15,11 +15,11 @@ impl ListPermissionsResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ListPermissionsResponseBuilder {
-    data: Option<Vec<ListPermissionsResponseDataItem>>,
+    data: Option<Vec<PermissionGrant>>,
 }
 
 impl ListPermissionsResponseBuilder {
-    pub fn data(mut self, value: Vec<ListPermissionsResponseDataItem>) -> Self {
+    pub fn data(mut self, value: Vec<PermissionGrant>) -> Self {
         self.data = Some(value);
         self
     }

@@ -2,9 +2,12 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PaymentInstrument {
-    /// Card payments only: the card's network, last four, and issuer identification number.
+    /// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub card: Option<PaymentInstrumentCard>,
+    /// Crypto payments only: the on-chain transaction that the buyer sent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub crypto: Option<PaymentInstrumentCrypto>,
     /// Buyer-facing instrument name — "Visa •••• 4242" when the card surfaced, else the method's own name ("Klarna").
     #[serde(default)]
     pub display_name: String,
@@ -31,6 +34,7 @@ impl PaymentInstrument {
 #[non_exhaustive]
 pub struct PaymentInstrumentBuilder {
     card: Option<PaymentInstrumentCard>,
+    crypto: Option<PaymentInstrumentCrypto>,
     display_name: Option<String>,
     icons: Option<PaymentMethodIcons>,
     installment_count: Option<f64>,
@@ -40,6 +44,11 @@ pub struct PaymentInstrumentBuilder {
 impl PaymentInstrumentBuilder {
     pub fn card(mut self, value: PaymentInstrumentCard) -> Self {
         self.card = Some(value);
+        self
+    }
+
+    pub fn crypto(mut self, value: PaymentInstrumentCrypto) -> Self {
+        self.crypto = Some(value);
         self
     }
 
@@ -71,6 +80,7 @@ impl PaymentInstrumentBuilder {
     pub fn build(self) -> Result<PaymentInstrument, BuildError> {
         Ok(PaymentInstrument {
             card: self.card,
+            crypto: self.crypto,
             display_name: self
                 .display_name
                 .ok_or_else(|| BuildError::missing_field("display_name"))?,

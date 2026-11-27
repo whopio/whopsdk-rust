@@ -9,7 +9,7 @@ pub struct ResolutionCenterCasesSummaryQueryRequest {
     /// The account to summarize cases for (`biz_` tag).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
-    /// Only cases opened by this customer — a `user_` tag, or `me` for the calling user.
+    /// Only cases opened by this customer: a `user_` tag, or `me` for the calling user.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
     /// Only cases in these statuses.
@@ -27,6 +27,18 @@ pub struct ResolutionCenterCasesSummaryQueryRequest {
     /// Only count cases created after this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_after: Option<String>,
+    /// Only count cases about a payment for these products, each prefixed `prod_`. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub product_ids: Vec<Option<String>>,
+    /// Only count cases opened on these payments, each prefixed `pay_`. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub payment_id: Vec<Option<String>>,
+    /// Only count cases about a payment paid with any of these methods. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub payment_methods: Vec<Option<SummaryResolutionCenterCasesRequestPaymentMethodsItem>>,
+    /// Only count cases that match this search, as on the list.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub query: Option<String>,
 }
 
 impl ResolutionCenterCasesSummaryQueryRequest {
@@ -46,6 +58,10 @@ pub struct ResolutionCenterCasesSummaryQueryRequestBuilder {
     outcome: Option<Vec<Option<SummaryResolutionCenterCasesRequestOutcomeItem>>>,
     created_before: Option<String>,
     created_after: Option<String>,
+    product_ids: Option<Vec<Option<String>>>,
+    payment_id: Option<Vec<Option<String>>>,
+    payment_methods: Option<Vec<Option<SummaryResolutionCenterCasesRequestPaymentMethodsItem>>>,
+    query: Option<String>,
 }
 
 impl ResolutionCenterCasesSummaryQueryRequestBuilder {
@@ -101,12 +117,38 @@ impl ResolutionCenterCasesSummaryQueryRequestBuilder {
         self
     }
 
+    pub fn product_ids(mut self, value: Vec<Option<String>>) -> Self {
+        self.product_ids = Some(value);
+        self
+    }
+
+    pub fn payment_id(mut self, value: Vec<Option<String>>) -> Self {
+        self.payment_id = Some(value);
+        self
+    }
+
+    pub fn payment_methods(
+        mut self,
+        value: Vec<Option<SummaryResolutionCenterCasesRequestPaymentMethodsItem>>,
+    ) -> Self {
+        self.payment_methods = Some(value);
+        self
+    }
+
+    pub fn query(mut self, value: impl Into<String>) -> Self {
+        self.query = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`ResolutionCenterCasesSummaryQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`groups`](ResolutionCenterCasesSummaryQueryRequestBuilder::groups)
     /// - [`status`](ResolutionCenterCasesSummaryQueryRequestBuilder::status)
     /// - [`reason`](ResolutionCenterCasesSummaryQueryRequestBuilder::reason)
     /// - [`outcome`](ResolutionCenterCasesSummaryQueryRequestBuilder::outcome)
+    /// - [`product_ids`](ResolutionCenterCasesSummaryQueryRequestBuilder::product_ids)
+    /// - [`payment_id`](ResolutionCenterCasesSummaryQueryRequestBuilder::payment_id)
+    /// - [`payment_methods`](ResolutionCenterCasesSummaryQueryRequestBuilder::payment_methods)
     pub fn build(self) -> Result<ResolutionCenterCasesSummaryQueryRequest, BuildError> {
         Ok(ResolutionCenterCasesSummaryQueryRequest {
             groups: self
@@ -125,6 +167,16 @@ impl ResolutionCenterCasesSummaryQueryRequestBuilder {
                 .ok_or_else(|| BuildError::missing_field("outcome"))?,
             created_before: self.created_before,
             created_after: self.created_after,
+            product_ids: self
+                .product_ids
+                .ok_or_else(|| BuildError::missing_field("product_ids"))?,
+            payment_id: self
+                .payment_id
+                .ok_or_else(|| BuildError::missing_field("payment_id"))?,
+            payment_methods: self
+                .payment_methods
+                .ok_or_else(|| BuildError::missing_field("payment_methods"))?,
+            query: self.query,
         })
     }
 }

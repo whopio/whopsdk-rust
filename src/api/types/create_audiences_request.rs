@@ -8,34 +8,31 @@ pub struct CreateAudiencesRequest {
     /// Audience type. Defaults to `custom`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audience_type: Option<CreateAudiencesRequestAudienceType>,
-    /// Filter audiences only, and set only at creation. `true` (the default) rebuilds membership from the filters twice a day. `false` keeps whoever matched at creation and never rebuilds.
+    /// People audiences only. When `true`, the default, Whop rebuilds membership twice a day. When `false`, the audience keeps the people it matched at creation. You cannot change it later.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub auto_refresh: Option<bool>,
-    /// CSV audiences only. Maps supported identity fields to CSV column headers. Map at least one of `email` or `phone`.
+    /// CSV audiences only. The CSV header for each identity field. Map `email`, `phone`, or both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub column_mapping: Option<CreateAudiencesRequestColumnMapping>,
-    /// Lookalikes only. Number of lookalike audiences to create (1–6).
+    /// Lookalikes only. Number of lookalike audiences to create, from 1 to 6.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    /// Rules for membership based on social engagement. Requires a connected social account with advertising access.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub engagement: Option<CreateAudiencesRequestEngagement>,
-    /// CSV audiences only. The uploaded customer CSV — a file id (`file_...`) returned by `POST /files`.
+    /// CSV audiences only. File ID of the CSV, prefixed `file_`, from `POST /files`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub file_id: Option<String>,
-    /// Filter audiences only. The People filters that define membership, keyed exactly as `GET /people` accepts them — for example `{"os": "iOS", "country": "US"}`. Activity dates `event_from` and `event_to` are inclusive and remain fixed on refresh. Use `event_within_days`, `first_seen_within_days` or `last_seen_within_days` for a rolling window. Source values are canonical source paths (`whop:<campaign>:<group>:<ad>`, `ext:<platform>:...`, `referrer:<domain>`, `direct`), exact or with a trailing `:*` wildcard.
+    /// People audiences only. The filters that define membership, with the same keys as `GET /people`. `event_from` and `event_to` stay fixed when the audience rebuilds. For a rolling window, use `event_within_days`, `first_seen_within_days`, or `last_seen_within_days`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filters: Option<HashMap<String, serde_json::Value>>,
-    /// Audience display name. Required for custom audiences; lookalike names are generated from the source audience.
+    /// Audience display name. Required for custom audiences. Lookalikes take their name from the source audience.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Lookalikes only. Total similarity reach as a whole percent (1–20), sliced evenly across `count` — must be divisible by `count`. For example, 3 audiences at 6% creates 0–2%, 2–4%, and 4–6% bands.
+    /// Lookalikes only. Total reach as a whole percent, from 1 to 20. It must divide evenly by `count`. For example, 3 audiences at 6% make the 0 to 2%, 2 to 4%, and 4 to 6% bands.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub percentage: Option<i64>,
-    /// Lookalikes only. The ready custom audience (`adaud_`) to build from; uploaded and People audiences need at least 100 matched people. Meta validates engagement audience eligibility when creating the lookalike.
+    /// Lookalikes only. The ready custom audience to build from, prefixed `adaud_`. It must have at least 100 people.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_audience_id: Option<String>,
-    /// Custom audience source. Inferred from `engagement`, then `filters`, otherwise defaults to `csv_upload`. Supply only the fields for the selected source.
+    /// Custom audience source. Defaults to `people_filter` when `filters` is set, otherwise `csv_upload`. Send only that source's fields.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_type: Option<CreateAudiencesRequestSourceType>,
 }
@@ -54,7 +51,6 @@ pub struct CreateAudiencesRequestBuilder {
     auto_refresh: Option<bool>,
     column_mapping: Option<CreateAudiencesRequestColumnMapping>,
     count: Option<i64>,
-    engagement: Option<CreateAudiencesRequestEngagement>,
     file_id: Option<String>,
     filters: Option<HashMap<String, serde_json::Value>>,
     name: Option<String>,
@@ -86,11 +82,6 @@ impl CreateAudiencesRequestBuilder {
 
     pub fn count(mut self, value: i64) -> Self {
         self.count = Some(value);
-        self
-    }
-
-    pub fn engagement(mut self, value: CreateAudiencesRequestEngagement) -> Self {
-        self.engagement = Some(value);
         self
     }
 
@@ -136,7 +127,6 @@ impl CreateAudiencesRequestBuilder {
             auto_refresh: self.auto_refresh,
             column_mapping: self.column_mapping,
             count: self.count,
-            engagement: self.engagement,
             file_id: self.file_id,
             filters: self.filters,
             name: self.name,

@@ -5,11 +5,11 @@ pub struct NotificationPreferenceState {
     /// What the user is now notified about in this scope, or `null` if the preference was cleared and the scope inherits its default again.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub level: Option<NotificationPreferenceStateLevel>,
-    /// Which kind of preference was written: `experience_notification_preference` for an experience level, `notification_preference` for a topic override.
-    pub object: NotificationPreferenceStateObject,
     /// The scope that was written, resolved. `null` on a dimension means the preference is not narrowed there.
     #[serde(default)]
     pub scope: NotificationPreferenceScope,
+    /// Which kind of preference was written: `experience_notification_preference` for an experience level, `notification_preference` for a topic override.
+    pub r#type: NotificationPreferenceStateType,
 }
 
 impl NotificationPreferenceState {
@@ -22,8 +22,8 @@ impl NotificationPreferenceState {
 #[non_exhaustive]
 pub struct NotificationPreferenceStateBuilder {
     level: Option<NotificationPreferenceStateLevel>,
-    object: Option<NotificationPreferenceStateObject>,
     scope: Option<NotificationPreferenceScope>,
+    r#type: Option<NotificationPreferenceStateType>,
 }
 
 impl NotificationPreferenceStateBuilder {
@@ -32,29 +32,29 @@ impl NotificationPreferenceStateBuilder {
         self
     }
 
-    pub fn object(mut self, value: NotificationPreferenceStateObject) -> Self {
-        self.object = Some(value);
-        self
-    }
-
     pub fn scope(mut self, value: NotificationPreferenceScope) -> Self {
         self.scope = Some(value);
         self
     }
 
+    pub fn r#type(mut self, value: NotificationPreferenceStateType) -> Self {
+        self.r#type = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`NotificationPreferenceState`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`object`](NotificationPreferenceStateBuilder::object)
     /// - [`scope`](NotificationPreferenceStateBuilder::scope)
+    /// - [`r#type`](NotificationPreferenceStateBuilder::r#type)
     pub fn build(self) -> Result<NotificationPreferenceState, BuildError> {
         Ok(NotificationPreferenceState {
             level: self.level,
-            object: self
-                .object
-                .ok_or_else(|| BuildError::missing_field("object"))?,
             scope: self
                 .scope
                 .ok_or_else(|| BuildError::missing_field("scope"))?,
+            r#type: self
+                .r#type
+                .ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

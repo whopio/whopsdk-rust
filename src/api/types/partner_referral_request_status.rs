@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The approval state, or null for requests without an approval process.
+/// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum PartnerReferralRequestStatus {

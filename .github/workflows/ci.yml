@@ -1,16 +1,17 @@
 name: ci
 
+# whop-monorepo's SDK pipeline builds this repo and writes this file (sdks/rust/overlay there), in
+# place of the ci.yml the Fern Rust generator writes. Everything the CI runs is scripts/ci.sh, which
+# the pipeline also runs over every build before delivering it.
+
 on: [push]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  RUSTFLAGS: "-A warnings"
-
 jobs:
-  check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -19,30 +20,5 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
 
-      - name: Check
-        run: cargo check
-
-  compile:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-
-      - name: Compile
-        run: cargo build
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-
-      - name: Test
-        run: cargo test
-
+      - name: CI
+        run: bash scripts/ci.sh

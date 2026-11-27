@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// Fields that can be updated on a business entity (KYB) verification. At least one field is required.
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateVerificationsRequestBodyBusinessAddress {
     /// Business address.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -12,7 +12,7 @@ pub struct UpdateVerificationsRequestBodyBusinessAddress {
     /// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_structure: Option<String>,
-    /// The business ID number of the company, as appropriate for the company's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
+    /// The business ID number, as appropriate for the business's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_tax_identification_number: Option<String>,
     /// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
@@ -21,12 +21,30 @@ pub struct UpdateVerificationsRequestBodyBusinessAddress {
     /// Business representative's date of birth, formatted as `YYYY-MM-DD`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub date_of_birth: Option<String>,
+    /// Company formation documents, each the ID of a file uploaded with Create File and not yet attached to anything else, prefixed `file_`. Send the ID once its `upload_status` is `ready`. Each file must be a PDF, JPEG, or PNG of up to 10MB. They are filed under the business's country, from `country`, `address`, or an earlier request. A document of a kind already on file is kept unless it was rejected, so a retried request does not add a second copy. The hosted session at `session_url` collects anything still missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub documents: Option<UpdateVerificationsRequestBodyBusinessAddressDocuments>,
     /// First name of the business representative.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
+    /// Date the business was incorporated, formatted as `YYYY-MM-DD`. Cannot be in the future. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub incorporation_date: Option<NaiveDate>,
     /// Last name of the business representative.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub owners: Option<Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>>,
+    /// Phone number of the business representative, with country code.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone: Option<String>,
+    /// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub place_of_incorporation: Option<String>,
+    /// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub registration_number: Option<String>,
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requested_information:
@@ -51,8 +69,14 @@ pub struct UpdateVerificationsRequestBodyBusinessAddressBuilder {
     business_tax_identification_number: Option<String>,
     country: Option<String>,
     date_of_birth: Option<String>,
+    documents: Option<UpdateVerificationsRequestBodyBusinessAddressDocuments>,
     first_name: Option<String>,
+    incorporation_date: Option<NaiveDate>,
     last_name: Option<String>,
+    owners: Option<Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>>,
+    phone: Option<String>,
+    place_of_incorporation: Option<String>,
+    registration_number: Option<String>,
     requested_information:
         Option<Vec<UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem>>,
     tax_identification_number: Option<String>,
@@ -92,13 +116,49 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
         self
     }
 
+    pub fn documents(
+        mut self,
+        value: UpdateVerificationsRequestBodyBusinessAddressDocuments,
+    ) -> Self {
+        self.documents = Some(value);
+        self
+    }
+
     pub fn first_name(mut self, value: impl Into<String>) -> Self {
         self.first_name = Some(value.into());
         self
     }
 
+    pub fn incorporation_date(mut self, value: NaiveDate) -> Self {
+        self.incorporation_date = Some(value);
+        self
+    }
+
     pub fn last_name(mut self, value: impl Into<String>) -> Self {
         self.last_name = Some(value.into());
+        self
+    }
+
+    pub fn owners(
+        mut self,
+        value: Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>,
+    ) -> Self {
+        self.owners = Some(value);
+        self
+    }
+
+    pub fn phone(mut self, value: impl Into<String>) -> Self {
+        self.phone = Some(value.into());
+        self
+    }
+
+    pub fn place_of_incorporation(mut self, value: impl Into<String>) -> Self {
+        self.place_of_incorporation = Some(value.into());
+        self
+    }
+
+    pub fn registration_number(mut self, value: impl Into<String>) -> Self {
+        self.registration_number = Some(value.into());
         self
     }
 
@@ -124,8 +184,14 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
             business_tax_identification_number: self.business_tax_identification_number,
             country: self.country,
             date_of_birth: self.date_of_birth,
+            documents: self.documents,
             first_name: self.first_name,
+            incorporation_date: self.incorporation_date,
             last_name: self.last_name,
+            owners: self.owners,
+            phone: self.phone,
+            place_of_incorporation: self.place_of_incorporation,
+            registration_number: self.registration_number,
             requested_information: self.requested_information,
             tax_identification_number: self.tax_identification_number,
         })

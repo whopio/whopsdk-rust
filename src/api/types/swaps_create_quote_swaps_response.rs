@@ -29,6 +29,9 @@ pub struct CreateQuoteSwapsResponse {
     /// Metadata from the request.
     #[serde(default)]
     pub metadata: HashMap<String, serde_json::Value>,
+    /// Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mid_market_rate: Option<String>,
     pub object: CreateQuoteSwapsResponseObject,
     /// Quoted exchange rate.
     #[serde(default)]
@@ -62,6 +65,7 @@ pub struct CreateQuoteSwapsResponseBuilder {
     from_address: Option<String>,
     from_token: Option<HashMap<String, serde_json::Value>>,
     metadata: Option<HashMap<String, serde_json::Value>>,
+    mid_market_rate: Option<String>,
     object: Option<CreateQuoteSwapsResponseObject>,
     rate: Option<String>,
     requires_token_approval: Option<bool>,
@@ -112,6 +116,11 @@ impl CreateQuoteSwapsResponseBuilder {
 
     pub fn metadata(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.metadata = Some(value);
+        self
+    }
+
+    pub fn mid_market_rate(mut self, value: impl Into<String>) -> Self {
+        self.mid_market_rate = Some(value.into());
         self
     }
 
@@ -171,6 +180,7 @@ impl CreateQuoteSwapsResponseBuilder {
             metadata: self
                 .metadata
                 .ok_or_else(|| BuildError::missing_field("metadata"))?,
+            mid_market_rate: self.mid_market_rate,
             object: self
                 .object
                 .ok_or_else(|| BuildError::missing_field("object"))?,

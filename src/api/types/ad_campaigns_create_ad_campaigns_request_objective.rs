@@ -6,7 +6,6 @@ pub use crate::prelude::*;
 pub enum CreateAdCampaignsRequestObjective {
     Awareness,
     Traffic,
-    Engagement,
     Leads,
     Sales,
     /// This variant is used for forward compatibility.
@@ -19,7 +18,6 @@ impl Serialize for CreateAdCampaignsRequestObjective {
         match self {
             Self::Awareness => serializer.serialize_str("awareness"),
             Self::Traffic => serializer.serialize_str("traffic"),
-            Self::Engagement => serializer.serialize_str("engagement"),
             Self::Leads => serializer.serialize_str("leads"),
             Self::Sales => serializer.serialize_str("sales"),
             Self::__Unknown(val) => serializer.serialize_str(val),
@@ -33,7 +31,6 @@ impl<'de> Deserialize<'de> for CreateAdCampaignsRequestObjective {
         match value.as_str() {
             "awareness" => Ok(Self::Awareness),
             "traffic" => Ok(Self::Traffic),
-            "engagement" => Ok(Self::Engagement),
             "leads" => Ok(Self::Leads),
             "sales" => Ok(Self::Sales),
             _ => Ok(Self::__Unknown(value)),
@@ -46,7 +43,6 @@ impl fmt::Display for CreateAdCampaignsRequestObjective {
         match self {
             Self::Awareness => write!(f, "awareness"),
             Self::Traffic => write!(f, "traffic"),
-            Self::Engagement => write!(f, "engagement"),
             Self::Leads => write!(f, "leads"),
             Self::Sales => write!(f, "sales"),
             Self::__Unknown(val) => write!(f, "{}", val),

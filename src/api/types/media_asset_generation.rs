@@ -2,12 +2,15 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct MediaAssetGeneration {
+    /// The video ad request. `null` unless the asset was generated with `ad_video`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ad_video: Option<MediaAssetsAdVideo>,
     /// Requested video length in seconds. `null` for images.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub duration_seconds: Option<f64>,
-    /// What the asset was generated from.
+    /// What the asset was generated from. For a video ad, this is the prompt Whop wrote. It is empty until Whop writes it.
     #[serde(default)]
     pub prompt: String,
     #[serde(default)]
@@ -26,6 +29,7 @@ impl MediaAssetGeneration {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct MediaAssetGenerationBuilder {
+    ad_video: Option<MediaAssetsAdVideo>,
     duration_seconds: Option<f64>,
     prompt: Option<String>,
     reference_media: Option<Vec<String>>,
@@ -33,6 +37,11 @@ pub struct MediaAssetGenerationBuilder {
 }
 
 impl MediaAssetGenerationBuilder {
+    pub fn ad_video(mut self, value: MediaAssetsAdVideo) -> Self {
+        self.ad_video = Some(value);
+        self
+    }
+
     pub fn duration_seconds(mut self, value: f64) -> Self {
         self.duration_seconds = Some(value);
         self
@@ -59,6 +68,7 @@ impl MediaAssetGenerationBuilder {
     /// - [`reference_media`](MediaAssetGenerationBuilder::reference_media)
     pub fn build(self) -> Result<MediaAssetGeneration, BuildError> {
         Ok(MediaAssetGeneration {
+            ad_video: self.ad_video,
             duration_seconds: self.duration_seconds,
             prompt: self
                 .prompt

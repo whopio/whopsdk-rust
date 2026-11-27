@@ -2,13 +2,15 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserSummary {
+    #[serde(default)]
+    pub badges: Vec<UserBadge>,
     /// User ID, prefixed `user_`.
     #[serde(default)]
     pub id: String,
     /// Display name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Avatar wrapper; its `url` is always present, using a generated placeholder when the user set no picture.
+    /// Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
     #[serde(default)]
     pub profile_picture: UserProfilePicture,
     /// Public username.
@@ -25,6 +27,7 @@ impl UserSummary {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UserSummaryBuilder {
+    badges: Option<Vec<UserBadge>>,
     id: Option<String>,
     name: Option<String>,
     profile_picture: Option<UserProfilePicture>,
@@ -32,6 +35,11 @@ pub struct UserSummaryBuilder {
 }
 
 impl UserSummaryBuilder {
+    pub fn badges(mut self, value: Vec<UserBadge>) -> Self {
+        self.badges = Some(value);
+        self
+    }
+
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
         self
@@ -54,11 +62,15 @@ impl UserSummaryBuilder {
 
     /// Consumes the builder and constructs a [`UserSummary`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`badges`](UserSummaryBuilder::badges)
     /// - [`id`](UserSummaryBuilder::id)
     /// - [`profile_picture`](UserSummaryBuilder::profile_picture)
     /// - [`username`](UserSummaryBuilder::username)
     pub fn build(self) -> Result<UserSummary, BuildError> {
         Ok(UserSummary {
+            badges: self
+                .badges
+                .ok_or_else(|| BuildError::missing_field("badges"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name,
             profile_picture: self

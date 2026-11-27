@@ -9,6 +9,7 @@ pub enum ResolutionCenterCaseIssueTypes {
     SignificantlyNotAsDescribed,
     UnauthorizedTransaction,
     ProductUnacceptable,
+    CreditNotProcessed,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -24,6 +25,7 @@ impl Serialize for ResolutionCenterCaseIssueTypes {
             }
             Self::UnauthorizedTransaction => serializer.serialize_str("unauthorized_transaction"),
             Self::ProductUnacceptable => serializer.serialize_str("product_unacceptable"),
+            Self::CreditNotProcessed => serializer.serialize_str("credit_not_processed"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -38,6 +40,7 @@ impl<'de> Deserialize<'de> for ResolutionCenterCaseIssueTypes {
             "significantly_not_as_described" => Ok(Self::SignificantlyNotAsDescribed),
             "unauthorized_transaction" => Ok(Self::UnauthorizedTransaction),
             "product_unacceptable" => Ok(Self::ProductUnacceptable),
+            "credit_not_processed" => Ok(Self::CreditNotProcessed),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -51,6 +54,7 @@ impl fmt::Display for ResolutionCenterCaseIssueTypes {
             Self::SignificantlyNotAsDescribed => write!(f, "significantly_not_as_described"),
             Self::UnauthorizedTransaction => write!(f, "unauthorized_transaction"),
             Self::ProductUnacceptable => write!(f, "product_unacceptable"),
+            Self::CreditNotProcessed => write!(f, "credit_not_processed"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

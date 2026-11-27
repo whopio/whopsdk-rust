@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ExperimentsListQueryRequest {
-    /// Owning account ID. Omit or pass internal for Whop internal experiments; internal access is required.
+    /// Owning account ID.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// Filter by related resource; requires account_id.
@@ -24,7 +24,7 @@ pub struct ExperimentsListQueryRequest {
     /// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
-    /// The field to sort experiments by.
+    /// The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListExperimentsRequestOrder>,
     /// Sort direction.

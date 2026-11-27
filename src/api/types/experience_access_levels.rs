@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The different access levels for experiences (PUBLIC IS NEVER USED ANYMORE).
+/// The different access levels for experiences.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ExperienceAccessLevels {

@@ -9,6 +9,7 @@ pub enum CreateResolutionCenterCasesRequestReason {
     NotAsDescribed,
     ProductUnacceptable,
     SubscriptionCanceled,
+    CreditNotProcessed,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -22,6 +23,7 @@ impl Serialize for CreateResolutionCenterCasesRequestReason {
             Self::NotAsDescribed => serializer.serialize_str("not_as_described"),
             Self::ProductUnacceptable => serializer.serialize_str("product_unacceptable"),
             Self::SubscriptionCanceled => serializer.serialize_str("subscription_canceled"),
+            Self::CreditNotProcessed => serializer.serialize_str("credit_not_processed"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -36,6 +38,7 @@ impl<'de> Deserialize<'de> for CreateResolutionCenterCasesRequestReason {
             "not_as_described" => Ok(Self::NotAsDescribed),
             "product_unacceptable" => Ok(Self::ProductUnacceptable),
             "subscription_canceled" => Ok(Self::SubscriptionCanceled),
+            "credit_not_processed" => Ok(Self::CreditNotProcessed),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -49,6 +52,7 @@ impl fmt::Display for CreateResolutionCenterCasesRequestReason {
             Self::NotAsDescribed => write!(f, "not_as_described"),
             Self::ProductUnacceptable => write!(f, "product_unacceptable"),
             Self::SubscriptionCanceled => write!(f, "subscription_canceled"),
+            Self::CreditNotProcessed => write!(f, "credit_not_processed"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

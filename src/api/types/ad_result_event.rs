@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The Whop pixel conversion event whose attributed count represents results — the optimization goal, or the highest-volume attributed event for campaigns that budget per ad group. Null when the goal isn't a Whop-attributed event.
+/// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AdResultEvent {
@@ -14,6 +14,7 @@ pub enum AdResultEvent {
     AddToCart,
     Custom,
     MessagingConversation,
+    Impressions,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -32,6 +33,7 @@ impl Serialize for AdResultEvent {
             Self::AddToCart => serializer.serialize_str("add_to_cart"),
             Self::Custom => serializer.serialize_str("custom"),
             Self::MessagingConversation => serializer.serialize_str("messaging_conversation"),
+            Self::Impressions => serializer.serialize_str("impressions"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -51,6 +53,7 @@ impl<'de> Deserialize<'de> for AdResultEvent {
             "add_to_cart" => Ok(Self::AddToCart),
             "custom" => Ok(Self::Custom),
             "messaging_conversation" => Ok(Self::MessagingConversation),
+            "impressions" => Ok(Self::Impressions),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -69,6 +72,7 @@ impl fmt::Display for AdResultEvent {
             Self::AddToCart => write!(f, "add_to_cart"),
             Self::Custom => write!(f, "custom"),
             Self::MessagingConversation => write!(f, "messaging_conversation"),
+            Self::Impressions => write!(f, "impressions"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -1,5 +1,6 @@
 use crate::api::*;
 use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
+use crate::{AsyncPaginator, PaginationResult};
 use reqwest::Method;
 
 pub struct EconomicIntelligenceClient {
@@ -13,12 +14,15 @@ impl EconomicIntelligenceClient {
         })
     }
 
-    /// Lists an account's recommendations and generation requests, newest first. Without an account, signed-out visitors receive a business-setup template and eligible users receive their saved setup recommendation.
+    /// Deprecated. Use `GET /recommended_actions` instead. Lists an account's recommendations, newest first by default. `status: ready` lists what the account can act on now. Any other listing is its history of runs. Executed recommendations and runs stay listed after Economic Intelligence turns off. New recommendations are offered only to businesses it is written for. For visitor countries, page views, ad impressions and clicks, or payment volume over a time range, use `GET /stats/time_series/:metric`.
     ///
     /// # Arguments
     ///
-    /// * `account_id` - Account ID, prefixed `biz_`. Defaults to the API key's own account; omit for personal onboarding.
-    /// * `status` - Filter recommendations by their current status.
+    /// * `account_id` - Account ID, prefixed `biz_`. Defaults to the API key's own account. Omit with `has_run` for the runs on every account you can read.
+    /// * `status` - `ready` lists the recommendations the account can run now. A run status lists only the runs in that state. `queued`, `pending` and `superseded` are no longer listed and answer nothing.
+    /// * `has_run` - When true, only recommendations someone has started running, by any user. Without `account_id`, covers every account you can read.
+    /// * `order` - Sort field.
+    /// * `direction` - Sort direction.
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `last` - Number of results to return from the end of the range.
@@ -61,17 +65,25 @@ impl EconomicIntelligenceClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
+                .or_insert_with(|| "2026-11-25".to_string());
             Some(o)
         };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
         self.http_client
-            .execute_request(
+            .execute_request_with_base_url(
+                base_url,
                 Method::GET,
                 "economic_intelligence",
                 None,
                 QueryBuilder::new()
                     .string("account_id", request.account_id.clone())
                     .serialize("status", request.status.clone())
+                    .bool("has_run", request.has_run.clone())
+                    .serialize("order", request.order.clone())
+                    .serialize("direction", request.direction.clone())
                     .int("first", request.first.clone())
                     .string("after", request.after.clone())
                     .int("last", request.last.clone())
@@ -82,58 +94,78 @@ impl EconomicIntelligenceClient {
             .await
     }
 
-    /// Generates a recommendation based on your input. Returns immediately; poll the list endpoint until its `status` is `ready`.
-    ///
-    /// # Arguments
-    ///
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use whop_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         token: Some("<token>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client.economic_intelligence.create(&CreateEconomicIntelligenceRequest {
-    ///         input: "I sell $79 customized gym straps. The number of purchases per day fell from 84 to 66 since June and my ads cost per signup doubled to $38. Half the leads never open the checkout. I want to win back churned visitors and lift conversion without cutting the price, and I can spend up to $500 this month on it.".to_string(),
-    ///         account_id: None
-    ///     }, None).await;
-    /// }
-    /// ```
-    pub async fn create(
+    pub async fn list_paginated(
         &self,
-        request: &CreateEconomicIntelligenceRequest,
+        request: &EconomicIntelligenceListQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<EconomicIntelligence, ApiError> {
-        let options = {
-            let mut o = options.unwrap_or_default();
-            o.additional_headers
-                .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
-            Some(o)
-        };
-        self.http_client
-            .execute_request(
-                Method::POST,
-                "economic_intelligence",
-                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
-                None,
-                options,
-            )
-            .await
+    ) -> Result<AsyncPaginator<serde_json::Value>, ApiError> {
+        let http_client = std::sync::Arc::new(self.http_client.clone());
+        let base_query_params = QueryBuilder::new()
+            .string("account_id", request.account_id.clone())
+            .serialize("status", request.status.clone())
+            .bool("has_run", request.has_run.clone())
+            .serialize("order", request.order.clone())
+            .serialize("direction", request.direction.clone())
+            .int("first", request.first.clone())
+            .int("last", request.last.clone())
+            .string("before", request.before.clone())
+            .build();
+        let options_clone = options.clone();
+
+        AsyncPaginator::new(
+            http_client,
+            move |client, cursor_value| {
+                let mut query_params: Vec<(String, String)> =
+                    base_query_params.clone().unwrap_or_default();
+                if let Some(cursor) = cursor_value {
+                    // Add cursor parameter based on pagination configuration
+                    query_params.push(("after".to_string(), cursor));
+                }
+                let options_for_request = options_clone.clone();
+
+                // Clone captured variables to move into the async block
+
+                Box::pin(async move {
+                    let raw_response = client
+                        .execute_request_raw::<serde_json::Value>(
+                            Method::GET,
+                            "economic_intelligence",
+                            None,
+                            Some(query_params),
+                            options_for_request,
+                        )
+                        .await?;
+                    let response = raw_response.body;
+
+                    // Extract pagination info from response
+                    // Generic field extraction using pagination configuration
+                    let items: Vec<serde_json::Value> = response
+                        .get("data")
+                        .and_then(|v| v.as_array())
+                        .map(|arr| arr.clone())
+                        .unwrap_or_default();
+
+                    let next_cursor: Option<String> = response
+                        .get("page_info")
+                        .and_then(|v| v.get("end_cursor"))
+                        .and_then(|v| v.as_str().map(|s| s.to_string()));
+                    let has_next_page = next_cursor.is_some();
+
+                    Ok(PaginationResult {
+                        items,
+                        next_cursor,
+                        has_next_page,
+                        response: Some(response),
+                        status_code: raw_response.status_code,
+                        headers: raw_response.headers,
+                    })
+                })
+            },
+            None, // Start with no cursor
+        )
     }
 
-    /// Updates a recommendation status, records feedback, or both. Send `sentiment` to rate it. Include `status: superseded` to retire it and request replacements; a rating alone leaves its status unchanged.
+    /// Deprecated. Use `POST /recommended_actions/:id/dismiss` instead.Dismisses a ready recommendation. Send `status: superseded`. A recommendation that is already superseded stays unchanged. Other statuses and fields return a `400` that names `/api/v1/recommended_actions`.
     ///
     /// # Arguments
     ///
@@ -162,7 +194,8 @@ impl EconomicIntelligenceClient {
     ///         .update(
     ///             &"id".to_string(),
     ///             &UpdateEconomicIntelligenceRequest {
-    ///                 ..Default::default()
+    ///                 status: UpdateEconomicIntelligenceRequestStatus::Superseded,
+    ///                 account_id: None,
     ///             },
     ///             None,
     ///         )
@@ -179,11 +212,16 @@ impl EconomicIntelligenceClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
+                .or_insert_with(|| "2026-11-25".to_string());
             Some(o)
         };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
         self.http_client
-            .execute_request(
+            .execute_request_with_base_url(
+                base_url,
                 Method::PATCH,
                 &format!("economic_intelligence/{}", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),

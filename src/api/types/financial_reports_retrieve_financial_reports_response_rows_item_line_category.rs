@@ -1,11 +1,13 @@
 pub use crate::prelude::*;
 
-/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead.
+/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     AcceleratedSettlementFee,
     AccountSettlement,
+    AdAffiliatePayout,
+    AdAffiliatePayoutReceived,
     AdBalanceFundingReceipt,
     AdBudgetRelease,
     AdCampaignBudget,
@@ -44,6 +46,12 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     BalanceReservationReversal,
     BillingPercentageFee,
     BuyerFee,
+    CapitalHold,
+    CapitalHoldRelease,
+    CapitalRemittance,
+    CapitalRemittanceReversal,
+    CapitalWithholding,
+    CapitalWithholdingReversal,
     CardInterchange,
     CardInterchangeReceivable,
     CardLoadDeposit,
@@ -89,6 +97,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     ExternalAccountConnectionFee,
     ExternalCardLoadDeposit,
     ExternalCardLoadOffset,
+    FeeRebate,
     FraudPreventionFee,
     FxGainLoss,
     FxMarkup,
@@ -98,7 +107,9 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     IdentityVerificationFee,
     InstallmentDefault,
     InternalBalanceTransferIncoming,
+    InternalBalanceTransferIncomingReversal,
     InternalBalanceTransferOutgoing,
+    InternalBalanceTransferOutgoingReversal,
     InternalWithdrawal,
     InternalWithdrawalComplete,
     InternalWithdrawalFee,
@@ -115,9 +126,18 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     LegacyCryptoPayment,
     LegacyPayment,
     LegacyPaymentRefund,
+    LevelsPointsAction,
+    LevelsPointsAds,
+    LevelsPointsBurned,
+    LevelsPointsCard,
+    LevelsPointsIssued,
+    LevelsPointsPartner,
+    LevelsPointsTrading,
+    LevelsRebate,
     LicenseSale,
     LicenseSaleCommission,
     LicenseSaleRevenue,
+    MarketingExpense,
     MarketplaceAffiliateFee,
     MiscPurchase,
     MiscRefund,
@@ -125,6 +145,10 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     OnboardingReward,
     OnchainDeposit,
     OnchainDepositOffset,
+    OnchainInternalTransferIncoming,
+    OnchainInternalTransferOutgoing,
+    OnchainPlatformTransferIncoming,
+    OnchainPlatformTransferOutgoing,
     OnchainSwapOffset,
     OnchainSwapSource,
     OnchainSwapTarget,
@@ -154,6 +178,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     PaymentRefund,
     PaymentRefundFee,
     PaymentRefundReversal,
+    PaymentReturnFee,
     PaymentRevshare,
     PaymentRevsharePayout,
     PaymentRevshareRefund,
@@ -165,19 +190,42 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     PayoutSubsidy,
     PayoutUnreconciledClearing,
     Pending,
+    PerpsBridgeFee,
+    PerpsBridgeFeeOffset,
+    PerpsFee,
+    PerpsFeeOffset,
+    PerpsLoadDeposit,
+    PerpsLoadTransfer,
+    PerpsRealizedPnl,
+    PerpsRealizedPnlOffset,
+    PerpsUnloadDeposit,
+    PerpsUnloadTransfer,
+    PerpsVolume,
+    PerpsVolumeOffset,
     PlatformAffiliatePayment,
     PlatformAffiliatePaymentReversal,
     PlatformBalancePayment,
     PlatformBalancePaymentRefund,
     PlatformBalanceTransferFee,
+    PlatformBalanceTransferFeeReversal,
     PlatformBalanceTransferIncoming,
+    PlatformBalanceTransferIncomingReversal,
     PlatformBalanceTransferOutgoing,
+    PlatformBalanceTransferOutgoingReversal,
     PlatformCoveredDispute,
+    PlatformCreditsGranted,
+    PlatformCreditsPayment,
+    PlatformCreditsPaymentRefund,
     PlatformEarning,
     PlatformEarningSettlement,
     PlatformEarningUnreconciledClearing,
+    PlatformInterchangeShare,
+    PlatformInterchangeShareExpense,
+    PlatformInterchangeSharePayable,
+    PlatformInterchangeShareReversal,
     PlatformMarkupFee,
     PlatformMarkupFeePayout,
+    PlatformTradingCommission,
     PromoReversal,
     PspAcceleratedSettlementFee,
     PspAccountDebit,
@@ -202,6 +250,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     PspDisputeFee,
     PspDisputeManagementFee,
     PspDisputePayable,
+    PspErrorLoss,
     PspExternalAccountConnectionFee,
     PspFixedFee,
     PspFxAdjustment,
@@ -264,6 +313,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     SalesTaxRemittance,
     SalesTaxRemittanceReversal,
     SalesTaxRemitted,
+    SavingsRevaluation,
     SettlementRoundingVariance,
     SettlementShortfallLoss,
     SoftwareRentalRevshare,
@@ -280,6 +330,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     TradingAccountDepositOffset,
     TradingAccountWithdrawal,
     TradingAccountWithdrawalOffset,
+    TradingFee,
     TreasuryFee,
     TreasuryPayin,
     TreasuryPayinReceivable,
@@ -313,6 +364,10 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
                 serializer.serialize_str("accelerated_settlement_fee")
             }
             Self::AccountSettlement => serializer.serialize_str("account_settlement"),
+            Self::AdAffiliatePayout => serializer.serialize_str("ad_affiliate_payout"),
+            Self::AdAffiliatePayoutReceived => {
+                serializer.serialize_str("ad_affiliate_payout_received")
+            }
             Self::AdBalanceFundingReceipt => serializer.serialize_str("ad_balance_funding_receipt"),
             Self::AdBudgetRelease => serializer.serialize_str("ad_budget_release"),
             Self::AdCampaignBudget => serializer.serialize_str("ad_campaign_budget"),
@@ -357,6 +412,16 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             }
             Self::BillingPercentageFee => serializer.serialize_str("billing_percentage_fee"),
             Self::BuyerFee => serializer.serialize_str("buyer_fee"),
+            Self::CapitalHold => serializer.serialize_str("capital_hold"),
+            Self::CapitalHoldRelease => serializer.serialize_str("capital_hold_release"),
+            Self::CapitalRemittance => serializer.serialize_str("capital_remittance"),
+            Self::CapitalRemittanceReversal => {
+                serializer.serialize_str("capital_remittance_reversal")
+            }
+            Self::CapitalWithholding => serializer.serialize_str("capital_withholding"),
+            Self::CapitalWithholdingReversal => {
+                serializer.serialize_str("capital_withholding_reversal")
+            }
             Self::CardInterchange => serializer.serialize_str("card_interchange"),
             Self::CardInterchangeReceivable => {
                 serializer.serialize_str("card_interchange_receivable")
@@ -436,6 +501,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             }
             Self::ExternalCardLoadDeposit => serializer.serialize_str("external_card_load_deposit"),
             Self::ExternalCardLoadOffset => serializer.serialize_str("external_card_load_offset"),
+            Self::FeeRebate => serializer.serialize_str("fee_rebate"),
             Self::FraudPreventionFee => serializer.serialize_str("fraud_prevention_fee"),
             Self::FxGainLoss => serializer.serialize_str("fx_gain_loss"),
             Self::FxMarkup => serializer.serialize_str("fx_markup"),
@@ -447,8 +513,14 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::InternalBalanceTransferIncoming => {
                 serializer.serialize_str("internal_balance_transfer_incoming")
             }
+            Self::InternalBalanceTransferIncomingReversal => {
+                serializer.serialize_str("internal_balance_transfer_incoming_reversal")
+            }
             Self::InternalBalanceTransferOutgoing => {
                 serializer.serialize_str("internal_balance_transfer_outgoing")
+            }
+            Self::InternalBalanceTransferOutgoingReversal => {
+                serializer.serialize_str("internal_balance_transfer_outgoing_reversal")
             }
             Self::InternalWithdrawal => serializer.serialize_str("internal_withdrawal"),
             Self::InternalWithdrawalComplete => {
@@ -488,9 +560,18 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::LegacyCryptoPayment => serializer.serialize_str("legacy_crypto_payment"),
             Self::LegacyPayment => serializer.serialize_str("legacy_payment"),
             Self::LegacyPaymentRefund => serializer.serialize_str("legacy_payment_refund"),
+            Self::LevelsPointsAction => serializer.serialize_str("levels_points_action"),
+            Self::LevelsPointsAds => serializer.serialize_str("levels_points_ads"),
+            Self::LevelsPointsBurned => serializer.serialize_str("levels_points_burned"),
+            Self::LevelsPointsCard => serializer.serialize_str("levels_points_card"),
+            Self::LevelsPointsIssued => serializer.serialize_str("levels_points_issued"),
+            Self::LevelsPointsPartner => serializer.serialize_str("levels_points_partner"),
+            Self::LevelsPointsTrading => serializer.serialize_str("levels_points_trading"),
+            Self::LevelsRebate => serializer.serialize_str("levels_rebate"),
             Self::LicenseSale => serializer.serialize_str("license_sale"),
             Self::LicenseSaleCommission => serializer.serialize_str("license_sale_commission"),
             Self::LicenseSaleRevenue => serializer.serialize_str("license_sale_revenue"),
+            Self::MarketingExpense => serializer.serialize_str("marketing_expense"),
             Self::MarketplaceAffiliateFee => serializer.serialize_str("marketplace_affiliate_fee"),
             Self::MiscPurchase => serializer.serialize_str("misc_purchase"),
             Self::MiscRefund => serializer.serialize_str("misc_refund"),
@@ -498,6 +579,18 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::OnboardingReward => serializer.serialize_str("onboarding_reward"),
             Self::OnchainDeposit => serializer.serialize_str("onchain_deposit"),
             Self::OnchainDepositOffset => serializer.serialize_str("onchain_deposit_offset"),
+            Self::OnchainInternalTransferIncoming => {
+                serializer.serialize_str("onchain_internal_transfer_incoming")
+            }
+            Self::OnchainInternalTransferOutgoing => {
+                serializer.serialize_str("onchain_internal_transfer_outgoing")
+            }
+            Self::OnchainPlatformTransferIncoming => {
+                serializer.serialize_str("onchain_platform_transfer_incoming")
+            }
+            Self::OnchainPlatformTransferOutgoing => {
+                serializer.serialize_str("onchain_platform_transfer_outgoing")
+            }
             Self::OnchainSwapOffset => serializer.serialize_str("onchain_swap_offset"),
             Self::OnchainSwapSource => serializer.serialize_str("onchain_swap_source"),
             Self::OnchainSwapTarget => serializer.serialize_str("onchain_swap_target"),
@@ -545,6 +638,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PaymentRefund => serializer.serialize_str("payment_refund"),
             Self::PaymentRefundFee => serializer.serialize_str("payment_refund_fee"),
             Self::PaymentRefundReversal => serializer.serialize_str("payment_refund_reversal"),
+            Self::PaymentReturnFee => serializer.serialize_str("payment_return_fee"),
             Self::PaymentRevshare => serializer.serialize_str("payment_revshare"),
             Self::PaymentRevsharePayout => serializer.serialize_str("payment_revshare_payout"),
             Self::PaymentRevshareRefund => serializer.serialize_str("payment_revshare_refund"),
@@ -562,6 +656,18 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
                 serializer.serialize_str("payout_unreconciled_clearing")
             }
             Self::Pending => serializer.serialize_str("pending"),
+            Self::PerpsBridgeFee => serializer.serialize_str("perps_bridge_fee"),
+            Self::PerpsBridgeFeeOffset => serializer.serialize_str("perps_bridge_fee_offset"),
+            Self::PerpsFee => serializer.serialize_str("perps_fee"),
+            Self::PerpsFeeOffset => serializer.serialize_str("perps_fee_offset"),
+            Self::PerpsLoadDeposit => serializer.serialize_str("perps_load_deposit"),
+            Self::PerpsLoadTransfer => serializer.serialize_str("perps_load_transfer"),
+            Self::PerpsRealizedPnl => serializer.serialize_str("perps_realized_pnl"),
+            Self::PerpsRealizedPnlOffset => serializer.serialize_str("perps_realized_pnl_offset"),
+            Self::PerpsUnloadDeposit => serializer.serialize_str("perps_unload_deposit"),
+            Self::PerpsUnloadTransfer => serializer.serialize_str("perps_unload_transfer"),
+            Self::PerpsVolume => serializer.serialize_str("perps_volume"),
+            Self::PerpsVolumeOffset => serializer.serialize_str("perps_volume_offset"),
             Self::PlatformAffiliatePayment => {
                 serializer.serialize_str("platform_affiliate_payment")
             }
@@ -575,13 +681,27 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PlatformBalanceTransferFee => {
                 serializer.serialize_str("platform_balance_transfer_fee")
             }
+            Self::PlatformBalanceTransferFeeReversal => {
+                serializer.serialize_str("platform_balance_transfer_fee_reversal")
+            }
             Self::PlatformBalanceTransferIncoming => {
                 serializer.serialize_str("platform_balance_transfer_incoming")
+            }
+            Self::PlatformBalanceTransferIncomingReversal => {
+                serializer.serialize_str("platform_balance_transfer_incoming_reversal")
             }
             Self::PlatformBalanceTransferOutgoing => {
                 serializer.serialize_str("platform_balance_transfer_outgoing")
             }
+            Self::PlatformBalanceTransferOutgoingReversal => {
+                serializer.serialize_str("platform_balance_transfer_outgoing_reversal")
+            }
             Self::PlatformCoveredDispute => serializer.serialize_str("platform_covered_dispute"),
+            Self::PlatformCreditsGranted => serializer.serialize_str("platform_credits_granted"),
+            Self::PlatformCreditsPayment => serializer.serialize_str("platform_credits_payment"),
+            Self::PlatformCreditsPaymentRefund => {
+                serializer.serialize_str("platform_credits_payment_refund")
+            }
             Self::PlatformEarning => serializer.serialize_str("platform_earning"),
             Self::PlatformEarningSettlement => {
                 serializer.serialize_str("platform_earning_settlement")
@@ -589,8 +709,23 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PlatformEarningUnreconciledClearing => {
                 serializer.serialize_str("platform_earning_unreconciled_clearing")
             }
+            Self::PlatformInterchangeShare => {
+                serializer.serialize_str("platform_interchange_share")
+            }
+            Self::PlatformInterchangeShareExpense => {
+                serializer.serialize_str("platform_interchange_share_expense")
+            }
+            Self::PlatformInterchangeSharePayable => {
+                serializer.serialize_str("platform_interchange_share_payable")
+            }
+            Self::PlatformInterchangeShareReversal => {
+                serializer.serialize_str("platform_interchange_share_reversal")
+            }
             Self::PlatformMarkupFee => serializer.serialize_str("platform_markup_fee"),
             Self::PlatformMarkupFeePayout => serializer.serialize_str("platform_markup_fee_payout"),
+            Self::PlatformTradingCommission => {
+                serializer.serialize_str("platform_trading_commission")
+            }
             Self::PromoReversal => serializer.serialize_str("promo_reversal"),
             Self::PspAcceleratedSettlementFee => {
                 serializer.serialize_str("psp_accelerated_settlement_fee")
@@ -629,6 +764,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PspDisputeFee => serializer.serialize_str("psp_dispute_fee"),
             Self::PspDisputeManagementFee => serializer.serialize_str("psp_dispute_management_fee"),
             Self::PspDisputePayable => serializer.serialize_str("psp_dispute_payable"),
+            Self::PspErrorLoss => serializer.serialize_str("psp_error_loss"),
             Self::PspExternalAccountConnectionFee => {
                 serializer.serialize_str("psp_external_account_connection_fee")
             }
@@ -713,6 +849,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
                 serializer.serialize_str("sales_tax_remittance_reversal")
             }
             Self::SalesTaxRemitted => serializer.serialize_str("sales_tax_remitted"),
+            Self::SavingsRevaluation => serializer.serialize_str("savings_revaluation"),
             Self::SettlementRoundingVariance => {
                 serializer.serialize_str("settlement_rounding_variance")
             }
@@ -743,6 +880,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::TradingAccountWithdrawalOffset => {
                 serializer.serialize_str("trading_account_withdrawal_offset")
             }
+            Self::TradingFee => serializer.serialize_str("trading_fee"),
             Self::TreasuryFee => serializer.serialize_str("treasury_fee"),
             Self::TreasuryPayin => serializer.serialize_str("treasury_payin"),
             Self::TreasuryPayinReceivable => serializer.serialize_str("treasury_payin_receivable"),
@@ -793,6 +931,8 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
         match value.as_str() {
             "accelerated_settlement_fee" => Ok(Self::AcceleratedSettlementFee),
             "account_settlement" => Ok(Self::AccountSettlement),
+            "ad_affiliate_payout" => Ok(Self::AdAffiliatePayout),
+            "ad_affiliate_payout_received" => Ok(Self::AdAffiliatePayoutReceived),
             "ad_balance_funding_receipt" => Ok(Self::AdBalanceFundingReceipt),
             "ad_budget_release" => Ok(Self::AdBudgetRelease),
             "ad_campaign_budget" => Ok(Self::AdCampaignBudget),
@@ -831,6 +971,12 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "balance_reservation_reversal" => Ok(Self::BalanceReservationReversal),
             "billing_percentage_fee" => Ok(Self::BillingPercentageFee),
             "buyer_fee" => Ok(Self::BuyerFee),
+            "capital_hold" => Ok(Self::CapitalHold),
+            "capital_hold_release" => Ok(Self::CapitalHoldRelease),
+            "capital_remittance" => Ok(Self::CapitalRemittance),
+            "capital_remittance_reversal" => Ok(Self::CapitalRemittanceReversal),
+            "capital_withholding" => Ok(Self::CapitalWithholding),
+            "capital_withholding_reversal" => Ok(Self::CapitalWithholdingReversal),
             "card_interchange" => Ok(Self::CardInterchange),
             "card_interchange_receivable" => Ok(Self::CardInterchangeReceivable),
             "card_load_deposit" => Ok(Self::CardLoadDeposit),
@@ -878,6 +1024,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "external_account_connection_fee" => Ok(Self::ExternalAccountConnectionFee),
             "external_card_load_deposit" => Ok(Self::ExternalCardLoadDeposit),
             "external_card_load_offset" => Ok(Self::ExternalCardLoadOffset),
+            "fee_rebate" => Ok(Self::FeeRebate),
             "fraud_prevention_fee" => Ok(Self::FraudPreventionFee),
             "fx_gain_loss" => Ok(Self::FxGainLoss),
             "fx_markup" => Ok(Self::FxMarkup),
@@ -887,7 +1034,13 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "identity_verification_fee" => Ok(Self::IdentityVerificationFee),
             "installment_default" => Ok(Self::InstallmentDefault),
             "internal_balance_transfer_incoming" => Ok(Self::InternalBalanceTransferIncoming),
+            "internal_balance_transfer_incoming_reversal" => {
+                Ok(Self::InternalBalanceTransferIncomingReversal)
+            }
             "internal_balance_transfer_outgoing" => Ok(Self::InternalBalanceTransferOutgoing),
+            "internal_balance_transfer_outgoing_reversal" => {
+                Ok(Self::InternalBalanceTransferOutgoingReversal)
+            }
             "internal_withdrawal" => Ok(Self::InternalWithdrawal),
             "internal_withdrawal_complete" => Ok(Self::InternalWithdrawalComplete),
             "internal_withdrawal_fee" => Ok(Self::InternalWithdrawalFee),
@@ -910,9 +1063,18 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "legacy_crypto_payment" => Ok(Self::LegacyCryptoPayment),
             "legacy_payment" => Ok(Self::LegacyPayment),
             "legacy_payment_refund" => Ok(Self::LegacyPaymentRefund),
+            "levels_points_action" => Ok(Self::LevelsPointsAction),
+            "levels_points_ads" => Ok(Self::LevelsPointsAds),
+            "levels_points_burned" => Ok(Self::LevelsPointsBurned),
+            "levels_points_card" => Ok(Self::LevelsPointsCard),
+            "levels_points_issued" => Ok(Self::LevelsPointsIssued),
+            "levels_points_partner" => Ok(Self::LevelsPointsPartner),
+            "levels_points_trading" => Ok(Self::LevelsPointsTrading),
+            "levels_rebate" => Ok(Self::LevelsRebate),
             "license_sale" => Ok(Self::LicenseSale),
             "license_sale_commission" => Ok(Self::LicenseSaleCommission),
             "license_sale_revenue" => Ok(Self::LicenseSaleRevenue),
+            "marketing_expense" => Ok(Self::MarketingExpense),
             "marketplace_affiliate_fee" => Ok(Self::MarketplaceAffiliateFee),
             "misc_purchase" => Ok(Self::MiscPurchase),
             "misc_refund" => Ok(Self::MiscRefund),
@@ -920,6 +1082,10 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "onboarding_reward" => Ok(Self::OnboardingReward),
             "onchain_deposit" => Ok(Self::OnchainDeposit),
             "onchain_deposit_offset" => Ok(Self::OnchainDepositOffset),
+            "onchain_internal_transfer_incoming" => Ok(Self::OnchainInternalTransferIncoming),
+            "onchain_internal_transfer_outgoing" => Ok(Self::OnchainInternalTransferOutgoing),
+            "onchain_platform_transfer_incoming" => Ok(Self::OnchainPlatformTransferIncoming),
+            "onchain_platform_transfer_outgoing" => Ok(Self::OnchainPlatformTransferOutgoing),
             "onchain_swap_offset" => Ok(Self::OnchainSwapOffset),
             "onchain_swap_source" => Ok(Self::OnchainSwapSource),
             "onchain_swap_target" => Ok(Self::OnchainSwapTarget),
@@ -949,6 +1115,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "payment_refund" => Ok(Self::PaymentRefund),
             "payment_refund_fee" => Ok(Self::PaymentRefundFee),
             "payment_refund_reversal" => Ok(Self::PaymentRefundReversal),
+            "payment_return_fee" => Ok(Self::PaymentReturnFee),
             "payment_revshare" => Ok(Self::PaymentRevshare),
             "payment_revshare_payout" => Ok(Self::PaymentRevsharePayout),
             "payment_revshare_refund" => Ok(Self::PaymentRevshareRefund),
@@ -960,21 +1127,50 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "payout_subsidy" => Ok(Self::PayoutSubsidy),
             "payout_unreconciled_clearing" => Ok(Self::PayoutUnreconciledClearing),
             "pending" => Ok(Self::Pending),
+            "perps_bridge_fee" => Ok(Self::PerpsBridgeFee),
+            "perps_bridge_fee_offset" => Ok(Self::PerpsBridgeFeeOffset),
+            "perps_fee" => Ok(Self::PerpsFee),
+            "perps_fee_offset" => Ok(Self::PerpsFeeOffset),
+            "perps_load_deposit" => Ok(Self::PerpsLoadDeposit),
+            "perps_load_transfer" => Ok(Self::PerpsLoadTransfer),
+            "perps_realized_pnl" => Ok(Self::PerpsRealizedPnl),
+            "perps_realized_pnl_offset" => Ok(Self::PerpsRealizedPnlOffset),
+            "perps_unload_deposit" => Ok(Self::PerpsUnloadDeposit),
+            "perps_unload_transfer" => Ok(Self::PerpsUnloadTransfer),
+            "perps_volume" => Ok(Self::PerpsVolume),
+            "perps_volume_offset" => Ok(Self::PerpsVolumeOffset),
             "platform_affiliate_payment" => Ok(Self::PlatformAffiliatePayment),
             "platform_affiliate_payment_reversal" => Ok(Self::PlatformAffiliatePaymentReversal),
             "platform_balance_payment" => Ok(Self::PlatformBalancePayment),
             "platform_balance_payment_refund" => Ok(Self::PlatformBalancePaymentRefund),
             "platform_balance_transfer_fee" => Ok(Self::PlatformBalanceTransferFee),
+            "platform_balance_transfer_fee_reversal" => {
+                Ok(Self::PlatformBalanceTransferFeeReversal)
+            }
             "platform_balance_transfer_incoming" => Ok(Self::PlatformBalanceTransferIncoming),
+            "platform_balance_transfer_incoming_reversal" => {
+                Ok(Self::PlatformBalanceTransferIncomingReversal)
+            }
             "platform_balance_transfer_outgoing" => Ok(Self::PlatformBalanceTransferOutgoing),
+            "platform_balance_transfer_outgoing_reversal" => {
+                Ok(Self::PlatformBalanceTransferOutgoingReversal)
+            }
             "platform_covered_dispute" => Ok(Self::PlatformCoveredDispute),
+            "platform_credits_granted" => Ok(Self::PlatformCreditsGranted),
+            "platform_credits_payment" => Ok(Self::PlatformCreditsPayment),
+            "platform_credits_payment_refund" => Ok(Self::PlatformCreditsPaymentRefund),
             "platform_earning" => Ok(Self::PlatformEarning),
             "platform_earning_settlement" => Ok(Self::PlatformEarningSettlement),
             "platform_earning_unreconciled_clearing" => {
                 Ok(Self::PlatformEarningUnreconciledClearing)
             }
+            "platform_interchange_share" => Ok(Self::PlatformInterchangeShare),
+            "platform_interchange_share_expense" => Ok(Self::PlatformInterchangeShareExpense),
+            "platform_interchange_share_payable" => Ok(Self::PlatformInterchangeSharePayable),
+            "platform_interchange_share_reversal" => Ok(Self::PlatformInterchangeShareReversal),
             "platform_markup_fee" => Ok(Self::PlatformMarkupFee),
             "platform_markup_fee_payout" => Ok(Self::PlatformMarkupFeePayout),
+            "platform_trading_commission" => Ok(Self::PlatformTradingCommission),
             "promo_reversal" => Ok(Self::PromoReversal),
             "psp_accelerated_settlement_fee" => Ok(Self::PspAcceleratedSettlementFee),
             "psp_account_debit" => Ok(Self::PspAccountDebit),
@@ -1001,6 +1197,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "psp_dispute_fee" => Ok(Self::PspDisputeFee),
             "psp_dispute_management_fee" => Ok(Self::PspDisputeManagementFee),
             "psp_dispute_payable" => Ok(Self::PspDisputePayable),
+            "psp_error_loss" => Ok(Self::PspErrorLoss),
             "psp_external_account_connection_fee" => Ok(Self::PspExternalAccountConnectionFee),
             "psp_fixed_fee" => Ok(Self::PspFixedFee),
             "psp_fx_adjustment" => Ok(Self::PspFxAdjustment),
@@ -1063,6 +1260,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "sales_tax_remittance" => Ok(Self::SalesTaxRemittance),
             "sales_tax_remittance_reversal" => Ok(Self::SalesTaxRemittanceReversal),
             "sales_tax_remitted" => Ok(Self::SalesTaxRemitted),
+            "savings_revaluation" => Ok(Self::SavingsRevaluation),
             "settlement_rounding_variance" => Ok(Self::SettlementRoundingVariance),
             "settlement_shortfall_loss" => Ok(Self::SettlementShortfallLoss),
             "software_rental_revshare" => Ok(Self::SoftwareRentalRevshare),
@@ -1079,6 +1277,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "trading_account_deposit_offset" => Ok(Self::TradingAccountDepositOffset),
             "trading_account_withdrawal" => Ok(Self::TradingAccountWithdrawal),
             "trading_account_withdrawal_offset" => Ok(Self::TradingAccountWithdrawalOffset),
+            "trading_fee" => Ok(Self::TradingFee),
             "treasury_fee" => Ok(Self::TreasuryFee),
             "treasury_payin" => Ok(Self::TreasuryPayin),
             "treasury_payin_receivable" => Ok(Self::TreasuryPayinReceivable),
@@ -1110,6 +1309,8 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
         match self {
             Self::AcceleratedSettlementFee => write!(f, "accelerated_settlement_fee"),
             Self::AccountSettlement => write!(f, "account_settlement"),
+            Self::AdAffiliatePayout => write!(f, "ad_affiliate_payout"),
+            Self::AdAffiliatePayoutReceived => write!(f, "ad_affiliate_payout_received"),
             Self::AdBalanceFundingReceipt => write!(f, "ad_balance_funding_receipt"),
             Self::AdBudgetRelease => write!(f, "ad_budget_release"),
             Self::AdCampaignBudget => write!(f, "ad_campaign_budget"),
@@ -1148,6 +1349,12 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::BalanceReservationReversal => write!(f, "balance_reservation_reversal"),
             Self::BillingPercentageFee => write!(f, "billing_percentage_fee"),
             Self::BuyerFee => write!(f, "buyer_fee"),
+            Self::CapitalHold => write!(f, "capital_hold"),
+            Self::CapitalHoldRelease => write!(f, "capital_hold_release"),
+            Self::CapitalRemittance => write!(f, "capital_remittance"),
+            Self::CapitalRemittanceReversal => write!(f, "capital_remittance_reversal"),
+            Self::CapitalWithholding => write!(f, "capital_withholding"),
+            Self::CapitalWithholdingReversal => write!(f, "capital_withholding_reversal"),
             Self::CardInterchange => write!(f, "card_interchange"),
             Self::CardInterchangeReceivable => write!(f, "card_interchange_receivable"),
             Self::CardLoadDeposit => write!(f, "card_load_deposit"),
@@ -1201,6 +1408,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::ExternalAccountConnectionFee => write!(f, "external_account_connection_fee"),
             Self::ExternalCardLoadDeposit => write!(f, "external_card_load_deposit"),
             Self::ExternalCardLoadOffset => write!(f, "external_card_load_offset"),
+            Self::FeeRebate => write!(f, "fee_rebate"),
             Self::FraudPreventionFee => write!(f, "fraud_prevention_fee"),
             Self::FxGainLoss => write!(f, "fx_gain_loss"),
             Self::FxMarkup => write!(f, "fx_markup"),
@@ -1212,8 +1420,14 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::InternalBalanceTransferIncoming => {
                 write!(f, "internal_balance_transfer_incoming")
             }
+            Self::InternalBalanceTransferIncomingReversal => {
+                write!(f, "internal_balance_transfer_incoming_reversal")
+            }
             Self::InternalBalanceTransferOutgoing => {
                 write!(f, "internal_balance_transfer_outgoing")
+            }
+            Self::InternalBalanceTransferOutgoingReversal => {
+                write!(f, "internal_balance_transfer_outgoing_reversal")
             }
             Self::InternalWithdrawal => write!(f, "internal_withdrawal"),
             Self::InternalWithdrawalComplete => write!(f, "internal_withdrawal_complete"),
@@ -1241,9 +1455,18 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::LegacyCryptoPayment => write!(f, "legacy_crypto_payment"),
             Self::LegacyPayment => write!(f, "legacy_payment"),
             Self::LegacyPaymentRefund => write!(f, "legacy_payment_refund"),
+            Self::LevelsPointsAction => write!(f, "levels_points_action"),
+            Self::LevelsPointsAds => write!(f, "levels_points_ads"),
+            Self::LevelsPointsBurned => write!(f, "levels_points_burned"),
+            Self::LevelsPointsCard => write!(f, "levels_points_card"),
+            Self::LevelsPointsIssued => write!(f, "levels_points_issued"),
+            Self::LevelsPointsPartner => write!(f, "levels_points_partner"),
+            Self::LevelsPointsTrading => write!(f, "levels_points_trading"),
+            Self::LevelsRebate => write!(f, "levels_rebate"),
             Self::LicenseSale => write!(f, "license_sale"),
             Self::LicenseSaleCommission => write!(f, "license_sale_commission"),
             Self::LicenseSaleRevenue => write!(f, "license_sale_revenue"),
+            Self::MarketingExpense => write!(f, "marketing_expense"),
             Self::MarketplaceAffiliateFee => write!(f, "marketplace_affiliate_fee"),
             Self::MiscPurchase => write!(f, "misc_purchase"),
             Self::MiscRefund => write!(f, "misc_refund"),
@@ -1251,6 +1474,18 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::OnboardingReward => write!(f, "onboarding_reward"),
             Self::OnchainDeposit => write!(f, "onchain_deposit"),
             Self::OnchainDepositOffset => write!(f, "onchain_deposit_offset"),
+            Self::OnchainInternalTransferIncoming => {
+                write!(f, "onchain_internal_transfer_incoming")
+            }
+            Self::OnchainInternalTransferOutgoing => {
+                write!(f, "onchain_internal_transfer_outgoing")
+            }
+            Self::OnchainPlatformTransferIncoming => {
+                write!(f, "onchain_platform_transfer_incoming")
+            }
+            Self::OnchainPlatformTransferOutgoing => {
+                write!(f, "onchain_platform_transfer_outgoing")
+            }
             Self::OnchainSwapOffset => write!(f, "onchain_swap_offset"),
             Self::OnchainSwapSource => write!(f, "onchain_swap_source"),
             Self::OnchainSwapTarget => write!(f, "onchain_swap_target"),
@@ -1280,6 +1515,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PaymentRefund => write!(f, "payment_refund"),
             Self::PaymentRefundFee => write!(f, "payment_refund_fee"),
             Self::PaymentRefundReversal => write!(f, "payment_refund_reversal"),
+            Self::PaymentReturnFee => write!(f, "payment_return_fee"),
             Self::PaymentRevshare => write!(f, "payment_revshare"),
             Self::PaymentRevsharePayout => write!(f, "payment_revshare_payout"),
             Self::PaymentRevshareRefund => write!(f, "payment_revshare_refund"),
@@ -1291,6 +1527,18 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PayoutSubsidy => write!(f, "payout_subsidy"),
             Self::PayoutUnreconciledClearing => write!(f, "payout_unreconciled_clearing"),
             Self::Pending => write!(f, "pending"),
+            Self::PerpsBridgeFee => write!(f, "perps_bridge_fee"),
+            Self::PerpsBridgeFeeOffset => write!(f, "perps_bridge_fee_offset"),
+            Self::PerpsFee => write!(f, "perps_fee"),
+            Self::PerpsFeeOffset => write!(f, "perps_fee_offset"),
+            Self::PerpsLoadDeposit => write!(f, "perps_load_deposit"),
+            Self::PerpsLoadTransfer => write!(f, "perps_load_transfer"),
+            Self::PerpsRealizedPnl => write!(f, "perps_realized_pnl"),
+            Self::PerpsRealizedPnlOffset => write!(f, "perps_realized_pnl_offset"),
+            Self::PerpsUnloadDeposit => write!(f, "perps_unload_deposit"),
+            Self::PerpsUnloadTransfer => write!(f, "perps_unload_transfer"),
+            Self::PerpsVolume => write!(f, "perps_volume"),
+            Self::PerpsVolumeOffset => write!(f, "perps_volume_offset"),
             Self::PlatformAffiliatePayment => write!(f, "platform_affiliate_payment"),
             Self::PlatformAffiliatePaymentReversal => {
                 write!(f, "platform_affiliate_payment_reversal")
@@ -1298,20 +1546,43 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PlatformBalancePayment => write!(f, "platform_balance_payment"),
             Self::PlatformBalancePaymentRefund => write!(f, "platform_balance_payment_refund"),
             Self::PlatformBalanceTransferFee => write!(f, "platform_balance_transfer_fee"),
+            Self::PlatformBalanceTransferFeeReversal => {
+                write!(f, "platform_balance_transfer_fee_reversal")
+            }
             Self::PlatformBalanceTransferIncoming => {
                 write!(f, "platform_balance_transfer_incoming")
+            }
+            Self::PlatformBalanceTransferIncomingReversal => {
+                write!(f, "platform_balance_transfer_incoming_reversal")
             }
             Self::PlatformBalanceTransferOutgoing => {
                 write!(f, "platform_balance_transfer_outgoing")
             }
+            Self::PlatformBalanceTransferOutgoingReversal => {
+                write!(f, "platform_balance_transfer_outgoing_reversal")
+            }
             Self::PlatformCoveredDispute => write!(f, "platform_covered_dispute"),
+            Self::PlatformCreditsGranted => write!(f, "platform_credits_granted"),
+            Self::PlatformCreditsPayment => write!(f, "platform_credits_payment"),
+            Self::PlatformCreditsPaymentRefund => write!(f, "platform_credits_payment_refund"),
             Self::PlatformEarning => write!(f, "platform_earning"),
             Self::PlatformEarningSettlement => write!(f, "platform_earning_settlement"),
             Self::PlatformEarningUnreconciledClearing => {
                 write!(f, "platform_earning_unreconciled_clearing")
             }
+            Self::PlatformInterchangeShare => write!(f, "platform_interchange_share"),
+            Self::PlatformInterchangeShareExpense => {
+                write!(f, "platform_interchange_share_expense")
+            }
+            Self::PlatformInterchangeSharePayable => {
+                write!(f, "platform_interchange_share_payable")
+            }
+            Self::PlatformInterchangeShareReversal => {
+                write!(f, "platform_interchange_share_reversal")
+            }
             Self::PlatformMarkupFee => write!(f, "platform_markup_fee"),
             Self::PlatformMarkupFeePayout => write!(f, "platform_markup_fee_payout"),
+            Self::PlatformTradingCommission => write!(f, "platform_trading_commission"),
             Self::PromoReversal => write!(f, "promo_reversal"),
             Self::PspAcceleratedSettlementFee => write!(f, "psp_accelerated_settlement_fee"),
             Self::PspAccountDebit => write!(f, "psp_account_debit"),
@@ -1340,6 +1611,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PspDisputeFee => write!(f, "psp_dispute_fee"),
             Self::PspDisputeManagementFee => write!(f, "psp_dispute_management_fee"),
             Self::PspDisputePayable => write!(f, "psp_dispute_payable"),
+            Self::PspErrorLoss => write!(f, "psp_error_loss"),
             Self::PspExternalAccountConnectionFee => {
                 write!(f, "psp_external_account_connection_fee")
             }
@@ -1404,6 +1676,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::SalesTaxRemittance => write!(f, "sales_tax_remittance"),
             Self::SalesTaxRemittanceReversal => write!(f, "sales_tax_remittance_reversal"),
             Self::SalesTaxRemitted => write!(f, "sales_tax_remitted"),
+            Self::SavingsRevaluation => write!(f, "savings_revaluation"),
             Self::SettlementRoundingVariance => write!(f, "settlement_rounding_variance"),
             Self::SettlementShortfallLoss => write!(f, "settlement_shortfall_loss"),
             Self::SoftwareRentalRevshare => write!(f, "software_rental_revshare"),
@@ -1422,6 +1695,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::TradingAccountDepositOffset => write!(f, "trading_account_deposit_offset"),
             Self::TradingAccountWithdrawal => write!(f, "trading_account_withdrawal"),
             Self::TradingAccountWithdrawalOffset => write!(f, "trading_account_withdrawal_offset"),
+            Self::TradingFee => write!(f, "trading_fee"),
             Self::TreasuryFee => write!(f, "treasury_fee"),
             Self::TreasuryPayin => write!(f, "treasury_payin"),
             Self::TreasuryPayinReceivable => write!(f, "treasury_payin_receivable"),

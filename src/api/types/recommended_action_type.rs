@@ -1,0 +1,55 @@
+pub use crate::prelude::*;
+
+/// What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum RecommendedActionType {
+    AddCancelOffer,
+    CreateMessageAutomation,
+    ImproveLandingPage,
+    FixBrokenWebsite,
+    CloneAndAbTestSite,
+    /// This variant is used for forward compatibility.
+    /// If the server sends a value not recognized by the current SDK version,
+    /// it will be captured here with the raw string value.
+    __Unknown(String),
+}
+impl Serialize for RecommendedActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::AddCancelOffer => serializer.serialize_str("add_cancel_offer"),
+            Self::CreateMessageAutomation => serializer.serialize_str("create_message_automation"),
+            Self::ImproveLandingPage => serializer.serialize_str("improve_landing_page"),
+            Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
+            Self::CloneAndAbTestSite => serializer.serialize_str("clone_and_ab_test_site"),
+            Self::__Unknown(val) => serializer.serialize_str(val),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for RecommendedActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "add_cancel_offer" => Ok(Self::AddCancelOffer),
+            "create_message_automation" => Ok(Self::CreateMessageAutomation),
+            "improve_landing_page" => Ok(Self::ImproveLandingPage),
+            "fix_broken_website" => Ok(Self::FixBrokenWebsite),
+            "clone_and_ab_test_site" => Ok(Self::CloneAndAbTestSite),
+            _ => Ok(Self::__Unknown(value)),
+        }
+    }
+}
+
+impl fmt::Display for RecommendedActionType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::AddCancelOffer => write!(f, "add_cancel_offer"),
+            Self::CreateMessageAutomation => write!(f, "create_message_automation"),
+            Self::ImproveLandingPage => write!(f, "improve_landing_page"),
+            Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
+            Self::CloneAndAbTestSite => write!(f, "clone_and_ab_test_site"),
+            Self::__Unknown(val) => write!(f, "{}", val),
+        }
+    }
+}

@@ -1,18 +1,18 @@
 pub use crate::prelude::*;
 
-/// Details for the invited cardholder, accepted only while completing onboarding on an invited card. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not.
+/// Details for the cardholder. On an invited card, these fields complete onboarding. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not. On an issued card, only email and phone can be changed. 3D Secure verification codes go to that email and phone.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UpdateCardsRequestCardholder {
-    /// Email address for the invited cardholder.
+    /// Email address for the cardholder.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
-    /// Legal first name of the invited cardholder.
+    /// Legal first name of the invited cardholder. Only accepted on an invited card.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
-    /// Legal last name of the invited cardholder.
+    /// Legal last name of the invited cardholder. Only accepted on an invited card.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
-    /// Phone number for the invited cardholder.
+    /// Phone number for the cardholder, in international format with the country code (for example `+14155550100`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
 }

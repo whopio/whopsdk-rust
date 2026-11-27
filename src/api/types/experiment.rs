@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Experiment {
-    /// Owning account ID, or internal for Whop platform experiments.
+    /// Owning account ID.
     #[serde(default)]
     pub account_id: String,
     /// Assignment hashes UTF-8 seed + subject ID with CRC32 modulo 100 and selects the stored end-exclusive range.
@@ -11,7 +11,7 @@ pub struct Experiment {
     /// Randomization unit — `user` buckets each user independently, `account` buckets whole accounts (every user of an account gets the same arm). `null` for feature flags.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bucket_by: Option<ExperimentBucketBy>,
-    /// Revision of the serving configuration. Does not change the assignment seed.
+    /// Revision of the serving configuration. Increments on every configuration change, so a cached definition with a lower revision is stale. Does not change the assignment seed.
     #[serde(default)]
     pub configuration_revision: i64,
     #[serde(default)]
@@ -22,12 +22,12 @@ pub struct Experiment {
     /// ID of the user who created the experiment, prefixed `user_`. `null` for experiments created before creators were recorded.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_by: Option<String>,
+    /// How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. `null` leaves it to the owner.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decision_mode: Option<ExperimentDecisionMode>,
     /// When the experiment stopped collecting data, as an ISO 8601 timestamp. `null` while still running.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ended_at: Option<String>,
-    /// `true` when this was created as a feature flag rather than a full experiment. Feature flags share the same evaluation API but do not collect metric results.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub feature_flag_only: Option<bool>,
     /// What was learned and why this outcome, recorded when the experiment was ended. `null` until then.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub findings: Option<String>,
@@ -40,20 +40,29 @@ pub struct Experiment {
     /// Unique identifier for the experiment, prefixed `expt_`.
     #[serde(default)]
     pub id: String,
+    /// The kind of experiment: `boolean` is a feature flag, `experiment` assigns its subjects to arms, `beforeafter` compares a change with the period before it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<ExperimentKind>,
+    /// Key-value pairs attached when the experiment was created. Empty when none were set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<HashMap<String, String>>,
     /// Human-readable display name.
     #[serde(default)]
     pub name: String,
+    /// Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
     pub related_resource: ExperimentResourceReference,
     /// When the experiment began collecting data, as an ISO 8601 timestamp. `null` for drafts.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub started_at: Option<String>,
     /// Lifecycle state. `draft` — not yet live; `active` — currently running; `paused` — traffic paused; `ended` — concluded.
     pub status: ExperimentStatus,
-    /// Rules gating who is in the experiment at all. Conditions within a rule are AND-ed, rules are OR-ed, and `exclude` rules always win. Empty means everyone qualifies.
-    #[serde(default)]
-    pub targeting_rules: Vec<ExperimentTargetingRulesItem>,
+    /// The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
+    pub target_stats: Option<Vec<ExperimentStat>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::flexible_datetime::offset::option")]
+    pub updated_at: Option<DateTime<FixedOffset>>,
     /// Treatment arms. Users outside every arm's allocation form the implicit `control` group. Weights only ever grow and arms are never removed, so a user moves from control into a treatment at most once.
     #[serde(default)]
     pub variants: Vec<ExperimentVariantsItem>,
@@ -78,18 +87,20 @@ pub struct ExperimentBuilder {
     control: Option<ExperimentControl>,
     created_at: Option<String>,
     created_by: Option<String>,
+    decision_mode: Option<ExperimentDecisionMode>,
     ended_at: Option<String>,
-    feature_flag_only: Option<bool>,
     findings: Option<String>,
     flag_key: Option<String>,
     hypothesis: Option<String>,
     id: Option<String>,
+    kind: Option<ExperimentKind>,
+    metadata: Option<HashMap<String, String>>,
     name: Option<String>,
     related_resource: Option<ExperimentResourceReference>,
     started_at: Option<String>,
     status: Option<ExperimentStatus>,
-    targeting_rules: Option<Vec<ExperimentTargetingRulesItem>>,
-    updated_at: Option<String>,
+    target_stats: Option<Vec<ExperimentStat>>,
+    updated_at: Option<DateTime<FixedOffset>>,
     variants: Option<Vec<ExperimentVariantsItem>>,
     winning_arm: Option<String>,
 }
@@ -130,13 +141,13 @@ impl ExperimentBuilder {
         self
     }
 
-    pub fn ended_at(mut self, value: impl Into<String>) -> Self {
-        self.ended_at = Some(value.into());
+    pub fn decision_mode(mut self, value: ExperimentDecisionMode) -> Self {
+        self.decision_mode = Some(value);
         self
     }
 
-    pub fn feature_flag_only(mut self, value: bool) -> Self {
-        self.feature_flag_only = Some(value);
+    pub fn ended_at(mut self, value: impl Into<String>) -> Self {
+        self.ended_at = Some(value.into());
         self
     }
 
@@ -160,6 +171,16 @@ impl ExperimentBuilder {
         self
     }
 
+    pub fn kind(mut self, value: ExperimentKind) -> Self {
+        self.kind = Some(value);
+        self
+    }
+
+    pub fn metadata(mut self, value: HashMap<String, String>) -> Self {
+        self.metadata = Some(value);
+        self
+    }
+
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
@@ -180,13 +201,13 @@ impl ExperimentBuilder {
         self
     }
 
-    pub fn targeting_rules(mut self, value: Vec<ExperimentTargetingRulesItem>) -> Self {
-        self.targeting_rules = Some(value);
+    pub fn target_stats(mut self, value: Vec<ExperimentStat>) -> Self {
+        self.target_stats = Some(value);
         self
     }
 
-    pub fn updated_at(mut self, value: impl Into<String>) -> Self {
-        self.updated_at = Some(value.into());
+    pub fn updated_at(mut self, value: DateTime<FixedOffset>) -> Self {
+        self.updated_at = Some(value);
         self
     }
 
@@ -211,7 +232,6 @@ impl ExperimentBuilder {
     /// - [`name`](ExperimentBuilder::name)
     /// - [`related_resource`](ExperimentBuilder::related_resource)
     /// - [`status`](ExperimentBuilder::status)
-    /// - [`targeting_rules`](ExperimentBuilder::targeting_rules)
     /// - [`variants`](ExperimentBuilder::variants)
     pub fn build(self) -> Result<Experiment, BuildError> {
         Ok(Experiment {
@@ -230,14 +250,16 @@ impl ExperimentBuilder {
                 .ok_or_else(|| BuildError::missing_field("control"))?,
             created_at: self.created_at,
             created_by: self.created_by,
+            decision_mode: self.decision_mode,
             ended_at: self.ended_at,
-            feature_flag_only: self.feature_flag_only,
             findings: self.findings,
             flag_key: self
                 .flag_key
                 .ok_or_else(|| BuildError::missing_field("flag_key"))?,
             hypothesis: self.hypothesis,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            kind: self.kind,
+            metadata: self.metadata,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             related_resource: self
                 .related_resource
@@ -246,9 +268,7 @@ impl ExperimentBuilder {
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
-            targeting_rules: self
-                .targeting_rules
-                .ok_or_else(|| BuildError::missing_field("targeting_rules"))?,
+            target_stats: self.target_stats,
             updated_at: self.updated_at,
             variants: self
                 .variants

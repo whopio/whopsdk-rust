@@ -6,7 +6,8 @@ pub use crate::prelude::*;
 pub enum PartnerReferralRequestRequestType {
     Manual,
     OwnershipTransfer,
-    RewardLink,
+    Link,
+    Lead,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -17,7 +18,8 @@ impl Serialize for PartnerReferralRequestRequestType {
         match self {
             Self::Manual => serializer.serialize_str("manual"),
             Self::OwnershipTransfer => serializer.serialize_str("ownership_transfer"),
-            Self::RewardLink => serializer.serialize_str("reward_link"),
+            Self::Link => serializer.serialize_str("link"),
+            Self::Lead => serializer.serialize_str("lead"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -29,7 +31,8 @@ impl<'de> Deserialize<'de> for PartnerReferralRequestRequestType {
         match value.as_str() {
             "manual" => Ok(Self::Manual),
             "ownership_transfer" => Ok(Self::OwnershipTransfer),
-            "reward_link" => Ok(Self::RewardLink),
+            "link" => Ok(Self::Link),
+            "lead" => Ok(Self::Lead),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -40,7 +43,8 @@ impl fmt::Display for PartnerReferralRequestRequestType {
         match self {
             Self::Manual => write!(f, "manual"),
             Self::OwnershipTransfer => write!(f, "ownership_transfer"),
-            Self::RewardLink => write!(f, "reward_link"),
+            Self::Link => write!(f, "link"),
+            Self::Lead => write!(f, "lead"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

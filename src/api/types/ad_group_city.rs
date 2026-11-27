@@ -2,10 +2,10 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct AdGroupCity {
-    /// The ad platform's key for the city in its location taxonomy.
+    /// The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid.
     #[serde(default)]
     pub key: String,
-    /// City name, such as `Austin`. Absent when the platform doesn't return one.
+    /// City name, such as `Austin`. Absent when the ad group stores none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }

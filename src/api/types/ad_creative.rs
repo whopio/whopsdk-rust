@@ -11,9 +11,15 @@ pub struct AdCreative {
     /// The creative attachment's file id.
     #[serde(default)]
     pub id: String,
+    /// Always `null`. Translations are no longer available.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
     /// The kind of asset, image or video.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub media_type: Option<String>,
+    /// The file this format was cut out of, prefixed `file_`. Null for the original asset or a format uploaded as it is.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_id: Option<String>,
     /// CDN url of the asset.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -31,7 +37,9 @@ pub struct AdCreativeBuilder {
     crop: Option<AdCreativeCrop>,
     format: Option<AdCreativeFormat>,
     id: Option<String>,
+    language: Option<String>,
     media_type: Option<String>,
+    source_id: Option<String>,
     url: Option<String>,
 }
 
@@ -51,8 +59,18 @@ impl AdCreativeBuilder {
         self
     }
 
+    pub fn language(mut self, value: impl Into<String>) -> Self {
+        self.language = Some(value.into());
+        self
+    }
+
     pub fn media_type(mut self, value: impl Into<String>) -> Self {
         self.media_type = Some(value.into());
+        self
+    }
+
+    pub fn source_id(mut self, value: impl Into<String>) -> Self {
+        self.source_id = Some(value.into());
         self
     }
 
@@ -69,7 +87,9 @@ impl AdCreativeBuilder {
             crop: self.crop,
             format: self.format,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            language: self.language,
             media_type: self.media_type,
+            source_id: self.source_id,
             url: self.url,
         })
     }

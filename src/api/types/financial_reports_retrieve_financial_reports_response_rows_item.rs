@@ -13,7 +13,7 @@ pub struct RetrieveFinancialReportsResponseRowsItem {
     pub amount: f64,
     /// The family the row's `line_category` rolls up into. Balance summary rows are always `balance`.
     pub grouping: RetrieveFinancialReportsResponseRowsItemGrouping,
-    /// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead.
+    /// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
     pub line_category: RetrieveFinancialReportsResponseRowsItemLineCategory,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub line_count: Option<i64>,

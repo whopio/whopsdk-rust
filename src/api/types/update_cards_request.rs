@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateCardsRequest {
-    /// The owning account ID (a biz_ identifier). Provide this or user_id.
+    /// The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// The billing address. On an issued card this replaces the card's billing address and region is also required. On an invited card, sending it as the invited user completes onboarding and starts card provisioning.
@@ -11,7 +11,7 @@ pub struct UpdateCardsRequest {
     /// Pass `true` to permanently cancel the card. A canceled card cannot be uncanceled. Cannot be combined with other fields.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub canceled: Option<bool>,
-    /// Details for the invited cardholder, accepted only while completing onboarding on an invited card. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not.
+    /// Details for the cardholder. On an invited card, these fields complete onboarding. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not. On an issued card, only email and phone can be changed. 3D Secure verification codes go to that email and phone.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cardholder: Option<UpdateCardsRequestCardholder>,
     /// Pass `true` to freeze the card, `false` to unfreeze it. The assigned cardholder may freeze their own card without the payout:account:update scope.

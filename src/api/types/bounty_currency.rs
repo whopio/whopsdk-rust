@@ -88,6 +88,7 @@ pub enum BountyCurrency {
     Cny,
     Kzt,
     Awg,
+    Hnl,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -180,6 +181,7 @@ impl Serialize for BountyCurrency {
             Self::Cny => serializer.serialize_str("cny"),
             Self::Kzt => serializer.serialize_str("kzt"),
             Self::Awg => serializer.serialize_str("awg"),
+            Self::Hnl => serializer.serialize_str("hnl"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -273,6 +275,7 @@ impl<'de> Deserialize<'de> for BountyCurrency {
             "cny" => Ok(Self::Cny),
             "kzt" => Ok(Self::Kzt),
             "awg" => Ok(Self::Awg),
+            "hnl" => Ok(Self::Hnl),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -365,6 +368,7 @@ impl fmt::Display for BountyCurrency {
             Self::Cny => write!(f, "cny"),
             Self::Kzt => write!(f, "kzt"),
             Self::Awg => write!(f, "awg"),
+            Self::Hnl => write!(f, "hnl"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

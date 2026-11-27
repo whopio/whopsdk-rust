@@ -7,7 +7,7 @@ pub struct AccountCompanyFormation {
     /// Whether the company's EIN has been issued by the IRS. Present once `status` leaves `draft`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ein_registered: Option<bool>,
-    /// Registered company name including the entity ending, for example `Acme, LLC`. Present once `status` leaves `draft`.
+    /// Registered company name including the entity ending, for example `Shine Time Auto Detailing, LLC`. Present once `status` leaves `draft`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_name: Option<String>,
     /// IRS forms still awaiting a founder's signature, each with a hosted signing URL. Present once `status` leaves `draft`; empty when nothing needs signing.

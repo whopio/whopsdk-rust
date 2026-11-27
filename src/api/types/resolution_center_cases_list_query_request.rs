@@ -6,7 +6,7 @@ pub struct ResolutionCenterCasesListQueryRequest {
     /// Only cases filed against this account (`biz_` tag). With read access to the account this lists its whole queue; without, only the cases you opened against it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
-    /// Only cases opened by this customer — a `user_` tag, or `me` for the calling user. It narrows what you can already read, so `me` lists the cases you opened without the ones on accounts you are a team member of.
+    /// Only cases opened by this customer: a `user_` tag, or `me` for the calling user. It narrows what you can already read, so `me` lists the cases you opened without the ones on accounts you are a team member of.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
     /// Number of results to return from the start of the range.
@@ -27,7 +27,7 @@ pub struct ResolutionCenterCasesListQueryRequest {
     /// Sort direction.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub direction: Option<ListResolutionCenterCasesRequestDirection>,
-    /// Only cases in these statuses. Repeat the parameter to pass several — one paginated list covers all of them.
+    /// Only cases in these statuses. Repeat the parameter to pass several. One paginated list covers all of them.
     #[serde(default)]
     pub status: Vec<Option<ListResolutionCenterCasesRequestStatusItem>>,
     /// Only cases opened for these reasons. Repeat the parameter to pass several.
@@ -42,6 +42,18 @@ pub struct ResolutionCenterCasesListQueryRequest {
     /// Only cases created after this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_after: Option<String>,
+    /// Only cases about a payment for these products, each prefixed `prod_`. A case matches when any item on its payment is one of them. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub product_ids: Vec<Option<String>>,
+    /// Only cases opened on these payments, each prefixed `pay_`. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub payment_id: Vec<Option<String>>,
+    /// Only cases about a payment made with one of these methods. Takes card brands such as `amex`, wallets such as `apple_pay`, and types such as `paypal`. Repeat the parameter to pass several.
+    #[serde(default)]
+    pub payment_methods: Vec<Option<ListResolutionCenterCasesRequestPaymentMethodsItem>>,
+    /// Search cases by case ID, payment ID, user ID, membership ID, user email, name, or username. Email search requires the member:email:read permission.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub query: Option<String>,
 }
 
 impl ResolutionCenterCasesListQueryRequest {
@@ -66,6 +78,10 @@ pub struct ResolutionCenterCasesListQueryRequestBuilder {
     outcome: Option<Vec<Option<ListResolutionCenterCasesRequestOutcomeItem>>>,
     created_before: Option<String>,
     created_after: Option<String>,
+    product_ids: Option<Vec<Option<String>>>,
+    payment_id: Option<Vec<Option<String>>>,
+    payment_methods: Option<Vec<Option<ListResolutionCenterCasesRequestPaymentMethodsItem>>>,
+    query: Option<String>,
 }
 
 impl ResolutionCenterCasesListQueryRequestBuilder {
@@ -143,11 +159,37 @@ impl ResolutionCenterCasesListQueryRequestBuilder {
         self
     }
 
+    pub fn product_ids(mut self, value: Vec<Option<String>>) -> Self {
+        self.product_ids = Some(value);
+        self
+    }
+
+    pub fn payment_id(mut self, value: Vec<Option<String>>) -> Self {
+        self.payment_id = Some(value);
+        self
+    }
+
+    pub fn payment_methods(
+        mut self,
+        value: Vec<Option<ListResolutionCenterCasesRequestPaymentMethodsItem>>,
+    ) -> Self {
+        self.payment_methods = Some(value);
+        self
+    }
+
+    pub fn query(mut self, value: impl Into<String>) -> Self {
+        self.query = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`ResolutionCenterCasesListQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`status`](ResolutionCenterCasesListQueryRequestBuilder::status)
     /// - [`reason`](ResolutionCenterCasesListQueryRequestBuilder::reason)
     /// - [`outcome`](ResolutionCenterCasesListQueryRequestBuilder::outcome)
+    /// - [`product_ids`](ResolutionCenterCasesListQueryRequestBuilder::product_ids)
+    /// - [`payment_id`](ResolutionCenterCasesListQueryRequestBuilder::payment_id)
+    /// - [`payment_methods`](ResolutionCenterCasesListQueryRequestBuilder::payment_methods)
     pub fn build(self) -> Result<ResolutionCenterCasesListQueryRequest, BuildError> {
         Ok(ResolutionCenterCasesListQueryRequest {
             account_id: self.account_id,
@@ -169,6 +211,16 @@ impl ResolutionCenterCasesListQueryRequestBuilder {
                 .ok_or_else(|| BuildError::missing_field("outcome"))?,
             created_before: self.created_before,
             created_after: self.created_after,
+            product_ids: self
+                .product_ids
+                .ok_or_else(|| BuildError::missing_field("product_ids"))?,
+            payment_id: self
+                .payment_id
+                .ok_or_else(|| BuildError::missing_field("payment_id"))?,
+            payment_methods: self
+                .payment_methods
+                .ok_or_else(|| BuildError::missing_field("payment_methods"))?,
+            query: self.query,
         })
     }
 }

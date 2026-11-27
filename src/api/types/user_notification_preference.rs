@@ -10,11 +10,11 @@ pub struct UserNotificationPreference {
     pub id: String,
     /// What the user is notified about in this scope: `all` or `nothing`.
     pub level: UserNotificationPreferenceLevel,
-    /// The type of object. Always `notification_preference`.
-    pub object: UserNotificationPreferenceObject,
     /// What the preference applies to. Echo it back to `PATCH /users/me/preferences/notifications` to change this preference.
     #[serde(default)]
     pub scope: NotificationPreferenceScope,
+    /// Always `notification_preference`.
+    pub r#type: UserNotificationPreferenceType,
     /// When the preference was last changed, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -32,8 +32,8 @@ pub struct UserNotificationPreferenceBuilder {
     created_at: Option<String>,
     id: Option<String>,
     level: Option<UserNotificationPreferenceLevel>,
-    object: Option<UserNotificationPreferenceObject>,
     scope: Option<NotificationPreferenceScope>,
+    r#type: Option<UserNotificationPreferenceType>,
     updated_at: Option<String>,
 }
 
@@ -53,13 +53,13 @@ impl UserNotificationPreferenceBuilder {
         self
     }
 
-    pub fn object(mut self, value: UserNotificationPreferenceObject) -> Self {
-        self.object = Some(value);
+    pub fn scope(mut self, value: NotificationPreferenceScope) -> Self {
+        self.scope = Some(value);
         self
     }
 
-    pub fn scope(mut self, value: NotificationPreferenceScope) -> Self {
-        self.scope = Some(value);
+    pub fn r#type(mut self, value: UserNotificationPreferenceType) -> Self {
+        self.r#type = Some(value);
         self
     }
 
@@ -73,8 +73,8 @@ impl UserNotificationPreferenceBuilder {
     /// - [`created_at`](UserNotificationPreferenceBuilder::created_at)
     /// - [`id`](UserNotificationPreferenceBuilder::id)
     /// - [`level`](UserNotificationPreferenceBuilder::level)
-    /// - [`object`](UserNotificationPreferenceBuilder::object)
     /// - [`scope`](UserNotificationPreferenceBuilder::scope)
+    /// - [`r#type`](UserNotificationPreferenceBuilder::r#type)
     /// - [`updated_at`](UserNotificationPreferenceBuilder::updated_at)
     pub fn build(self) -> Result<UserNotificationPreference, BuildError> {
         Ok(UserNotificationPreference {
@@ -85,12 +85,12 @@ impl UserNotificationPreferenceBuilder {
             level: self
                 .level
                 .ok_or_else(|| BuildError::missing_field("level"))?,
-            object: self
-                .object
-                .ok_or_else(|| BuildError::missing_field("object"))?,
             scope: self
                 .scope
                 .ok_or_else(|| BuildError::missing_field("scope"))?,
+            r#type: self
+                .r#type
+                .ok_or_else(|| BuildError::missing_field("r#type"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

@@ -1,6 +1,6 @@
 [package]
 name = "whop_sdk"
-version = "1.1.5"
+version = "2.8.1"
 edition = "2021"
 description = "The official Rust SDK for the Whop API."
 license = "MIT"
@@ -8,6 +8,7 @@ repository = "https://github.com/whopio/whopsdk-rust"
 documentation = "https://docs.whop.com/api-reference"
 
 [lib]
+path = "src/whop_sdk.rs"
 doctest = false
 
 [dependencies]
@@ -16,7 +17,9 @@ bytes = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
 futures = "0.3"
 hmac = "0.12"
+http = "1"
 reqwest = { version = "0.12", features = ["json", "stream", "gzip", "rustls-tls"], default-features = false }
+rustls = { version = "0.23", default-features = false }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.10"
@@ -24,5 +27,6 @@ thiserror = "1.0"
 tokio = { version = "1.0", features = ["full"] }
 
 [dev-dependencies]
+rcgen = "0.13"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
 tokio-test = "0.4"
-

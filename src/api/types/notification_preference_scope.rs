@@ -5,7 +5,7 @@ pub struct NotificationPreferenceScope {
     /// Account the preference is scoped to (member notifications), prefixed `biz_`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
-    /// Delivery channel the preference applies to. `null` applies to every channel.
+    /// Delivery channel the preference applies to. `null` applies to every channel. Email is the exception when the topic's `every_channel_covers_email` is `false`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub channel: Option<NotificationPreferenceScopeChannel>,
     /// Experience the preference is scoped to, prefixed `exp_`.

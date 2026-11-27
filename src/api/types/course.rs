@@ -25,6 +25,9 @@ pub struct Course {
     /// A brief summary of the course content and objectives. Null if no description has been set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// The parent experience that this course belongs to.
+    #[serde(default)]
+    pub experience: CourseExperience,
     /// The unique identifier for the course.
     #[serde(default)]
     pub id: String,
@@ -91,6 +94,7 @@ pub struct CourseBuilder {
     cover_image: Option<String>,
     created_at: Option<DateTime<FixedOffset>>,
     description: Option<String>,
+    experience: Option<CourseExperience>,
     id: Option<String>,
     language: Option<Languages>,
     latest_lesson_created_at: Option<DateTime<FixedOffset>>,
@@ -141,6 +145,11 @@ impl CourseBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn experience(mut self, value: CourseExperience) -> Self {
+        self.experience = Some(value);
         self
     }
 
@@ -225,6 +234,7 @@ impl CourseBuilder {
     /// - [`chapters_count`](CourseBuilder::chapters_count)
     /// - [`completed_lessons_count`](CourseBuilder::completed_lessons_count)
     /// - [`created_at`](CourseBuilder::created_at)
+    /// - [`experience`](CourseBuilder::experience)
     /// - [`id`](CourseBuilder::id)
     /// - [`language`](CourseBuilder::language)
     /// - [`lesson_unlock_days`](CourseBuilder::lesson_unlock_days)
@@ -251,6 +261,9 @@ impl CourseBuilder {
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             description: self.description,
+            experience: self
+                .experience
+                .ok_or_else(|| BuildError::missing_field("experience"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             language: self
                 .language

@@ -11,9 +11,12 @@ pub struct CancelPayoutsResponseFailure {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub funds_returned_at: Option<DateTime<FixedOffset>>,
-    /// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination; other callers get the generic catalog message.
+    /// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    /// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_step: Option<CancelPayoutsResponseFailureNextStep>,
 }
 
 impl CancelPayoutsResponseFailure {
@@ -28,6 +31,7 @@ pub struct CancelPayoutsResponseFailureBuilder {
     code: Option<String>,
     funds_returned_at: Option<DateTime<FixedOffset>>,
     message: Option<String>,
+    next_step: Option<CancelPayoutsResponseFailureNextStep>,
 }
 
 impl CancelPayoutsResponseFailureBuilder {
@@ -46,12 +50,18 @@ impl CancelPayoutsResponseFailureBuilder {
         self
     }
 
+    pub fn next_step(mut self, value: CancelPayoutsResponseFailureNextStep) -> Self {
+        self.next_step = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`CancelPayoutsResponseFailure`].
     pub fn build(self) -> Result<CancelPayoutsResponseFailure, BuildError> {
         Ok(CancelPayoutsResponseFailure {
             code: self.code,
             funds_returned_at: self.funds_returned_at,
             message: self.message,
+            next_step: self.next_step,
         })
     }
 }

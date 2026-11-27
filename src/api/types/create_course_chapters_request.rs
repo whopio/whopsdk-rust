@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct CreateCourseChaptersRequest {
-    /// The unique identifier of the course to create the chapter in (e.g., "course_XXXXX").
+    /// The unique identifier of the course to create the chapter in (for example, "cors_XXXXX").
     #[serde(default)]
     pub course_id: String,
     /// The display title of the chapter (e.g., "Module 1: Introduction").

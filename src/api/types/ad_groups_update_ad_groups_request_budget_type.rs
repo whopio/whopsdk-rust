@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Whether budget_amount is spent per day (`daily`) or over the ad group's full run (`lifetime`).
+/// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UpdateAdGroupsRequestBudgetType {

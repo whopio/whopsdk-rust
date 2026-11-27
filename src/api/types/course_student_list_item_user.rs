@@ -9,6 +9,9 @@ pub struct CourseStudentListItemUser {
     /// The user's display name shown on their public profile.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The user's profile picture attachment with URL, content type, and file metadata. Null if using a legacy profile picture.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub profile_picture: Option<CourseStudentListItemUserProfilePicture>,
     /// The user's unique username shown on their public profile.
     #[serde(default)]
     pub username: String,
@@ -25,6 +28,7 @@ impl CourseStudentListItemUser {
 pub struct CourseStudentListItemUserBuilder {
     id: Option<String>,
     name: Option<String>,
+    profile_picture: Option<CourseStudentListItemUserProfilePicture>,
     username: Option<String>,
 }
 
@@ -36,6 +40,11 @@ impl CourseStudentListItemUserBuilder {
 
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
+        self
+    }
+
+    pub fn profile_picture(mut self, value: CourseStudentListItemUserProfilePicture) -> Self {
+        self.profile_picture = Some(value);
         self
     }
 
@@ -52,6 +61,7 @@ impl CourseStudentListItemUserBuilder {
         Ok(CourseStudentListItemUser {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name,
+            profile_picture: self.profile_picture,
             username: self
                 .username
                 .ok_or_else(|| BuildError::missing_field("username"))?,

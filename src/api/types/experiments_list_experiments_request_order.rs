@@ -5,6 +5,7 @@ pub use crate::prelude::*;
 pub enum ListExperimentsRequestOrder {
     CreatedAt,
     FlagKey,
+    Lift,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -15,6 +16,7 @@ impl Serialize for ListExperimentsRequestOrder {
         match self {
             Self::CreatedAt => serializer.serialize_str("created_at"),
             Self::FlagKey => serializer.serialize_str("flag_key"),
+            Self::Lift => serializer.serialize_str("lift"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -26,6 +28,7 @@ impl<'de> Deserialize<'de> for ListExperimentsRequestOrder {
         match value.as_str() {
             "created_at" => Ok(Self::CreatedAt),
             "flag_key" => Ok(Self::FlagKey),
+            "lift" => Ok(Self::Lift),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -36,6 +39,7 @@ impl fmt::Display for ListExperimentsRequestOrder {
         match self {
             Self::CreatedAt => write!(f, "created_at"),
             Self::FlagKey => write!(f, "flag_key"),
+            Self::Lift => write!(f, "lift"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

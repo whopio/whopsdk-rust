@@ -4,6 +4,8 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct SummaryResolutionCenterCasesResponseGroupsReason {
     #[serde(default)]
+    pub credit_not_processed: i64,
+    #[serde(default)]
     pub fraudulent: i64,
     #[serde(default)]
     pub not_as_described: i64,
@@ -24,6 +26,7 @@ impl SummaryResolutionCenterCasesResponseGroupsReason {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct SummaryResolutionCenterCasesResponseGroupsReasonBuilder {
+    credit_not_processed: Option<i64>,
     fraudulent: Option<i64>,
     not_as_described: Option<i64>,
     product_not_received: Option<i64>,
@@ -32,6 +35,11 @@ pub struct SummaryResolutionCenterCasesResponseGroupsReasonBuilder {
 }
 
 impl SummaryResolutionCenterCasesResponseGroupsReasonBuilder {
+    pub fn credit_not_processed(mut self, value: i64) -> Self {
+        self.credit_not_processed = Some(value);
+        self
+    }
+
     pub fn fraudulent(mut self, value: i64) -> Self {
         self.fraudulent = Some(value);
         self
@@ -59,6 +67,7 @@ impl SummaryResolutionCenterCasesResponseGroupsReasonBuilder {
 
     /// Consumes the builder and constructs a [`SummaryResolutionCenterCasesResponseGroupsReason`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`credit_not_processed`](SummaryResolutionCenterCasesResponseGroupsReasonBuilder::credit_not_processed)
     /// - [`fraudulent`](SummaryResolutionCenterCasesResponseGroupsReasonBuilder::fraudulent)
     /// - [`not_as_described`](SummaryResolutionCenterCasesResponseGroupsReasonBuilder::not_as_described)
     /// - [`product_not_received`](SummaryResolutionCenterCasesResponseGroupsReasonBuilder::product_not_received)
@@ -66,6 +75,9 @@ impl SummaryResolutionCenterCasesResponseGroupsReasonBuilder {
     /// - [`subscription_canceled`](SummaryResolutionCenterCasesResponseGroupsReasonBuilder::subscription_canceled)
     pub fn build(self) -> Result<SummaryResolutionCenterCasesResponseGroupsReason, BuildError> {
         Ok(SummaryResolutionCenterCasesResponseGroupsReason {
+            credit_not_processed: self
+                .credit_not_processed
+                .ok_or_else(|| BuildError::missing_field("credit_not_processed"))?,
             fraudulent: self
                 .fraudulent
                 .ok_or_else(|| BuildError::missing_field("fraudulent"))?,

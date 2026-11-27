@@ -1,10 +1,10 @@
 # Whop Rust Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fwhopio%2Fwhopsdk-rust)
 [![crates.io shield](https://img.shields.io/crates/v/whop_sdk)](https://crates.io/crates/whop_sdk)
 
-The Whop SDK gives you typed access to the Whop API. Pass your API key to the client explicitly — the SDK reads no environment variables, so a client built without a key sends unauthenticated requests and the API answers 401.
-
+The Whop SDK gives you typed access to the Whop API. Pass your API key to the client explicitly: the
+SDK reads no environment variables, so a client built without a key sends unauthenticated requests
+and the API answers 401.
 
 ## Table of Contents
 
@@ -14,12 +14,13 @@ The Whop SDK gives you typed access to the Whop API. Pass your API key to the cl
 - [Usage](#usage)
 - [Environments](#environments)
 - [Errors](#errors)
-- [Request Types](#request-types)
+- [Live Reads](#live-reads)
+- [OIDC Federation](#oidc-federation)
 - [Advanced](#advanced)
   - [Retries](#retries)
-  - [Timeouts](#timeouts)
   - [Additional Headers](#additional-headers)
   - [Additional Query String Parameters](#additional-query-string-parameters)
+  - [Additional Body Properties](#additional-body-properties)
   - [Custom Client](#custom-client)
 - [Contributing](#contributing)
 
@@ -33,7 +34,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-whop_sdk = "1.1.5"
+whop_sdk = "2.8.1"
 ```
 
 Or install via cargo:
@@ -44,7 +45,7 @@ cargo add whop_sdk
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/whopio/whopsdk-rust/blob/HEAD/./reference.md).
+A full reference for this library is available [here](https://github.com/whopio/whopsdk-rust/blob/HEAD/reference.md).
 
 ## Usage
 
@@ -60,157 +61,167 @@ async fn main() {
         ..Default::default()
     };
     let client = Whop::new(config).expect("Failed to build client");
-    client
-        .access_tokens
-        .create(
-            &CreateAccessTokensRequest {
-                ..Default::default()
-            },
-            None,
-        )
+    let user = client
+        .users
+        .retrieve("user_xxxxxxxxxxxxx", &UsersRetrieveQueryRequest::default(), None)
         .await;
 }
 ```
 
 ## Environments
 
-This SDK allows you to configure different environments for API requests.
+A client calls production unless you pick another environment. Each environment carries the URL of
+the API and of the vault that card details are posted to, and every request goes to the one its
+operation is served on:
 
 ```rust
-use whop_sdk::prelude::{*};
+use whop_sdk::prelude::*;
 
+let client = ApiClientBuilder::default()
+    .environment(Environment::sandbox())
+    .token("<token>")
+    .build()?;
+```
+
+A `base_url` you set yourself takes every request, the vault-only operations included:
+
+```rust
 let config = ClientConfig {
-    base_url: Environment::Default.url().to_string(),
+    base_url: "https://sandbox-api.whop.com/api/v1".to_string(),
+    token: Some("<token>".to_string()),
     ..Default::default()
 };
-let client = Client::new(config).expect("Failed to build client");
 ```
 
 ## Errors
 
-When the API returns a non-success status code (4xx or 5xx response), an error will be returned.
+A non-success status returns the error its status declares, such as `ApiError::NotFoundError`, or
+`ApiError::Http` with the status for one the API does not declare.
 
 ```rust
-match client.access_tokens.create(None)?.await {
-    Ok(response) => {
-        println!("Success: {:?}", response);
-    },
-    Err(ApiError::HTTP { status, message }) => {
-        println!("API Error {}: {:?}", status, message);
-    },
-    Err(e) => {
-        println!("Other error: {:?}", e);
-    }
+match client.users.retrieve("user_xxxxxxxxxxxxx", &UsersRetrieveQueryRequest::default(), None).await {
+    Ok(user) => println!("{user:?}"),
+    Err(ApiError::NotFoundError { message, .. }) => println!("No such user: {message}"),
+    Err(error) => println!("{error}"),
 }
 ```
 
-## Request Types
+## Live Reads
 
-The SDK exports all request types as Rust structs. Simply import them from the crate to access them:
+A read the API can stream has `watch` and `wait_for` beside it on its client (`watch_<read>` and
+`wait_for_<read>` for a read not named `retrieve`). They take exactly the read's parameters, then
+their own options. `watch` is a `futures::Stream` of the read's answer now and each time it changes;
+dropping it closes its connection:
 
 ```rust
-use whop_sdk::prelude::{*};
+use std::time::Duration;
 
-let request = CreateAccessTokensRequest {
-    ...
+use futures::StreamExt;
+use whop_sdk::live::{WaitForOptions, WatchOptions};
+use whop_sdk::prelude::*;
+
+let request = StatsTimeSeriesRetrieveQueryRequest {
+    account_id: Some("biz_xxxxxxxxxxxxx".to_string()),
+    from: "2026-11-01".to_string(),
+    to: "2026-11-30".to_string(),
+    ..Default::default()
 };
+
+let mut series = client.stats.time_series.watch("gmv_usd", &request, None, WatchOptions::default());
+let stop = series.stop_handle();
+while let Some(answer) = series.next().await {
+    println!("{:?}", answer?.data.points);
+}
+
+let series = client
+    .stats
+    .time_series
+    .wait_for(
+        "gmv_usd",
+        &request,
+        None,
+        |series| series.data.complete == Some(true),
+        WaitForOptions::default().timeout(Duration::from_secs(120)),
+    )
+    .await?;
+```
+
+`stop.stop()` ends the stream from any thread or task, closing its connection, and a loop waiting on
+it ends. `WatchOptions` takes `max_backoff` and `on_disconnect`; `WaitForOptions` also takes
+`fail_when` and `timeout`. A stream reconnects on its own after a drop, and ends when the read stops
+being live. `whop_sdk::live` has the details.
+
+## OIDC Federation
+
+A workload can trade its cloud provider's OIDC identity token for a short-lived Whop access token
+instead of holding an API key. The client takes its token when it is built:
+
+```rust
+use whop_sdk::oidc::{self, IdentityToken};
+use whop_sdk::ApiClientBuilder;
+
+let token = oidc::access_token("aurl_xxxxxxxxxxxxx", IdentityToken::github_actions()).await?;
+let client = ApiClientBuilder::default().token(token).build()?;
 ```
 
 ## Advanced
 
 ### Retries
 
-The SDK is instrumented with automatic retries with exponential backoff. A request will be retried as long
-as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
-retry limit (default: 2).
-
-A request is deemed retryable when any of the following HTTP status codes is returned:
-
-- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
-- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (Internal Server Error)
-
-The `retryStatusCodes` configuration controls which [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) status codes are retried:
-
-- `legacy` (default): Retries `408`, `429`, and all `>= 500`
-- `recommended`: Retries `408`, `429`, `502`, `503`, `504` only (excludes `500 Internal Server Error` to avoid retrying non-idempotent failures)
-
-Use the `max_retries` method to configure this behavior.
+A request is retried with exponential backoff when it answers 408, 429 or a 5xx status, up to the
+client's `max_retries` (default 3). Set it per request with `RequestOptions`:
 
 ```rust
-let response = client.access_tokens.create(
-    Some(RequestOptions::new().max_retries(3))
-)?.await;
-```
-
-### Timeouts
-
-The SDK defaults to a 30 second timeout. Use the `timeout` method to configure this behavior.
-
-```rust
-let response = client.access_tokens.create(
-    Some(RequestOptions::new().timeout_seconds(30))
-)?.await;
+let user = client
+    .users
+    .retrieve(
+        "user_xxxxxxxxxxxxx",
+        &UsersRetrieveQueryRequest::default(),
+        Some(RequestOptions::new().max_retries(5)),
+    )
+    .await;
 ```
 
 ### Additional Headers
 
-You can add custom headers to requests using `RequestOptions`.
-
 ```rust
-let response = client.access_tokens.create(
-    Some(
-        RequestOptions::new()
-            .additional_header("X-Custom-Header", "custom-value")
-            .additional_header("X-Another-Header", "another-value")
-    )
-)?
-.await;
+let options = RequestOptions::new().additional_header("X-Custom-Header", "custom-value");
 ```
 
 ### Additional Query String Parameters
 
-You can add custom query parameters to requests using `RequestOptions`.
+```rust
+let options = RequestOptions::new().additional_query_param("filter", "active");
+```
+
+### Additional Body Properties
+
+A property set here is sent as-is in a JSON or form body and overrides a field of the same name; an
+endpoint with no body sends a JSON object of these properties alone.
 
 ```rust
-let response = client.access_tokens.create(
-    Some(
-        RequestOptions::new()
-            .additional_query_param("filter", "active")
-            .additional_query_param("sort", "desc")
-    )
-)?
-.await;
+let options = RequestOptions::new().additional_body_param("beta_feature", true);
 ```
 
 ### Custom Client
 
-The SDK builds its own `reqwest` client by default, but you can supply your own through
-`ClientConfig.reqwest_client` (or `ApiClientBuilder::reqwest_client`) when you need control over the
-transport — custom root certificates, client certificates, proxies or connection tuning. The supplied
-client is used as-is; authentication, custom headers and retries are still applied by the SDK.
+The SDK builds its own `reqwest` client unless `ClientConfig.reqwest_client` (or
+`ApiClientBuilder::reqwest_client`) supplies one, for custom root certificates, client
+certificates, proxies or connection tuning. It is used as-is; authentication, headers and retries
+are still the SDK's.
 
 ```rust
-use whop_sdk::prelude::*;
-
-let certificate = reqwest::Certificate::from_pem(&std::fs::read("ca.pem")?)?;
 let reqwest_client = reqwest::Client::builder()
-    .add_root_certificate(certificate)
-    .build()
-    .expect("Failed to build reqwest client");
+    .add_root_certificate(reqwest::Certificate::from_pem(&std::fs::read("ca.pem")?)?)
+    .build()?;
 let config = ClientConfig {
     reqwest_client: Some(reqwest_client),
     ..Default::default()
 };
-let client = Whop::new(config).expect("Failed to build client");
 ```
 
 ## Contributing
 
-While we value open-source contributions to this SDK, this library is generated programmatically.
-Additions made directly to this library would have to be moved over to our generation code,
-otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
-a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
-an issue first to discuss with us!
-
-On the other hand, contributions to the README are always very welcome!
+This repository is built from [whop-monorepo](https://github.com/whopio/whop-monorepo) (`sdks/`):
+the client is generated from the Whop API's OpenAPI document, and every push to it replaces this
+repository's contents. Open an issue here to report a problem or ask for a change.

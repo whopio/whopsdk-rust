@@ -4,12 +4,9 @@ use reqwest::Method;
 
 pub mod businesses;
 pub use businesses::BusinessesClient;
-pub mod links;
-pub use links::LinksClient;
 pub struct PartnersClient {
     pub http_client: HttpClient,
     pub businesses: BusinessesClient,
-    pub links: LinksClient,
 }
 
 impl PartnersClient {
@@ -17,7 +14,6 @@ impl PartnersClient {
         Ok(Self {
             http_client: HttpClient::new(config.clone())?,
             businesses: BusinessesClient::new(config.clone())?,
-            links: LinksClient::new(config.clone())?,
         })
     }
 
@@ -54,15 +50,71 @@ impl PartnersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
+                .or_insert_with(|| "2026-11-25".to_string());
             Some(o)
         };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
         self.http_client
-            .execute_request(Method::POST, "partners", None, None, options)
+            .execute_request_with_base_url(base_url, Method::POST, "partners", None, None, options)
             .await
     }
 
-    /// Ranks referrers by partner business earnings — all-time by default, or over the current day, month, year, or trailing 30 days. Authentication is optional: authenticated callers also get their own standing, anonymous callers get the rankings alone.
+    /// Lists, per income stream, the fee a business the caller refers would be charged, how low the caller may price it, and the commission the caller earns on that stream. Answers for a referral that does not exist yet, so a referral flow can price the deal before the business is created. Requires `partner:fees:update`, since the floors a partner may price down to are only for a credential that can set them.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client.partners.fee_options(None).await;
+    /// }
+    /// ```
+    pub async fn fee_options(
+        &self,
+        options: Option<RequestOptions>,
+    ) -> Result<FeeOptionsPartnersResponse, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-11-25".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::GET,
+                "partners/fee_options",
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Ranks referrers by partner business earnings over the chosen `period`, all-time by default. Authentication is optional: authenticated callers also get their own standing, anonymous callers get the rankings alone.
     ///
     /// # Arguments
     ///
@@ -105,11 +157,16 @@ impl PartnersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
+                .or_insert_with(|| "2026-11-25".to_string());
             Some(o)
         };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
         self.http_client
-            .execute_request(
+            .execute_request_with_base_url(
+                base_url,
                 Method::GET,
                 "partners/leaderboard",
                 None,
@@ -121,16 +178,12 @@ impl PartnersClient {
             .await
     }
 
-    /// Lists the users the caller referred onto Whop (newest first), each with the second-tier earnings the caller has made from that user's businesses.
+    /// Retrieves the authenticated user's partner profile: enrollment and verification status, certification completion, active direct business referral count, and default payout rates. Other users' profiles are not accessible. To create and manage referral links, use `/partner_referral_requests`.
     ///
     /// # Arguments
     ///
-    /// * `has_businesses` - When true, only referred users who brought at least one business onto Whop.
-    /// * `has_earning_businesses` - When true, only referred users with at least one business that has generated earnings.
-    /// * `first` - Number of results to return from the start of the range.
-    /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    /// * `last` - Number of results to return from the end of the range.
-    /// * `before` - Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// * `id` - The authenticated partner's user ID, prefixed user_, or me. Other users' profiles are not accessible.
+    /// * `account_id` - Return `payout_rates` for this business, prefixed `biz_`, instead of the caller's own: the business's rate rows, else the platform defaults. Requires company:basic:read on that business, which every team member holds. The rest of the profile stays the caller's.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -151,8 +204,9 @@ impl PartnersClient {
     ///     let client = Whop::new(config).expect("Failed to build client");
     ///     client
     ///         .partners
-    ///         .referred_users(
-    ///             &ReferredUsersQueryRequest {
+    ///         .retrieve(
+    ///             &"me".to_string(),
+    ///             &PartnersRetrieveQueryRequest {
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -160,83 +214,32 @@ impl PartnersClient {
     ///         .await;
     /// }
     /// ```
-    pub async fn referred_users(
-        &self,
-        request: &ReferredUsersQueryRequest,
-        options: Option<RequestOptions>,
-    ) -> Result<ReferredUsersPartnersResponse, ApiError> {
-        let options = {
-            let mut o = options.unwrap_or_default();
-            o.additional_headers
-                .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
-            Some(o)
-        };
-        self.http_client
-            .execute_request(
-                Method::GET,
-                "partners/referred_users",
-                None,
-                QueryBuilder::new()
-                    .bool("has_businesses", request.has_businesses.clone())
-                    .bool(
-                        "has_earning_businesses",
-                        request.has_earning_businesses.clone(),
-                    )
-                    .int("first", request.first.clone())
-                    .string("after", request.after.clone())
-                    .int("last", request.last.clone())
-                    .string("before", request.before.clone())
-                    .build(),
-                options,
-            )
-            .await
-    }
-
-    /// Retrieves the authenticated user's public profile, enrollment date, partner verification timestamp, verification waitlist status, active direct business referral count, and default payout rates. Use me or the authenticated user's own user ID; other users are not accessible. Users who have not enrolled have a null joined_at. Retrieve referral URLs and promotion links from GET /partners/links.
-    ///
-    /// # Arguments
-    ///
-    /// * `id` - The authenticated partner's user ID, prefixed user_, or me. Other users' profiles are not accessible.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use whop_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         token: Some("<token>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client.partners.retrieve(&"me".to_string(), None).await;
-    /// }
-    /// ```
     pub async fn retrieve(
         &self,
         id: &str,
+        request: &PartnersRetrieveQueryRequest,
         options: Option<RequestOptions>,
     ) -> Result<Partner, ApiError> {
         let options = {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-09-15".to_string());
+                .or_insert_with(|| "2026-11-25".to_string());
             Some(o)
         };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
         self.http_client
-            .execute_request(
+            .execute_request_with_base_url(
+                base_url,
                 Method::GET,
                 &format!("partners/{}", id),
                 None,
-                None,
+                QueryBuilder::new()
+                    .string("account_id", request.account_id.clone())
+                    .build(),
                 options,
             )
             .await

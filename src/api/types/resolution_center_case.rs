@@ -10,10 +10,15 @@ pub struct ResolutionCenterCase {
     #[serde(with = "crate::core::number_serializers")]
     pub amount: f64,
     #[serde(default)]
+    pub answers: Vec<ResolutionCenterCaseAnswer>,
+    #[serde(default)]
     pub available_actions: Vec<ResolutionCenterCaseAvailableActionsItem>,
     /// The customer who opened the case.
     #[serde(default)]
     pub buyer: ResolutionBuyer,
+    /// When the case closed, as an ISO 8601 timestamp. `null` while the case is open, and on older closed cases that predate this being recorded.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub closed_at: Option<String>,
     /// When the case was opened, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
@@ -37,9 +42,6 @@ pub struct ResolutionCenterCase {
     /// The payment the case was opened against.
     #[serde(default)]
     pub payment: ResolutionPayment,
-    /// The plan the payment was made on, prefixed `plan_`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub plan_id: Option<String>,
     /// The product the payment was for, prefixed `prod_`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_id: Option<String>,
@@ -56,6 +58,9 @@ pub struct ResolutionCenterCase {
     /// When the case was last changed, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
+    /// The variant the payment was made on, prefixed `plan_`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
 }
 
 impl ResolutionCenterCase {
@@ -69,8 +74,10 @@ impl ResolutionCenterCase {
 pub struct ResolutionCenterCaseBuilder {
     account: Option<AccountSummary>,
     amount: Option<f64>,
+    answers: Option<Vec<ResolutionCenterCaseAnswer>>,
     available_actions: Option<Vec<ResolutionCenterCaseAvailableActionsItem>>,
     buyer: Option<ResolutionBuyer>,
+    closed_at: Option<String>,
     created_at: Option<String>,
     currency: Option<String>,
     customer_appealed: Option<bool>,
@@ -79,13 +86,13 @@ pub struct ResolutionCenterCaseBuilder {
     line_items: Option<Vec<ReceiptLineItem>>,
     outcome: Option<ResolutionCenterCaseOutcome>,
     payment: Option<ResolutionPayment>,
-    plan_id: Option<String>,
     product_id: Option<String>,
     reason: Option<ResolutionCenterCaseReason>,
     refund: Option<ResolutionCenterCaseRefund>,
     response_due_at: Option<String>,
     status: Option<ResolutionCenterCaseStatus>,
     updated_at: Option<String>,
+    variant_id: Option<String>,
 }
 
 impl ResolutionCenterCaseBuilder {
@@ -99,6 +106,11 @@ impl ResolutionCenterCaseBuilder {
         self
     }
 
+    pub fn answers(mut self, value: Vec<ResolutionCenterCaseAnswer>) -> Self {
+        self.answers = Some(value);
+        self
+    }
+
     pub fn available_actions(
         mut self,
         value: Vec<ResolutionCenterCaseAvailableActionsItem>,
@@ -109,6 +121,11 @@ impl ResolutionCenterCaseBuilder {
 
     pub fn buyer(mut self, value: ResolutionBuyer) -> Self {
         self.buyer = Some(value);
+        self
+    }
+
+    pub fn closed_at(mut self, value: impl Into<String>) -> Self {
+        self.closed_at = Some(value.into());
         self
     }
 
@@ -152,11 +169,6 @@ impl ResolutionCenterCaseBuilder {
         self
     }
 
-    pub fn plan_id(mut self, value: impl Into<String>) -> Self {
-        self.plan_id = Some(value.into());
-        self
-    }
-
     pub fn product_id(mut self, value: impl Into<String>) -> Self {
         self.product_id = Some(value.into());
         self
@@ -187,9 +199,15 @@ impl ResolutionCenterCaseBuilder {
         self
     }
 
+    pub fn variant_id(mut self, value: impl Into<String>) -> Self {
+        self.variant_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`ResolutionCenterCase`].
     /// This method will fail if any of the following fields are not set:
     /// - [`amount`](ResolutionCenterCaseBuilder::amount)
+    /// - [`answers`](ResolutionCenterCaseBuilder::answers)
     /// - [`available_actions`](ResolutionCenterCaseBuilder::available_actions)
     /// - [`buyer`](ResolutionCenterCaseBuilder::buyer)
     /// - [`created_at`](ResolutionCenterCaseBuilder::created_at)
@@ -207,12 +225,16 @@ impl ResolutionCenterCaseBuilder {
             amount: self
                 .amount
                 .ok_or_else(|| BuildError::missing_field("amount"))?,
+            answers: self
+                .answers
+                .ok_or_else(|| BuildError::missing_field("answers"))?,
             available_actions: self
                 .available_actions
                 .ok_or_else(|| BuildError::missing_field("available_actions"))?,
             buyer: self
                 .buyer
                 .ok_or_else(|| BuildError::missing_field("buyer"))?,
+            closed_at: self.closed_at,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
@@ -231,7 +253,6 @@ impl ResolutionCenterCaseBuilder {
             payment: self
                 .payment
                 .ok_or_else(|| BuildError::missing_field("payment"))?,
-            plan_id: self.plan_id,
             product_id: self.product_id,
             reason: self
                 .reason
@@ -244,6 +265,7 @@ impl ResolutionCenterCaseBuilder {
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            variant_id: self.variant_id,
         })
     }
 }

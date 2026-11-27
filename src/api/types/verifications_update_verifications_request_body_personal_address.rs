@@ -9,7 +9,7 @@ pub struct UpdateVerificationsRequestBodyPersonalAddress {
     /// Entity type for sole proprietors, such as `single_member_llc`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_structure: Option<String>,
-    /// The business ID number of the company, as appropriate for the company's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
+    /// The business ID number, as appropriate for the business's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_tax_identification_number: Option<String>,
     /// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
@@ -25,6 +25,9 @@ pub struct UpdateVerificationsRequestBodyPersonalAddress {
     /// Personal address for the individual.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub personal_address: Option<UpdateVerificationsRequestBodyPersonalAddressPersonalAddress>,
+    /// Phone number of the person, with country code.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone: Option<String>,
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requested_information:
@@ -51,6 +54,7 @@ pub struct UpdateVerificationsRequestBodyPersonalAddressBuilder {
     first_name: Option<String>,
     last_name: Option<String>,
     personal_address: Option<UpdateVerificationsRequestBodyPersonalAddressPersonalAddress>,
+    phone: Option<String>,
     requested_information:
         Option<Vec<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>,
     tax_identification_number: Option<String>,
@@ -100,6 +104,11 @@ impl UpdateVerificationsRequestBodyPersonalAddressBuilder {
         self
     }
 
+    pub fn phone(mut self, value: impl Into<String>) -> Self {
+        self.phone = Some(value.into());
+        self
+    }
+
     pub fn requested_information(
         mut self,
         value: Vec<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>,
@@ -124,6 +133,7 @@ impl UpdateVerificationsRequestBodyPersonalAddressBuilder {
             first_name: self.first_name,
             last_name: self.last_name,
             personal_address: self.personal_address,
+            phone: self.phone,
             requested_information: self.requested_information,
             tax_identification_number: self.tax_identification_number,
         })

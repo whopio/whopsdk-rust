@@ -62,7 +62,7 @@ pub struct ProductLegacy {
     /// The total number of published customer reviews for this product's company.
     #[serde(default)]
     pub published_reviews_count: i64,
-    /// URL slug in the product's public link, e.g. `pickaxe-analytics` in whop.com/company/pickaxe-analytics.
+    /// URL slug in the product's public link, e.g. `ceramic-coating-package` in whop.com/company/ceramic-coating-package.
     #[serde(default)]
     pub route: String,
     /// The display name of the product shown to customers on the product page and in search results.

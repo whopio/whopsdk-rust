@@ -10,6 +10,9 @@ pub struct UpdateAdsRequestCreativesItem {
     /// Uploaded file ID, prefixed `file_`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
+    /// The uploaded file to cut this format out of, prefixed `file_`. Whop cuts the `crop` window out of it, in that file's pixels, and makes the slot's file. Omit it to use `id` as uploaded.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_id: Option<String>,
 }
 
 impl UpdateAdsRequestCreativesItem {
@@ -24,6 +27,7 @@ pub struct UpdateAdsRequestCreativesItemBuilder {
     crop: Option<UpdateAdsRequestCreativesItemCrop>,
     format: Option<UpdateAdsRequestCreativesItemFormat>,
     id: Option<String>,
+    source_id: Option<String>,
 }
 
 impl UpdateAdsRequestCreativesItemBuilder {
@@ -42,12 +46,18 @@ impl UpdateAdsRequestCreativesItemBuilder {
         self
     }
 
+    pub fn source_id(mut self, value: impl Into<String>) -> Self {
+        self.source_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`UpdateAdsRequestCreativesItem`].
     pub fn build(self) -> Result<UpdateAdsRequestCreativesItem, BuildError> {
         Ok(UpdateAdsRequestCreativesItem {
             crop: self.crop,
             format: self.format,
             id: self.id,
+            source_id: self.source_id,
         })
     }
 }
