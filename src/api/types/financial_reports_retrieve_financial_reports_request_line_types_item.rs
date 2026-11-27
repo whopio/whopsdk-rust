@@ -109,6 +109,8 @@ pub enum RetrieveFinancialReportsRequestLineTypesItem {
     PaymentRevshare,
     PaymentRevsharePayout,
     PaymentRevshareRefund,
+    PaymentRevshareReinstated,
+    PaymentRevshareReinstatedPayout,
     PaymentRevshareReversal,
     PayoutFee,
     PlatformAffiliatePayment,
@@ -340,6 +342,12 @@ impl Serialize for RetrieveFinancialReportsRequestLineTypesItem {
             Self::PaymentRevshare => serializer.serialize_str("payment_revshare"),
             Self::PaymentRevsharePayout => serializer.serialize_str("payment_revshare_payout"),
             Self::PaymentRevshareRefund => serializer.serialize_str("payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => {
+                serializer.serialize_str("payment_revshare_reinstated")
+            }
+            Self::PaymentRevshareReinstatedPayout => {
+                serializer.serialize_str("payment_revshare_reinstated_payout")
+            }
             Self::PaymentRevshareReversal => serializer.serialize_str("payment_revshare_reversal"),
             Self::PayoutFee => serializer.serialize_str("payout_fee"),
             Self::PlatformAffiliatePayment => {
@@ -560,6 +568,8 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsRequestLineTypesItem {
             "payment_revshare" => Ok(Self::PaymentRevshare),
             "payment_revshare_payout" => Ok(Self::PaymentRevsharePayout),
             "payment_revshare_refund" => Ok(Self::PaymentRevshareRefund),
+            "payment_revshare_reinstated" => Ok(Self::PaymentRevshareReinstated),
+            "payment_revshare_reinstated_payout" => Ok(Self::PaymentRevshareReinstatedPayout),
             "payment_revshare_reversal" => Ok(Self::PaymentRevshareReversal),
             "payout_fee" => Ok(Self::PayoutFee),
             "platform_affiliate_payment" => Ok(Self::PlatformAffiliatePayment),
@@ -759,6 +769,10 @@ impl fmt::Display for RetrieveFinancialReportsRequestLineTypesItem {
             Self::PaymentRevshare => write!(f, "payment_revshare"),
             Self::PaymentRevsharePayout => write!(f, "payment_revshare_payout"),
             Self::PaymentRevshareRefund => write!(f, "payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => write!(f, "payment_revshare_reinstated"),
+            Self::PaymentRevshareReinstatedPayout => {
+                write!(f, "payment_revshare_reinstated_payout")
+            }
             Self::PaymentRevshareReversal => write!(f, "payment_revshare_reversal"),
             Self::PayoutFee => write!(f, "payout_fee"),
             Self::PlatformAffiliatePayment => write!(f, "platform_affiliate_payment"),

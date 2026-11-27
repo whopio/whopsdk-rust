@@ -182,6 +182,8 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     PaymentRevshare,
     PaymentRevsharePayout,
     PaymentRevshareRefund,
+    PaymentRevshareReinstated,
+    PaymentRevshareReinstatedPayout,
     PaymentRevshareReversal,
     PaymentUnreconciledClearing,
     PaymentUnreconciledReversal,
@@ -642,6 +644,12 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PaymentRevshare => serializer.serialize_str("payment_revshare"),
             Self::PaymentRevsharePayout => serializer.serialize_str("payment_revshare_payout"),
             Self::PaymentRevshareRefund => serializer.serialize_str("payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => {
+                serializer.serialize_str("payment_revshare_reinstated")
+            }
+            Self::PaymentRevshareReinstatedPayout => {
+                serializer.serialize_str("payment_revshare_reinstated_payout")
+            }
             Self::PaymentRevshareReversal => serializer.serialize_str("payment_revshare_reversal"),
             Self::PaymentUnreconciledClearing => {
                 serializer.serialize_str("payment_unreconciled_clearing")
@@ -1119,6 +1127,8 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "payment_revshare" => Ok(Self::PaymentRevshare),
             "payment_revshare_payout" => Ok(Self::PaymentRevsharePayout),
             "payment_revshare_refund" => Ok(Self::PaymentRevshareRefund),
+            "payment_revshare_reinstated" => Ok(Self::PaymentRevshareReinstated),
+            "payment_revshare_reinstated_payout" => Ok(Self::PaymentRevshareReinstatedPayout),
             "payment_revshare_reversal" => Ok(Self::PaymentRevshareReversal),
             "payment_unreconciled_clearing" => Ok(Self::PaymentUnreconciledClearing),
             "payment_unreconciled_reversal" => Ok(Self::PaymentUnreconciledReversal),
@@ -1519,6 +1529,10 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PaymentRevshare => write!(f, "payment_revshare"),
             Self::PaymentRevsharePayout => write!(f, "payment_revshare_payout"),
             Self::PaymentRevshareRefund => write!(f, "payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => write!(f, "payment_revshare_reinstated"),
+            Self::PaymentRevshareReinstatedPayout => {
+                write!(f, "payment_revshare_reinstated_payout")
+            }
             Self::PaymentRevshareReversal => write!(f, "payment_revshare_reversal"),
             Self::PaymentUnreconciledClearing => write!(f, "payment_unreconciled_clearing"),
             Self::PaymentUnreconciledReversal => write!(f, "payment_unreconciled_reversal"),

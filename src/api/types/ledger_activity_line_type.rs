@@ -197,6 +197,8 @@ pub enum LedgerActivityLineType {
     PaymentRevsharePayout,
     PaymentRevshareReversal,
     PaymentRevshareRefund,
+    PaymentRevshareReinstated,
+    PaymentRevshareReinstatedPayout,
     PaymentReferral,
     PaymentReferralPayable,
     PaymentReferralReversal,
@@ -691,6 +693,12 @@ impl Serialize for LedgerActivityLineType {
             Self::PaymentRevsharePayout => serializer.serialize_str("payment_revshare_payout"),
             Self::PaymentRevshareReversal => serializer.serialize_str("payment_revshare_reversal"),
             Self::PaymentRevshareRefund => serializer.serialize_str("payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => {
+                serializer.serialize_str("payment_revshare_reinstated")
+            }
+            Self::PaymentRevshareReinstatedPayout => {
+                serializer.serialize_str("payment_revshare_reinstated_payout")
+            }
             Self::PaymentReferral => serializer.serialize_str("payment_referral"),
             Self::PaymentReferralPayable => serializer.serialize_str("payment_referral_payable"),
             Self::PaymentReferralReversal => serializer.serialize_str("payment_referral_reversal"),
@@ -1138,6 +1146,8 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "payment_revshare_payout" => Ok(Self::PaymentRevsharePayout),
             "payment_revshare_reversal" => Ok(Self::PaymentRevshareReversal),
             "payment_revshare_refund" => Ok(Self::PaymentRevshareRefund),
+            "payment_revshare_reinstated" => Ok(Self::PaymentRevshareReinstated),
+            "payment_revshare_reinstated_payout" => Ok(Self::PaymentRevshareReinstatedPayout),
             "payment_referral" => Ok(Self::PaymentReferral),
             "payment_referral_payable" => Ok(Self::PaymentReferralPayable),
             "payment_referral_reversal" => Ok(Self::PaymentReferralReversal),
@@ -1554,6 +1564,10 @@ impl fmt::Display for LedgerActivityLineType {
             Self::PaymentRevsharePayout => write!(f, "payment_revshare_payout"),
             Self::PaymentRevshareReversal => write!(f, "payment_revshare_reversal"),
             Self::PaymentRevshareRefund => write!(f, "payment_revshare_refund"),
+            Self::PaymentRevshareReinstated => write!(f, "payment_revshare_reinstated"),
+            Self::PaymentRevshareReinstatedPayout => {
+                write!(f, "payment_revshare_reinstated_payout")
+            }
             Self::PaymentReferral => write!(f, "payment_referral"),
             Self::PaymentReferralPayable => write!(f, "payment_referral_payable"),
             Self::PaymentReferralReversal => write!(f, "payment_referral_reversal"),
