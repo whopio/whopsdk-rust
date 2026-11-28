@@ -1,6 +1,5 @@
 .fern/metadata.json
 .gitignore
-CONTRIBUTING.md
 reference.md
 rustfmt.toml
 src/api/mod.rs
