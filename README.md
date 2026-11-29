@@ -16,6 +16,7 @@ requests and the API answers 401.
 - [Errors](#errors)
 - [Live Reads](#live-reads)
 - [OIDC Federation](#oidc-federation)
+- [Verify a Webhook](#verify-a-webhook)
 - [Advanced](#advanced)
   - [Retries](#retries)
   - [Additional Headers](#additional-headers)
@@ -178,6 +179,22 @@ let client = ApiClientBuilder::default().token(token).build()?;
 `IdentityToken::github_actions()` asks GitHub for the job's token through the
 `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` variables that a job with
 `id-token: write` has.
+
+## Verify a Webhook
+
+`helpers::verify_webhook` checks the signature Whop sends with every webhook delivery and returns
+the parsed body. Pass the raw request body, its headers and the endpoint's `ws_` signing secret
+exactly as Whop shows it:
+
+```rust
+use whop_sdk::helpers::verify_webhook;
+
+let event = verify_webhook(&body, headers, &webhook_secret)?;
+println!("{}", event["type"]);
+```
+
+A missing signature header, a signature that does not match, or a timestamp more than five minutes
+from now returns a `WebhookVerificationError`.
 
 ## Advanced
 
