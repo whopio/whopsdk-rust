@@ -16,6 +16,15 @@ pub enum PlatformTrendsReportsRequestOrder {
     AvgBusinessAge,
     AvgOwnerAge,
     AvgCustomerAge,
+    P10GrossRevenue,
+    P25GrossRevenue,
+    P75GrossRevenue,
+    P90GrossRevenue,
+    WhopIndex,
+    Checkouts,
+    PaymentStarted,
+    CompletedCheckouts,
+    CheckoutConversion,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -37,6 +46,15 @@ impl Serialize for PlatformTrendsReportsRequestOrder {
             Self::AvgBusinessAge => serializer.serialize_str("avg_business_age"),
             Self::AvgOwnerAge => serializer.serialize_str("avg_owner_age"),
             Self::AvgCustomerAge => serializer.serialize_str("avg_customer_age"),
+            Self::P10GrossRevenue => serializer.serialize_str("p10_gross_revenue"),
+            Self::P25GrossRevenue => serializer.serialize_str("p25_gross_revenue"),
+            Self::P75GrossRevenue => serializer.serialize_str("p75_gross_revenue"),
+            Self::P90GrossRevenue => serializer.serialize_str("p90_gross_revenue"),
+            Self::WhopIndex => serializer.serialize_str("whop_index"),
+            Self::Checkouts => serializer.serialize_str("checkouts"),
+            Self::PaymentStarted => serializer.serialize_str("payment_started"),
+            Self::CompletedCheckouts => serializer.serialize_str("completed_checkouts"),
+            Self::CheckoutConversion => serializer.serialize_str("checkout_conversion"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -59,6 +77,15 @@ impl<'de> Deserialize<'de> for PlatformTrendsReportsRequestOrder {
             "avg_business_age" => Ok(Self::AvgBusinessAge),
             "avg_owner_age" => Ok(Self::AvgOwnerAge),
             "avg_customer_age" => Ok(Self::AvgCustomerAge),
+            "p10_gross_revenue" => Ok(Self::P10GrossRevenue),
+            "p25_gross_revenue" => Ok(Self::P25GrossRevenue),
+            "p75_gross_revenue" => Ok(Self::P75GrossRevenue),
+            "p90_gross_revenue" => Ok(Self::P90GrossRevenue),
+            "whop_index" => Ok(Self::WhopIndex),
+            "checkouts" => Ok(Self::Checkouts),
+            "payment_started" => Ok(Self::PaymentStarted),
+            "completed_checkouts" => Ok(Self::CompletedCheckouts),
+            "checkout_conversion" => Ok(Self::CheckoutConversion),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -80,6 +107,15 @@ impl fmt::Display for PlatformTrendsReportsRequestOrder {
             Self::AvgBusinessAge => write!(f, "avg_business_age"),
             Self::AvgOwnerAge => write!(f, "avg_owner_age"),
             Self::AvgCustomerAge => write!(f, "avg_customer_age"),
+            Self::P10GrossRevenue => write!(f, "p10_gross_revenue"),
+            Self::P25GrossRevenue => write!(f, "p25_gross_revenue"),
+            Self::P75GrossRevenue => write!(f, "p75_gross_revenue"),
+            Self::P90GrossRevenue => write!(f, "p90_gross_revenue"),
+            Self::WhopIndex => write!(f, "whop_index"),
+            Self::Checkouts => write!(f, "checkouts"),
+            Self::PaymentStarted => write!(f, "payment_started"),
+            Self::CompletedCheckouts => write!(f, "completed_checkouts"),
+            Self::CheckoutConversion => write!(f, "checkout_conversion"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
