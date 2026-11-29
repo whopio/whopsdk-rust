@@ -69,6 +69,14 @@ impl Recorded {
             .map(|(_, value)| value.as_str())
     }
 
+    pub fn header_values(&self, name: &str) -> Vec<&str> {
+        self.headers
+            .iter()
+            .filter(|(each, _)| each == name)
+            .map(|(_, value)| value.as_str())
+            .collect()
+    }
+
     pub fn headers_except(&self, name: &str) -> Vec<(String, String)> {
         let mut headers: Vec<_> = self
             .headers
