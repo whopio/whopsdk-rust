@@ -43,6 +43,7 @@ const GOOGLE_METADATA_IDENTITY_URL: &str =
 /// Where the identity token comes from. Its `Debug` output redacts a token you pass as
 /// [`IdentityToken::Value`].
 #[derive(Clone)]
+#[non_exhaustive]
 pub enum IdentityToken {
     /// A token you already hold.
     Value(String),
@@ -118,6 +119,7 @@ impl fmt::Debug for IdentityToken {
 
 /// A failed exchange or identity token request.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum OidcError {
     /// The API or the provider refused the request. `code` is the API's error code when it sent one.
     #[error("{message}")]

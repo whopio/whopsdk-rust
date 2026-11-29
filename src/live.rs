@@ -99,9 +99,9 @@ use crate::{ApiError, ByteStream, ClientConfig, HttpClient, RequestExecutor, Req
 
 mod reads;
 
-pub const SNAPSHOT_EVENT: &str = "stream.snapshot";
-pub const CLOSED_EVENT: &str = "stream.closed";
-pub const EVENT_STREAM: &str = "text/event-stream";
+const SNAPSHOT_EVENT: &str = "stream.snapshot";
+const CLOSED_EVENT: &str = "stream.closed";
+const EVENT_STREAM: &str = "text/event-stream";
 pub const DEFAULT_MAX_BACKOFF: Duration = Duration::from_secs(30);
 pub const DEFAULT_WAIT_FOR_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -114,8 +114,9 @@ pub type OnDisconnect = Arc<dyn Fn(&LiveError) + Send + Sync>;
 /// A predicate `wait_for` fails on.
 pub type FailWhen<T> = Box<dyn FnMut(&T) -> bool + Send>;
 
-/// What `watch` takes after the read's parameters.
+/// What `watch` takes after the read's parameters: start from `WatchOptions::default()`.
 #[derive(Clone)]
+#[non_exhaustive]
 pub struct WatchOptions {
     /// The longest wait between reconnects.
     pub max_backoff: Duration,
@@ -156,7 +157,9 @@ impl fmt::Debug for WatchOptions {
     }
 }
 
-/// What `wait_for` takes after the read's parameters and its `until` predicate.
+/// What `wait_for` takes after the read's parameters and its `until` predicate: start from
+/// `WaitForOptions::default()`.
+#[non_exhaustive]
 pub struct WaitForOptions<T> {
     /// Fails the wait on the first answer it accepts, checked before `until`.
     pub fail_when: Option<FailWhen<T>>,
@@ -218,6 +221,7 @@ impl<T> fmt::Debug for WaitForOptions<T> {
 
 /// Why a live read stopped, or dropped a connection.
 #[derive(Debug)]
+#[non_exhaustive]
 pub enum LiveError {
     /// The read's own error: a client error, or what a drop's `on_disconnect` gets for a network
     /// error, 408, 429 or a server error.
@@ -265,6 +269,7 @@ impl From<ApiError> for LiveError {
 
 /// Why `wait_for` returned no answer.
 #[derive(Debug)]
+#[non_exhaustive]
 pub enum WaitForError<T> {
     /// An answer `fail_when` accepted.
     FailWhen(T),
@@ -349,7 +354,7 @@ impl<T> fmt::Debug for LiveStream<T> {
 
 /// The wait before reconnect `attempt`, given `jitter` between 0 and 1: up to a second (at most
 /// `max_backoff`) for attempt 0, then 1 second doubling up to `max_backoff`, plus up to 25%.
-pub fn backoff(attempt: u32, max_backoff: Duration, jitter: f64) -> Duration {
+pub(crate) fn backoff(attempt: u32, max_backoff: Duration, jitter: f64) -> Duration {
     let jitter = jitter.clamp(0.0, 1.0);
     if attempt == 0 {
         return max_backoff.min(Duration::from_secs(1)).mul_f64(jitter);

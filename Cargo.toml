@@ -3,9 +3,14 @@ name = "whop_sdk"
 version = "2.8.1"
 edition = "2021"
 description = "The official Rust SDK for the Whop API."
-license = "MIT"
+license = "Apache-2.0"
 repository = "https://github.com/whopio/whopsdk-rust"
+homepage = "https://whop.com"
 documentation = "https://docs.whop.com/api-reference"
+keywords = ["whop", "api", "sdk", "payments", "client"]
+categories = ["api-bindings", "web-programming::http-client"]
+rust-version = "1.88"
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "LICENSE"]
 
 [lib]
 path = "src/whop_sdk.rs"

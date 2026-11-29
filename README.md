@@ -3,8 +3,8 @@
 [![crates.io shield](https://img.shields.io/crates/v/whop_sdk)](https://crates.io/crates/whop_sdk)
 
 The Whop SDK gives you typed access to the Whop API. Pass your API key to the client explicitly: the
-SDK reads no environment variables, so a client built without a key sends unauthenticated requests
-and the API answers 401.
+client reads no key from the environment, so a client built without a key sends unauthenticated
+requests and the API answers 401.
 
 ## Table of Contents
 
@@ -41,6 +41,17 @@ Or install via cargo:
 
 ```sh
 cargo add whop_sdk
+```
+
+The crate needs Rust 1.88 or newer. Moving from 1.x? See
+[MIGRATING.md](https://github.com/whopio/whopsdk-rust/blob/HEAD/MIGRATING.md).
+
+The client is generated for the whole API, so compiling it takes a lot of memory: one compile of the
+crate peaks near 15 GB. Turning off its debug info in your own build trims that a little:
+
+```toml
+[profile.dev.package.whop_sdk]
+debug = 0
 ```
 
 ## Reference
@@ -164,6 +175,10 @@ let token = oidc::access_token("aurl_xxxxxxxxxxxxx", IdentityToken::github_actio
 let client = ApiClientBuilder::default().token(token).build()?;
 ```
 
+`IdentityToken::github_actions()` asks GitHub for the job's token through the
+`ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` variables that a job with
+`id-token: write` has.
+
 ## Advanced
 
 ### Retries
@@ -222,6 +237,6 @@ let config = ClientConfig {
 
 ## Contributing
 
-This repository is built from [whop-monorepo](https://github.com/whopio/whop-monorepo) (`sdks/`):
-the client is generated from the Whop API's OpenAPI document, and every push to it replaces this
-repository's contents. Open an issue here to report a problem or ask for a change.
+This repository is built from Whop's monorepo: the client is generated from the Whop API's OpenAPI
+document, and every build replaces this repository's contents. Open an issue here to report a
+problem or ask for a change.

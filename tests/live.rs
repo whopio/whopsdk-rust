@@ -13,7 +13,7 @@ use tokio::net::TcpListener;
 use tokio_rustls::rustls;
 use tokio_rustls::rustls::pki_types::PrivatePkcs8KeyDer;
 use tokio_rustls::TlsAcceptor;
-use whop_sdk::live::{backoff, LiveError, LiveStream, WaitForError, WaitForOptions, WatchOptions};
+use whop_sdk::live::{LiveError, LiveStream, WaitForError, WaitForOptions, WatchOptions};
 use whop_sdk::{
     ApiClientBuilder, ApiError, RequestOptions, RetrieveTimeSeriesResponse,
     StatsTimeSeriesRetrieveQueryRequest, Whop,
@@ -577,12 +577,4 @@ async fn wait_for_fails_when_the_read_stops_being_live_before_a_match_or_fails_i
         ),
         "{forbidden:?}"
     );
-}
-
-#[test]
-fn backs_off_from_up_to_a_second_to_its_cap() {
-    let cap = Duration::from_secs(30);
-    assert!(backoff(0, cap, 0.5) <= Duration::from_secs(1));
-    assert_eq!(backoff(2, cap, 0.0), Duration::from_secs(2));
-    assert_eq!(backoff(10, cap, 0.0), cap);
 }
