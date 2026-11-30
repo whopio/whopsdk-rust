@@ -5,7 +5,7 @@ pub struct PaymentInstrument {
     /// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub card: Option<PaymentInstrumentCard>,
-    /// Crypto payments only: the on-chain transaction that the buyer sent.
+    /// Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crypto: Option<PaymentInstrumentCrypto>,
     /// Buyer-facing instrument name — "Visa •••• 4242" when the card surfaced, else the method's own name ("Klarna").
