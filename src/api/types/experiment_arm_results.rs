@@ -17,6 +17,9 @@ pub struct ExperimentArmResults {
     /// This arm's own parameters where they differ from the reading's. `null` when they do not.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub params: Option<HashMap<String, Option<String>>>,
+    /// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_size: Option<i64>,
     /// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub statistically_significant: Option<bool>,
@@ -41,6 +44,7 @@ pub struct ExperimentArmResultsBuilder {
     lift_percentage: Option<f64>,
     lift_unit: Option<f64>,
     params: Option<HashMap<String, Option<String>>>,
+    sample_size: Option<i64>,
     statistically_significant: Option<bool>,
     value: Option<f64>,
 }
@@ -71,6 +75,11 @@ impl ExperimentArmResultsBuilder {
         self
     }
 
+    pub fn sample_size(mut self, value: i64) -> Self {
+        self.sample_size = Some(value);
+        self
+    }
+
     pub fn statistically_significant(mut self, value: bool) -> Self {
         self.statistically_significant = Some(value);
         self
@@ -89,6 +98,7 @@ impl ExperimentArmResultsBuilder {
             lift_percentage: self.lift_percentage,
             lift_unit: self.lift_unit,
             params: self.params,
+            sample_size: self.sample_size,
             statistically_significant: self.statistically_significant,
             value: self.value,
         })
