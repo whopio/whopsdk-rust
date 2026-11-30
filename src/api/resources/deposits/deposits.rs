@@ -60,7 +60,7 @@ impl DepositsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-11-25".to_string());
+                .or_insert_with(|| "2026-11-30".to_string());
             Some(o)
         };
         let base_url = self
@@ -127,7 +127,7 @@ impl DepositsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-11-25".to_string());
+                .or_insert_with(|| "2026-11-30".to_string());
             Some(o)
         };
         let base_url = self
