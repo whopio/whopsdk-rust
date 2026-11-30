@@ -1,0 +1,38 @@
+pub use crate::prelude::*;
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+pub struct IdentityAccessTokensRequest {
+    /// The service that verifies the token, as that service names itself. It becomes the `aud` claim. The service must reject a token with another audience. It must be a URL or a hostname, such as `https://database.example.com` or `sts.amazonaws.com`.
+    #[serde(default)]
+    pub audience: String,
+}
+
+impl IdentityAccessTokensRequest {
+    pub fn builder() -> IdentityAccessTokensRequestBuilder {
+        <IdentityAccessTokensRequestBuilder as Default>::default()
+    }
+}
+
+#[derive(Clone, PartialEq, Default, Debug)]
+#[non_exhaustive]
+pub struct IdentityAccessTokensRequestBuilder {
+    audience: Option<String>,
+}
+
+impl IdentityAccessTokensRequestBuilder {
+    pub fn audience(mut self, value: impl Into<String>) -> Self {
+        self.audience = Some(value.into());
+        self
+    }
+
+    /// Consumes the builder and constructs a [`IdentityAccessTokensRequest`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`audience`](IdentityAccessTokensRequestBuilder::audience)
+    pub fn build(self) -> Result<IdentityAccessTokensRequest, BuildError> {
+        Ok(IdentityAccessTokensRequest {
+            audience: self
+                .audience
+                .ok_or_else(|| BuildError::missing_field("audience"))?,
+        })
+    }
+}

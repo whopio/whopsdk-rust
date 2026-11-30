@@ -263,6 +263,7 @@ src/api/types/access_level.rs
 src/api/types/access_pass_order.rs
 src/api/types/access_pass_types.rs
 src/api/types/access_token.rs
+src/api/types/access_tokens_identity_access_tokens_response.rs
 src/api/types/account.rs
 src/api/types/account_affiliate_program.rs
 src/api/types/account_affiliate_program_question.rs
@@ -2017,6 +2018,7 @@ src/api/types/gif.rs
 src/api/types/global_affiliate_statuses.rs
 src/api/types/grantable_authorized_user_roles.rs
 src/api/types/hide_channels_request.rs
+src/api/types/identity_access_tokens_request.rs
 src/api/types/identity_profile.rs
 src/api/types/identity_profile_business_address.rs
 src/api/types/identity_profile_kinds.rs
