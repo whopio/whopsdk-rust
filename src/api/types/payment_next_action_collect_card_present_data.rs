@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PaymentNextActionCollectCardPresentData {
-    /// The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.
+    /// The client secret the reader collects and confirms this payment with. Treat it as a secret.
     #[serde(default)]
     pub client_secret: String,
 }

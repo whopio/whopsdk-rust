@@ -25,7 +25,7 @@ pub struct CaptureSpecVideo {
     /// Longest stall between consecutive frames a clip may contain before the client rejects it, in milliseconds. Every frame is timestamped in the frame log, so a stall stays alignable downstream — this bounds how broken a capture may be, not how evenly it must be paced.
     #[serde(default)]
     pub frame_gap_tolerance_ms: i64,
-    /// Required frame height in pixels — recorded footage must match exactly.
+    /// Required frame height in pixels. Recorded footage must match exactly.
     #[serde(default)]
     pub height: i64,
     /// Minimum acceptable horizontal field of view, in degrees.
@@ -42,7 +42,7 @@ pub struct CaptureSpecVideo {
     /// Whether hardware/software stabilization must be enabled. True exactly when stabilization_mode is `on`.
     #[serde(default)]
     pub stabilization_required: bool,
-    /// Required frame width in pixels — recorded footage must match exactly.
+    /// Required frame width in pixels. Recorded footage must match exactly.
     #[serde(default)]
     pub width: i64,
 }
