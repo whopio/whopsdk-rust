@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct PartnerReferralRequest {
     /// Business receiving the request, when one is assigned.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub account: Option<AccountSummary>,
+    pub account: Option<StorefrontAccount>,
     /// The partner's team membership this referral was created for, prefixed `ausr_`. `null` when the referral is personal.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub authorized_user_id: Option<String>,
@@ -63,7 +63,7 @@ impl PartnerReferralRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct PartnerReferralRequestBuilder {
-    account: Option<AccountSummary>,
+    account: Option<StorefrontAccount>,
     authorized_user_id: Option<String>,
     code: Option<String>,
     created_at: Option<String>,
@@ -83,7 +83,7 @@ pub struct PartnerReferralRequestBuilder {
 }
 
 impl PartnerReferralRequestBuilder {
-    pub fn account(mut self, value: AccountSummary) -> Self {
+    pub fn account(mut self, value: StorefrontAccount) -> Self {
         self.account = Some(value);
         self
     }
