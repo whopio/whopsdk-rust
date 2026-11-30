@@ -32,6 +32,9 @@ pub struct ListVerificationsResponseDataItemRequestedInformationItem {
     /// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<Vec<String>>,
+    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quote: Option<ListVerificationsResponseDataItemRequestedInformationItemQuote>,
     /// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
     #[serde(default)]
     pub requirement: String,
@@ -79,6 +82,7 @@ pub struct ListVerificationsResponseDataItemRequestedInformationItemBuilder {
     label: Option<String>,
     optional: Option<bool>,
     options: Option<Vec<String>>,
+    quote: Option<ListVerificationsResponseDataItemRequestedInformationItemQuote>,
     requirement: Option<String>,
     response_type: Option<ListVerificationsResponseDataItemRequestedInformationItemResponseType>,
     selection_mode: Option<ListVerificationsResponseDataItemRequestedInformationItemSelectionMode>,
@@ -140,6 +144,14 @@ impl ListVerificationsResponseDataItemRequestedInformationItemBuilder {
 
     pub fn options(mut self, value: Vec<String>) -> Self {
         self.options = Some(value);
+        self
+    }
+
+    pub fn quote(
+        mut self,
+        value: ListVerificationsResponseDataItemRequestedInformationItemQuote,
+    ) -> Self {
+        self.quote = Some(value);
         self
     }
 
@@ -211,6 +223,7 @@ impl ListVerificationsResponseDataItemRequestedInformationItemBuilder {
                 .ok_or_else(|| BuildError::missing_field("label"))?,
             optional: self.optional,
             options: self.options,
+            quote: self.quote,
             requirement: self
                 .requirement
                 .ok_or_else(|| BuildError::missing_field("requirement"))?,

@@ -28,6 +28,9 @@ pub struct UpdateVerificationsRequestBodyPersonalAddress {
     /// Phone number of the person, with country code.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
+    /// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quote: Option<bool>,
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requested_information:
@@ -55,6 +58,7 @@ pub struct UpdateVerificationsRequestBodyPersonalAddressBuilder {
     last_name: Option<String>,
     personal_address: Option<UpdateVerificationsRequestBodyPersonalAddressPersonalAddress>,
     phone: Option<String>,
+    quote: Option<bool>,
     requested_information:
         Option<Vec<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>,
     tax_identification_number: Option<String>,
@@ -109,6 +113,11 @@ impl UpdateVerificationsRequestBodyPersonalAddressBuilder {
         self
     }
 
+    pub fn quote(mut self, value: bool) -> Self {
+        self.quote = Some(value);
+        self
+    }
+
     pub fn requested_information(
         mut self,
         value: Vec<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>,
@@ -134,6 +143,7 @@ impl UpdateVerificationsRequestBodyPersonalAddressBuilder {
             last_name: self.last_name,
             personal_address: self.personal_address,
             phone: self.phone,
+            quote: self.quote,
             requested_information: self.requested_information,
             tax_identification_number: self.tax_identification_number,
         })
