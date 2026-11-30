@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Channel {
+    /// Account that owns the channel. `null` when the channel has no account or was removed from your channel list.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account: Option<ChannelAccount>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// Creation time as an ISO 8601 timestamp.
@@ -49,6 +52,7 @@ impl Channel {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ChannelBuilder {
+    account: Option<ChannelAccount>,
     account_id: Option<String>,
     created_at: Option<String>,
     deleted_at: Option<String>,
@@ -67,6 +71,11 @@ pub struct ChannelBuilder {
 }
 
 impl ChannelBuilder {
+    pub fn account(mut self, value: ChannelAccount) -> Self {
+        self.account = Some(value);
+        self
+    }
+
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
         self
@@ -151,6 +160,7 @@ impl ChannelBuilder {
     /// - [`updated_at`](ChannelBuilder::updated_at)
     pub fn build(self) -> Result<Channel, BuildError> {
         Ok(Channel {
+            account: self.account,
             account_id: self.account_id,
             created_at: self
                 .created_at

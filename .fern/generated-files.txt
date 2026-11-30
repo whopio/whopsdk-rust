@@ -1229,6 +1229,7 @@ src/api/types/cashback_rules_list_cashback_rules_response_page_info.rs
 src/api/types/cashback_rules_list_query_request.rs
 src/api/types/challenge_passkeys_request.rs
 src/api/types/channel.rs
+src/api/types/channel_account.rs
 src/api/types/channel_kind.rs
 src/api/types/channel_list_item.rs
 src/api/types/channel_list_item_kind.rs
