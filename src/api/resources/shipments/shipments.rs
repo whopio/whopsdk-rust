@@ -14,13 +14,14 @@ impl ShipmentsClient {
         })
     }
 
-    /// Lists an account's shipments.
+    /// Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
     ///
     /// # Arguments
     ///
-    /// * `account_id` - The account to list shipments for. Defaults to the acting account.
+    /// * `account_id` - The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     /// * `status` - Filter to shipments with this delivery status.
     /// * `payment_id` - Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    /// * `user_id` - `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     /// * `created_before` - Return shipments created before this ISO 8601 timestamp.
     /// * `created_after` - Return shipments created after this ISO 8601 timestamp.
     /// * `order` - The field to sort by.
@@ -52,6 +53,7 @@ impl ShipmentsClient {
     ///         .list(
     ///             &ShipmentsListQueryRequest {
     ///                 payment_id: vec![Some("pay_xxxxxxxxxxxxxx".to_string())],
+    ///                 user_id: Some("me".to_string()),
     ///                 account_id: None,
     ///                 status: None,
     ///                 created_before: None,
@@ -94,6 +96,7 @@ impl ShipmentsClient {
                     .string("account_id", request.account_id.clone())
                     .serialize("status", request.status.clone())
                     .string_array("payment_id", request.payment_id.clone())
+                    .string("user_id", request.user_id.clone())
                     .string("created_before", request.created_before.clone())
                     .string("created_after", request.created_after.clone())
                     .serialize("order", request.order.clone())
@@ -118,6 +121,7 @@ impl ShipmentsClient {
             .string("account_id", request.account_id.clone())
             .serialize("status", request.status.clone())
             .string_array("payment_id", request.payment_id.clone())
+            .string("user_id", request.user_id.clone())
             .string("created_before", request.created_before.clone())
             .string("created_after", request.created_after.clone())
             .serialize("order", request.order.clone())

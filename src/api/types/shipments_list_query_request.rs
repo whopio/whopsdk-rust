@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ShipmentsListQueryRequest {
-    /// The account to list shipments for. Defaults to the acting account.
+    /// The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// Filter to shipments with this delivery status.
@@ -12,6 +12,9 @@ pub struct ShipmentsListQueryRequest {
     /// Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
     #[serde(default)]
     pub payment_id: Vec<Option<String>>,
+    /// `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     /// Return shipments created before this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_before: Option<String>,
@@ -50,6 +53,7 @@ pub struct ShipmentsListQueryRequestBuilder {
     account_id: Option<String>,
     status: Option<ListShipmentsRequestStatus>,
     payment_id: Option<Vec<Option<String>>>,
+    user_id: Option<String>,
     created_before: Option<String>,
     created_after: Option<String>,
     order: Option<ListShipmentsRequestOrder>,
@@ -73,6 +77,11 @@ impl ShipmentsListQueryRequestBuilder {
 
     pub fn payment_id(mut self, value: Vec<Option<String>>) -> Self {
         self.payment_id = Some(value);
+        self
+    }
+
+    pub fn user_id(mut self, value: impl Into<String>) -> Self {
+        self.user_id = Some(value.into());
         self
     }
 
@@ -126,6 +135,7 @@ impl ShipmentsListQueryRequestBuilder {
             payment_id: self
                 .payment_id
                 .ok_or_else(|| BuildError::missing_field("payment_id"))?,
+            user_id: self.user_id,
             created_before: self.created_before,
             created_after: self.created_after,
             order: self.order,

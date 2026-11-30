@@ -3577,6 +3577,7 @@ src/api/types/shipment_legacy_payment.rs
 src/api/types/shipment_list_item.rs
 src/api/types/shipment_list_item_payment.rs
 src/api/types/shipment_lookup.rs
+src/api/types/shipment_product.rs
 src/api/types/shipment_status.rs
 src/api/types/shipment_statuses.rs
 src/api/types/shipment_substatuses.rs

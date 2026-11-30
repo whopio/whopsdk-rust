@@ -19,6 +19,9 @@ pub struct Shipment {
     /// The payment this shipment fulfills, prefixed `pay_`.
     #[serde(default)]
     pub payment_id: String,
+    /// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub product: Option<ShipmentProduct>,
     /// The current delivery status of this shipment.
     pub status: ShipmentStatus,
     /// The carrier-assigned tracking number used to look up shipment progress.
@@ -47,6 +50,7 @@ pub struct ShipmentBuilder {
     created_at: Option<String>,
     id: Option<String>,
     payment_id: Option<String>,
+    product: Option<ShipmentProduct>,
     status: Option<ShipmentStatus>,
     tracking_number: Option<String>,
     tracking_url: Option<String>,
@@ -81,6 +85,11 @@ impl ShipmentBuilder {
 
     pub fn payment_id(mut self, value: impl Into<String>) -> Self {
         self.payment_id = Some(value.into());
+        self
+    }
+
+    pub fn product(mut self, value: ShipmentProduct) -> Self {
+        self.product = Some(value);
         self
     }
 
@@ -131,6 +140,7 @@ impl ShipmentBuilder {
             payment_id: self
                 .payment_id
                 .ok_or_else(|| BuildError::missing_field("payment_id"))?,
+            product: self.product,
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
