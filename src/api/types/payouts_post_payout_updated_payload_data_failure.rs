@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// Why the payout ended without paying, or why it reversed after settlement. Present on failed, canceled, denied, and reversed payouts; `null` otherwise.
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PostPayoutUpdatedPayloadDataFailure {
     /// Classified failure code from the maintained error catalog.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -11,6 +11,9 @@ pub struct PostPayoutUpdatedPayloadDataFailure {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub funds_returned_at: Option<DateTime<FixedOffset>>,
+    /// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub limit: Option<PayoutFailureLimit>,
     /// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
@@ -30,6 +33,7 @@ impl PostPayoutUpdatedPayloadDataFailure {
 pub struct PostPayoutUpdatedPayloadDataFailureBuilder {
     code: Option<String>,
     funds_returned_at: Option<DateTime<FixedOffset>>,
+    limit: Option<PayoutFailureLimit>,
     message: Option<String>,
     next_step: Option<PostPayoutUpdatedPayloadDataFailureNextStep>,
 }
@@ -42,6 +46,11 @@ impl PostPayoutUpdatedPayloadDataFailureBuilder {
 
     pub fn funds_returned_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.funds_returned_at = Some(value);
+        self
+    }
+
+    pub fn limit(mut self, value: PayoutFailureLimit) -> Self {
+        self.limit = Some(value);
         self
     }
 
@@ -60,6 +69,7 @@ impl PostPayoutUpdatedPayloadDataFailureBuilder {
         Ok(PostPayoutUpdatedPayloadDataFailure {
             code: self.code,
             funds_returned_at: self.funds_returned_at,
+            limit: self.limit,
             message: self.message,
             next_step: self.next_step,
         })

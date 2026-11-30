@@ -2936,6 +2936,7 @@ src/api/types/payout_accounts_post_payout_account_status_updated_payload_api_ver
 src/api/types/payout_accounts_post_payout_account_status_updated_payload_type.rs
 src/api/types/payout_cashback_rules_request.rs
 src/api/types/payout_destination_category.rs
+src/api/types/payout_failure_limit.rs
 src/api/types/payout_method.rs
 src/api/types/payout_method_company.rs
 src/api/types/payout_method_destination.rs
