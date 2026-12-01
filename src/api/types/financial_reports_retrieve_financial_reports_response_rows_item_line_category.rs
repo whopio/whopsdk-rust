@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
+/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
@@ -79,6 +79,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     ConnectedAccountNegativeBalance,
     CrossBorderPercentageFee,
     Crypto,
+    CurrencyConversion,
     CurrencyConversionIncoming,
     CurrencyConversionOutgoing,
     DisputeAlertFee,
@@ -471,6 +472,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
                 serializer.serialize_str("cross_border_percentage_fee")
             }
             Self::Crypto => serializer.serialize_str("crypto"),
+            Self::CurrencyConversion => serializer.serialize_str("currency_conversion"),
             Self::CurrencyConversionIncoming => {
                 serializer.serialize_str("currency_conversion_incoming")
             }
@@ -1014,6 +1016,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "connected_account_negative_balance" => Ok(Self::ConnectedAccountNegativeBalance),
             "cross_border_percentage_fee" => Ok(Self::CrossBorderPercentageFee),
             "crypto" => Ok(Self::Crypto),
+            "currency_conversion" => Ok(Self::CurrencyConversion),
             "currency_conversion_incoming" => Ok(Self::CurrencyConversionIncoming),
             "currency_conversion_outgoing" => Ok(Self::CurrencyConversionOutgoing),
             "dispute_alert_fee" => Ok(Self::DisputeAlertFee),
@@ -1398,6 +1401,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             }
             Self::CrossBorderPercentageFee => write!(f, "cross_border_percentage_fee"),
             Self::Crypto => write!(f, "crypto"),
+            Self::CurrencyConversion => write!(f, "currency_conversion"),
             Self::CurrencyConversionIncoming => write!(f, "currency_conversion_incoming"),
             Self::CurrencyConversionOutgoing => write!(f, "currency_conversion_outgoing"),
             Self::DisputeAlertFee => write!(f, "dispute_alert_fee"),

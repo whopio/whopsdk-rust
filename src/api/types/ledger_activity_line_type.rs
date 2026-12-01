@@ -154,6 +154,7 @@ pub enum LedgerActivityLineType {
     AccountSettlement,
     CurrencyConversionOutgoing,
     CurrencyConversionIncoming,
+    CurrencyConversion,
     BalanceReservation,
     BalanceReservationHold,
     BalanceReservationReversal,
@@ -610,6 +611,7 @@ impl Serialize for LedgerActivityLineType {
             Self::CurrencyConversionIncoming => {
                 serializer.serialize_str("currency_conversion_incoming")
             }
+            Self::CurrencyConversion => serializer.serialize_str("currency_conversion"),
             Self::BalanceReservation => serializer.serialize_str("balance_reservation"),
             Self::BalanceReservationHold => serializer.serialize_str("balance_reservation_hold"),
             Self::BalanceReservationReversal => {
@@ -1093,6 +1095,7 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "account_settlement" => Ok(Self::AccountSettlement),
             "currency_conversion_outgoing" => Ok(Self::CurrencyConversionOutgoing),
             "currency_conversion_incoming" => Ok(Self::CurrencyConversionIncoming),
+            "currency_conversion" => Ok(Self::CurrencyConversion),
             "balance_reservation" => Ok(Self::BalanceReservation),
             "balance_reservation_hold" => Ok(Self::BalanceReservationHold),
             "balance_reservation_reversal" => Ok(Self::BalanceReservationReversal),
@@ -1497,6 +1500,7 @@ impl fmt::Display for LedgerActivityLineType {
             Self::AccountSettlement => write!(f, "account_settlement"),
             Self::CurrencyConversionOutgoing => write!(f, "currency_conversion_outgoing"),
             Self::CurrencyConversionIncoming => write!(f, "currency_conversion_incoming"),
+            Self::CurrencyConversion => write!(f, "currency_conversion"),
             Self::BalanceReservation => write!(f, "balance_reservation"),
             Self::BalanceReservationHold => write!(f, "balance_reservation_hold"),
             Self::BalanceReservationReversal => write!(f, "balance_reservation_reversal"),
