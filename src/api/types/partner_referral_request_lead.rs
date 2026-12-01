@@ -29,7 +29,7 @@ pub struct PartnerReferralRequestLead {
     /// When the business was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub signed_up_at: String,
-    /// The business's website. `null` when the business has none.
+    /// The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub website: Option<String>,
 }
