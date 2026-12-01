@@ -38,6 +38,9 @@ pub struct TeamMember {
     pub role: TeamMemberRole,
     /// `joined` for accepted members, `pending` while the invite is pending.
     pub status: TeamMemberStatus,
+    /// The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub team_name: Option<String>,
     /// When the membership was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -68,6 +71,7 @@ pub struct TeamMemberBuilder {
     reports_to_id: Option<String>,
     role: Option<TeamMemberRole>,
     status: Option<TeamMemberStatus>,
+    team_name: Option<String>,
     updated_at: Option<String>,
     user: Option<UserSummary>,
 }
@@ -138,6 +142,11 @@ impl TeamMemberBuilder {
         self
     }
 
+    pub fn team_name(mut self, value: impl Into<String>) -> Self {
+        self.team_name = Some(value.into());
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -183,6 +192,7 @@ impl TeamMemberBuilder {
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
+            team_name: self.team_name,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
