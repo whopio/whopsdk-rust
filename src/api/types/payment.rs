@@ -74,6 +74,9 @@ pub struct Payment {
     /// Payment ID, prefixed `pay_`.
     #[serde(default)]
     pub id: String,
+    /// True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub insured: Option<bool>,
     /// IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ip_address: Option<String>,
@@ -262,6 +265,7 @@ pub struct PaymentBuilder {
     financing_max_qualified_amount: Option<Money>,
     holds: Option<Vec<PaymentHold>>,
     id: Option<String>,
+    insured: Option<bool>,
     ip_address: Option<String>,
     last_payment_attempt_at: Option<String>,
     line_items: Option<Vec<ReceiptLineItem>>,
@@ -433,6 +437,11 @@ impl PaymentBuilder {
 
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
+        self
+    }
+
+    pub fn insured(mut self, value: bool) -> Self {
+        self.insured = Some(value);
         self
     }
 
@@ -749,6 +758,7 @@ impl PaymentBuilder {
                 .holds
                 .ok_or_else(|| BuildError::missing_field("holds"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            insured: self.insured,
             ip_address: self.ip_address,
             last_payment_attempt_at: self.last_payment_attempt_at,
             line_items: self
