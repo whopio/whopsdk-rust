@@ -6,6 +6,7 @@ pub use crate::prelude::*;
 pub enum UpdateAdCampaignsRequestCampaignType {
     Standard,
     Search,
+    Physical,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -16,6 +17,7 @@ impl Serialize for UpdateAdCampaignsRequestCampaignType {
         match self {
             Self::Standard => serializer.serialize_str("standard"),
             Self::Search => serializer.serialize_str("search"),
+            Self::Physical => serializer.serialize_str("physical"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -27,6 +29,7 @@ impl<'de> Deserialize<'de> for UpdateAdCampaignsRequestCampaignType {
         match value.as_str() {
             "standard" => Ok(Self::Standard),
             "search" => Ok(Self::Search),
+            "physical" => Ok(Self::Physical),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -37,6 +40,7 @@ impl fmt::Display for UpdateAdCampaignsRequestCampaignType {
         match self {
             Self::Standard => write!(f, "standard"),
             Self::Search => write!(f, "search"),
+            Self::Physical => write!(f, "physical"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -665,6 +665,7 @@ src/api/types/ad_group_geo_locations_body_zips_item_key.rs
 src/api/types/ad_group_keyword.rs
 src/api/types/ad_group_keyword_match_type.rs
 src/api/types/ad_group_learning_progress.rs
+src/api/types/ad_group_medium.rs
 src/api/types/ad_group_operating_system.rs
 src/api/types/ad_group_operating_system_os.rs
 src/api/types/ad_group_regions.rs
@@ -683,6 +684,7 @@ src/api/types/ad_groups_create_ad_groups_request_delivery_schedule_tuesday_item.
 src/api/types/ad_groups_create_ad_groups_request_delivery_schedule_wednesday_item.rs
 src/api/types/ad_groups_create_ad_groups_request_keywords_item.rs
 src/api/types/ad_groups_create_ad_groups_request_keywords_item_match_type.rs
+src/api/types/ad_groups_create_ad_groups_request_medium.rs
 src/api/types/ad_groups_create_ad_groups_request_status.rs
 src/api/types/ad_groups_delete_ad_groups_response.rs
 src/api/types/ad_groups_duplicate_ad_groups_response.rs
@@ -699,6 +701,7 @@ src/api/types/ad_groups_post_ad_group_updated_payload_data.rs
 src/api/types/ad_groups_post_ad_group_updated_payload_data_bid_type.rs
 src/api/types/ad_groups_post_ad_group_updated_payload_data_budget_type.rs
 src/api/types/ad_groups_post_ad_group_updated_payload_data_delivery_status.rs
+src/api/types/ad_groups_post_ad_group_updated_payload_data_medium.rs
 src/api/types/ad_groups_post_ad_group_updated_payload_data_status.rs
 src/api/types/ad_groups_post_ad_group_updated_payload_type.rs
 src/api/types/ad_groups_retrieve_ad_groups_request_attribution_model.rs
@@ -715,6 +718,7 @@ src/api/types/ad_groups_update_ad_groups_request_delivery_schedule_tuesday_item.
 src/api/types/ad_groups_update_ad_groups_request_delivery_schedule_wednesday_item.rs
 src/api/types/ad_groups_update_ad_groups_request_keywords_item.rs
 src/api/types/ad_groups_update_ad_groups_request_keywords_item_match_type.rs
+src/api/types/ad_groups_update_ad_groups_request_medium.rs
 src/api/types/ad_groups_update_ad_groups_request_status.rs
 src/api/types/ad_issue.rs
 src/api/types/ad_issue_policy.rs

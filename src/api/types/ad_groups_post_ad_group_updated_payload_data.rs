@@ -62,6 +62,9 @@ pub struct PostAdGroupUpdatedPayloadData {
     /// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub learning_progress: Option<AdGroupLearningProgress>,
+    /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub medium: Option<PostAdGroupUpdatedPayloadDataMedium>,
     /// Locations targeted and excluded.
     #[serde(default)]
     pub regions: AdGroupRegions,
@@ -107,6 +110,7 @@ pub struct PostAdGroupUpdatedPayloadDataBuilder {
     keywords: Option<Vec<AdGroupKeyword>>,
     languages: Option<Vec<String>>,
     learning_progress: Option<AdGroupLearningProgress>,
+    medium: Option<PostAdGroupUpdatedPayloadDataMedium>,
     regions: Option<AdGroupRegions>,
     starts_at: Option<String>,
     status: Option<PostAdGroupUpdatedPayloadDataStatus>,
@@ -215,6 +219,11 @@ impl PostAdGroupUpdatedPayloadDataBuilder {
         self
     }
 
+    pub fn medium(mut self, value: PostAdGroupUpdatedPayloadDataMedium) -> Self {
+        self.medium = Some(value);
+        self
+    }
+
     pub fn regions(mut self, value: AdGroupRegions) -> Self {
         self.regions = Some(value);
         self
@@ -295,6 +304,7 @@ impl PostAdGroupUpdatedPayloadDataBuilder {
                 .languages
                 .ok_or_else(|| BuildError::missing_field("languages"))?,
             learning_progress: self.learning_progress,
+            medium: self.medium,
             regions: self
                 .regions
                 .ok_or_else(|| BuildError::missing_field("regions"))?,

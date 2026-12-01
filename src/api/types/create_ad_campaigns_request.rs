@@ -21,7 +21,7 @@ pub struct CreateAdCampaignsRequest {
     /// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_type: Option<CreateAdCampaignsRequestBudgetType>,
-    /// The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+    /// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub campaign_type: Option<CreateAdCampaignsRequestCampaignType>,
     /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.

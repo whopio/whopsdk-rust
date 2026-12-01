@@ -47,6 +47,9 @@ pub struct CreateAdGroupsRequest {
     /// Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub languages: Option<Vec<String>>,
+    /// The object that shows the ad group's ads. Required in a `physical` campaign.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub medium: Option<CreateAdGroupsRequestMedium>,
     /// Locations to target and exclude.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub regions: Option<AdGroupRegionsBody>,
@@ -84,6 +87,7 @@ pub struct CreateAdGroupsRequestBuilder {
     ends_at: Option<String>,
     keywords: Option<Vec<CreateAdGroupsRequestKeywordsItem>>,
     languages: Option<Vec<String>>,
+    medium: Option<CreateAdGroupsRequestMedium>,
     regions: Option<AdGroupRegionsBody>,
     starts_at: Option<String>,
     status: Option<CreateAdGroupsRequestStatus>,
@@ -161,6 +165,11 @@ impl CreateAdGroupsRequestBuilder {
         self
     }
 
+    pub fn medium(mut self, value: CreateAdGroupsRequestMedium) -> Self {
+        self.medium = Some(value);
+        self
+    }
+
     pub fn regions(mut self, value: AdGroupRegionsBody) -> Self {
         self.regions = Some(value);
         self
@@ -202,6 +211,7 @@ impl CreateAdGroupsRequestBuilder {
             ends_at: self.ends_at,
             keywords: self.keywords,
             languages: self.languages,
+            medium: self.medium,
             regions: self.regions,
             starts_at: self.starts_at,
             status: self.status,

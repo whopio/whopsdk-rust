@@ -245,6 +245,7 @@ impl AdGroupsClient {
     ///                 ends_at: None,
     ///                 keywords: None,
     ///                 languages: None,
+    ///                 medium: None,
     ///                 regions: None,
     ///                 starts_at: None,
     ///                 status: None,

@@ -222,7 +222,7 @@ pub struct Ad {
     /// When the ad was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
-    /// The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.
+    /// The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     /// Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved.

@@ -2186,7 +2186,7 @@ async fn main() {
 <dl>
 <dd>
 
-**campaign_type:** `Option<CreateAdCampaignsRequestCampaignType>` — The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+**campaign_type:** `Option<CreateAdCampaignsRequestCampaignType>` — The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
     
 </dd>
 </dl>
@@ -3120,6 +3120,7 @@ async fn main() {
                 ends_at: None,
                 keywords: None,
                 languages: None,
+                medium: None,
                 regions: None,
                 starts_at: None,
                 status: None,
@@ -3248,6 +3249,14 @@ async fn main() {
 <dd>
 
 **languages:** `Option<Vec<String>>` — Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**medium:** `Option<CreateAdGroupsRequestMedium>` — The object that shows the ad group's ads. Required in a `physical` campaign.
     
 </dd>
 </dl>
@@ -3626,6 +3635,14 @@ async fn main() {
 <dd>
 
 **languages:** `Option<Vec<String>>` — Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**medium:** `Option<UpdateAdGroupsRequestMedium>` — The object that shows the ad group's ads. Required in a `physical` campaign.
     
 </dd>
 </dl>

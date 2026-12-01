@@ -183,6 +183,9 @@ pub struct AdGroup {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub link_clicks: f64,
+    /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub medium: Option<AdGroupMedium>,
     /// USD value of pixel-attributed purchases.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -323,6 +326,7 @@ pub struct AdGroupBuilder {
     leads: Option<f64>,
     learning_progress: Option<AdGroupLearningProgress>,
     link_clicks: Option<f64>,
+    medium: Option<AdGroupMedium>,
     purchase_value: Option<f64>,
     purchases: Option<f64>,
     reach: Option<f64>,
@@ -588,6 +592,11 @@ impl AdGroupBuilder {
         self
     }
 
+    pub fn medium(mut self, value: AdGroupMedium) -> Self {
+        self.medium = Some(value);
+        self
+    }
+
     pub fn purchase_value(mut self, value: f64) -> Self {
         self.purchase_value = Some(value);
         self
@@ -844,6 +853,7 @@ impl AdGroupBuilder {
             link_clicks: self
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
+            medium: self.medium,
             purchase_value: self
                 .purchase_value
                 .ok_or_else(|| BuildError::missing_field("purchase_value"))?,
