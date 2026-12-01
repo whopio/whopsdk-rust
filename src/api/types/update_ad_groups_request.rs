@@ -50,7 +50,7 @@ pub struct UpdateAdGroupsRequest {
     /// Locations to target and exclude.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub regions: Option<AdGroupRegionsBody>,
-    /// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+    /// When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub starts_at: Option<String>,
     /// Initial status (default: `active`).

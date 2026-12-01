@@ -30,7 +30,7 @@ pub struct UpdateAdCampaignsRequest {
     /// Regulated categories the campaign falls under. Editable on any campaign, draft or launched; pass an empty array to clear.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub special_ad_categories: Option<Vec<UpdateAdCampaignsRequestSpecialAdCategoriesItem>>,
-    /// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+    /// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub starts_at: Option<String>,
     /// Set to active to launch a draft campaign (moderates and pushes it live). Live-campaign pause and resume use the pause and unpause actions.
