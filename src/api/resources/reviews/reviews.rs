@@ -26,6 +26,7 @@ impl ReviewsClient {
     /// * `created_after` - Only return reviews created after this timestamp.
     /// * `order` - The field to sort reviews by.
     /// * `direction` - The sort direction.
+    /// * `written_first` - Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `last` - Number of results to return from the end of the range.
@@ -93,6 +94,7 @@ impl ReviewsClient {
                     .datetime("created_after", request.created_after.clone())
                     .serialize("order", request.order.clone())
                     .serialize("direction", request.direction.clone())
+                    .bool("written_first", request.written_first.clone())
                     .int("first", request.first.clone())
                     .string("after", request.after.clone())
                     .int("last", request.last.clone())
@@ -119,6 +121,7 @@ impl ReviewsClient {
             .datetime("created_after", request.created_after.clone())
             .serialize("order", request.order.clone())
             .serialize("direction", request.direction.clone())
+            .bool("written_first", request.written_first.clone())
             .int("first", request.first.clone())
             .int("last", request.last.clone())
             .string("before", request.before.clone())

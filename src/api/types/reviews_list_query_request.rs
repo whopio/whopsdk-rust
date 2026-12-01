@@ -31,6 +31,9 @@ pub struct ReviewsListQueryRequest {
     /// The sort direction.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub direction: Option<ListReviewsRequestDirection>,
+    /// Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub written_first: Option<bool>,
     /// Number of results to return from the start of the range.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first: Option<i64>,
@@ -65,6 +68,7 @@ pub struct ReviewsListQueryRequestBuilder {
     created_after: Option<DateTime<FixedOffset>>,
     order: Option<ListReviewsRequestOrder>,
     direction: Option<ListReviewsRequestDirection>,
+    written_first: Option<bool>,
     first: Option<i64>,
     after: Option<String>,
     last: Option<i64>,
@@ -113,6 +117,11 @@ impl ReviewsListQueryRequestBuilder {
         self
     }
 
+    pub fn written_first(mut self, value: bool) -> Self {
+        self.written_first = Some(value);
+        self
+    }
+
     pub fn first(mut self, value: i64) -> Self {
         self.first = Some(value);
         self
@@ -149,6 +158,7 @@ impl ReviewsListQueryRequestBuilder {
             created_after: self.created_after,
             order: self.order,
             direction: self.direction,
+            written_first: self.written_first,
             first: self.first,
             after: self.after,
             last: self.last,
