@@ -42,9 +42,9 @@ pub struct UpdateVerificationsRequestBodyBusinessAddress {
     /// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub place_of_incorporation: Option<String>,
-    /// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    /// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote: Option<bool>,
+    pub prescreen: Option<bool>,
     /// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub registration_number: Option<String>,
@@ -79,7 +79,7 @@ pub struct UpdateVerificationsRequestBodyBusinessAddressBuilder {
     owners: Option<Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>>,
     phone: Option<String>,
     place_of_incorporation: Option<String>,
-    quote: Option<bool>,
+    prescreen: Option<bool>,
     registration_number: Option<String>,
     requested_information:
         Option<Vec<UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem>>,
@@ -161,8 +161,8 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
         self
     }
 
-    pub fn quote(mut self, value: bool) -> Self {
-        self.quote = Some(value);
+    pub fn prescreen(mut self, value: bool) -> Self {
+        self.prescreen = Some(value);
         self
     }
 
@@ -200,7 +200,7 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
             owners: self.owners,
             phone: self.phone,
             place_of_incorporation: self.place_of_incorporation,
-            quote: self.quote,
+            prescreen: self.prescreen,
             registration_number: self.registration_number,
             requested_information: self.requested_information,
             tax_identification_number: self.tax_identification_number,

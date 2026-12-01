@@ -32,9 +32,9 @@ pub struct CreateVerificationsResponseRequestedInformationItem {
     /// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<Vec<String>>,
-    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote: Option<CreateVerificationsResponseRequestedInformationItemQuote>,
+    pub prescreen: Option<CreateVerificationsResponseRequestedInformationItemPrescreen>,
     /// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
     #[serde(default)]
     pub requirement: String,
@@ -80,7 +80,7 @@ pub struct CreateVerificationsResponseRequestedInformationItemBuilder {
     label: Option<String>,
     optional: Option<bool>,
     options: Option<Vec<String>>,
-    quote: Option<CreateVerificationsResponseRequestedInformationItemQuote>,
+    prescreen: Option<CreateVerificationsResponseRequestedInformationItemPrescreen>,
     requirement: Option<String>,
     response_type: Option<CreateVerificationsResponseRequestedInformationItemResponseType>,
     selection_mode: Option<CreateVerificationsResponseRequestedInformationItemSelectionMode>,
@@ -145,11 +145,11 @@ impl CreateVerificationsResponseRequestedInformationItemBuilder {
         self
     }
 
-    pub fn quote(
+    pub fn prescreen(
         mut self,
-        value: CreateVerificationsResponseRequestedInformationItemQuote,
+        value: CreateVerificationsResponseRequestedInformationItemPrescreen,
     ) -> Self {
-        self.quote = Some(value);
+        self.prescreen = Some(value);
         self
     }
 
@@ -219,7 +219,7 @@ impl CreateVerificationsResponseRequestedInformationItemBuilder {
                 .ok_or_else(|| BuildError::missing_field("label"))?,
             optional: self.optional,
             options: self.options,
-            quote: self.quote,
+            prescreen: self.prescreen,
             requirement: self
                 .requirement
                 .ok_or_else(|| BuildError::missing_field("requirement"))?,

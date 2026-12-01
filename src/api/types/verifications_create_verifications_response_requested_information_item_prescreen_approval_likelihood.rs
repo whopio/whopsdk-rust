@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// How likely review is to accept the answer. `low` means review will probably refuse it.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+pub enum CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
     Low,
     Medium,
     High,
@@ -12,7 +12,7 @@ pub enum RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikel
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+impl Serialize for CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::Low => serializer.serialize_str("low"),
@@ -24,7 +24,7 @@ impl Serialize for RetrieveVerificationsResponseRequestedInformationItemQuoteApp
 }
 
 impl<'de> Deserialize<'de>
-    for RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+    for CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
@@ -37,7 +37,9 @@ impl<'de> Deserialize<'de>
     }
 }
 
-impl fmt::Display for RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+impl fmt::Display
+    for CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
+{
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Low => write!(f, "low"),
