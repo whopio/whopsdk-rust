@@ -45754,7 +45754,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.stats.<a href="/src/api/resources/stats/client.rs">retrieve</a>(metric: String, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;String&gt;, to: Option&lt;String&gt;, interval: Option&lt;Option&lt;RetrieveStatsRequestInterval&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, currency: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, payment_method: Option&lt;Option&lt;String&gt;&gt;, card_network: Option&lt;Option&lt;String&gt;&gt;, dispute_reason: Option&lt;Option&lt;String&gt;&gt;, source: Option&lt;Option&lt;String&gt;&gt;, hostname: Option&lt;Option&lt;String&gt;&gt;, page: Option&lt;Option&lt;String&gt;&gt;, device_type: Option&lt;Option&lt;String&gt;&gt;, country_code: Option&lt;Option&lt;String&gt;&gt;, event_name: Option&lt;Option&lt;String&gt;&gt;, event_type: Option&lt;Option&lt;RetrieveStatsRequestEventType&gt;&gt;, custom_name: Option&lt;Option&lt;String&gt;&gt;, segment: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, merchant: Option&lt;Option&lt;String&gt;&gt;, fee_type: Option&lt;Option&lt;String&gt;&gt;, product: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;String&gt;&gt;, most_recent_action: Option&lt;Option&lt;String&gt;&gt;, referred_user_id: Option&lt;Option&lt;String&gt;&gt;, snapshot_window: Option&lt;Option&lt;RetrieveStatsRequestSnapshotWindow&gt;&gt;, event: Option&lt;Option&lt;String&gt;&gt;, business_type: Option&lt;Option&lt;String&gt;&gt;, industry_type: Option&lt;Option&lt;String&gt;&gt;, product_category: Option&lt;Option&lt;String&gt;&gt;, account_country: Option&lt;Option&lt;String&gt;&gt;, issuer: Option&lt;Option&lt;String&gt;&gt;, webhook_id: Option&lt;Option&lt;String&gt;&gt;, conversion_window: Option&lt;Option&lt;String&gt;&gt;, mature_only: Option&lt;Option&lt;bool&gt;&gt;, steps: Option&lt;Option&lt;RetrieveStatsRequestSteps&gt;&gt;, compare_to: Option&lt;Option&lt;String&gt;&gt;, confidence_level: Option&lt;Option&lt;f64&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, known: Option&lt;Option&lt;bool&gt;&gt;, has_email: Option&lt;Option&lt;bool&gt;&gt;, has_phone: Option&lt;Option&lt;bool&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, team_lead_id: Option&lt;Option&lt;String&gt;&gt;, activity: Option&lt;Option&lt;RetrieveStatsRequestActivity&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, mode: Option&lt;Option&lt;RetrieveStatsRequestMode&gt;&gt;) -> Result&lt;RetrieveStatsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats.<a href="/src/api/resources/stats/client.rs">retrieve</a>(metric: String, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;String&gt;, to: Option&lt;String&gt;, interval: Option&lt;Option&lt;RetrieveStatsRequestInterval&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, currency: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, payment_method: Option&lt;Option&lt;String&gt;&gt;, card_network: Option&lt;Option&lt;String&gt;&gt;, dispute_reason: Option&lt;Option&lt;String&gt;&gt;, source: Option&lt;Option&lt;String&gt;&gt;, hostname: Option&lt;Option&lt;String&gt;&gt;, page: Option&lt;Option&lt;String&gt;&gt;, device_type: Option&lt;Option&lt;String&gt;&gt;, country_code: Option&lt;Option&lt;String&gt;&gt;, event_name: Option&lt;Option&lt;String&gt;&gt;, event_type: Option&lt;Option&lt;RetrieveStatsRequestEventType&gt;&gt;, custom_name: Option&lt;Option&lt;String&gt;&gt;, segment: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, merchant: Option&lt;Option&lt;String&gt;&gt;, fee_type: Option&lt;Option&lt;String&gt;&gt;, product: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;String&gt;&gt;, most_recent_action: Option&lt;Option&lt;String&gt;&gt;, referred_user_id: Option&lt;Option&lt;String&gt;&gt;, snapshot_window: Option&lt;Option&lt;RetrieveStatsRequestSnapshotWindow&gt;&gt;, event: Option&lt;Option&lt;String&gt;&gt;, business_type: Option&lt;Option&lt;String&gt;&gt;, industry_type: Option&lt;Option&lt;String&gt;&gt;, product_category: Option&lt;Option&lt;String&gt;&gt;, account_country: Option&lt;Option&lt;String&gt;&gt;, issuer: Option&lt;Option&lt;String&gt;&gt;, webhook_id: Option&lt;Option&lt;String&gt;&gt;, conversion_window: Option&lt;Option&lt;String&gt;&gt;, mature_only: Option&lt;Option&lt;bool&gt;&gt;, steps: Option&lt;Option&lt;RetrieveStatsRequestSteps&gt;&gt;, compare_to: Option&lt;Option&lt;String&gt;&gt;, confidence_level: Option&lt;Option&lt;f64&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, known: Option&lt;Option&lt;bool&gt;&gt;, has_email: Option&lt;Option&lt;bool&gt;&gt;, has_phone: Option&lt;Option&lt;bool&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, team_lead_id: Option&lt;Option&lt;String&gt;&gt;, activity: Option&lt;Option&lt;RetrieveStatsRequestActivity&gt;&gt;, earning_partner_id: Option&lt;Option&lt;String&gt;&gt;, first_sale_after: Option&lt;Option&lt;String&gt;&gt;, first_sale_before: Option&lt;Option&lt;String&gt;&gt;, income_source: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, mode: Option&lt;Option&lt;RetrieveStatsRequestMode&gt;&gt;) -> Result&lt;RetrieveStatsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -45872,6 +45872,10 @@ async fn main() {
                 referring_account_id: None,
                 team_lead_id: None,
                 activity: None,
+                earning_partner_id: None,
+                first_sale_after: None,
+                first_sale_before: None,
+                income_source: None,
                 breakdown_limit: None,
                 mode: None,
             },
@@ -46494,6 +46498,38 @@ async fn main() {
 <dd>
 
 **activity:** `Option<RetrieveStatsRequestActivity>` — On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**earning_partner_id:** `Option<String>` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_after:** `Option<String>` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_before:** `Option<String>` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**income_source:** `Option<String>` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     
 </dd>
 </dl>
@@ -57567,7 +57603,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">retrieve</a>(metric: String, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;String&gt;, to: Option&lt;String&gt;, interval: Option&lt;Option&lt;RetrieveTimeSeriesRequestInterval&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, currency: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, payment_method: Option&lt;Option&lt;String&gt;&gt;, card_network: Option&lt;Option&lt;String&gt;&gt;, dispute_reason: Option&lt;Option&lt;String&gt;&gt;, source: Option&lt;Option&lt;String&gt;&gt;, hostname: Option&lt;Option&lt;String&gt;&gt;, page: Option&lt;Option&lt;String&gt;&gt;, device_type: Option&lt;Option&lt;String&gt;&gt;, country_code: Option&lt;Option&lt;String&gt;&gt;, event_name: Option&lt;Option&lt;String&gt;&gt;, event_type: Option&lt;Option&lt;RetrieveTimeSeriesRequestEventType&gt;&gt;, custom_name: Option&lt;Option&lt;String&gt;&gt;, segment: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, merchant: Option&lt;Option&lt;String&gt;&gt;, fee_type: Option&lt;Option&lt;String&gt;&gt;, product: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;String&gt;&gt;, most_recent_action: Option&lt;Option&lt;String&gt;&gt;, referred_user_id: Option&lt;Option&lt;String&gt;&gt;, snapshot_window: Option&lt;Option&lt;RetrieveTimeSeriesRequestSnapshotWindow&gt;&gt;, event: Option&lt;Option&lt;String&gt;&gt;, business_type: Option&lt;Option&lt;String&gt;&gt;, industry_type: Option&lt;Option&lt;String&gt;&gt;, product_category: Option&lt;Option&lt;String&gt;&gt;, account_country: Option&lt;Option&lt;String&gt;&gt;, issuer: Option&lt;Option&lt;String&gt;&gt;, webhook_id: Option&lt;Option&lt;String&gt;&gt;, conversion_window: Option&lt;Option&lt;String&gt;&gt;, mature_only: Option&lt;Option&lt;bool&gt;&gt;, steps: Option&lt;Option&lt;RetrieveTimeSeriesRequestSteps&gt;&gt;, compare_to: Option&lt;Option&lt;String&gt;&gt;, confidence_level: Option&lt;Option&lt;f64&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, known: Option&lt;Option&lt;bool&gt;&gt;, has_email: Option&lt;Option&lt;bool&gt;&gt;, has_phone: Option&lt;Option&lt;bool&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, team_lead_id: Option&lt;Option&lt;String&gt;&gt;, activity: Option&lt;Option&lt;RetrieveTimeSeriesRequestActivity&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, mode: Option&lt;Option&lt;RetrieveTimeSeriesRequestMode&gt;&gt;) -> Result&lt;RetrieveTimeSeriesResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">retrieve</a>(metric: String, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;String&gt;, to: Option&lt;String&gt;, interval: Option&lt;Option&lt;RetrieveTimeSeriesRequestInterval&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, currency: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, payment_method: Option&lt;Option&lt;String&gt;&gt;, card_network: Option&lt;Option&lt;String&gt;&gt;, dispute_reason: Option&lt;Option&lt;String&gt;&gt;, source: Option&lt;Option&lt;String&gt;&gt;, hostname: Option&lt;Option&lt;String&gt;&gt;, page: Option&lt;Option&lt;String&gt;&gt;, device_type: Option&lt;Option&lt;String&gt;&gt;, country_code: Option&lt;Option&lt;String&gt;&gt;, event_name: Option&lt;Option&lt;String&gt;&gt;, event_type: Option&lt;Option&lt;RetrieveTimeSeriesRequestEventType&gt;&gt;, custom_name: Option&lt;Option&lt;String&gt;&gt;, segment: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, merchant: Option&lt;Option&lt;String&gt;&gt;, fee_type: Option&lt;Option&lt;String&gt;&gt;, product: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;String&gt;&gt;, most_recent_action: Option&lt;Option&lt;String&gt;&gt;, referred_user_id: Option&lt;Option&lt;String&gt;&gt;, snapshot_window: Option&lt;Option&lt;RetrieveTimeSeriesRequestSnapshotWindow&gt;&gt;, event: Option&lt;Option&lt;String&gt;&gt;, business_type: Option&lt;Option&lt;String&gt;&gt;, industry_type: Option&lt;Option&lt;String&gt;&gt;, product_category: Option&lt;Option&lt;String&gt;&gt;, account_country: Option&lt;Option&lt;String&gt;&gt;, issuer: Option&lt;Option&lt;String&gt;&gt;, webhook_id: Option&lt;Option&lt;String&gt;&gt;, conversion_window: Option&lt;Option&lt;String&gt;&gt;, mature_only: Option&lt;Option&lt;bool&gt;&gt;, steps: Option&lt;Option&lt;RetrieveTimeSeriesRequestSteps&gt;&gt;, compare_to: Option&lt;Option&lt;String&gt;&gt;, confidence_level: Option&lt;Option&lt;f64&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, known: Option&lt;Option&lt;bool&gt;&gt;, has_email: Option&lt;Option&lt;bool&gt;&gt;, has_phone: Option&lt;Option&lt;bool&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, team_lead_id: Option&lt;Option&lt;String&gt;&gt;, activity: Option&lt;Option&lt;RetrieveTimeSeriesRequestActivity&gt;&gt;, earning_partner_id: Option&lt;Option&lt;String&gt;&gt;, first_sale_after: Option&lt;Option&lt;String&gt;&gt;, first_sale_before: Option&lt;Option&lt;String&gt;&gt;, income_source: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, mode: Option&lt;Option&lt;RetrieveTimeSeriesRequestMode&gt;&gt;) -> Result&lt;RetrieveTimeSeriesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -57686,6 +57722,10 @@ async fn main() {
                 referring_account_id: None,
                 team_lead_id: None,
                 activity: None,
+                earning_partner_id: None,
+                first_sale_after: None,
+                first_sale_before: None,
+                income_source: None,
                 breakdown_limit: None,
                 mode: None,
             },
@@ -58308,6 +58348,38 @@ async fn main() {
 <dd>
 
 **activity:** `Option<RetrieveTimeSeriesRequestActivity>` — On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**earning_partner_id:** `Option<String>` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_after:** `Option<String>` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_before:** `Option<String>` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**income_source:** `Option<String>` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     
 </dd>
 </dl>

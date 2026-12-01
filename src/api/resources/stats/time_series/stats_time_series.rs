@@ -145,6 +145,10 @@ impl TimeSeriesClient {
     /// * `referring_account_id` - Read a referral metric for a business instead of the caller: the referrals its team members made, past members included, for example biz_AbC123. Requires company:basic:read on that business and cannot be combined with user_id. Available on metrics that list referring_account_id.
     /// * `team_lead_id` - Read a partner metric for a team lead and everyone under them in today's org chart, for example user_AbC123. Comma-separate up to 20 leads to read their teams together: a team inside another listed team counts once, and in an organization each team's earnings count at its own lead's share. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id.
     /// * `activity` - On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    /// * `earning_partner_id` - User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    /// * `first_sale_after` - Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    /// * `first_sale_before` - End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    /// * `income_source` - Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     /// * `breakdown_limit` - With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
     /// * `mode` - Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
     /// * `account_ids` - Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
@@ -250,6 +254,10 @@ impl TimeSeriesClient {
     ///                 referring_account_id: None,
     ///                 team_lead_id: None,
     ///                 activity: None,
+    ///                 earning_partner_id: None,
+    ///                 first_sale_after: None,
+    ///                 first_sale_before: None,
+    ///                 income_source: None,
     ///                 breakdown_limit: None,
     ///                 mode: None,
     ///             },
@@ -363,6 +371,10 @@ impl TimeSeriesClient {
                     .string("referring_account_id", request.referring_account_id.clone())
                     .string("team_lead_id", request.team_lead_id.clone())
                     .serialize("activity", request.activity.clone())
+                    .string("earning_partner_id", request.earning_partner_id.clone())
+                    .string("first_sale_after", request.first_sale_after.clone())
+                    .string("first_sale_before", request.first_sale_before.clone())
+                    .string("income_source", request.income_source.clone())
                     .int("breakdown_limit", request.breakdown_limit.clone())
                     .serialize("mode", request.mode.clone())
                     .string_array("account_ids", request.account_ids.clone())

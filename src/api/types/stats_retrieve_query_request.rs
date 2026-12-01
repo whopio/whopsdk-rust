@@ -270,6 +270,18 @@ pub struct StatsRetrieveQueryRequest {
     /// On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub activity: Option<RetrieveStatsRequestActivity>,
+    /// User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub earning_partner_id: Option<String>,
+    /// Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first_sale_after: Option<String>,
+    /// End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first_sale_before: Option<String>,
+    /// Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub income_source: Option<String>,
     /// With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub breakdown_limit: Option<i64>,
@@ -368,6 +380,10 @@ pub struct StatsRetrieveQueryRequestBuilder {
     referring_account_id: Option<String>,
     team_lead_id: Option<String>,
     activity: Option<RetrieveStatsRequestActivity>,
+    earning_partner_id: Option<String>,
+    first_sale_after: Option<String>,
+    first_sale_before: Option<String>,
+    income_source: Option<String>,
     breakdown_limit: Option<i64>,
     mode: Option<RetrieveStatsRequestMode>,
     account_ids: Option<Vec<Option<String>>>,
@@ -750,6 +766,26 @@ impl StatsRetrieveQueryRequestBuilder {
         self
     }
 
+    pub fn earning_partner_id(mut self, value: impl Into<String>) -> Self {
+        self.earning_partner_id = Some(value.into());
+        self
+    }
+
+    pub fn first_sale_after(mut self, value: impl Into<String>) -> Self {
+        self.first_sale_after = Some(value.into());
+        self
+    }
+
+    pub fn first_sale_before(mut self, value: impl Into<String>) -> Self {
+        self.first_sale_before = Some(value.into());
+        self
+    }
+
+    pub fn income_source(mut self, value: impl Into<String>) -> Self {
+        self.income_source = Some(value.into());
+        self
+    }
+
     pub fn breakdown_limit(mut self, value: i64) -> Self {
         self.breakdown_limit = Some(value);
         self
@@ -862,6 +898,10 @@ impl StatsRetrieveQueryRequestBuilder {
             referring_account_id: self.referring_account_id,
             team_lead_id: self.team_lead_id,
             activity: self.activity,
+            earning_partner_id: self.earning_partner_id,
+            first_sale_after: self.first_sale_after,
+            first_sale_before: self.first_sale_before,
+            income_source: self.income_source,
             breakdown_limit: self.breakdown_limit,
             mode: self.mode,
             account_ids: self
