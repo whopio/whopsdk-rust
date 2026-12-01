@@ -180,6 +180,9 @@ pub struct PeopleListQueryRequest {
     /// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
+    /// Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include_total_count: Option<bool>,
     /// Column to sort by. Defaults to last_seen_at.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListPeopleRequestOrder>,
@@ -240,6 +243,7 @@ pub struct PeopleListQueryRequestBuilder {
     first: Option<i64>,
     after: Option<String>,
     before: Option<String>,
+    include_total_count: Option<bool>,
     order: Option<ListPeopleRequestOrder>,
     direction: Option<ListPeopleRequestDirection>,
 }
@@ -460,6 +464,11 @@ impl PeopleListQueryRequestBuilder {
         self
     }
 
+    pub fn include_total_count(mut self, value: bool) -> Self {
+        self.include_total_count = Some(value);
+        self
+    }
+
     pub fn order(mut self, value: ListPeopleRequestOrder) -> Self {
         self.order = Some(value);
         self
@@ -523,6 +532,7 @@ impl PeopleListQueryRequestBuilder {
             first: self.first,
             after: self.after,
             before: self.before,
+            include_total_count: self.include_total_count,
             order: self.order,
             direction: self.direction,
         })

@@ -61,6 +61,7 @@ impl PeopleClient {
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `before` - Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// * `include_total_count` - Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// * `order` - Column to sort by. Defaults to last_seen_at.
     /// * `direction` - Sort direction. Defaults to desc.
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -128,6 +129,7 @@ impl PeopleClient {
     ///                 first: None,
     ///                 after: None,
     ///                 before: None,
+    ///                 include_total_count: None,
     ///                 order: None,
     ///                 direction: None,
     ///             },
@@ -208,6 +210,7 @@ impl PeopleClient {
                     .int("first", request.first.clone())
                     .string("after", request.after.clone())
                     .string("before", request.before.clone())
+                    .bool("include_total_count", request.include_total_count.clone())
                     .serialize("order", request.order.clone())
                     .serialize("direction", request.direction.clone())
                     .build(),
@@ -271,6 +274,7 @@ impl PeopleClient {
             .float("event_count_lte", request.event_count_lte.clone())
             .int("first", request.first.clone())
             .string("before", request.before.clone())
+            .bool("include_total_count", request.include_total_count.clone())
             .serialize("order", request.order.clone())
             .serialize("direction", request.direction.clone())
             .build();

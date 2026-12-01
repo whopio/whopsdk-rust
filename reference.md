@@ -38028,7 +38028,7 @@ async fn main() {
 </details>
 
 ## People
-<details><summary><code>client.people.<a href="/src/api/resources/people/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, attribution_model: Option&lt;Option&lt;ListPeopleRequestAttributionModel&gt;&gt;, custom_event: Option&lt;Option&lt;String&gt;&gt;, event_within_days: Option&lt;Option&lt;i64&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, event_from: Option&lt;Option&lt;String&gt;&gt;, event_to: Option&lt;Option&lt;String&gt;&gt;, audience_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, email: Option&lt;Option&lt;String&gt;&gt;, phone: Option&lt;Option&lt;String&gt;&gt;, country: Option&lt;Option&lt;String&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListPeopleRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPeopleRequestDirection&gt;&gt;) -> Result&lt;ListPeopleResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.people.<a href="/src/api/resources/people/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, attribution_model: Option&lt;Option&lt;ListPeopleRequestAttributionModel&gt;&gt;, custom_event: Option&lt;Option&lt;String&gt;&gt;, event_within_days: Option&lt;Option&lt;i64&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, event_from: Option&lt;Option&lt;String&gt;&gt;, event_to: Option&lt;Option&lt;String&gt;&gt;, audience_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, email: Option&lt;Option&lt;String&gt;&gt;, phone: Option&lt;Option&lt;String&gt;&gt;, country: Option&lt;Option&lt;String&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPeopleRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPeopleRequestDirection&gt;&gt;) -> Result&lt;ListPeopleResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -38111,6 +38111,7 @@ async fn main() {
                 first: None,
                 after: None,
                 before: None,
+                include_total_count: None,
                 order: None,
                 direction: None,
             },
@@ -38469,6 +38470,14 @@ async fn main() {
 <dd>
 
 **before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_total_count:** `Option<bool>` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>
