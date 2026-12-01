@@ -12,6 +12,7 @@ pub enum ListMethodsResponseLimitsStandardErrorCode {
     RmiClear,
     IdentityRfiClear,
     GuardianIdClear,
+    PayoutProvidersVerified,
     BlockMoveMoneyOut,
     BlockMoveMoneyOutSetByParent,
     NoAvailableBalance,
@@ -35,6 +36,7 @@ impl Serialize for ListMethodsResponseLimitsStandardErrorCode {
             Self::RmiClear => serializer.serialize_str("rmi_clear"),
             Self::IdentityRfiClear => serializer.serialize_str("identity_rfi_clear"),
             Self::GuardianIdClear => serializer.serialize_str("guardian_id_clear"),
+            Self::PayoutProvidersVerified => serializer.serialize_str("payout_providers_verified"),
             Self::BlockMoveMoneyOut => serializer.serialize_str("block_move_money_out"),
             Self::BlockMoveMoneyOutSetByParent => {
                 serializer.serialize_str("block_move_money_out_set_by_parent")
@@ -57,6 +59,7 @@ impl<'de> Deserialize<'de> for ListMethodsResponseLimitsStandardErrorCode {
             "rmi_clear" => Ok(Self::RmiClear),
             "identity_rfi_clear" => Ok(Self::IdentityRfiClear),
             "guardian_id_clear" => Ok(Self::GuardianIdClear),
+            "payout_providers_verified" => Ok(Self::PayoutProvidersVerified),
             "block_move_money_out" => Ok(Self::BlockMoveMoneyOut),
             "block_move_money_out_set_by_parent" => Ok(Self::BlockMoveMoneyOutSetByParent),
             "no_available_balance" => Ok(Self::NoAvailableBalance),
@@ -80,6 +83,7 @@ impl fmt::Display for ListMethodsResponseLimitsStandardErrorCode {
             Self::RmiClear => write!(f, "rmi_clear"),
             Self::IdentityRfiClear => write!(f, "identity_rfi_clear"),
             Self::GuardianIdClear => write!(f, "guardian_id_clear"),
+            Self::PayoutProvidersVerified => write!(f, "payout_providers_verified"),
             Self::BlockMoveMoneyOut => write!(f, "block_move_money_out"),
             Self::BlockMoveMoneyOutSetByParent => write!(f, "block_move_money_out_set_by_parent"),
             Self::NoAvailableBalance => write!(f, "no_available_balance"),
