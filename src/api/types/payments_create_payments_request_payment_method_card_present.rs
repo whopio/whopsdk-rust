@@ -5,6 +5,9 @@ pub use crate::prelude::*;
 pub struct CreatePaymentsRequestPaymentMethodCardPresent {
     /// The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.
     pub platform: CreatePaymentsRequestPaymentMethodCardPresentPlatform,
+    /// The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reader: Option<CreatePaymentsRequestPaymentMethodCardPresentReader>,
 }
 
 impl CreatePaymentsRequestPaymentMethodCardPresent {
@@ -17,6 +20,7 @@ impl CreatePaymentsRequestPaymentMethodCardPresent {
 #[non_exhaustive]
 pub struct CreatePaymentsRequestPaymentMethodCardPresentBuilder {
     platform: Option<CreatePaymentsRequestPaymentMethodCardPresentPlatform>,
+    reader: Option<CreatePaymentsRequestPaymentMethodCardPresentReader>,
 }
 
 impl CreatePaymentsRequestPaymentMethodCardPresentBuilder {
@@ -28,6 +32,11 @@ impl CreatePaymentsRequestPaymentMethodCardPresentBuilder {
         self
     }
 
+    pub fn reader(mut self, value: CreatePaymentsRequestPaymentMethodCardPresentReader) -> Self {
+        self.reader = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`CreatePaymentsRequestPaymentMethodCardPresent`].
     /// This method will fail if any of the following fields are not set:
     /// - [`platform`](CreatePaymentsRequestPaymentMethodCardPresentBuilder::platform)
@@ -36,6 +45,7 @@ impl CreatePaymentsRequestPaymentMethodCardPresentBuilder {
             platform: self
                 .platform
                 .ok_or_else(|| BuildError::missing_field("platform"))?,
+            reader: self.reader,
         })
     }
 }
