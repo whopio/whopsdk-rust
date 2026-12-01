@@ -23,6 +23,9 @@ pub struct AutomationStep {
     /// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub previous_step_id: Option<String>,
+    /// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub purpose: Option<AutomationStepPurpose>,
     /// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sender: Option<AutomationStepSender>,
@@ -57,6 +60,7 @@ pub struct AutomationStepBuilder {
     issues: Option<Vec<String>>,
     key: Option<i64>,
     previous_step_id: Option<String>,
+    purpose: Option<AutomationStepPurpose>,
     sender: Option<AutomationStepSender>,
     source_code: Option<String>,
     updated_at: Option<String>,
@@ -102,6 +106,11 @@ impl AutomationStepBuilder {
 
     pub fn previous_step_id(mut self, value: impl Into<String>) -> Self {
         self.previous_step_id = Some(value.into());
+        self
+    }
+
+    pub fn purpose(mut self, value: AutomationStepPurpose) -> Self {
+        self.purpose = Some(value);
         self
     }
 
@@ -162,6 +171,7 @@ impl AutomationStepBuilder {
                 .ok_or_else(|| BuildError::missing_field("issues"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
             previous_step_id: self.previous_step_id,
+            purpose: self.purpose,
             sender: self.sender,
             source_code: self.source_code,
             updated_at: self

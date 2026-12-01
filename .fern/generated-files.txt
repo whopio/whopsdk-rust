@@ -981,6 +981,7 @@ src/api/types/automation_step_message_config.rs
 src/api/types/automation_step_preview.rs
 src/api/types/automation_step_preview_action_type.rs
 src/api/types/automation_step_preview_outcome.rs
+src/api/types/automation_step_purpose.rs
 src/api/types/automation_step_sender.rs
 src/api/types/automation_step_wait_config.rs
 src/api/types/automation_steps_create_automation_steps_request_action_type.rs
