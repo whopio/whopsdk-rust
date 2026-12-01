@@ -178,6 +178,7 @@ pub enum PermissionAction {
     OauthTokenExchange,
     Openid,
     PartnerBasicRead,
+    PartnerBusinessDelete,
     PartnerCommissionAdvanceAccept,
     PartnerCommissionAdvanceUpdate,
     PartnerCreate,
@@ -534,6 +535,7 @@ impl Serialize for PermissionAction {
             Self::OauthTokenExchange => serializer.serialize_str("oauth:token_exchange"),
             Self::Openid => serializer.serialize_str("openid"),
             Self::PartnerBasicRead => serializer.serialize_str("partner:basic:read"),
+            Self::PartnerBusinessDelete => serializer.serialize_str("partner:business:delete"),
             Self::PartnerCommissionAdvanceAccept => {
                 serializer.serialize_str("partner:commission_advance:accept")
             }
@@ -901,6 +903,7 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "oauth:token_exchange" => Ok(Self::OauthTokenExchange),
             "openid" => Ok(Self::Openid),
             "partner:basic:read" => Ok(Self::PartnerBasicRead),
+            "partner:business:delete" => Ok(Self::PartnerBusinessDelete),
             "partner:commission_advance:accept" => Ok(Self::PartnerCommissionAdvanceAccept),
             "partner:commission_advance:update" => Ok(Self::PartnerCommissionAdvanceUpdate),
             "partner:create" => Ok(Self::PartnerCreate),
@@ -1213,6 +1216,7 @@ impl fmt::Display for PermissionAction {
             Self::OauthTokenExchange => write!(f, "oauth:token_exchange"),
             Self::Openid => write!(f, "openid"),
             Self::PartnerBasicRead => write!(f, "partner:basic:read"),
+            Self::PartnerBusinessDelete => write!(f, "partner:business:delete"),
             Self::PartnerCommissionAdvanceAccept => write!(f, "partner:commission_advance:accept"),
             Self::PartnerCommissionAdvanceUpdate => write!(f, "partner:commission_advance:update"),
             Self::PartnerCreate => write!(f, "partner:create"),
