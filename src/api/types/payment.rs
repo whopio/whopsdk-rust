@@ -66,6 +66,9 @@ pub struct Payment {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub financing_installments_count: Option<f64>,
+    /// For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than `total`. Null when the lender reported no amount, or when you read the payment as its buyer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub financing_max_qualified_amount: Option<Money>,
     #[serde(default)]
     pub holds: Vec<PaymentHold>,
     /// Payment ID, prefixed `pay_`.
@@ -256,6 +259,7 @@ pub struct PaymentBuilder {
     dispute_created_at: Option<String>,
     failure_message: Option<String>,
     financing_installments_count: Option<f64>,
+    financing_max_qualified_amount: Option<Money>,
     holds: Option<Vec<PaymentHold>>,
     id: Option<String>,
     ip_address: Option<String>,
@@ -414,6 +418,11 @@ impl PaymentBuilder {
 
     pub fn financing_installments_count(mut self, value: f64) -> Self {
         self.financing_installments_count = Some(value);
+        self
+    }
+
+    pub fn financing_max_qualified_amount(mut self, value: Money) -> Self {
+        self.financing_max_qualified_amount = Some(value);
         self
     }
 
@@ -735,6 +744,7 @@ impl PaymentBuilder {
             dispute_created_at: self.dispute_created_at,
             failure_message: self.failure_message,
             financing_installments_count: self.financing_installments_count,
+            financing_max_qualified_amount: self.financing_max_qualified_amount,
             holds: self
                 .holds
                 .ok_or_else(|| BuildError::missing_field("holds"))?,
