@@ -18,6 +18,9 @@ pub struct RetrieveFinancialReportsResponse {
     pub report_type: RetrieveFinancialReportsResponseReportType,
     #[serde(default)]
     pub rows: Vec<RetrieveFinancialReportsResponseRowsItem>,
+    /// Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub savings: Option<RetrieveFinancialReportsResponseSavings>,
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub total: f64,
@@ -39,6 +42,7 @@ pub struct RetrieveFinancialReportsResponseBuilder {
     payment_fee_breakdown: Option<Vec<RetrieveFinancialReportsResponsePaymentFeeBreakdownItem>>,
     report_type: Option<RetrieveFinancialReportsResponseReportType>,
     rows: Option<Vec<RetrieveFinancialReportsResponseRowsItem>>,
+    savings: Option<RetrieveFinancialReportsResponseSavings>,
     total: Option<f64>,
 }
 
@@ -81,6 +85,11 @@ impl RetrieveFinancialReportsResponseBuilder {
         self
     }
 
+    pub fn savings(mut self, value: RetrieveFinancialReportsResponseSavings) -> Self {
+        self.savings = Some(value);
+        self
+    }
+
     pub fn total(mut self, value: f64) -> Self {
         self.total = Some(value);
         self
@@ -102,6 +111,7 @@ impl RetrieveFinancialReportsResponseBuilder {
                 .report_type
                 .ok_or_else(|| BuildError::missing_field("report_type"))?,
             rows: self.rows.ok_or_else(|| BuildError::missing_field("rows"))?,
+            savings: self.savings,
             total: self
                 .total
                 .ok_or_else(|| BuildError::missing_field("total"))?,
