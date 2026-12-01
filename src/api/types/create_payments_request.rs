@@ -5,6 +5,9 @@ pub struct CreatePaymentsRequest {
     /// The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub affiliate_code: Option<String>,
+    /// Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allow_multiple_free_memberships: Option<bool>,
     /// Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub apply_surcharge: Option<bool>,
@@ -89,6 +92,7 @@ impl CreatePaymentsRequest {
 #[non_exhaustive]
 pub struct CreatePaymentsRequestBuilder {
     affiliate_code: Option<String>,
+    allow_multiple_free_memberships: Option<bool>,
     apply_surcharge: Option<bool>,
     auto_capture_after_minutes: Option<i64>,
     billing_address: Option<CreatePaymentsRequestBillingAddress>,
@@ -118,6 +122,11 @@ pub struct CreatePaymentsRequestBuilder {
 impl CreatePaymentsRequestBuilder {
     pub fn affiliate_code(mut self, value: impl Into<String>) -> Self {
         self.affiliate_code = Some(value.into());
+        self
+    }
+
+    pub fn allow_multiple_free_memberships(mut self, value: bool) -> Self {
+        self.allow_multiple_free_memberships = Some(value);
         self
     }
 
@@ -247,6 +256,7 @@ impl CreatePaymentsRequestBuilder {
     pub fn build(self) -> Result<CreatePaymentsRequest, BuildError> {
         Ok(CreatePaymentsRequest {
             affiliate_code: self.affiliate_code,
+            allow_multiple_free_memberships: self.allow_multiple_free_memberships,
             apply_surcharge: self.apply_surcharge,
             auto_capture_after_minutes: self.auto_capture_after_minutes,
             billing_address: self.billing_address,

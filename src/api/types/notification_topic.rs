@@ -8,6 +8,9 @@ pub struct NotificationTopic {
     /// Human-readable explanation of what notifications in this topic are about. `null` when no description has been set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off.
+    #[serde(default)]
+    pub email_default_value: bool,
     /// How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email.
     pub email_delivery: NotificationTopicEmailDelivery,
     /// Whether a preference with no channel also turns this topic's email on or off. When `false`, only a preference with channel `email` changes its email.
@@ -42,6 +45,7 @@ impl NotificationTopic {
 pub struct NotificationTopicBuilder {
     default_preference_value: Option<bool>,
     description: Option<String>,
+    email_default_value: Option<bool>,
     email_delivery: Option<NotificationTopicEmailDelivery>,
     every_channel_covers_email: Option<bool>,
     id: Option<String>,
@@ -60,6 +64,11 @@ impl NotificationTopicBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn email_default_value(mut self, value: bool) -> Self {
+        self.email_default_value = Some(value);
         self
     }
 
@@ -106,6 +115,7 @@ impl NotificationTopicBuilder {
     /// Consumes the builder and constructs a [`NotificationTopic`].
     /// This method will fail if any of the following fields are not set:
     /// - [`default_preference_value`](NotificationTopicBuilder::default_preference_value)
+    /// - [`email_default_value`](NotificationTopicBuilder::email_default_value)
     /// - [`email_delivery`](NotificationTopicBuilder::email_delivery)
     /// - [`every_channel_covers_email`](NotificationTopicBuilder::every_channel_covers_email)
     /// - [`id`](NotificationTopicBuilder::id)
@@ -120,6 +130,9 @@ impl NotificationTopicBuilder {
                 .default_preference_value
                 .ok_or_else(|| BuildError::missing_field("default_preference_value"))?,
             description: self.description,
+            email_default_value: self
+                .email_default_value
+                .ok_or_else(|| BuildError::missing_field("email_default_value"))?,
             email_delivery: self
                 .email_delivery
                 .ok_or_else(|| BuildError::missing_field("email_delivery"))?,

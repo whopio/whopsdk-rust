@@ -35784,6 +35784,7 @@ async fn main() {
                 variant: None,
                 variant_id: None,
                 affiliate_code: None,
+                allow_multiple_free_memberships: None,
                 apply_surcharge: None,
                 auto_capture_after_minutes: None,
                 billing_address: None,
@@ -35823,6 +35824,14 @@ async fn main() {
 <dd>
 
 **affiliate_code:** `Option<Option<String>>` — The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allow_multiple_free_memberships:** `Option<Option<bool>>` — Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.
     
 </dd>
 </dl>

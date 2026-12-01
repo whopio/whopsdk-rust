@@ -353,6 +353,7 @@ impl PaymentsClient {
     ///                 variant: None,
     ///                 variant_id: None,
     ///                 affiliate_code: None,
+    ///                 allow_multiple_free_memberships: None,
     ///                 apply_surcharge: None,
     ///                 auto_capture_after_minutes: None,
     ///                 billing_address: None,
