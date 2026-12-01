@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateAccountPreferencesRequest {
+    /// Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ads_certifications: Option<HashMap<String, UpdatePreferencesRequestAdsCertificationsValue>>,
     /// How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ads_payment_methods: Option<UpdatePreferencesRequestAdsPaymentMethods>,
@@ -89,6 +92,7 @@ impl UpdateAccountPreferencesRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UpdateAccountPreferencesRequestBuilder {
+    ads_certifications: Option<HashMap<String, UpdatePreferencesRequestAdsCertificationsValue>>,
     ads_payment_methods: Option<UpdatePreferencesRequestAdsPaymentMethods>,
     ads_reporting_currency: Option<String>,
     ads_scheduling_timezone: Option<String>,
@@ -118,6 +122,14 @@ pub struct UpdateAccountPreferencesRequestBuilder {
 }
 
 impl UpdateAccountPreferencesRequestBuilder {
+    pub fn ads_certifications(
+        mut self,
+        value: HashMap<String, UpdatePreferencesRequestAdsCertificationsValue>,
+    ) -> Self {
+        self.ads_certifications = Some(value);
+        self
+    }
+
     pub fn ads_payment_methods(mut self, value: UpdatePreferencesRequestAdsPaymentMethods) -> Self {
         self.ads_payment_methods = Some(value);
         self
@@ -261,6 +273,7 @@ impl UpdateAccountPreferencesRequestBuilder {
     /// Consumes the builder and constructs a [`UpdateAccountPreferencesRequest`].
     pub fn build(self) -> Result<UpdateAccountPreferencesRequest, BuildError> {
         Ok(UpdateAccountPreferencesRequest {
+            ads_certifications: self.ads_certifications,
             ads_payment_methods: self.ads_payment_methods,
             ads_reporting_currency: self.ads_reporting_currency,
             ads_scheduling_timezone: self.ads_scheduling_timezone,
