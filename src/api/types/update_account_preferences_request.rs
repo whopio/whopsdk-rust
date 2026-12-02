@@ -63,6 +63,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub off_session_payment_rules: Option<bool>,
+    /// Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pos_receipt: Option<UpdatePreferencesRequestPosReceipt>,
     /// Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub preferred_settlement_currency: Option<UpdatePreferencesRequestPreferredSettlementCurrency>,
@@ -113,6 +116,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     feedback_options: Option<Vec<UpdatePreferencesRequestFeedbackOptionsItem>>,
     merchant_of_record: Option<UpdatePreferencesRequestMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
+    pos_receipt: Option<UpdatePreferencesRequestPosReceipt>,
     preferred_settlement_currency: Option<UpdatePreferencesRequestPreferredSettlementCurrency>,
     renewal_reminder_emails: Option<bool>,
     review_request_emails: Option<bool>,
@@ -234,6 +238,11 @@ impl UpdateAccountPreferencesRequestBuilder {
         self
     }
 
+    pub fn pos_receipt(mut self, value: UpdatePreferencesRequestPosReceipt) -> Self {
+        self.pos_receipt = Some(value);
+        self
+    }
+
     pub fn preferred_settlement_currency(
         mut self,
         value: UpdatePreferencesRequestPreferredSettlementCurrency,
@@ -293,6 +302,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             feedback_options: self.feedback_options,
             merchant_of_record: self.merchant_of_record,
             off_session_payment_rules: self.off_session_payment_rules,
+            pos_receipt: self.pos_receipt,
             preferred_settlement_currency: self.preferred_settlement_currency,
             renewal_reminder_emails: self.renewal_reminder_emails,
             review_request_emails: self.review_request_emails,

@@ -78,6 +78,9 @@ pub struct AccountPreferences {
     /// Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.
     #[serde(default)]
     pub off_session_payment_rules: bool,
+    /// The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+    #[serde(default)]
+    pub pos_receipt: PosReceiptPreferences,
     /// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub preferred_settlement_currency: Option<AccountPreferencesPreferredSettlementCurrency>,
@@ -135,6 +138,7 @@ pub struct AccountPreferencesBuilder {
     feedback_options: Option<Vec<FeedbackOption>>,
     merchant_of_record: Option<AccountPreferencesMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
+    pos_receipt: Option<PosReceiptPreferences>,
     preferred_settlement_currency: Option<AccountPreferencesPreferredSettlementCurrency>,
     preferred_settlement_currency_changeable_at: Option<String>,
     renewal_reminder_emails: Option<bool>,
@@ -284,6 +288,11 @@ impl AccountPreferencesBuilder {
         self
     }
 
+    pub fn pos_receipt(mut self, value: PosReceiptPreferences) -> Self {
+        self.pos_receipt = Some(value);
+        self
+    }
+
     pub fn preferred_settlement_currency(
         mut self,
         value: AccountPreferencesPreferredSettlementCurrency,
@@ -345,6 +354,7 @@ impl AccountPreferencesBuilder {
     /// - [`failed_payment_emails`](AccountPreferencesBuilder::failed_payment_emails)
     /// - [`feedback_options`](AccountPreferencesBuilder::feedback_options)
     /// - [`off_session_payment_rules`](AccountPreferencesBuilder::off_session_payment_rules)
+    /// - [`pos_receipt`](AccountPreferencesBuilder::pos_receipt)
     /// - [`renewal_reminder_emails`](AccountPreferencesBuilder::renewal_reminder_emails)
     /// - [`review_request_emails`](AccountPreferencesBuilder::review_request_emails)
     /// - [`subscription_failure_behavior`](AccountPreferencesBuilder::subscription_failure_behavior)
@@ -412,6 +422,9 @@ impl AccountPreferencesBuilder {
             off_session_payment_rules: self
                 .off_session_payment_rules
                 .ok_or_else(|| BuildError::missing_field("off_session_payment_rules"))?,
+            pos_receipt: self
+                .pos_receipt
+                .ok_or_else(|| BuildError::missing_field("pos_receipt"))?,
             preferred_settlement_currency: self.preferred_settlement_currency,
             preferred_settlement_currency_changeable_at: self
                 .preferred_settlement_currency_changeable_at,
