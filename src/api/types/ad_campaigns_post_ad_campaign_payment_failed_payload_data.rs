@@ -5,6 +5,8 @@ pub struct PostAdCampaignPaymentFailedPayloadData {
     /// The business running this campaign, with the name and logo its ads show.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account: Option<StorefrontAccount>,
+    #[serde(default)]
+    pub account_ads_certifications: Vec<AdsCertification>,
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -78,6 +80,7 @@ impl PostAdCampaignPaymentFailedPayloadData {
 #[non_exhaustive]
 pub struct PostAdCampaignPaymentFailedPayloadDataBuilder {
     account: Option<StorefrontAccount>,
+    account_ads_certifications: Option<Vec<AdsCertification>>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_currency: Option<String>,
@@ -104,6 +107,11 @@ pub struct PostAdCampaignPaymentFailedPayloadDataBuilder {
 impl PostAdCampaignPaymentFailedPayloadDataBuilder {
     pub fn account(mut self, value: StorefrontAccount) -> Self {
         self.account = Some(value);
+        self
+    }
+
+    pub fn account_ads_certifications(mut self, value: Vec<AdsCertification>) -> Self {
+        self.account_ads_certifications = Some(value);
         self
     }
 
@@ -221,6 +229,7 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
 
     /// Consumes the builder and constructs a [`PostAdCampaignPaymentFailedPayloadData`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`account_ads_certifications`](PostAdCampaignPaymentFailedPayloadDataBuilder::account_ads_certifications)
     /// - [`budget_currency`](PostAdCampaignPaymentFailedPayloadDataBuilder::budget_currency)
     /// - [`campaign_type`](PostAdCampaignPaymentFailedPayloadDataBuilder::campaign_type)
     /// - [`created_at`](PostAdCampaignPaymentFailedPayloadDataBuilder::created_at)
@@ -234,6 +243,9 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
     pub fn build(self) -> Result<PostAdCampaignPaymentFailedPayloadData, BuildError> {
         Ok(PostAdCampaignPaymentFailedPayloadData {
             account: self.account,
+            account_ads_certifications: self
+                .account_ads_certifications
+                .ok_or_else(|| BuildError::missing_field("account_ads_certifications"))?,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_currency: self

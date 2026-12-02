@@ -754,6 +754,9 @@ src/api/types/ad_text.rs
 src/api/types/add_co_host_livestreams_request.rs
 src/api/types/add_people_audiences_request.rs
 src/api/types/ads_appeal_ads_request_type.rs
+src/api/types/ads_certification.rs
+src/api/types/ads_certification_business_type.rs
+src/api/types/ads_certification_certification_type.rs
 src/api/types/ads_create_ads_request_call_to_action.rs
 src/api/types/ads_create_ads_request_creatives_item.rs
 src/api/types/ads_create_ads_request_creatives_item_crop.rs

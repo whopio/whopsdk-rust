@@ -5,6 +5,8 @@ pub struct AdCampaign {
     /// The business running this campaign, with the name and logo its ads show.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account: Option<StorefrontAccount>,
+    #[serde(default)]
+    pub account_ads_certifications: Vec<AdsCertification>,
     /// USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -266,6 +268,7 @@ impl AdCampaign {
 #[non_exhaustive]
 pub struct AdCampaignBuilder {
     account: Option<StorefrontAccount>,
+    account_ads_certifications: Option<Vec<AdsCertification>>,
     added_to_cart_value: Option<f64>,
     added_to_carts: Option<f64>,
     budget_amount: Option<f64>,
@@ -336,6 +339,11 @@ pub struct AdCampaignBuilder {
 impl AdCampaignBuilder {
     pub fn account(mut self, value: StorefrontAccount) -> Self {
         self.account = Some(value);
+        self
+    }
+
+    pub fn account_ads_certifications(mut self, value: Vec<AdsCertification>) -> Self {
+        self.account_ads_certifications = Some(value);
         self
     }
 
@@ -666,6 +674,7 @@ impl AdCampaignBuilder {
 
     /// Consumes the builder and constructs a [`AdCampaign`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`account_ads_certifications`](AdCampaignBuilder::account_ads_certifications)
     /// - [`added_to_cart_value`](AdCampaignBuilder::added_to_cart_value)
     /// - [`added_to_carts`](AdCampaignBuilder::added_to_carts)
     /// - [`budget_currency`](AdCampaignBuilder::budget_currency)
@@ -708,6 +717,9 @@ impl AdCampaignBuilder {
     pub fn build(self) -> Result<AdCampaign, BuildError> {
         Ok(AdCampaign {
             account: self.account,
+            account_ads_certifications: self
+                .account_ads_certifications
+                .ok_or_else(|| BuildError::missing_field("account_ads_certifications"))?,
             added_to_cart_value: self
                 .added_to_cart_value
                 .ok_or_else(|| BuildError::missing_field("added_to_cart_value"))?,
