@@ -6,6 +6,7 @@ pub use crate::prelude::*;
 pub enum AiChatAgentIdentifiers {
     General,
     Support,
+    AutomationEditor,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -16,6 +17,7 @@ impl Serialize for AiChatAgentIdentifiers {
         match self {
             Self::General => serializer.serialize_str("general"),
             Self::Support => serializer.serialize_str("support"),
+            Self::AutomationEditor => serializer.serialize_str("automation_editor"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -27,6 +29,7 @@ impl<'de> Deserialize<'de> for AiChatAgentIdentifiers {
         match value.as_str() {
             "general" => Ok(Self::General),
             "support" => Ok(Self::Support),
+            "automation_editor" => Ok(Self::AutomationEditor),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -37,6 +40,7 @@ impl fmt::Display for AiChatAgentIdentifiers {
         match self {
             Self::General => write!(f, "general"),
             Self::Support => write!(f, "support"),
+            Self::AutomationEditor => write!(f, "automation_editor"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
