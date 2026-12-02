@@ -162,6 +162,8 @@ src/api/resources/partners/businesses/mod.rs
 src/api/resources/partners/mod.rs
 src/api/resources/payment_method_domains/mod.rs
 src/api/resources/payment_method_domains/payment_method_domains.rs
+src/api/resources/payment_method_types/mod.rs
+src/api/resources/payment_method_types/payment_method_types.rs
 src/api/resources/payment_methods/mod.rs
 src/api/resources/payment_methods/payment_methods.rs
 src/api/resources/payment_quotes/mod.rs
@@ -959,6 +961,7 @@ src/api/types/apps_update_apps_request_oauth_client_type.rs
 src/api/types/apps_update_apps_request_status.rs
 src/api/types/apps_update_permissions_apps_request_requested_permissions_item.rs
 src/api/types/assign_affiliate_memberships_request.rs
+src/api/types/attach_buyer_payments_request.rs
 src/api/types/attach_experiences_request.rs
 src/api/types/audience.rs
 src/api/types/audience_audience_type.rs
@@ -1101,6 +1104,11 @@ src/api/types/capture_spec_video_stabilization_mode.rs
 src/api/types/card_brands.rs
 src/api/types/card_funding_types.rs
 src/api/types/card_issuing_transaction_status.rs
+src/api/types/card_present_onboarding.rs
+src/api/types/card_present_onboarding_android_object.rs
+src/api/types/card_present_onboarding_android_status.rs
+src/api/types/card_present_onboarding_ios_object.rs
+src/api/types/card_present_onboarding_ios_status.rs
 src/api/types/card_surcharge_preferences.rs
 src/api/types/card_transaction.rs
 src/api/types/card_transaction_legacy.rs
@@ -1307,6 +1315,8 @@ src/api/types/checkout_configuration_variant_billing_type.rs
 src/api/types/checkout_configuration_variant_release_method.rs
 src/api/types/checkout_configuration_variant_three_ds_level.rs
 src/api/types/checkout_configuration_variant_visibility.rs
+src/api/types/checkout_configurations_create_checkout_configurations_request_checkout_styling.rs
+src/api/types/checkout_configurations_create_checkout_configurations_request_checkout_styling_border_style.rs
 src/api/types/checkout_configurations_create_checkout_configurations_request_mode.rs
 src/api/types/checkout_configurations_create_checkout_configurations_request_payment_method_configuration.rs
 src/api/types/checkout_configurations_create_checkout_configurations_request_three_ds_level.rs
@@ -1354,6 +1364,9 @@ src/api/types/checkout_configurations_retrieve_checkout_configurations_response_
 src/api/types/checkout_configurations_retrieve_checkout_configurations_response_variant_visibility.rs
 src/api/types/checkout_fonts.rs
 src/api/types/checkout_modes.rs
+src/api/types/checkout_session_branding.rs
+src/api/types/checkout_session_branding_border_style.rs
+src/api/types/checkout_session_branding_font_family.rs
 src/api/types/checkout_session_payment_method_configuration.rs
 src/api/types/checkout_shapes.rs
 src/api/types/claim_links_claim_claim_links_response.rs
@@ -1480,6 +1493,7 @@ src/api/types/create_automation_steps_request.rs
 src/api/types/create_automations_request.rs
 src/api/types/create_bounties_request.rs
 src/api/types/create_bounty_submissions_request.rs
+src/api/types/create_card_present_session_payment_method_types_request.rs
 src/api/types/create_cards_request.rs
 src/api/types/create_cashback_rules_request.rs
 src/api/types/create_channel_members_request.rs
@@ -2786,7 +2800,15 @@ src/api/types/payment_method_sepa_debit_payment_method_icons_square.rs
 src/api/types/payment_method_sepa_debit_payment_method_icons_square_dark.rs
 src/api/types/payment_method_sepa_debit_payment_method_icons_square_light.rs
 src/api/types/payment_method_sepa_debit_payment_method_sepa_debit.rs
+src/api/types/payment_method_type_session_card_present.rs
+src/api/types/payment_method_type_session_card_present_reader.rs
+src/api/types/payment_method_type_session_card_present_reader_platform.rs
 src/api/types/payment_method_types.rs
+src/api/types/payment_method_types_create_card_present_session_payment_method_types_request_platform.rs
+src/api/types/payment_method_types_create_card_present_session_payment_method_types_response.rs
+src/api/types/payment_method_types_create_card_present_session_payment_method_types_response_object.rs
+src/api/types/payment_method_types_create_card_present_session_payment_method_types_response_type.rs
+src/api/types/payment_method_types_retrieve_card_present_onboarding_payment_method_types_request_platform.rs
 src/api/types/payment_method_us_bank_account_payment_method_icons.rs
 src/api/types/payment_method_us_bank_account_payment_method_icons_card.rs
 src/api/types/payment_method_us_bank_account_payment_method_icons_card_dark.rs
@@ -3389,6 +3411,7 @@ src/api/types/receipt_v_2_order.rs
 src/api/types/recommended_action.rs
 src/api/types/recommended_action_changed_resource.rs
 src/api/types/recommended_action_changed_resource_resource_type.rs
+src/api/types/recommended_action_checkout_preview_side.rs
 src/api/types/recommended_action_preview.rs
 src/api/types/recommended_action_stat.rs
 src/api/types/recommended_action_stat_direction.rs
@@ -3524,6 +3547,7 @@ src/api/types/resolution_payment.rs
 src/api/types/resolve_channels_request.rs
 src/api/types/results_query_request.rs
 src/api/types/resume_payments_request.rs
+src/api/types/retrieve_card_present_onboarding_query_request.rs
 src/api/types/retrieve_stats_request_steps.rs
 src/api/types/retrieve_time_series_request_steps.rs
 src/api/types/reverse_deposits_request.rs

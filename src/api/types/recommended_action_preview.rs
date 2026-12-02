@@ -4,6 +4,17 @@ pub use crate::prelude::*;
 #[serde(tag = "type")]
 #[non_exhaustive]
 pub enum RecommendedActionPreview {
+    #[serde(rename = "checkout_change")]
+    #[non_exhaustive]
+    CheckoutChange {
+        #[serde(default)]
+        control: RecommendedActionCheckoutPreviewSide,
+        #[serde(default)]
+        plan_id: String,
+        #[serde(default)]
+        treatment: RecommendedActionCheckoutPreviewSide,
+    },
+
     #[serde(rename = "website_ab_test")]
     #[non_exhaustive]
     WebsiteAbTest {
@@ -44,6 +55,18 @@ pub enum RecommendedActionPreview {
 }
 
 impl RecommendedActionPreview {
+    pub fn checkout_change(
+        control: RecommendedActionCheckoutPreviewSide,
+        plan_id: String,
+        treatment: RecommendedActionCheckoutPreviewSide,
+    ) -> Self {
+        Self::CheckoutChange {
+            control,
+            plan_id,
+            treatment,
+        }
+    }
+
     pub fn website_ab_test(
         app_id: String,
         base_build_id: String,

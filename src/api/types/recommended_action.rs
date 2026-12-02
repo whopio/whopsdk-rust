@@ -14,7 +14,7 @@ pub struct RecommendedAction {
     /// Recommended action ID, prefixed `reca_`.
     #[serde(default)]
     pub id: String,
-    /// The website change the action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action does not change a website.
+    /// The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub preview: Option<RecommendedActionPreview>,
     /// Why Whop recommends the action, written for the account owner.

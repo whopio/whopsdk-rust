@@ -8,6 +8,9 @@ pub struct CreateCheckoutConfigurationsRequest {
     /// Affiliate code to apply to the checkout.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub affiliate_code: Option<String>,
+    /// Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub checkout_styling: Option<CreateCheckoutConfigurationsRequestCheckoutStyling>,
     /// Currency used for setup-mode payment method availability.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
@@ -46,6 +49,7 @@ impl CreateCheckoutConfigurationsRequest {
 pub struct CreateCheckoutConfigurationsRequestBuilder {
     account_id: Option<String>,
     affiliate_code: Option<String>,
+    checkout_styling: Option<CreateCheckoutConfigurationsRequestCheckoutStyling>,
     currency: Option<String>,
     metadata: Option<HashMap<String, serde_json::Value>>,
     mode: Option<CreateCheckoutConfigurationsRequestMode>,
@@ -65,6 +69,14 @@ impl CreateCheckoutConfigurationsRequestBuilder {
 
     pub fn affiliate_code(mut self, value: impl Into<String>) -> Self {
         self.affiliate_code = Some(value.into());
+        self
+    }
+
+    pub fn checkout_styling(
+        mut self,
+        value: CreateCheckoutConfigurationsRequestCheckoutStyling,
+    ) -> Self {
+        self.checkout_styling = Some(value);
         self
     }
 
@@ -119,6 +131,7 @@ impl CreateCheckoutConfigurationsRequestBuilder {
         Ok(CreateCheckoutConfigurationsRequest {
             account_id: self.account_id,
             affiliate_code: self.affiliate_code,
+            checkout_styling: self.checkout_styling,
             currency: self.currency,
             metadata: self.metadata,
             mode: self.mode,

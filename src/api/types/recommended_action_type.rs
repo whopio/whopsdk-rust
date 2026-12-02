@@ -9,6 +9,7 @@ pub enum RecommendedActionType {
     ImproveLandingPage,
     FixBrokenWebsite,
     CloneAndAbTestSite,
+    OptimizeCheckout,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -22,6 +23,7 @@ impl Serialize for RecommendedActionType {
             Self::ImproveLandingPage => serializer.serialize_str("improve_landing_page"),
             Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
             Self::CloneAndAbTestSite => serializer.serialize_str("clone_and_ab_test_site"),
+            Self::OptimizeCheckout => serializer.serialize_str("optimize_checkout"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -36,6 +38,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "improve_landing_page" => Ok(Self::ImproveLandingPage),
             "fix_broken_website" => Ok(Self::FixBrokenWebsite),
             "clone_and_ab_test_site" => Ok(Self::CloneAndAbTestSite),
+            "optimize_checkout" => Ok(Self::OptimizeCheckout),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -49,6 +52,7 @@ impl fmt::Display for RecommendedActionType {
             Self::ImproveLandingPage => write!(f, "improve_landing_page"),
             Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
             Self::CloneAndAbTestSite => write!(f, "clone_and_ab_test_site"),
+            Self::OptimizeCheckout => write!(f, "optimize_checkout"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

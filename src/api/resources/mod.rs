@@ -68,6 +68,7 @@
 //! - **Partner Referral Requests**
 //! - **Partners**
 //! - **Payment Method Domains**
+//! - **Payment Method Types**
 //! - **PaymentMethods**
 //! - **Payment Quotes**
 //! - **Payment Rules**
@@ -175,6 +176,7 @@ pub mod notifications;
 pub mod partner_referral_requests;
 pub mod partners;
 pub mod payment_method_domains;
+pub mod payment_method_types;
 pub mod payment_methods;
 pub mod payment_quotes;
 pub mod payment_rules;
@@ -277,6 +279,7 @@ pub struct Whop {
     pub partner_referral_requests: PartnerReferralRequestsClient,
     pub partners: PartnersClient,
     pub payment_method_domains: PaymentMethodDomainsClient,
+    pub payment_method_types: PaymentMethodTypesClient,
     pub payment_methods: PaymentMethodsClient,
     pub payment_quotes: PaymentQuotesClient,
     pub payment_rules: PaymentRulesClient,
@@ -779,6 +782,13 @@ impl Whop {
                     .to_string();
                 PaymentMethodDomainsClient::new(cfg)?
             },
+            payment_method_types: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                PaymentMethodTypesClient::new(cfg)?
+            },
             payment_methods: {
                 let mut cfg = config.clone();
                 cfg.base_url = cfg
@@ -1089,6 +1099,7 @@ pub use notifications::NotificationsClient;
 pub use partner_referral_requests::PartnerReferralRequestsClient;
 pub use partners::PartnersClient;
 pub use payment_method_domains::PaymentMethodDomainsClient;
+pub use payment_method_types::PaymentMethodTypesClient;
 pub use payment_methods::PaymentMethodsClient;
 pub use payment_quotes::PaymentQuotesClient;
 pub use payment_rules::PaymentRulesClient;
