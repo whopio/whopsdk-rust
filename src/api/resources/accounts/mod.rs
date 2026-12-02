@@ -46,7 +46,7 @@ impl AccountsClient {
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `last` - Number of results to return from the end of the range.
     /// * `before` - Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
-    /// * `order` - The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+    /// * `order` - The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
     /// * `direction` - Sort direction.
     /// * `status` - Return only accounts with this status: `active` (includes accounts that have not entered payments review) or `suspended`.
     /// * `query` - Free-text filter on account title or ID. `%` and `_` match literally.

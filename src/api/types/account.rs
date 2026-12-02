@@ -60,6 +60,11 @@ pub struct Account {
     /// Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.
     #[serde(default)]
     pub dispute_fighter_enabled: bool,
+    /// Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub dispute_rate: Option<f64>,
     /// Whether Economic Intelligence is on for the account. It turns off automatically when its committed period ends. While it is off, the account can't activate an experiment or run a recommendation.
     #[serde(default)]
     pub economic_intelligence: bool,
@@ -276,6 +281,7 @@ pub struct AccountBuilder {
     description: Option<String>,
     direct_reports_count: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
+    dispute_rate: Option<f64>,
     economic_intelligence: Option<bool>,
     email: Option<String>,
     eula: Option<File>,
@@ -433,6 +439,11 @@ impl AccountBuilder {
 
     pub fn dispute_fighter_enabled(mut self, value: bool) -> Self {
         self.dispute_fighter_enabled = Some(value);
+        self
+    }
+
+    pub fn dispute_rate(mut self, value: f64) -> Self {
+        self.dispute_rate = Some(value);
         self
     }
 
@@ -812,6 +823,7 @@ impl AccountBuilder {
             dispute_fighter_enabled: self
                 .dispute_fighter_enabled
                 .ok_or_else(|| BuildError::missing_field("dispute_fighter_enabled"))?,
+            dispute_rate: self.dispute_rate,
             economic_intelligence: self
                 .economic_intelligence
                 .ok_or_else(|| BuildError::missing_field("economic_intelligence"))?,

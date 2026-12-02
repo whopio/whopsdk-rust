@@ -5,6 +5,7 @@ pub use crate::prelude::*;
 pub enum ListAccountsRequestOrder {
     CreatedAt,
     Volume,
+    DisputeRate,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -15,6 +16,7 @@ impl Serialize for ListAccountsRequestOrder {
         match self {
             Self::CreatedAt => serializer.serialize_str("created_at"),
             Self::Volume => serializer.serialize_str("volume"),
+            Self::DisputeRate => serializer.serialize_str("dispute_rate"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -26,6 +28,7 @@ impl<'de> Deserialize<'de> for ListAccountsRequestOrder {
         match value.as_str() {
             "created_at" => Ok(Self::CreatedAt),
             "volume" => Ok(Self::Volume),
+            "dispute_rate" => Ok(Self::DisputeRate),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -36,6 +39,7 @@ impl fmt::Display for ListAccountsRequestOrder {
         match self {
             Self::CreatedAt => write!(f, "created_at"),
             Self::Volume => write!(f, "volume"),
+            Self::DisputeRate => write!(f, "dispute_rate"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
