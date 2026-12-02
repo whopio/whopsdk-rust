@@ -5,7 +5,7 @@ pub struct AppMigratedFromWebsite {
     /// Milliseconds this website's draft took to send its home page from Whop's servers, timed alongside `source_load_ms`. `null` while `building` or when it could not be timed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub load_ms: Option<i64>,
-    /// Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. `null` while `building` or when it could not be timed.
+    /// Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. `null` while `building` or when it could not be timed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_load_ms: Option<i64>,
     /// The address of the owner's own website that Whop rebuilt this website from, such as `https://shop.example.com`.
