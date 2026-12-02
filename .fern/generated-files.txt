@@ -912,6 +912,8 @@ src/api/types/app_list_item.rs
 src/api/types/app_list_item_app_type.rs
 src/api/types/app_list_item_status.rs
 src/api/types/app_marketplace_status.rs
+src/api/types/app_migrated_from_website.rs
+src/api/types/app_migrated_from_website_status.rs
 src/api/types/app_oauth_client_type.rs
 src/api/types/app_oauth_client_types.rs
 src/api/types/app_order.rs

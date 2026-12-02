@@ -84,6 +84,9 @@ pub struct App {
     /// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub marketplace_status: Option<AppMarketplaceStatus>,
+    /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub migrated_from_website: Option<AppMigratedFromWebsite>,
     /// Display name shown on the app store and in experience navigation.
     #[serde(default)]
     pub name: String,
@@ -182,6 +185,7 @@ pub struct AppBuilder {
     is_app_store_listed: Option<bool>,
     is_whop_app: Option<bool>,
     marketplace_status: Option<AppMarketplaceStatus>,
+    migrated_from_website: Option<AppMigratedFromWebsite>,
     name: Option<String>,
     oauth_client_type: Option<AppOauthClientType>,
     openapi_path: Option<String>,
@@ -343,6 +347,11 @@ impl AppBuilder {
 
     pub fn marketplace_status(mut self, value: AppMarketplaceStatus) -> Self {
         self.marketplace_status = Some(value);
+        self
+    }
+
+    pub fn migrated_from_website(mut self, value: AppMigratedFromWebsite) -> Self {
+        self.migrated_from_website = Some(value);
         self
     }
 
@@ -529,6 +538,7 @@ impl AppBuilder {
                 .is_whop_app
                 .ok_or_else(|| BuildError::missing_field("is_whop_app"))?,
             marketplace_status: self.marketplace_status,
+            migrated_from_website: self.migrated_from_website,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             oauth_client_type: self
                 .oauth_client_type

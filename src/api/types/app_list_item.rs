@@ -61,6 +61,9 @@ pub struct AppListItem {
     /// Whether Whop publishes this app.
     #[serde(default)]
     pub is_whop_app: bool,
+    /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub migrated_from_website: Option<AppMigratedFromWebsite>,
     /// Display name shown on the app store and in experience navigation.
     #[serde(default)]
     pub name: String,
@@ -119,6 +122,7 @@ pub struct AppListItemBuilder {
     icon: Option<AppIcon>,
     id: Option<String>,
     is_whop_app: Option<bool>,
+    migrated_from_website: Option<AppMigratedFromWebsite>,
     name: Option<String>,
     openapi_path: Option<String>,
     origin: Option<String>,
@@ -231,6 +235,11 @@ impl AppListItemBuilder {
         self
     }
 
+    pub fn migrated_from_website(mut self, value: AppMigratedFromWebsite) -> Self {
+        self.migrated_from_website = Some(value);
+        self
+    }
+
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
@@ -336,6 +345,7 @@ impl AppListItemBuilder {
             is_whop_app: self
                 .is_whop_app
                 .ok_or_else(|| BuildError::missing_field("is_whop_app"))?,
+            migrated_from_website: self.migrated_from_website,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             openapi_path: self.openapi_path,
             origin: self.origin,
