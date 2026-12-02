@@ -43,6 +43,7 @@ impl BusinessesClient {
     /// * `tier` - Filter to referrals from a single tier: first, second, or blueprint.
     /// * `business_prefix_query` - Case-insensitive business-name prefix, or an exact `biz_` account ID. Surrounding whitespace is ignored; blank values apply no filter.
     /// * `earning_partner_id` - Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
+    /// * `earning_partner_ids` - Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -66,7 +67,28 @@ impl BusinessesClient {
     ///         .businesses
     ///         .list(
     ///             &PartnersBusinessesListQueryRequest {
-    ///                 ..Default::default()
+    ///                 referring_account_id: None,
+    ///                 advance_status: None,
+    ///                 status: None,
+    ///                 has_earnings: None,
+    ///                 counted_in_network_volume: None,
+    ///                 first: None,
+    ///                 after: None,
+    ///                 last: None,
+    ///                 before: None,
+    ///                 include_total_count: None,
+    ///                 order: None,
+    ///                 direction: None,
+    ///                 created_before: None,
+    ///                 created_after: None,
+    ///                 first_sale_before: None,
+    ///                 first_sale_after: None,
+    ///                 referred_user_id: None,
+    ///                 referred_username: None,
+    ///                 tier: None,
+    ///                 business_prefix_query: None,
+    ///                 earning_partner_id: None,
+    ///                 earning_partner_ids: vec![],
     ///             },
     ///             None,
     ///         )
@@ -123,6 +145,7 @@ impl BusinessesClient {
                         request.business_prefix_query.clone(),
                     )
                     .string("earning_partner_id", request.earning_partner_id.clone())
+                    .string_array("earning_partner_ids", request.earning_partner_ids.clone())
                     .build(),
                 options,
             )
@@ -162,6 +185,7 @@ impl BusinessesClient {
                 request.business_prefix_query.clone(),
             )
             .string("earning_partner_id", request.earning_partner_id.clone())
+            .string_array("earning_partner_ids", request.earning_partner_ids.clone())
             .build();
         let options_clone = options.clone();
 

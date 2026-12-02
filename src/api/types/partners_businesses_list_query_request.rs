@@ -66,6 +66,9 @@ pub struct PartnersBusinessesListQueryRequest {
     /// Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub earning_partner_id: Option<String>,
+    /// Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+    #[serde(default)]
+    pub earning_partner_ids: Vec<Option<String>>,
 }
 
 impl PartnersBusinessesListQueryRequest {
@@ -98,6 +101,7 @@ pub struct PartnersBusinessesListQueryRequestBuilder {
     tier: Option<ListBusinessesRequestTier>,
     business_prefix_query: Option<String>,
     earning_partner_id: Option<String>,
+    earning_partner_ids: Option<Vec<Option<String>>>,
 }
 
 impl PartnersBusinessesListQueryRequestBuilder {
@@ -206,7 +210,14 @@ impl PartnersBusinessesListQueryRequestBuilder {
         self
     }
 
+    pub fn earning_partner_ids(mut self, value: Vec<Option<String>>) -> Self {
+        self.earning_partner_ids = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`PartnersBusinessesListQueryRequest`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`earning_partner_ids`](PartnersBusinessesListQueryRequestBuilder::earning_partner_ids)
     pub fn build(self) -> Result<PartnersBusinessesListQueryRequest, BuildError> {
         Ok(PartnersBusinessesListQueryRequest {
             referring_account_id: self.referring_account_id,
@@ -230,6 +241,9 @@ impl PartnersBusinessesListQueryRequestBuilder {
             tier: self.tier,
             business_prefix_query: self.business_prefix_query,
             earning_partner_id: self.earning_partner_id,
+            earning_partner_ids: self
+                .earning_partner_ids
+                .ok_or_else(|| BuildError::missing_field("earning_partner_ids"))?,
         })
     }
 }
