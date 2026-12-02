@@ -48,6 +48,9 @@ pub struct Account {
     /// Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on `retrieve` for callers with `stats:read` on the account; `null` otherwise, and when the count is unavailable.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub customers_l30d: Option<i64>,
+    /// When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deleted_at: Option<String>,
     /// Account promotional description.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -269,6 +272,7 @@ pub struct AccountBuilder {
     country: Option<String>,
     created_at: Option<String>,
     customers_l30d: Option<i64>,
+    deleted_at: Option<String>,
     description: Option<String>,
     direct_reports_count: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
@@ -409,6 +413,11 @@ impl AccountBuilder {
 
     pub fn customers_l30d(mut self, value: i64) -> Self {
         self.customers_l30d = Some(value);
+        self
+    }
+
+    pub fn deleted_at(mut self, value: impl Into<String>) -> Self {
+        self.deleted_at = Some(value.into());
         self
     }
 
@@ -797,6 +806,7 @@ impl AccountBuilder {
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             customers_l30d: self.customers_l30d,
+            deleted_at: self.deleted_at,
             description: self.description,
             direct_reports_count: self.direct_reports_count,
             dispute_fighter_enabled: self
