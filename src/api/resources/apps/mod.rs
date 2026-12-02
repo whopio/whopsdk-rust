@@ -30,7 +30,7 @@ impl AppsClient {
     /// * `recommended` - Only return apps Whop recommends (or, with `false`, only those it does not), independently of verification status.
     /// * `query` - A search string matched against app names.
     /// * `product_category` - Only return apps whose `product_category` is this product category, such as `pressure_washing`. An unknown product category is rejected.
-    /// * `business_type` - Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected.
+    /// * `business_type` - Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected.
     /// * `industry_type` - Only return apps whose `product_category` sits under this industry type of `business_type`, such as `exterior_cleaning`. Requires `business_type`. An industry type outside it is rejected.
     /// * `marketplace_category_route` - Only return apps in this app store category. Use a `route` from `GET /apps/categories`, such as `business-productivity`. An unknown route is rejected.
     /// * `order` - The field to sort apps by. Defaults to discoverable_at, showing the most recently published apps first. `template_usage` ranks Whop-verified apps first, then by how many businesses created apps from each app as a template. `template_recent_sales` ranks them by how many of those businesses processed a payment in the last 24 hours, recounted hourly, breaking ties by `template_usage`.

@@ -27,7 +27,7 @@ pub struct AppsListQueryRequest {
     /// Only return apps whose `product_category` is this product category, such as `pressure_washing`. An unknown product category is rejected.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_category: Option<String>,
-    /// Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected.
+    /// Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_type: Option<String>,
     /// Only return apps whose `product_category` sits under this industry type of `business_type`, such as `exterior_cleaning`. Requires `business_type`. An industry type outside it is rejected.
