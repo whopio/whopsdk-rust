@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Defaults to the currency of the account's country, or `usd`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreatePromoCodesRequestBaseCurrency {

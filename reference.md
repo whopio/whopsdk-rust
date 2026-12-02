@@ -40972,16 +40972,16 @@ async fn main() {
             &CreatePromoCodesRequest {
                 account_id: "biz_xxxxxxxxxxxxxx".to_string(),
                 amount_off: 25.0,
-                base_currency: CreatePromoCodesRequestBaseCurrency::Usd,
                 code: "AFFILIATE25".to_string(),
-                new_users_only: true,
-                promo_duration_months: 3,
                 promo_type: CreatePromoCodesRequestPromoType::Percentage,
+                base_currency: None,
                 churned_users_only: None,
                 existing_memberships_only: None,
                 expires_at: None,
+                new_users_only: None,
                 one_per_customer: None,
                 product_id: None,
+                promo_duration_months: None,
                 stock: None,
                 unlimited_stock: None,
                 variant_ids: None,
@@ -41012,7 +41012,7 @@ async fn main() {
 <dl>
 <dd>
 
-**amount_off:** `f64` — The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+**amount_off:** `f64` — The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     
 </dd>
 </dl>
@@ -41020,7 +41020,7 @@ async fn main() {
 <dl>
 <dd>
 
-**base_currency:** `CreatePromoCodesRequestBaseCurrency` 
+**base_currency:** `Option<CreatePromoCodesRequestBaseCurrency>` — Defaults to the currency of the account's country, or `usd`.
     
 </dd>
 </dl>
@@ -41060,7 +41060,7 @@ async fn main() {
 <dl>
 <dd>
 
-**new_users_only:** `bool` 
+**new_users_only:** `Option<bool>` — Defaults to false.
     
 </dd>
 </dl>
@@ -41084,7 +41084,7 @@ async fn main() {
 <dl>
 <dd>
 
-**promo_duration_months:** `i64` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
+**promo_duration_months:** `Option<i64>` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
     
 </dd>
 </dl>

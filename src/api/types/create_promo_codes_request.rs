@@ -4,11 +4,13 @@ pub use crate::prelude::*;
 pub struct CreatePromoCodesRequest {
     #[serde(default)]
     pub account_id: String,
-    /// The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+    /// The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub amount_off: f64,
-    pub base_currency: CreatePromoCodesRequestBaseCurrency,
+    /// Defaults to the currency of the account's country, or `usd`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_currency: Option<CreatePromoCodesRequestBaseCurrency>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub churned_users_only: Option<bool>,
     /// The code customers enter at checkout. Stored lowercase.
@@ -18,15 +20,16 @@ pub struct CreatePromoCodesRequest {
     pub existing_memberships_only: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expires_at: Option<String>,
-    #[serde(default)]
-    pub new_users_only: bool,
+    /// Defaults to false.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub new_users_only: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub one_per_customer: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_id: Option<String>,
-    /// How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
-    #[serde(default)]
-    pub promo_duration_months: i64,
+    /// How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub promo_duration_months: Option<i64>,
     pub promo_type: CreatePromoCodesRequestPromoType,
     /// How many times the code can be used. Required unless `unlimited_stock` is true.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -144,10 +147,7 @@ impl CreatePromoCodesRequestBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`account_id`](CreatePromoCodesRequestBuilder::account_id)
     /// - [`amount_off`](CreatePromoCodesRequestBuilder::amount_off)
-    /// - [`base_currency`](CreatePromoCodesRequestBuilder::base_currency)
     /// - [`code`](CreatePromoCodesRequestBuilder::code)
-    /// - [`new_users_only`](CreatePromoCodesRequestBuilder::new_users_only)
-    /// - [`promo_duration_months`](CreatePromoCodesRequestBuilder::promo_duration_months)
     /// - [`promo_type`](CreatePromoCodesRequestBuilder::promo_type)
     pub fn build(self) -> Result<CreatePromoCodesRequest, BuildError> {
         Ok(CreatePromoCodesRequest {
@@ -157,21 +157,15 @@ impl CreatePromoCodesRequestBuilder {
             amount_off: self
                 .amount_off
                 .ok_or_else(|| BuildError::missing_field("amount_off"))?,
-            base_currency: self
-                .base_currency
-                .ok_or_else(|| BuildError::missing_field("base_currency"))?,
+            base_currency: self.base_currency,
             churned_users_only: self.churned_users_only,
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
             existing_memberships_only: self.existing_memberships_only,
             expires_at: self.expires_at,
-            new_users_only: self
-                .new_users_only
-                .ok_or_else(|| BuildError::missing_field("new_users_only"))?,
+            new_users_only: self.new_users_only,
             one_per_customer: self.one_per_customer,
             product_id: self.product_id,
-            promo_duration_months: self
-                .promo_duration_months
-                .ok_or_else(|| BuildError::missing_field("promo_duration_months"))?,
+            promo_duration_months: self.promo_duration_months,
             promo_type: self
                 .promo_type
                 .ok_or_else(|| BuildError::missing_field("promo_type"))?,
