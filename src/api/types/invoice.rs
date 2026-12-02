@@ -67,40 +67,9 @@ pub struct Invoice {
     pub payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_id: Option<String>,
-    /// When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.
+    /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_accepted_at: Option<String>,
-    /// How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_amount_paid: Option<Money>,
-    /// How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_amount_remaining: Option<Money>,
-    /// How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_deposit_amount: Option<Money>,
-    /// The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(default)]
-    #[serde(with = "crate::core::number_serializers::option")]
-    pub quote_deposit_percentage: Option<f64>,
-    #[serde(default)]
-    pub quote_invoice_ids: Vec<String>,
-    /// Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_payment_url: Option<String>,
-    /// When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_sent_at: Option<String>,
-    /// A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_signature_url: Option<String>,
-    /// The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_signer_email: Option<String>,
-    /// The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_signer_name: Option<String>,
+    pub quote: Option<InvoiceQuote>,
     #[serde(default)]
     pub recipient_emails: Vec<String>,
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
@@ -171,17 +140,7 @@ pub struct InvoiceBuilder {
     paid_at: Option<String>,
     payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
     payment_method_id: Option<String>,
-    quote_accepted_at: Option<String>,
-    quote_amount_paid: Option<Money>,
-    quote_amount_remaining: Option<Money>,
-    quote_deposit_amount: Option<Money>,
-    quote_deposit_percentage: Option<f64>,
-    quote_invoice_ids: Option<Vec<String>>,
-    quote_payment_url: Option<String>,
-    quote_sent_at: Option<String>,
-    quote_signature_url: Option<String>,
-    quote_signer_email: Option<String>,
-    quote_signer_name: Option<String>,
+    quote: Option<InvoiceQuote>,
     recipient_emails: Option<Vec<String>>,
     scheduled_charge_at: Option<String>,
     scheduled_collection_method: Option<InvoiceScheduledCollectionMethod>,
@@ -341,58 +300,8 @@ impl InvoiceBuilder {
         self
     }
 
-    pub fn quote_accepted_at(mut self, value: impl Into<String>) -> Self {
-        self.quote_accepted_at = Some(value.into());
-        self
-    }
-
-    pub fn quote_amount_paid(mut self, value: Money) -> Self {
-        self.quote_amount_paid = Some(value);
-        self
-    }
-
-    pub fn quote_amount_remaining(mut self, value: Money) -> Self {
-        self.quote_amount_remaining = Some(value);
-        self
-    }
-
-    pub fn quote_deposit_amount(mut self, value: Money) -> Self {
-        self.quote_deposit_amount = Some(value);
-        self
-    }
-
-    pub fn quote_deposit_percentage(mut self, value: f64) -> Self {
-        self.quote_deposit_percentage = Some(value);
-        self
-    }
-
-    pub fn quote_invoice_ids(mut self, value: Vec<String>) -> Self {
-        self.quote_invoice_ids = Some(value);
-        self
-    }
-
-    pub fn quote_payment_url(mut self, value: impl Into<String>) -> Self {
-        self.quote_payment_url = Some(value.into());
-        self
-    }
-
-    pub fn quote_sent_at(mut self, value: impl Into<String>) -> Self {
-        self.quote_sent_at = Some(value.into());
-        self
-    }
-
-    pub fn quote_signature_url(mut self, value: impl Into<String>) -> Self {
-        self.quote_signature_url = Some(value.into());
-        self
-    }
-
-    pub fn quote_signer_email(mut self, value: impl Into<String>) -> Self {
-        self.quote_signer_email = Some(value.into());
-        self
-    }
-
-    pub fn quote_signer_name(mut self, value: impl Into<String>) -> Self {
-        self.quote_signer_name = Some(value.into());
+    pub fn quote(mut self, value: InvoiceQuote) -> Self {
+        self.quote = Some(value);
         self
     }
 
@@ -477,7 +386,6 @@ impl InvoiceBuilder {
     /// - [`number`](InvoiceBuilder::number)
     /// - [`object`](InvoiceBuilder::object)
     /// - [`overdue`](InvoiceBuilder::overdue)
-    /// - [`quote_invoice_ids`](InvoiceBuilder::quote_invoice_ids)
     /// - [`recipient_emails`](InvoiceBuilder::recipient_emails)
     /// - [`sends_on_due_date`](InvoiceBuilder::sends_on_due_date)
     /// - [`status`](InvoiceBuilder::status)
@@ -542,19 +450,7 @@ impl InvoiceBuilder {
             paid_at: self.paid_at,
             payment_method_configuration: self.payment_method_configuration,
             payment_method_id: self.payment_method_id,
-            quote_accepted_at: self.quote_accepted_at,
-            quote_amount_paid: self.quote_amount_paid,
-            quote_amount_remaining: self.quote_amount_remaining,
-            quote_deposit_amount: self.quote_deposit_amount,
-            quote_deposit_percentage: self.quote_deposit_percentage,
-            quote_invoice_ids: self
-                .quote_invoice_ids
-                .ok_or_else(|| BuildError::missing_field("quote_invoice_ids"))?,
-            quote_payment_url: self.quote_payment_url,
-            quote_sent_at: self.quote_sent_at,
-            quote_signature_url: self.quote_signature_url,
-            quote_signer_email: self.quote_signer_email,
-            quote_signer_name: self.quote_signer_name,
+            quote: self.quote,
             recipient_emails: self
                 .recipient_emails
                 .ok_or_else(|| BuildError::missing_field("recipient_emails"))?,

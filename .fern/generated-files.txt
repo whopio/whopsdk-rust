@@ -2079,6 +2079,7 @@ src/api/types/invoice_legacy_user.rs
 src/api/types/invoice_line_item.rs
 src/api/types/invoice_object.rs
 src/api/types/invoice_pdf.rs
+src/api/types/invoice_quote.rs
 src/api/types/invoice_scheduled_collection_method.rs
 src/api/types/invoice_send.rs
 src/api/types/invoice_send_kind.rs
@@ -2121,6 +2122,7 @@ src/api/types/invoices_post_invoice_voided_payload.rs
 src/api/types/invoices_post_invoice_voided_payload_api_version.rs
 src/api/types/invoices_post_invoice_voided_payload_type.rs
 src/api/types/invoices_send_invoices_request_collection_method.rs
+src/api/types/invoices_send_invoices_request_quote.rs
 src/api/types/invoices_send_invoices_request_send_as.rs
 src/api/types/invoices_sends_list_query_request.rs
 src/api/types/invoices_sends_list_sends_response.rs

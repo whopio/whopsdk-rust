@@ -11,12 +11,9 @@ pub struct SendInvoicesRequest {
     /// A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    /// A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
+    /// The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_deposit_amount: Option<f64>,
-    /// The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quote_deposit_percentage: Option<f64>,
+    pub quote: Option<SendInvoicesRequestQuote>,
     /// How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_as: Option<SendInvoicesRequestSendAs>,
@@ -37,8 +34,7 @@ pub struct SendInvoicesRequestBuilder {
     charge_at: Option<DateTime<FixedOffset>>,
     collection_method: Option<SendInvoicesRequestCollectionMethod>,
     message: Option<String>,
-    quote_deposit_amount: Option<f64>,
-    quote_deposit_percentage: Option<f64>,
+    quote: Option<SendInvoicesRequestQuote>,
     send_as: Option<SendInvoicesRequestSendAs>,
     send_at: Option<DateTime<FixedOffset>>,
 }
@@ -59,13 +55,8 @@ impl SendInvoicesRequestBuilder {
         self
     }
 
-    pub fn quote_deposit_amount(mut self, value: f64) -> Self {
-        self.quote_deposit_amount = Some(value);
-        self
-    }
-
-    pub fn quote_deposit_percentage(mut self, value: f64) -> Self {
-        self.quote_deposit_percentage = Some(value);
+    pub fn quote(mut self, value: SendInvoicesRequestQuote) -> Self {
+        self.quote = Some(value);
         self
     }
 
@@ -85,8 +76,7 @@ impl SendInvoicesRequestBuilder {
             charge_at: self.charge_at,
             collection_method: self.collection_method,
             message: self.message,
-            quote_deposit_amount: self.quote_deposit_amount,
-            quote_deposit_percentage: self.quote_deposit_percentage,
+            quote: self.quote,
             send_as: self.send_as,
             send_at: self.send_at,
         })
