@@ -20,7 +20,7 @@ pub struct Payment {
     /// The billing address the buyer entered, or null.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub billing_address: Option<PaymentAddress>,
-    /// Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.
+    /// Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub billing_reason: Option<BillingReasons>,
     /// When the hold on this authorized card payment expires if it is not captured first, as an ISO 8601 timestamp. Null when the payment was not created for later capture.

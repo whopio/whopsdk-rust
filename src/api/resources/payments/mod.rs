@@ -364,6 +364,7 @@ impl PaymentsClient {
     ///                 ip_address: None,
     ///                 line_items: None,
     ///                 member_id: None,
+    ///                 membership_id: None,
     ///                 metadata: None,
     ///                 off_session: None,
     ///                 payment_method: None,

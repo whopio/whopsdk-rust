@@ -38,6 +38,9 @@ pub struct CreatePaymentsRequest {
     /// The member to charge, prefixed `mber_`. Required with `payment_method_id` unless `confirmation_token` is provided. With a `paypal` `payment_method` it names the buyer instead of `email`, and must belong to a user; omit both to take the buyer from the PayPal account that approves.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
+    /// The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub membership_id: Option<String>,
     /// Custom metadata to attach to the payment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, Option<String>>>,
@@ -103,6 +106,7 @@ pub struct CreatePaymentsRequestBuilder {
     ip_address: Option<String>,
     line_items: Option<Vec<CreatePaymentsRequestLineItemsItem>>,
     member_id: Option<String>,
+    membership_id: Option<String>,
     metadata: Option<HashMap<String, Option<String>>>,
     off_session: Option<bool>,
     payment_method: Option<CreatePaymentsRequestPaymentMethod>,
@@ -177,6 +181,11 @@ impl CreatePaymentsRequestBuilder {
 
     pub fn member_id(mut self, value: impl Into<String>) -> Self {
         self.member_id = Some(value.into());
+        self
+    }
+
+    pub fn membership_id(mut self, value: impl Into<String>) -> Self {
+        self.membership_id = Some(value.into());
         self
     }
 
@@ -267,6 +276,7 @@ impl CreatePaymentsRequestBuilder {
             ip_address: self.ip_address,
             line_items: self.line_items,
             member_id: self.member_id,
+            membership_id: self.membership_id,
             metadata: self.metadata,
             off_session: self.off_session,
             payment_method: self.payment_method,
