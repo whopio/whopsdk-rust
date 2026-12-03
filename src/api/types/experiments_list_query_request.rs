@@ -24,7 +24,7 @@ pub struct ExperimentsListQueryRequest {
     /// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
-    /// The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
+    /// The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListExperimentsRequestOrder>,
     /// Sort direction.
