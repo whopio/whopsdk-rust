@@ -81,6 +81,12 @@ pub struct App {
     /// Whether Whop publishes this app.
     #[serde(default)]
     pub is_whop_app: bool,
+    /// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub localized_description: Option<String>,
+    /// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+    #[serde(default)]
+    pub localized_name: String,
     /// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub marketplace_status: Option<AppMarketplaceStatus>,
@@ -184,6 +190,8 @@ pub struct AppBuilder {
     imported_from_url: Option<String>,
     is_app_store_listed: Option<bool>,
     is_whop_app: Option<bool>,
+    localized_description: Option<String>,
+    localized_name: Option<String>,
     marketplace_status: Option<AppMarketplaceStatus>,
     migrated_from_website: Option<AppMigratedFromWebsite>,
     name: Option<String>,
@@ -345,6 +353,16 @@ impl AppBuilder {
         self
     }
 
+    pub fn localized_description(mut self, value: impl Into<String>) -> Self {
+        self.localized_description = Some(value.into());
+        self
+    }
+
+    pub fn localized_name(mut self, value: impl Into<String>) -> Self {
+        self.localized_name = Some(value.into());
+        self
+    }
+
     pub fn marketplace_status(mut self, value: AppMarketplaceStatus) -> Self {
         self.marketplace_status = Some(value);
         self
@@ -476,6 +494,7 @@ impl AppBuilder {
     /// - [`id`](AppBuilder::id)
     /// - [`is_app_store_listed`](AppBuilder::is_app_store_listed)
     /// - [`is_whop_app`](AppBuilder::is_whop_app)
+    /// - [`localized_name`](AppBuilder::localized_name)
     /// - [`name`](AppBuilder::name)
     /// - [`oauth_client_type`](AppBuilder::oauth_client_type)
     /// - [`published_reviews_count`](AppBuilder::published_reviews_count)
@@ -537,6 +556,10 @@ impl AppBuilder {
             is_whop_app: self
                 .is_whop_app
                 .ok_or_else(|| BuildError::missing_field("is_whop_app"))?,
+            localized_description: self.localized_description,
+            localized_name: self
+                .localized_name
+                .ok_or_else(|| BuildError::missing_field("localized_name"))?,
             marketplace_status: self.marketplace_status,
             migrated_from_website: self.migrated_from_website,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,

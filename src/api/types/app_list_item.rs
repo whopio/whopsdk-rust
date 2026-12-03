@@ -61,6 +61,12 @@ pub struct AppListItem {
     /// Whether Whop publishes this app.
     #[serde(default)]
     pub is_whop_app: bool,
+    /// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub localized_description: Option<String>,
+    /// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+    #[serde(default)]
+    pub localized_name: String,
     /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub migrated_from_website: Option<AppMigratedFromWebsite>,
@@ -122,6 +128,8 @@ pub struct AppListItemBuilder {
     icon: Option<AppIcon>,
     id: Option<String>,
     is_whop_app: Option<bool>,
+    localized_description: Option<String>,
+    localized_name: Option<String>,
     migrated_from_website: Option<AppMigratedFromWebsite>,
     name: Option<String>,
     openapi_path: Option<String>,
@@ -235,6 +243,16 @@ impl AppListItemBuilder {
         self
     }
 
+    pub fn localized_description(mut self, value: impl Into<String>) -> Self {
+        self.localized_description = Some(value.into());
+        self
+    }
+
+    pub fn localized_name(mut self, value: impl Into<String>) -> Self {
+        self.localized_name = Some(value.into());
+        self
+    }
+
     pub fn migrated_from_website(mut self, value: AppMigratedFromWebsite) -> Self {
         self.migrated_from_website = Some(value);
         self
@@ -299,6 +317,7 @@ impl AppListItemBuilder {
     /// - [`icon`](AppListItemBuilder::icon)
     /// - [`id`](AppListItemBuilder::id)
     /// - [`is_whop_app`](AppListItemBuilder::is_whop_app)
+    /// - [`localized_name`](AppListItemBuilder::localized_name)
     /// - [`name`](AppListItemBuilder::name)
     /// - [`published_reviews_count`](AppListItemBuilder::published_reviews_count)
     /// - [`status`](AppListItemBuilder::status)
@@ -345,6 +364,10 @@ impl AppListItemBuilder {
             is_whop_app: self
                 .is_whop_app
                 .ok_or_else(|| BuildError::missing_field("is_whop_app"))?,
+            localized_description: self.localized_description,
+            localized_name: self
+                .localized_name
+                .ok_or_else(|| BuildError::missing_field("localized_name"))?,
             migrated_from_website: self.migrated_from_website,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             openapi_path: self.openapi_path,
