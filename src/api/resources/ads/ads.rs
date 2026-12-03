@@ -723,7 +723,7 @@ impl AdsClient {
             .await
     }
 
-    /// Pauses an active ad.
+    /// Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
     ///
     /// # Arguments
     ///
@@ -773,7 +773,7 @@ impl AdsClient {
             .await
     }
 
-    /// Resumes a paused ad.
+    /// Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
     ///
     /// # Arguments
     ///
