@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct RetrieveFinancialReportsResponse {
+    /// Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub balances: Option<Vec<RetrieveFinancialReportsResponseBalancesItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beginning_balance: Option<f64>,
     /// Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true.
@@ -35,6 +38,7 @@ impl RetrieveFinancialReportsResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct RetrieveFinancialReportsResponseBuilder {
+    balances: Option<Vec<RetrieveFinancialReportsResponseBalancesItem>>,
     beginning_balance: Option<f64>,
     currencies: Option<Vec<String>>,
     ending_balance: Option<f64>,
@@ -47,6 +51,11 @@ pub struct RetrieveFinancialReportsResponseBuilder {
 }
 
 impl RetrieveFinancialReportsResponseBuilder {
+    pub fn balances(mut self, value: Vec<RetrieveFinancialReportsResponseBalancesItem>) -> Self {
+        self.balances = Some(value);
+        self
+    }
+
     pub fn beginning_balance(mut self, value: f64) -> Self {
         self.beginning_balance = Some(value);
         self
@@ -102,6 +111,7 @@ impl RetrieveFinancialReportsResponseBuilder {
     /// - [`total`](RetrieveFinancialReportsResponseBuilder::total)
     pub fn build(self) -> Result<RetrieveFinancialReportsResponse, BuildError> {
         Ok(RetrieveFinancialReportsResponse {
+            balances: self.balances,
             beginning_balance: self.beginning_balance,
             currencies: self.currencies,
             ending_balance: self.ending_balance,
