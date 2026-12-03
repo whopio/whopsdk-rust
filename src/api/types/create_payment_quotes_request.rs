@@ -5,12 +5,18 @@ pub struct CreatePaymentQuotesRequest {
     /// The buyer's billing address. Where tax is calculated when no shipping address is given, and the address a tax registration belongs to. A seller that collects tax on this purchase needs the buyer located by a `country` here, on `shipping_address`, a `presentment_country`, or an `ip_address`; without one the quote is refused with `quote_location_required`. Only the keys you supply are kept. The payment that consumes the quote must put the buyer in the same place, by country, state and postal code, through its own `shipping_address` or its confirmation token's billing address, or it is refused with `quote_mismatch`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub address: Option<CreatePaymentQuotesRequestAddress>,
+    /// A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub discount: Option<PaymentRegisterDiscount>,
     /// The buyer's IP address, when your server makes the call on their behalf. Locates the buyer when neither address carries a country and no `presentment_country` is sent. A quote located this way (`located_by` is `ip_address`) is a preview: a payment refuses it with `quote_preview_only`, so quote again with the buyer's address before paying. Also where `presentment_currency` `auto` and `recommended_currencies` find the buyer's local currency, and where a payment method must be able to collect it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ip_address: Option<String>,
     /// What the buyer is purchasing. Each entry names an existing variant by `variant_id`. Several entries form a cart, which requires every variant to be compatible, belong to this account, and use the same currency.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub line_items: Option<Vec<CreatePaymentQuotesRequestLineItemsItem>>,
+    /// Prices the purchase as an in-person sale. Send `{ "type": "card_present" }` to quote what a `card_present` payment charges: tax is calculated at the account's business address, and `discount` and `line_items[].discount` are taken off before tax. A `card_present` payment then charges the quote with `quote_id`. An in-person quote takes no `address`, `shipping_address`, `tax_ids`, `ip_address`, `presentment_currency` or `presentment_country`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payment_method: Option<CreatePaymentQuotesRequestPaymentMethod>,
     /// The country to price the purchase for, as an ISO 3166-1 alpha-2 code such as `JP`, when the buyer chose one: a store's country picker. Prices in the currency `auto` would pick for a buyer in that country, so send it instead of `presentment_currency`, never with it. Whether a payment method can collect that currency is still judged where the buyer is: by `ip_address`, and by this country only without one. With no address that carries a country, tax is estimated for this country (`located_by` is `presentment_country`) at the country level, and a quote located this way is a preview a payment refuses with `quote_preview_only`. Send it only once the buyer has chosen a country: without it, an `ip_address` estimates more precisely, such as for a US state. For a country Whop has no currency for, the quote is priced as `auto` for the buyer's `ip_address`, and tax is still estimated for the country.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub presentment_country: Option<String>,
@@ -50,8 +56,10 @@ impl CreatePaymentQuotesRequest {
 #[non_exhaustive]
 pub struct CreatePaymentQuotesRequestBuilder {
     address: Option<CreatePaymentQuotesRequestAddress>,
+    discount: Option<PaymentRegisterDiscount>,
     ip_address: Option<String>,
     line_items: Option<Vec<CreatePaymentQuotesRequestLineItemsItem>>,
+    payment_method: Option<CreatePaymentQuotesRequestPaymentMethod>,
     presentment_country: Option<String>,
     presentment_currency: Option<String>,
     shipping_address: Option<CreatePaymentQuotesRequestShippingAddress>,
@@ -69,6 +77,11 @@ impl CreatePaymentQuotesRequestBuilder {
         self
     }
 
+    pub fn discount(mut self, value: PaymentRegisterDiscount) -> Self {
+        self.discount = Some(value);
+        self
+    }
+
     pub fn ip_address(mut self, value: impl Into<String>) -> Self {
         self.ip_address = Some(value.into());
         self
@@ -76,6 +89,11 @@ impl CreatePaymentQuotesRequestBuilder {
 
     pub fn line_items(mut self, value: Vec<CreatePaymentQuotesRequestLineItemsItem>) -> Self {
         self.line_items = Some(value);
+        self
+    }
+
+    pub fn payment_method(mut self, value: CreatePaymentQuotesRequestPaymentMethod) -> Self {
+        self.payment_method = Some(value);
         self
     }
 
@@ -130,8 +148,10 @@ impl CreatePaymentQuotesRequestBuilder {
     pub fn build(self) -> Result<CreatePaymentQuotesRequest, BuildError> {
         Ok(CreatePaymentQuotesRequest {
             address: self.address,
+            discount: self.discount,
             ip_address: self.ip_address,
             line_items: self.line_items,
+            payment_method: self.payment_method,
             presentment_country: self.presentment_country,
             presentment_currency: self.presentment_currency,
             shipping_address: self.shipping_address,
