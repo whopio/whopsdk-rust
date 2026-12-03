@@ -19,6 +19,9 @@ pub struct ListEventsResponseDataItemRelated {
     /// The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audience: Option<ListEventsResponseDataItemRelatedAudience>,
+    /// On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line_items: Option<Vec<ReceiptLineItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment: Option<ListEventsResponseDataItemRelatedPayment>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -44,6 +47,7 @@ pub struct ListEventsResponseDataItemRelatedBuilder {
     ad_group: Option<ListEventsResponseDataItemRelatedAdGroup>,
     app: Option<ListEventsResponseDataItemRelatedApp>,
     audience: Option<ListEventsResponseDataItemRelatedAudience>,
+    line_items: Option<Vec<ReceiptLineItem>>,
     payment: Option<ListEventsResponseDataItemRelatedPayment>,
     product: Option<ListEventsResponseDataItemRelatedProduct>,
     user: Option<ListEventsResponseDataItemRelatedUser>,
@@ -81,6 +85,11 @@ impl ListEventsResponseDataItemRelatedBuilder {
         self
     }
 
+    pub fn line_items(mut self, value: Vec<ReceiptLineItem>) -> Self {
+        self.line_items = Some(value);
+        self
+    }
+
     pub fn payment(mut self, value: ListEventsResponseDataItemRelatedPayment) -> Self {
         self.payment = Some(value);
         self
@@ -110,6 +119,7 @@ impl ListEventsResponseDataItemRelatedBuilder {
             ad_group: self.ad_group,
             app: self.app,
             audience: self.audience,
+            line_items: self.line_items,
             payment: self.payment,
             product: self.product,
             user: self.user,

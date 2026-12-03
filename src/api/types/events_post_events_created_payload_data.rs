@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PostEventsCreatedPayloadData {
     /// Up to 50 of the account's new events, in the order Whop recorded them.
     #[serde(default)]

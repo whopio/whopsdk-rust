@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PostEventsCreatedPayloadDataEventsItem {
     /// UTM parameters, ad click ids and ad ids, as the page reported them. Keys the event did not carry are left out.
     #[serde(default)]
@@ -24,6 +24,9 @@ pub struct PostEventsCreatedPayloadDataEventsItem {
     /// The page that linked to `url`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub referrer_url: Option<String>,
+    /// Records the event relates to. Left out when the event has none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub related: Option<PostEventsCreatedPayloadDataEventsItemRelated>,
     /// The page title.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -60,6 +63,7 @@ pub struct PostEventsCreatedPayloadDataEventsItemBuilder {
     id: Option<String>,
     product_id: Option<String>,
     referrer_url: Option<String>,
+    related: Option<PostEventsCreatedPayloadDataEventsItemRelated>,
     title: Option<String>,
     url: Option<String>,
     user: Option<PostEventsCreatedPayloadDataEventsItemUser>,
@@ -101,6 +105,11 @@ impl PostEventsCreatedPayloadDataEventsItemBuilder {
 
     pub fn referrer_url(mut self, value: impl Into<String>) -> Self {
         self.referrer_url = Some(value.into());
+        self
+    }
+
+    pub fn related(mut self, value: PostEventsCreatedPayloadDataEventsItemRelated) -> Self {
+        self.related = Some(value);
         self
     }
 
@@ -156,6 +165,7 @@ impl PostEventsCreatedPayloadDataEventsItemBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             product_id: self.product_id,
             referrer_url: self.referrer_url,
+            related: self.related,
             title: self.title,
             url: self.url,
             user: self.user.ok_or_else(|| BuildError::missing_field("user"))?,
