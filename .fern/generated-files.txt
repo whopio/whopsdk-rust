@@ -2053,7 +2053,6 @@ src/api/types/funnel_confidence_interval.rs
 src/api/types/funnel_step.rs
 src/api/types/funnel_step_result.rs
 src/api/types/future_usage_types.rs
-src/api/types/generate_document_url_verifications_request.rs
 src/api/types/generate_media_request.rs
 src/api/types/generate_pdf_invoices_request.rs
 src/api/types/gif.rs
@@ -4149,9 +4148,6 @@ src/api/types/verifications_create_verifications_response_selfie.rs
 src/api/types/verifications_create_verifications_response_selfie_capture.rs
 src/api/types/verifications_create_verifications_response_selfie_status.rs
 src/api/types/verifications_create_verifications_response_status.rs
-src/api/types/verifications_generate_document_url_verifications_request_document.rs
-src/api/types/verifications_generate_document_url_verifications_response.rs
-src/api/types/verifications_generate_document_url_verifications_response_document.rs
 src/api/types/verifications_list_query_request.rs
 src/api/types/verifications_list_verifications_request_direction.rs
 src/api/types/verifications_list_verifications_request_order.rs
