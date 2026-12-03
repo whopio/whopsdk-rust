@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PaymentInstrument {
-    /// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+    /// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub card: Option<PaymentInstrumentCard>,
     /// Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.

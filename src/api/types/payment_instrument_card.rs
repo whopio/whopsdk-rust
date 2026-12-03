@@ -18,6 +18,9 @@ pub struct PaymentInstrumentCard {
     /// The issuer identification number, also called the BIN: the card's leading six or eight digits, which identify the issuing bank. Null when the processor did not report it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub issuer_identification_number: Option<String>,
+    /// The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as `US`. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub issuing_country: Option<String>,
     /// The card's last four digits, when captured.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last4: Option<String>,
@@ -39,6 +42,7 @@ pub struct PaymentInstrumentCardBuilder {
     exp_month: Option<f64>,
     exp_year: Option<f64>,
     issuer_identification_number: Option<String>,
+    issuing_country: Option<String>,
     last4: Option<String>,
     network_transaction_id: Option<String>,
 }
@@ -64,6 +68,11 @@ impl PaymentInstrumentCardBuilder {
         self
     }
 
+    pub fn issuing_country(mut self, value: impl Into<String>) -> Self {
+        self.issuing_country = Some(value.into());
+        self
+    }
+
     pub fn last4(mut self, value: impl Into<String>) -> Self {
         self.last4 = Some(value.into());
         self
@@ -81,6 +90,7 @@ impl PaymentInstrumentCardBuilder {
             exp_month: self.exp_month,
             exp_year: self.exp_year,
             issuer_identification_number: self.issuer_identification_number,
+            issuing_country: self.issuing_country,
             last4: self.last4,
             network_transaction_id: self.network_transaction_id,
         })
