@@ -732,7 +732,7 @@ async fn main() {
     client
         .accounts
         .search(
-            &SearchQueryRequest {
+            &AccountsSearchQueryRequest {
                 query: "query".to_string(),
                 first: None,
                 after: None,
@@ -31537,6 +31537,213 @@ async fn main() {
 <dd>
 
 **replying_to_message_id:** `Option<String>` — A live message in the same channel to reply to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.messages.<a href="/src/api/resources/messages/client.rs">search</a>(query: Option&lt;Option&lt;String&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, experience_id: Option&lt;Option&lt;String&gt;&gt;, channel_id: Option&lt;Option&lt;String&gt;&gt;, author_user_id: Option&lt;Option&lt;String&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, message_type: Option&lt;Option&lt;SearchMessagesRequestMessageType&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;SearchMessagesRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;SearchMessagesRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;SearchMessagesResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .messages
+        .search(
+            &MessagesSearchQueryRequest {
+                kind: vec![],
+                query: None,
+                account_id: None,
+                experience_id: None,
+                channel_id: None,
+                author_user_id: None,
+                mentioned_user_ids: vec![],
+                content_types: vec![],
+                pinned: None,
+                message_type: None,
+                created_after: None,
+                created_before: None,
+                order: None,
+                direction: None,
+                first: None,
+                after: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**kind:** `Option<SearchMessagesRequestKindItem>` — Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `Option<String>` — Text to search for. Omit to filter accessible messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**experience_id:** `Option<String>` — Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**channel_id:** `Option<String>` — Channel ID. Search messages in this channel only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**author_user_id:** `Option<String>` — User ID of the message author, prefixed `user_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mentioned_user_ids:** `Option<String>` — Return messages that mention any of these user IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**content_types:** `Option<SearchMessagesRequestContentTypesItem>` — Return messages with any of these attachment or content types.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pinned:** `Option<bool>` — Filter messages by whether they are pinned.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**message_type:** `Option<SearchMessagesRequestMessageType>` — Message type to search. System messages are excluded from search.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_after:** `Option<String>` — Return messages created after this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_before:** `Option<String>` — Return messages created before this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<SearchMessagesRequestOrder>` — How to sort messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<SearchMessagesRequestDirection>` — Sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>

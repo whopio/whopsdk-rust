@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 /// Query parameters for search
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-pub struct SearchQueryRequest {
+pub struct AccountsSearchQueryRequest {
     /// Number of results to return from the start of the range.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first: Option<i64>,
@@ -26,15 +26,15 @@ pub struct SearchQueryRequest {
     pub direction: Option<SearchAccountsRequestDirection>,
 }
 
-impl SearchQueryRequest {
-    pub fn builder() -> SearchQueryRequestBuilder {
-        <SearchQueryRequestBuilder as Default>::default()
+impl AccountsSearchQueryRequest {
+    pub fn builder() -> AccountsSearchQueryRequestBuilder {
+        <AccountsSearchQueryRequestBuilder as Default>::default()
     }
 }
 
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
-pub struct SearchQueryRequestBuilder {
+pub struct AccountsSearchQueryRequestBuilder {
     first: Option<i64>,
     after: Option<String>,
     last: Option<i64>,
@@ -44,7 +44,7 @@ pub struct SearchQueryRequestBuilder {
     direction: Option<SearchAccountsRequestDirection>,
 }
 
-impl SearchQueryRequestBuilder {
+impl AccountsSearchQueryRequestBuilder {
     pub fn first(mut self, value: i64) -> Self {
         self.first = Some(value);
         self
@@ -80,11 +80,11 @@ impl SearchQueryRequestBuilder {
         self
     }
 
-    /// Consumes the builder and constructs a [`SearchQueryRequest`].
+    /// Consumes the builder and constructs a [`AccountsSearchQueryRequest`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`query`](SearchQueryRequestBuilder::query)
-    pub fn build(self) -> Result<SearchQueryRequest, BuildError> {
-        Ok(SearchQueryRequest {
+    /// - [`query`](AccountsSearchQueryRequestBuilder::query)
+    pub fn build(self) -> Result<AccountsSearchQueryRequest, BuildError> {
+        Ok(AccountsSearchQueryRequest {
             first: self.first,
             after: self.after,
             last: self.last,

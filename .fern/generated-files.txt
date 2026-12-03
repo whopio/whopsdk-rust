@@ -562,6 +562,7 @@ src/api/types/accounts_search_accounts_request_direction.rs
 src/api/types/accounts_search_accounts_request_order.rs
 src/api/types/accounts_search_accounts_response.rs
 src/api/types/accounts_search_accounts_response_page_info.rs
+src/api/types/accounts_search_query_request.rs
 src/api/types/accounts_transfer_ownership_accounts_response.rs
 src/api/types/accounts_update_accounts_request_banner_image.rs
 src/api/types/accounts_update_accounts_request_business_address.rs
@@ -2405,6 +2406,14 @@ src/api/types/messages_post_chat_message_created_payload_data_channel.rs
 src/api/types/messages_post_chat_message_created_payload_data_channel_type.rs
 src/api/types/messages_post_chat_message_created_payload_type.rs
 src/api/types/messages_retrieve_query_request.rs
+src/api/types/messages_search_messages_request_content_types_item.rs
+src/api/types/messages_search_messages_request_direction.rs
+src/api/types/messages_search_messages_request_kind_item.rs
+src/api/types/messages_search_messages_request_message_type.rs
+src/api/types/messages_search_messages_request_order.rs
+src/api/types/messages_search_messages_response.rs
+src/api/types/messages_search_messages_response_page_info.rs
+src/api/types/messages_search_query_request.rs
 src/api/types/messages_update_messages_request_attachments_item.rs
 src/api/types/messages_update_messages_request_gifs_item.rs
 src/api/types/messages_update_messages_request_link_previews_item.rs
@@ -3585,7 +3594,6 @@ src/api/types/search_list_query_request.rs
 src/api/types/search_list_search_request_types_item.rs
 src/api/types/search_list_search_response.rs
 src/api/types/search_list_search_response_page_info.rs
-src/api/types/search_query_request.rs
 src/api/types/search_record.rs
 src/api/types/search_record_member_status.rs
 src/api/types/search_record_membership_status.rs

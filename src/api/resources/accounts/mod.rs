@@ -364,7 +364,7 @@ impl AccountsClient {
     ///     client
     ///         .accounts
     ///         .search(
-    ///             &SearchQueryRequest {
+    ///             &AccountsSearchQueryRequest {
     ///                 query: "query".to_string(),
     ///                 first: None,
     ///                 after: None,
@@ -380,7 +380,7 @@ impl AccountsClient {
     /// ```
     pub async fn search(
         &self,
-        request: &SearchQueryRequest,
+        request: &AccountsSearchQueryRequest,
         options: Option<RequestOptions>,
     ) -> Result<SearchAccountsResponse, ApiError> {
         let options = {
@@ -416,7 +416,7 @@ impl AccountsClient {
 
     pub async fn search_paginated(
         &self,
-        request: &SearchQueryRequest,
+        request: &AccountsSearchQueryRequest,
         options: Option<RequestOptions>,
     ) -> Result<AsyncPaginator<serde_json::Value>, ApiError> {
         let http_client = std::sync::Arc::new(self.http_client.clone());
