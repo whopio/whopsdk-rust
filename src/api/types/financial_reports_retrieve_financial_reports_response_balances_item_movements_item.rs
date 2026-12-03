@@ -9,10 +9,10 @@ pub struct RetrieveFinancialReportsResponseBalancesItemMovementsItem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub counterpart_balance:
         Option<RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance>,
-    /// Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances.
+    /// Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is `currency_conversion` between USD and USDT, and `swap` into or out of savings.
     #[serde(default)]
     pub line_category: String,
-    /// Signed movement in the balance's currency. `savings_revaluation` has zero units.
+    /// Signed movement in the balance's currency. `savings_revaluation`, `currency_conversion` and `swap` have zero units.
     #[serde(default)]
     pub units: Money,
 }
