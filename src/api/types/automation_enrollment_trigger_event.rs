@@ -18,6 +18,7 @@ pub enum AutomationEnrollmentTriggerEvent {
     ResolutionCenterCaseCreated,
     ResolutionCenterCaseDecided,
     CourseLessonInteractionCompleted,
+    EventsCreated,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -50,6 +51,7 @@ impl Serialize for AutomationEnrollmentTriggerEvent {
             Self::CourseLessonInteractionCompleted => {
                 serializer.serialize_str("course_lesson_interaction.completed")
             }
+            Self::EventsCreated => serializer.serialize_str("events.created"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -75,6 +77,7 @@ impl<'de> Deserialize<'de> for AutomationEnrollmentTriggerEvent {
             "resolution_center_case.created" => Ok(Self::ResolutionCenterCaseCreated),
             "resolution_center_case.decided" => Ok(Self::ResolutionCenterCaseDecided),
             "course_lesson_interaction.completed" => Ok(Self::CourseLessonInteractionCompleted),
+            "events.created" => Ok(Self::EventsCreated),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -101,6 +104,7 @@ impl fmt::Display for AutomationEnrollmentTriggerEvent {
             Self::CourseLessonInteractionCompleted => {
                 write!(f, "course_lesson_interaction.completed")
             }
+            Self::EventsCreated => write!(f, "events.created"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
