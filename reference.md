@@ -34047,6 +34047,87 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.payment_method_types.<a href="/src/api/resources/payment_method_types/client.rs">request_card_present_onboarding</a>(request: RequestCardPresentOnboardingPaymentMethodTypesRequest) -> Result&lt;CardPresentOnboarding, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .payment_method_types
+        .request_card_present_onboarding(
+            &RequestCardPresentOnboardingPaymentMethodTypesRequest {
+                platform: RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform::Ios,
+                account_id: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — The account (`biz_`) to onboard. Defaults to the caller's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform` — The Tap to Pay platform to answer for.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.payment_method_types.<a href="/src/api/resources/payment_method_types/client.rs">create_card_present_session</a>(request: CreateCardPresentSessionPaymentMethodTypesRequest) -> Result&lt;CreateCardPresentSessionPaymentMethodTypesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
