@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
+/// Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct LedgerActivitySource {
     /// ID of the account that runs the ad campaign (ad_campaign sources only).

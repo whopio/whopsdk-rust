@@ -25,6 +25,8 @@ pub enum ListFinancialActivityRequestLineTypesItem {
     BalanceReservationReversal,
     BillingPercentageFee,
     BuyerFee,
+    CapitalFunding,
+    CapitalFundingReversal,
     CapitalWithholding,
     CapitalWithholdingReversal,
     CardInterchange,
@@ -198,6 +200,8 @@ impl Serialize for ListFinancialActivityRequestLineTypesItem {
             }
             Self::BillingPercentageFee => serializer.serialize_str("billing_percentage_fee"),
             Self::BuyerFee => serializer.serialize_str("buyer_fee"),
+            Self::CapitalFunding => serializer.serialize_str("capital_funding"),
+            Self::CapitalFundingReversal => serializer.serialize_str("capital_funding_reversal"),
             Self::CapitalWithholding => serializer.serialize_str("capital_withholding"),
             Self::CapitalWithholdingReversal => {
                 serializer.serialize_str("capital_withholding_reversal")
@@ -474,6 +478,8 @@ impl<'de> Deserialize<'de> for ListFinancialActivityRequestLineTypesItem {
             "balance_reservation_reversal" => Ok(Self::BalanceReservationReversal),
             "billing_percentage_fee" => Ok(Self::BillingPercentageFee),
             "buyer_fee" => Ok(Self::BuyerFee),
+            "capital_funding" => Ok(Self::CapitalFunding),
+            "capital_funding_reversal" => Ok(Self::CapitalFundingReversal),
             "capital_withholding" => Ok(Self::CapitalWithholding),
             "capital_withholding_reversal" => Ok(Self::CapitalWithholdingReversal),
             "card_interchange" => Ok(Self::CardInterchange),
@@ -657,6 +663,8 @@ impl fmt::Display for ListFinancialActivityRequestLineTypesItem {
             Self::BalanceReservationReversal => write!(f, "balance_reservation_reversal"),
             Self::BillingPercentageFee => write!(f, "billing_percentage_fee"),
             Self::BuyerFee => write!(f, "buyer_fee"),
+            Self::CapitalFunding => write!(f, "capital_funding"),
+            Self::CapitalFundingReversal => write!(f, "capital_funding_reversal"),
             Self::CapitalWithholding => write!(f, "capital_withholding"),
             Self::CapitalWithholdingReversal => write!(f, "capital_withholding_reversal"),
             Self::CardInterchange => write!(f, "card_interchange"),

@@ -46,8 +46,12 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     BalanceReservationReversal,
     BillingPercentageFee,
     BuyerFee,
+    CapitalFunding,
+    CapitalFundingReversal,
     CapitalHold,
     CapitalHoldRelease,
+    CapitalLoanReceivable,
+    CapitalLoanReceivableReversal,
     CapitalRemittance,
     CapitalRemittanceReversal,
     CapitalWithholding,
@@ -415,8 +419,14 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             }
             Self::BillingPercentageFee => serializer.serialize_str("billing_percentage_fee"),
             Self::BuyerFee => serializer.serialize_str("buyer_fee"),
+            Self::CapitalFunding => serializer.serialize_str("capital_funding"),
+            Self::CapitalFundingReversal => serializer.serialize_str("capital_funding_reversal"),
             Self::CapitalHold => serializer.serialize_str("capital_hold"),
             Self::CapitalHoldRelease => serializer.serialize_str("capital_hold_release"),
+            Self::CapitalLoanReceivable => serializer.serialize_str("capital_loan_receivable"),
+            Self::CapitalLoanReceivableReversal => {
+                serializer.serialize_str("capital_loan_receivable_reversal")
+            }
             Self::CapitalRemittance => serializer.serialize_str("capital_remittance"),
             Self::CapitalRemittanceReversal => {
                 serializer.serialize_str("capital_remittance_reversal")
@@ -981,8 +991,12 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "balance_reservation_reversal" => Ok(Self::BalanceReservationReversal),
             "billing_percentage_fee" => Ok(Self::BillingPercentageFee),
             "buyer_fee" => Ok(Self::BuyerFee),
+            "capital_funding" => Ok(Self::CapitalFunding),
+            "capital_funding_reversal" => Ok(Self::CapitalFundingReversal),
             "capital_hold" => Ok(Self::CapitalHold),
             "capital_hold_release" => Ok(Self::CapitalHoldRelease),
+            "capital_loan_receivable" => Ok(Self::CapitalLoanReceivable),
+            "capital_loan_receivable_reversal" => Ok(Self::CapitalLoanReceivableReversal),
             "capital_remittance" => Ok(Self::CapitalRemittance),
             "capital_remittance_reversal" => Ok(Self::CapitalRemittanceReversal),
             "capital_withholding" => Ok(Self::CapitalWithholding),
@@ -1362,8 +1376,12 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::BalanceReservationReversal => write!(f, "balance_reservation_reversal"),
             Self::BillingPercentageFee => write!(f, "billing_percentage_fee"),
             Self::BuyerFee => write!(f, "buyer_fee"),
+            Self::CapitalFunding => write!(f, "capital_funding"),
+            Self::CapitalFundingReversal => write!(f, "capital_funding_reversal"),
             Self::CapitalHold => write!(f, "capital_hold"),
             Self::CapitalHoldRelease => write!(f, "capital_hold_release"),
+            Self::CapitalLoanReceivable => write!(f, "capital_loan_receivable"),
+            Self::CapitalLoanReceivableReversal => write!(f, "capital_loan_receivable_reversal"),
             Self::CapitalRemittance => write!(f, "capital_remittance"),
             Self::CapitalRemittanceReversal => write!(f, "capital_remittance_reversal"),
             Self::CapitalWithholding => write!(f, "capital_withholding"),

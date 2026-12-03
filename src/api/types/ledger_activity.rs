@@ -19,7 +19,7 @@ pub struct LedgerActivity {
     /// Ledger activity ID.
     #[serde(default)]
     pub id: String,
-    /// The ledger account (a ldgr_ identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true); omitted otherwise. Pair it with `account` to scope drawers and dashboard links to the owning business.
+    /// The ledger account (a `ldgr_` identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true). Pair it with `account` to scope drawers and dashboard links to the owning business.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ledger_account_id: Option<String>,
     /// The ledger line category this activity was posted under.
@@ -50,7 +50,7 @@ pub struct LedgerActivity {
     /// Resource associated with this ledger activity.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resource: Option<LedgerActivityResource>,
-    /// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
+    /// Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source: Option<LedgerActivitySource>,
     /// Dollar value of this movement as a decimal string, signed like `amount`. Converted from the posted amount at the rate that was live when the line posted — the same pricing the wallet balance chart and the financial reports use — so a crypto row carries its dollar value too. `null` for a currency Whop holds no exchange rate for.

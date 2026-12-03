@@ -81,6 +81,10 @@ pub enum LedgerActivityLineType {
     CapitalHoldRelease,
     CapitalRemittance,
     CapitalRemittanceReversal,
+    CapitalFunding,
+    CapitalFundingReversal,
+    CapitalLoanReceivable,
+    CapitalLoanReceivableReversal,
     TreasuryPayin,
     TreasuryPayinReceivable,
     OnchainDeposit,
@@ -479,6 +483,12 @@ impl Serialize for LedgerActivityLineType {
             Self::CapitalRemittance => serializer.serialize_str("capital_remittance"),
             Self::CapitalRemittanceReversal => {
                 serializer.serialize_str("capital_remittance_reversal")
+            }
+            Self::CapitalFunding => serializer.serialize_str("capital_funding"),
+            Self::CapitalFundingReversal => serializer.serialize_str("capital_funding_reversal"),
+            Self::CapitalLoanReceivable => serializer.serialize_str("capital_loan_receivable"),
+            Self::CapitalLoanReceivableReversal => {
+                serializer.serialize_str("capital_loan_receivable_reversal")
             }
             Self::TreasuryPayin => serializer.serialize_str("treasury_payin"),
             Self::TreasuryPayinReceivable => serializer.serialize_str("treasury_payin_receivable"),
@@ -1016,6 +1026,10 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "capital_hold_release" => Ok(Self::CapitalHoldRelease),
             "capital_remittance" => Ok(Self::CapitalRemittance),
             "capital_remittance_reversal" => Ok(Self::CapitalRemittanceReversal),
+            "capital_funding" => Ok(Self::CapitalFunding),
+            "capital_funding_reversal" => Ok(Self::CapitalFundingReversal),
+            "capital_loan_receivable" => Ok(Self::CapitalLoanReceivable),
+            "capital_loan_receivable_reversal" => Ok(Self::CapitalLoanReceivableReversal),
             "treasury_payin" => Ok(Self::TreasuryPayin),
             "treasury_payin_receivable" => Ok(Self::TreasuryPayinReceivable),
             "onchain_deposit" => Ok(Self::OnchainDeposit),
@@ -1403,6 +1417,10 @@ impl fmt::Display for LedgerActivityLineType {
             Self::CapitalHoldRelease => write!(f, "capital_hold_release"),
             Self::CapitalRemittance => write!(f, "capital_remittance"),
             Self::CapitalRemittanceReversal => write!(f, "capital_remittance_reversal"),
+            Self::CapitalFunding => write!(f, "capital_funding"),
+            Self::CapitalFundingReversal => write!(f, "capital_funding_reversal"),
+            Self::CapitalLoanReceivable => write!(f, "capital_loan_receivable"),
+            Self::CapitalLoanReceivableReversal => write!(f, "capital_loan_receivable_reversal"),
             Self::TreasuryPayin => write!(f, "treasury_payin"),
             Self::TreasuryPayinReceivable => write!(f, "treasury_payin_receivable"),
             Self::OnchainDeposit => write!(f, "onchain_deposit"),
