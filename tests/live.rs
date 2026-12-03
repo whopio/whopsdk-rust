@@ -282,6 +282,8 @@ async fn ends_with_the_reads_network_error_for_a_server_certificate_that_fails_v
         rcgen::generate_simple_self_signed(vec!["127.0.0.1".to_string(), "localhost".to_string()])
             .unwrap();
     let key = PrivatePkcs8KeyDer::from(certified.key_pair.serialize_der());
+    // Test-only server on ring, the provider this crate builds with; rustls 0.23.48 deprecated it.
+    #[allow(deprecated)]
     let tls = rustls::ServerConfig::builder_with_provider(Arc::new(
         rustls::crypto::ring::default_provider(),
     ))
