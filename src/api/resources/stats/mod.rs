@@ -21,7 +21,7 @@ impl StatsClient {
         })
     }
 
-    /// Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+    /// Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
     ///
     /// # Arguments
     ///
@@ -54,7 +54,7 @@ impl StatsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -276,7 +276,7 @@ impl StatsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self

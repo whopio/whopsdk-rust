@@ -1,42 +1,41 @@
 pub use crate::prelude::*;
 
-/// Whether the column is an attribute of the row or a number measured over it.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum ListReportsResponseDataItemColumnsItemType {
-    Property,
-    Metric,
+pub enum BuildReportsRequestCompareTo {
+    PreviousPeriod,
+    PreviousYear,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for ListReportsResponseDataItemColumnsItemType {
+impl Serialize for BuildReportsRequestCompareTo {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
-            Self::Property => serializer.serialize_str("property"),
-            Self::Metric => serializer.serialize_str("metric"),
+            Self::PreviousPeriod => serializer.serialize_str("previous_period"),
+            Self::PreviousYear => serializer.serialize_str("previous_year"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
 }
 
-impl<'de> Deserialize<'de> for ListReportsResponseDataItemColumnsItemType {
+impl<'de> Deserialize<'de> for BuildReportsRequestCompareTo {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
-            "property" => Ok(Self::Property),
-            "metric" => Ok(Self::Metric),
+            "previous_period" => Ok(Self::PreviousPeriod),
+            "previous_year" => Ok(Self::PreviousYear),
             _ => Ok(Self::__Unknown(value)),
         }
     }
 }
 
-impl fmt::Display for ListReportsResponseDataItemColumnsItemType {
+impl fmt::Display for BuildReportsRequestCompareTo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Property => write!(f, "property"),
-            Self::Metric => write!(f, "metric"),
+            Self::PreviousPeriod => write!(f, "previous_period"),
+            Self::PreviousYear => write!(f, "previous_year"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

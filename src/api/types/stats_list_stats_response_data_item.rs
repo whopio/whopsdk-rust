@@ -2,29 +2,29 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ListStatsResponseDataItem {
-    /// Supported breakdown_by values when they differ from the filter properties.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub breakdowns: Option<Vec<String>>,
-    /// A short description of what the metric measures.
+    /// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
     #[serde(default)]
-    pub description: String,
-    /// The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
+    pub aggregations: Vec<ListStatsResponseDataItemAggregationsItem>,
+    /// Values of `window` that the metric takes. Empty when it takes none.
+    #[serde(default)]
+    pub cumulative_windows: Vec<String>,
+    /// What the metric measures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// Intervals of a time series of the metric. Empty when the metric has no time series.
+    #[serde(default)]
+    pub intervals: Vec<String>,
+    /// Key of the metric. Pass it in `metrics`.
     #[serde(default)]
     pub key: String,
-    /// The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub modes: Option<Vec<String>>,
-    /// Human-readable display name for the metric.
+    /// Values of `mode` that the metric takes.
     #[serde(default)]
-    pub name: String,
-    /// The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
+    pub modes: Vec<String>,
+    /// Properties that filter the metric or break it down.
     #[serde(default)]
-    pub properties: Vec<String>,
-    /// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
+    pub properties: Vec<ListStatsResponseDataItemPropertiesItem>,
+    /// Unit of the values of the metric.
     pub unit: ListStatsResponseDataItemUnit,
-    /// Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub windows: Option<Vec<String>>,
 }
 
 impl ListStatsResponseDataItem {
@@ -36,24 +36,34 @@ impl ListStatsResponseDataItem {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ListStatsResponseDataItemBuilder {
-    breakdowns: Option<Vec<String>>,
+    aggregations: Option<Vec<ListStatsResponseDataItemAggregationsItem>>,
+    cumulative_windows: Option<Vec<String>>,
     description: Option<String>,
+    intervals: Option<Vec<String>>,
     key: Option<String>,
     modes: Option<Vec<String>>,
-    name: Option<String>,
-    properties: Option<Vec<String>>,
+    properties: Option<Vec<ListStatsResponseDataItemPropertiesItem>>,
     unit: Option<ListStatsResponseDataItemUnit>,
-    windows: Option<Vec<String>>,
 }
 
 impl ListStatsResponseDataItemBuilder {
-    pub fn breakdowns(mut self, value: Vec<String>) -> Self {
-        self.breakdowns = Some(value);
+    pub fn aggregations(mut self, value: Vec<ListStatsResponseDataItemAggregationsItem>) -> Self {
+        self.aggregations = Some(value);
+        self
+    }
+
+    pub fn cumulative_windows(mut self, value: Vec<String>) -> Self {
+        self.cumulative_windows = Some(value);
         self
     }
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn intervals(mut self, value: Vec<String>) -> Self {
+        self.intervals = Some(value);
         self
     }
 
@@ -67,12 +77,7 @@ impl ListStatsResponseDataItemBuilder {
         self
     }
 
-    pub fn name(mut self, value: impl Into<String>) -> Self {
-        self.name = Some(value.into());
-        self
-    }
-
-    pub fn properties(mut self, value: Vec<String>) -> Self {
+    pub fn properties(mut self, value: Vec<ListStatsResponseDataItemPropertiesItem>) -> Self {
         self.properties = Some(value);
         self
     }
@@ -82,32 +87,35 @@ impl ListStatsResponseDataItemBuilder {
         self
     }
 
-    pub fn windows(mut self, value: Vec<String>) -> Self {
-        self.windows = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`ListStatsResponseDataItem`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`description`](ListStatsResponseDataItemBuilder::description)
+    /// - [`aggregations`](ListStatsResponseDataItemBuilder::aggregations)
+    /// - [`cumulative_windows`](ListStatsResponseDataItemBuilder::cumulative_windows)
+    /// - [`intervals`](ListStatsResponseDataItemBuilder::intervals)
     /// - [`key`](ListStatsResponseDataItemBuilder::key)
-    /// - [`name`](ListStatsResponseDataItemBuilder::name)
+    /// - [`modes`](ListStatsResponseDataItemBuilder::modes)
     /// - [`properties`](ListStatsResponseDataItemBuilder::properties)
     /// - [`unit`](ListStatsResponseDataItemBuilder::unit)
     pub fn build(self) -> Result<ListStatsResponseDataItem, BuildError> {
         Ok(ListStatsResponseDataItem {
-            breakdowns: self.breakdowns,
-            description: self
-                .description
-                .ok_or_else(|| BuildError::missing_field("description"))?,
+            aggregations: self
+                .aggregations
+                .ok_or_else(|| BuildError::missing_field("aggregations"))?,
+            cumulative_windows: self
+                .cumulative_windows
+                .ok_or_else(|| BuildError::missing_field("cumulative_windows"))?,
+            description: self.description,
+            intervals: self
+                .intervals
+                .ok_or_else(|| BuildError::missing_field("intervals"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            modes: self.modes,
-            name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
+            modes: self
+                .modes
+                .ok_or_else(|| BuildError::missing_field("modes"))?,
             properties: self
                 .properties
                 .ok_or_else(|| BuildError::missing_field("properties"))?,
             unit: self.unit.ok_or_else(|| BuildError::missing_field("unit"))?,
-            windows: self.windows,
         })
     }
 }

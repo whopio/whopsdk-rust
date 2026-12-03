@@ -3,6 +3,84 @@ use crate::RequestOptions;
 
 use super::{LiveStream, WaitForError, WaitForOptions, WatchOptions};
 
+impl crate::api::resources::stats::reports::ReportsClient {
+    /// `build`'s answer now and each time it changes, until the stream closes for good, is
+    /// stopped or is dropped.
+    pub fn watch_build(
+        &self,
+        request: &StatsReportsBuildQueryRequest,
+        options: Option<RequestOptions>,
+        live: WatchOptions,
+    ) -> LiveStream<BuildReportsResponse> {
+        let request = request.to_owned();
+        super::watch(
+            &self.http_client,
+            options,
+            live,
+            move |http_client, options| {
+                let request = request.clone();
+                async move {
+                    let client = Self { http_client };
+                    client.build(&request, options).await
+                }
+            },
+        )
+    }
+
+    /// The first of `build`'s answers that `until` accepts, the current one included.
+    // WaitForError::FailWhen carries the answer itself, so a large answer makes a large error.
+    #[allow(clippy::result_large_err)]
+    pub async fn wait_for_build(
+        &self,
+        request: &StatsReportsBuildQueryRequest,
+        options: Option<RequestOptions>,
+        until: impl FnMut(&BuildReportsResponse) -> bool,
+        live: WaitForOptions<BuildReportsResponse>,
+    ) -> Result<BuildReportsResponse, WaitForError<BuildReportsResponse>> {
+        let answers = self.watch_build(request, options, live.watch);
+        super::wait_for(answers, until, live.fail_when, live.timeout).await
+    }
+}
+
+impl crate::api::resources::stats::time_series::TimeSeriesClient {
+    /// `build`'s answer now and each time it changes, until the stream closes for good, is
+    /// stopped or is dropped.
+    pub fn watch_build(
+        &self,
+        request: &StatsTimeSeriesBuildQueryRequest,
+        options: Option<RequestOptions>,
+        live: WatchOptions,
+    ) -> LiveStream<BuildTimeSeriesResponse> {
+        let request = request.to_owned();
+        super::watch(
+            &self.http_client,
+            options,
+            live,
+            move |http_client, options| {
+                let request = request.clone();
+                async move {
+                    let client = Self { http_client };
+                    client.build(&request, options).await
+                }
+            },
+        )
+    }
+
+    /// The first of `build`'s answers that `until` accepts, the current one included.
+    // WaitForError::FailWhen carries the answer itself, so a large answer makes a large error.
+    #[allow(clippy::result_large_err)]
+    pub async fn wait_for_build(
+        &self,
+        request: &StatsTimeSeriesBuildQueryRequest,
+        options: Option<RequestOptions>,
+        until: impl FnMut(&BuildTimeSeriesResponse) -> bool,
+        live: WaitForOptions<BuildTimeSeriesResponse>,
+    ) -> Result<BuildTimeSeriesResponse, WaitForError<BuildTimeSeriesResponse>> {
+        let answers = self.watch_build(request, options, live.watch);
+        super::wait_for(answers, until, live.fail_when, live.timeout).await
+    }
+}
+
 impl crate::api::resources::stats::time_series::TimeSeriesClient {
     /// `retrieve`'s answer now and each time it changes, until the stream closes for good, is
     /// stopped or is dropped.
@@ -31,6 +109,8 @@ impl crate::api::resources::stats::time_series::TimeSeriesClient {
     }
 
     /// The first of `retrieve`'s answers that `until` accepts, the current one included.
+    // WaitForError::FailWhen carries the answer itself, so a large answer makes a large error.
+    #[allow(clippy::result_large_err)]
     pub async fn wait_for(
         &self,
         metric: &str,

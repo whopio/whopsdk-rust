@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
+/// Unit of the values of the metric.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ListStatsResponseDataItemUnit {

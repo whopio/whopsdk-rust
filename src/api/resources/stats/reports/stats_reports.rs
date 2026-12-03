@@ -13,10 +13,42 @@ impl ReportsClient {
         })
     }
 
-    /// Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+    /// Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
     ///
     /// # Arguments
     ///
+    /// * `metrics` - Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+    ///
+    /// | Metric | Description |
+    /// | --- | --- |
+    /// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+    /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    /// * `mode` - Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    /// * `account_id` - Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    /// * `account_ids` - Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    /// * `user_id` - User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    /// * `period` - Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    /// * `from` - Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    /// * `to` - End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    /// * `compare_to` - Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    /// * `breakdown_by` - Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+    ///
+    /// | Property | Description |
+    /// | --- | --- |
+    /// | `account_country` | Country of the account. |
+    /// | `business_type` | Business type of the account, such as `education`. |
+    /// | `customer_country` | Country of the customer who paid. |
+    /// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+    /// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+    /// | `product_category` | Category of the product that was sold. |
+    /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    /// * `window` - Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    /// * `aggregation` - How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+    /// * `interval` - Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+    /// * `order` - Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+    /// * `direction` - Direction of the ranking. Defaults to `desc`.
+    /// * `first` - Number of results to return from the start of the range.
+    /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -35,18 +67,44 @@ impl ReportsClient {
     ///         ..Default::default()
     ///     };
     ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client.stats.reports.list(None).await;
+    ///     client
+    ///         .stats
+    ///         .reports
+    ///         .build(
+    ///             &StatsReportsBuildQueryRequest {
+    ///                 metrics: "metrics".to_string(),
+    ///                 mode: None,
+    ///                 account_id: None,
+    ///                 account_ids: None,
+    ///                 user_id: None,
+    ///                 period: None,
+    ///                 from: None,
+    ///                 to: None,
+    ///                 compare_to: None,
+    ///                 breakdown_by: None,
+    ///                 window: None,
+    ///                 aggregation: None,
+    ///                 interval: None,
+    ///                 order: None,
+    ///                 direction: None,
+    ///                 first: None,
+    ///                 after: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
     /// }
     /// ```
-    pub async fn list(
+    pub async fn build(
         &self,
+        request: &StatsReportsBuildQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<ListReportsResponse, ApiError> {
+    ) -> Result<BuildReportsResponse, ApiError> {
         let options = {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -59,7 +117,25 @@ impl ReportsClient {
                 Method::GET,
                 "stats/reports",
                 None,
-                None,
+                QueryBuilder::new()
+                    .string("metrics", request.metrics.clone())
+                    .serialize("mode", request.mode.clone())
+                    .string("account_id", request.account_id.clone())
+                    .string("account_ids", request.account_ids.clone())
+                    .string("user_id", request.user_id.clone())
+                    .string("period", request.period.clone())
+                    .string("from", request.from.clone())
+                    .string("to", request.to.clone())
+                    .serialize("compare_to", request.compare_to.clone())
+                    .string("breakdown_by", request.breakdown_by.clone())
+                    .string("window", request.window.clone())
+                    .serialize("aggregation", request.aggregation.clone())
+                    .string("interval", request.interval.clone())
+                    .string("order", request.order.clone())
+                    .serialize("direction", request.direction.clone())
+                    .int("first", request.first.clone())
+                    .string("after", request.after.clone())
+                    .build(),
                 options,
             )
             .await
@@ -133,7 +209,7 @@ impl ReportsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -225,7 +301,7 @@ impl ReportsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self

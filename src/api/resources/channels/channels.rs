@@ -26,6 +26,7 @@ impl ChannelsClient {
     /// * `kind` - Channel kinds to return. Combine `private` and `support`, or pass `community` alone. `private` includes one-to-one and group direct messages.
     /// * `support_role` - Which support channels to return. `customer` returns support chats you opened, including when `account_id` is set. `staff` returns the support inbox of the account in `account_id`, and requires permission to read that account's support chats. Applies only to `support` channels.
     /// * `account_id` - Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+    /// * `external_id` - Return only the channel with this `external_id`. Requires `account_id`.
     /// * `query` - Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
     /// * `status` - Return only support channels with this resolution. Requires `kind` to be `support` alone.
     /// * `awaiting_reply` - `true` returns unresolved support channels whose last message came from the customer; `false` returns the other support channels. Other channel kinds are returned either way.
@@ -71,6 +72,7 @@ impl ChannelsClient {
     ///                 include_total_count: None,
     ///                 support_role: None,
     ///                 account_id: None,
+    ///                 external_id: None,
     ///                 query: None,
     ///                 status: None,
     ///                 awaiting_reply: None,
@@ -101,7 +103,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -123,6 +125,7 @@ impl ChannelsClient {
                     .serialize_array("kind", request.kind.clone())
                     .serialize("support_role", request.support_role.clone())
                     .string("account_id", request.account_id.clone())
+                    .string("external_id", request.external_id.clone())
                     .structured_query("query", request.query.clone())
                     .serialize("status", request.status.clone())
                     .bool("awaiting_reply", request.awaiting_reply.clone())
@@ -158,6 +161,7 @@ impl ChannelsClient {
             .serialize_array("kind", request.kind.clone())
             .serialize("support_role", request.support_role.clone())
             .string("account_id", request.account_id.clone())
+            .string("external_id", request.external_id.clone())
             .structured_query("query", request.query.clone())
             .serialize("status", request.status.clone())
             .bool("awaiting_reply", request.awaiting_reply.clone())
@@ -258,6 +262,7 @@ impl ChannelsClient {
     ///                 kind: CreateChannelsRequestKind::Private,
     ///                 account_id: None,
     ///                 customer_user_id: None,
+    ///                 external_id: None,
     ///                 icon: None,
     ///                 name: None,
     ///                 notifications_enabled: None,
@@ -279,7 +284,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -333,7 +338,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -383,7 +388,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -447,7 +452,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -511,7 +516,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -575,7 +580,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -639,7 +644,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -703,7 +708,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -767,7 +772,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -831,7 +836,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -895,7 +900,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -945,7 +950,7 @@ impl ChannelsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self

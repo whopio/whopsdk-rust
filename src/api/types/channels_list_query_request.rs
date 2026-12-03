@@ -27,6 +27,9 @@ pub struct ChannelsListQueryRequest {
     /// Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
+    /// Return only the channel with this `external_id`. Requires `account_id`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub external_id: Option<String>,
     /// Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
@@ -91,6 +94,7 @@ pub struct ChannelsListQueryRequestBuilder {
     kind: Option<Vec<Option<ListChannelsRequestKindItem>>>,
     support_role: Option<ListChannelsRequestSupportRole>,
     account_id: Option<String>,
+    external_id: Option<String>,
     query: Option<String>,
     status: Option<ListChannelsRequestStatus>,
     awaiting_reply: Option<bool>,
@@ -146,6 +150,11 @@ impl ChannelsListQueryRequestBuilder {
 
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
+        self
+    }
+
+    pub fn external_id(mut self, value: impl Into<String>) -> Self {
+        self.external_id = Some(value.into());
         self
     }
 
@@ -237,6 +246,7 @@ impl ChannelsListQueryRequestBuilder {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             support_role: self.support_role,
             account_id: self.account_id,
+            external_id: self.external_id,
             query: self.query,
             status: self.status,
             awaiting_reply: self.awaiting_reply,

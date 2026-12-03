@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ListStatsResponse {
-    /// The available metrics.
+    /// The metrics, sorted by key.
     #[serde(default)]
     pub data: Vec<ListStatsResponseDataItem>,
 }

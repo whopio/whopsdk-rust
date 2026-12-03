@@ -13,10 +13,37 @@ impl TimeSeriesClient {
         })
     }
 
-    /// Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+    /// Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
     ///
     /// # Arguments
     ///
+    /// * `metrics` - Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+    ///
+    /// | Metric | Description |
+    /// | --- | --- |
+    /// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+    /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    /// * `mode` - Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    /// * `account_id` - Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    /// * `account_ids` - Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    /// * `user_id` - User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    /// * `period` - Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    /// * `from` - Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    /// * `to` - End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    /// * `compare_to` - Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    /// * `breakdown_by` - Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+    ///
+    /// | Property | Description |
+    /// | --- | --- |
+    /// | `account_country` | Country of the account. |
+    /// | `business_type` | Business type of the account, such as `education`. |
+    /// | `customer_country` | Country of the customer who paid. |
+    /// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+    /// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+    /// | `product_category` | Category of the product that was sold. |
+    /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    /// * `window` - Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    /// * `interval` - Length of each row of the series. Each metric must have the interval.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -35,18 +62,39 @@ impl TimeSeriesClient {
     ///         ..Default::default()
     ///     };
     ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client.stats.time_series.list(None).await;
+    ///     client
+    ///         .stats
+    ///         .time_series
+    ///         .build(
+    ///             &StatsTimeSeriesBuildQueryRequest {
+    ///                 metrics: "metrics".to_string(),
+    ///                 interval: BuildTimeSeriesRequestInterval::Hour,
+    ///                 mode: None,
+    ///                 account_id: None,
+    ///                 account_ids: None,
+    ///                 user_id: None,
+    ///                 period: None,
+    ///                 from: None,
+    ///                 to: None,
+    ///                 compare_to: None,
+    ///                 breakdown_by: None,
+    ///                 window: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
     /// }
     /// ```
-    pub async fn list(
+    pub async fn build(
         &self,
+        request: &StatsTimeSeriesBuildQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<ListTimeSeriesResponse, ApiError> {
+    ) -> Result<BuildTimeSeriesResponse, ApiError> {
         let options = {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self
@@ -59,7 +107,20 @@ impl TimeSeriesClient {
                 Method::GET,
                 "stats/time_series",
                 None,
-                None,
+                QueryBuilder::new()
+                    .string("metrics", request.metrics.clone())
+                    .serialize("mode", request.mode.clone())
+                    .string("account_id", request.account_id.clone())
+                    .string("account_ids", request.account_ids.clone())
+                    .string("user_id", request.user_id.clone())
+                    .string("period", request.period.clone())
+                    .string("from", request.from.clone())
+                    .string("to", request.to.clone())
+                    .serialize("compare_to", request.compare_to.clone())
+                    .string("breakdown_by", request.breakdown_by.clone())
+                    .string("window", request.window.clone())
+                    .serialize("interval", Some(request.interval.clone()))
+                    .build(),
                 options,
             )
             .await
@@ -69,7 +130,7 @@ impl TimeSeriesClient {
     ///
     /// # Arguments
     ///
-    /// * `metric` - The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+    /// * `metric` - The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
     /// * `account_id` - Account this query concerns, prefixed `biz_`, or `platform` for all of Whop.
     /// * `user_id` - The user this query concerns, for example user_AbC123. Available on metrics that support user subjects, such as account_balance.
     /// * `from` - Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.
@@ -276,7 +337,7 @@ impl TimeSeriesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-01".to_string());
+                .or_insert_with(|| "2026-12-03".to_string());
             Some(o)
         };
         let base_url = self

@@ -15,6 +15,9 @@ pub struct Channel {
     pub deleted_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub experience_id: Option<String>,
+    /// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub external_id: Option<String>,
     /// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<File>,
@@ -57,6 +60,7 @@ pub struct ChannelBuilder {
     created_at: Option<String>,
     deleted_at: Option<String>,
     experience_id: Option<String>,
+    external_id: Option<String>,
     icon: Option<File>,
     id: Option<String>,
     kind: Option<ChannelKind>,
@@ -93,6 +97,11 @@ impl ChannelBuilder {
 
     pub fn experience_id(mut self, value: impl Into<String>) -> Self {
         self.experience_id = Some(value.into());
+        self
+    }
+
+    pub fn external_id(mut self, value: impl Into<String>) -> Self {
+        self.external_id = Some(value.into());
         self
     }
 
@@ -167,6 +176,7 @@ impl ChannelBuilder {
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             deleted_at: self.deleted_at,
             experience_id: self.experience_id,
+            external_id: self.external_id,
             icon: self.icon,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,

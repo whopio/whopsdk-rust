@@ -8,6 +8,9 @@ pub struct CreateChannelsRequest {
     /// Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub customer_user_id: Option<String>,
+    /// Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub external_id: Option<String>,
     /// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<CreateChannelsRequestIcon>,
@@ -41,6 +44,7 @@ impl CreateChannelsRequest {
 pub struct CreateChannelsRequestBuilder {
     account_id: Option<String>,
     customer_user_id: Option<String>,
+    external_id: Option<String>,
     icon: Option<CreateChannelsRequestIcon>,
     kind: Option<CreateChannelsRequestKind>,
     name: Option<String>,
@@ -58,6 +62,11 @@ impl CreateChannelsRequestBuilder {
 
     pub fn customer_user_id(mut self, value: impl Into<String>) -> Self {
         self.customer_user_id = Some(value.into());
+        self
+    }
+
+    pub fn external_id(mut self, value: impl Into<String>) -> Self {
+        self.external_id = Some(value.into());
         self
     }
 
@@ -103,6 +112,7 @@ impl CreateChannelsRequestBuilder {
         Ok(CreateChannelsRequest {
             account_id: self.account_id,
             customer_user_id: self.customer_user_id,
+            external_id: self.external_id,
             icon: self.icon,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             name: self.name,

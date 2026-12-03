@@ -127,6 +127,7 @@ pub enum UpdateApiKeysRequestApiVersionDate {
     TwoThousandTwentySix1125,
     TwoThousandTwentySix1130,
     TwoThousandTwentySix1201,
+    TwoThousandTwentySix1203,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -258,6 +259,7 @@ impl Serialize for UpdateApiKeysRequestApiVersionDate {
             Self::TwoThousandTwentySix1125 => serializer.serialize_str("2026-11-25"),
             Self::TwoThousandTwentySix1130 => serializer.serialize_str("2026-11-30"),
             Self::TwoThousandTwentySix1201 => serializer.serialize_str("2026-12-01"),
+            Self::TwoThousandTwentySix1203 => serializer.serialize_str("2026-12-03"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -390,6 +392,7 @@ impl<'de> Deserialize<'de> for UpdateApiKeysRequestApiVersionDate {
             "2026-11-25" => Ok(Self::TwoThousandTwentySix1125),
             "2026-11-30" => Ok(Self::TwoThousandTwentySix1130),
             "2026-12-01" => Ok(Self::TwoThousandTwentySix1201),
+            "2026-12-03" => Ok(Self::TwoThousandTwentySix1203),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -521,6 +524,7 @@ impl fmt::Display for UpdateApiKeysRequestApiVersionDate {
             Self::TwoThousandTwentySix1125 => write!(f, "2026-11-25"),
             Self::TwoThousandTwentySix1130 => write!(f, "2026-11-30"),
             Self::TwoThousandTwentySix1201 => write!(f, "2026-12-01"),
+            Self::TwoThousandTwentySix1203 => write!(f, "2026-12-03"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

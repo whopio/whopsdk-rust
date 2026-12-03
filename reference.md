@@ -14128,7 +14128,7 @@ async fn main() {
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/src/api/resources/channels/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;, support_role: Option&lt;Option&lt;ListChannelsRequestSupportRole&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListChannelsRequestStatus&gt;&gt;, awaiting_reply: Option&lt;Option&lt;bool&gt;&gt;, unread: Option&lt;Option&lt;bool&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, viewed: Option&lt;Option&lt;bool&gt;&gt;, requested: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListChannelsRequestOrder&gt;&gt;, include_members: Option&lt;Option&lt;Option&lt;ListChannelsRequestIncludeMembers&gt;&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, direction: Option&lt;Option&lt;ListChannelsRequestDirection&gt;&gt;, include_deleted: Option&lt;Option&lt;bool&gt;&gt;, updated_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListChannelsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;, support_role: Option&lt;Option&lt;ListChannelsRequestSupportRole&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, external_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListChannelsRequestStatus&gt;&gt;, awaiting_reply: Option&lt;Option&lt;bool&gt;&gt;, unread: Option&lt;Option&lt;bool&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, viewed: Option&lt;Option&lt;bool&gt;&gt;, requested: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListChannelsRequestOrder&gt;&gt;, include_members: Option&lt;Option&lt;Option&lt;ListChannelsRequestIncludeMembers&gt;&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, direction: Option&lt;Option&lt;ListChannelsRequestDirection&gt;&gt;, include_deleted: Option&lt;Option&lt;bool&gt;&gt;, updated_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListChannelsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -14176,6 +14176,7 @@ async fn main() {
                 include_total_count: None,
                 support_role: None,
                 account_id: None,
+                external_id: None,
                 query: None,
                 status: None,
                 awaiting_reply: None,
@@ -14267,6 +14268,14 @@ async fn main() {
 <dd>
 
 **account_id:** `Option<String>` — Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<String>` — Return only the channel with this `external_id`. Requires `account_id`.
     
 </dd>
 </dl>
@@ -14441,6 +14450,7 @@ async fn main() {
                 kind: CreateChannelsRequestKind::Private,
                 account_id: None,
                 customer_user_id: None,
+                external_id: None,
                 icon: None,
                 name: None,
                 notifications_enabled: None,
@@ -14475,6 +14485,14 @@ async fn main() {
 <dd>
 
 **customer_user_id:** `Option<String>` — Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<String>` — Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
     
 </dd>
 </dl>
@@ -14732,6 +14750,14 @@ async fn main() {
 <dd>
 
 **id:** `String` — Public resource ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<Option<String>>` — Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -46293,7 +46319,7 @@ async fn main() {
 <dl>
 <dd>
 
-Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 </dd>
 </dl>
 </dd>
@@ -57670,7 +57696,7 @@ async fn main() {
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">list</a>() -> Result&lt;ListReportsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildReportsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildReportsRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, aggregation: Option&lt;Option&lt;BuildReportsRequestAggregation&gt;&gt;, interval: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;BuildReportsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildReportsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -57682,7 +57708,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 </dd>
 </dl>
 </dd>
@@ -57706,9 +57732,196 @@ async fn main() {
         ..Default::default()
     };
     let client = Whop::new(config).expect("Failed to build client");
-    client.stats.reports.list(None).await;
+    client
+        .stats
+        .reports
+        .build(
+            &StatsReportsBuildQueryRequest {
+                metrics: "metrics".to_string(),
+                mode: None,
+                account_id: None,
+                account_ids: None,
+                user_id: None,
+                period: None,
+                from: None,
+                to: None,
+                compare_to: None,
+                breakdown_by: None,
+                window: None,
+                aggregation: None,
+                interval: None,
+                order: None,
+                direction: None,
+                first: None,
+                after: None,
+            },
+            None,
+        )
+        .await;
 }
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildReportsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_ids:** `Option<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compare_to:** `Option<BuildReportsRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_by:** `Option<String>` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `Option<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**aggregation:** `Option<BuildReportsRequestAggregation>` — How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `Option<String>` — Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<String>` — Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<BuildReportsRequestDirection>` — Direction of the ranking. Defaults to `desc`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
 </dd>
 </dl>
 </dd>
@@ -58094,7 +58307,7 @@ async fn main() {
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">list</a>() -> Result&lt;ListTimeSeriesResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildTimeSeriesRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildTimeSeriesRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, interval: Option&lt;BuildTimeSeriesRequestInterval&gt;) -> Result&lt;BuildTimeSeriesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -58106,7 +58319,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 </dd>
 </dl>
 </dd>
@@ -58130,9 +58343,151 @@ async fn main() {
         ..Default::default()
     };
     let client = Whop::new(config).expect("Failed to build client");
-    client.stats.time_series.list(None).await;
+    client
+        .stats
+        .time_series
+        .build(
+            &StatsTimeSeriesBuildQueryRequest {
+                metrics: "metrics".to_string(),
+                interval: BuildTimeSeriesRequestInterval::Hour,
+                mode: None,
+                account_id: None,
+                account_ids: None,
+                user_id: None,
+                period: None,
+                from: None,
+                to: None,
+                compare_to: None,
+                breakdown_by: None,
+                window: None,
+            },
+            None,
+        )
+        .await;
 }
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildTimeSeriesRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_ids:** `Option<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compare_to:** `Option<BuildTimeSeriesRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_by:** `Option<String>` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `Option<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildTimeSeriesRequestInterval` — Length of each row of the series. Each metric must have the interval.
+    
 </dd>
 </dl>
 </dd>
@@ -58287,7 +58642,7 @@ async fn main() {
 <dl>
 <dd>
 
-**metric:** `String` — The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+**metric:** `String` — The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
     
 </dd>
 </dl>

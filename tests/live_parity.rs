@@ -13,6 +13,177 @@ use whop_sdk::live::{LiveStream, WaitForError, WaitForOptions, WatchOptions};
 use whop_sdk::{ApiClientBuilder, ApiError, RequestOptions};
 
 #[test]
+fn stats_reports_build_watch_takes_exactly_the_reads_parameters() {
+    fn same<'a, F, T>(
+        _read: fn(
+            &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a StatsReportsBuildQueryRequest,
+            Option<RequestOptions>,
+        ) -> F,
+        _watch: fn(
+            &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a StatsReportsBuildQueryRequest,
+            Option<RequestOptions>,
+            WatchOptions,
+        ) -> LiveStream<T>,
+    ) where
+        F: Future<Output = Result<T, ApiError>>,
+    {
+    }
+    same(
+        whop_sdk::api::resources::stats::reports::ReportsClient::build,
+        whop_sdk::api::resources::stats::reports::ReportsClient::watch_build,
+    );
+}
+
+#[allow(dead_code, clippy::result_large_err)]
+async fn stats_reports_build_wait_for_takes_the_reads_parameters(
+    client: &whop_sdk::api::resources::stats::reports::ReportsClient,
+    request: StatsReportsBuildQueryRequest,
+    options: Option<RequestOptions>,
+) -> Result<BuildReportsResponse, WaitForError<BuildReportsResponse>> {
+    let _: Result<BuildReportsResponse, ApiError> = client.build(&request, options.clone()).await;
+    client
+        .wait_for_build(&request, options, |_| true, WaitForOptions::default())
+        .await
+}
+
+#[tokio::test]
+async fn stats_reports_build_watch_sends_the_request_its_read_sends() {
+    let server = common::Server::start(vec![
+        common::Reply::status(
+            404,
+            r#"{"error":{"message":"recorded"}}"#
+        );
+        2
+    ])
+    .await;
+    let whop = ApiClientBuilder::new(server.url())
+        .token("t")
+        .max_retries(0)
+        .build()
+        .unwrap();
+    let client = &whop.stats.reports;
+    let request: StatsReportsBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","window":"window 1/2","aggregation":"sum","interval":"interval 1/2","order":"order 1/2","direction":"desc","first":7,"after":"after 1/2"}"#).unwrap();
+    let options = Some(
+        RequestOptions::new()
+            .additional_header("X-Sample", "a/b")
+            .additional_query_param("sample", "a b/c"),
+    );
+
+    let read = client.build(&request, options.clone()).await;
+    let watched = client
+        .watch_build(&request, options, WatchOptions::default())
+        .next()
+        .await;
+
+    assert!(
+        matches!(read, Err(ApiError::NotFoundError { .. })),
+        "{read:?}"
+    );
+    assert!(matches!(watched, Some(Err(_))), "{watched:?}");
+    let requests = server.requests();
+    let [read, watched] = requests.as_slice() else {
+        panic!("{requests:?}");
+    };
+    assert_eq!(
+        (&watched.method, &watched.target),
+        (&read.method, &read.target)
+    );
+    assert_eq!(
+        watched.headers_except("accept"),
+        read.headers_except("accept")
+    );
+    assert_eq!(watched.header("accept"), Some("text/event-stream"));
+}
+
+#[test]
+fn stats_time_series_build_watch_takes_exactly_the_reads_parameters() {
+    fn same<'a, F, T>(
+        _read: fn(
+            &'a whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+            &'a StatsTimeSeriesBuildQueryRequest,
+            Option<RequestOptions>,
+        ) -> F,
+        _watch: fn(
+            &'a whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+            &'a StatsTimeSeriesBuildQueryRequest,
+            Option<RequestOptions>,
+            WatchOptions,
+        ) -> LiveStream<T>,
+    ) where
+        F: Future<Output = Result<T, ApiError>>,
+    {
+    }
+    same(
+        whop_sdk::api::resources::stats::time_series::TimeSeriesClient::build,
+        whop_sdk::api::resources::stats::time_series::TimeSeriesClient::watch_build,
+    );
+}
+
+#[allow(dead_code, clippy::result_large_err)]
+async fn stats_time_series_build_wait_for_takes_the_reads_parameters(
+    client: &whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+    request: StatsTimeSeriesBuildQueryRequest,
+    options: Option<RequestOptions>,
+) -> Result<BuildTimeSeriesResponse, WaitForError<BuildTimeSeriesResponse>> {
+    let _: Result<BuildTimeSeriesResponse, ApiError> =
+        client.build(&request, options.clone()).await;
+    client
+        .wait_for_build(&request, options, |_| true, WaitForOptions::default())
+        .await
+}
+
+#[tokio::test]
+async fn stats_time_series_build_watch_sends_the_request_its_read_sends() {
+    let server = common::Server::start(vec![
+        common::Reply::status(
+            404,
+            r#"{"error":{"message":"recorded"}}"#
+        );
+        2
+    ])
+    .await;
+    let whop = ApiClientBuilder::new(server.url())
+        .token("t")
+        .max_retries(0)
+        .build()
+        .unwrap();
+    let client = &whop.stats.time_series;
+    let request: StatsTimeSeriesBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","window":"window 1/2","interval":"hour"}"#).unwrap();
+    let options = Some(
+        RequestOptions::new()
+            .additional_header("X-Sample", "a/b")
+            .additional_query_param("sample", "a b/c"),
+    );
+
+    let read = client.build(&request, options.clone()).await;
+    let watched = client
+        .watch_build(&request, options, WatchOptions::default())
+        .next()
+        .await;
+
+    assert!(
+        matches!(read, Err(ApiError::NotFoundError { .. })),
+        "{read:?}"
+    );
+    assert!(matches!(watched, Some(Err(_))), "{watched:?}");
+    let requests = server.requests();
+    let [read, watched] = requests.as_slice() else {
+        panic!("{requests:?}");
+    };
+    assert_eq!(
+        (&watched.method, &watched.target),
+        (&read.method, &read.target)
+    );
+    assert_eq!(
+        watched.headers_except("accept"),
+        read.headers_except("accept")
+    );
+    assert_eq!(watched.header("accept"), Some("text/event-stream"));
+}
+
+#[test]
 fn stats_time_series_retrieve_watch_takes_exactly_the_reads_parameters() {
     fn same<'a, F, T>(
         _read: fn(
@@ -38,7 +209,7 @@ fn stats_time_series_retrieve_watch_takes_exactly_the_reads_parameters() {
     );
 }
 
-#[allow(dead_code)]
+#[allow(dead_code, clippy::result_large_err)]
 async fn stats_time_series_retrieve_wait_for_takes_the_reads_parameters(
     client: &whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
     metric: String,
