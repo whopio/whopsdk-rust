@@ -54,9 +54,6 @@ pub struct Account {
     /// Account promotional description.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// How many team members report to the business directly, with no manager above them. Present on single-account reads.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub direct_reports_count: Option<i64>,
     /// Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.
     #[serde(default)]
     pub dispute_fighter_enabled: bool,
@@ -150,6 +147,9 @@ pub struct Account {
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recommended_actions: Option<Vec<AccountRecommendedAction>>,
+    /// How many team members report to the business, directly and at every level. Present on single-account reads.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reports: Option<TeamReports>,
     /// Whether authorized users must enable two-factor authentication.
     #[serde(rename = "require_2fa")]
     #[serde(default)]
@@ -279,7 +279,6 @@ pub struct AccountBuilder {
     customers_l30d: Option<i64>,
     deleted_at: Option<String>,
     description: Option<String>,
-    direct_reports_count: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
     dispute_rate: Option<f64>,
     economic_intelligence: Option<bool>,
@@ -311,6 +310,7 @@ pub struct AccountBuilder {
     privacy_policy: Option<File>,
     product_tax_code: Option<HashMap<String, serde_json::Value>>,
     recommended_actions: Option<Vec<AccountRecommendedAction>>,
+    reports: Option<TeamReports>,
     require2fa: Option<bool>,
     required_actions: Option<Vec<AccountRequiredAction>>,
     return_policy: Option<File>,
@@ -429,11 +429,6 @@ impl AccountBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
-        self
-    }
-
-    pub fn direct_reports_count(mut self, value: i64) -> Self {
-        self.direct_reports_count = Some(value);
         self
     }
 
@@ -592,6 +587,11 @@ impl AccountBuilder {
 
     pub fn recommended_actions(mut self, value: Vec<AccountRecommendedAction>) -> Self {
         self.recommended_actions = Some(value);
+        self
+    }
+
+    pub fn reports(mut self, value: TeamReports) -> Self {
+        self.reports = Some(value);
         self
     }
 
@@ -819,7 +819,6 @@ impl AccountBuilder {
             customers_l30d: self.customers_l30d,
             deleted_at: self.deleted_at,
             description: self.description,
-            direct_reports_count: self.direct_reports_count,
             dispute_fighter_enabled: self
                 .dispute_fighter_enabled
                 .ok_or_else(|| BuildError::missing_field("dispute_fighter_enabled"))?,
@@ -865,6 +864,7 @@ impl AccountBuilder {
             privacy_policy: self.privacy_policy,
             product_tax_code: self.product_tax_code,
             recommended_actions: self.recommended_actions,
+            reports: self.reports,
             require2fa: self
                 .require2fa
                 .ok_or_else(|| BuildError::missing_field("require2fa"))?,

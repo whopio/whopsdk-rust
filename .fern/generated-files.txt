@@ -3847,6 +3847,7 @@ src/api/types/team_members_list_team_members_request_status.rs
 src/api/types/team_members_list_team_members_response.rs
 src/api/types/team_members_list_team_members_response_page_info.rs
 src/api/types/team_members_update_team_members_request_role.rs
+src/api/types/team_reports.rs
 src/api/types/test_webhooks_request.rs
 src/api/types/trade.rs
 src/api/types/trade_failure_code.rs

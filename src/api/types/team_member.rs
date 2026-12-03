@@ -11,9 +11,6 @@ pub struct TeamMember {
     /// When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role.
     #[serde(default)]
     pub created_at: String,
-    /// How many team members report directly to this member. `null` for invites.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub direct_reports_count: Option<i64>,
     /// The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is `null` unless the caller holds the `company:authorized_user:email:read` scope.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
@@ -29,6 +26,9 @@ pub struct TeamMember {
     /// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_name: Option<String>,
+    /// How many team members report to this member, directly and at every level. `null` for invites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reports: Option<TeamReports>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reports_to_chain: Option<Vec<TeamMemberManager>>,
     /// The ID of the team member this member reports to, starting with `ausr_` or `mber_`; treat it as opaque. `null` when the member reports to the business directly, and for invites.
@@ -61,12 +61,12 @@ pub struct TeamMemberBuilder {
     account: Option<AccountParent>,
     authorized_role: Option<TeamMemberAuthorizedRole>,
     created_at: Option<String>,
-    direct_reports_count: Option<i64>,
     email: Option<String>,
     id: Option<String>,
     is_agent: Option<bool>,
     is_partner: Option<bool>,
     legal_name: Option<String>,
+    reports: Option<TeamReports>,
     reports_to_chain: Option<Vec<TeamMemberManager>>,
     reports_to_id: Option<String>,
     role: Option<TeamMemberRole>,
@@ -92,11 +92,6 @@ impl TeamMemberBuilder {
         self
     }
 
-    pub fn direct_reports_count(mut self, value: i64) -> Self {
-        self.direct_reports_count = Some(value);
-        self
-    }
-
     pub fn email(mut self, value: impl Into<String>) -> Self {
         self.email = Some(value.into());
         self
@@ -119,6 +114,11 @@ impl TeamMemberBuilder {
 
     pub fn legal_name(mut self, value: impl Into<String>) -> Self {
         self.legal_name = Some(value.into());
+        self
+    }
+
+    pub fn reports(mut self, value: TeamReports) -> Self {
+        self.reports = Some(value);
         self
     }
 
@@ -176,7 +176,6 @@ impl TeamMemberBuilder {
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
-            direct_reports_count: self.direct_reports_count,
             email: self.email,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             is_agent: self
@@ -186,6 +185,7 @@ impl TeamMemberBuilder {
                 .is_partner
                 .ok_or_else(|| BuildError::missing_field("is_partner"))?,
             legal_name: self.legal_name,
+            reports: self.reports,
             reports_to_chain: self.reports_to_chain,
             reports_to_id: self.reports_to_id,
             role: self.role.ok_or_else(|| BuildError::missing_field("role"))?,
