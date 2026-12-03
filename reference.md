@@ -40722,7 +40722,17 @@ async fn main() {
         .products
         .create(
             &CreateProductsRequest {
-                title: "Interior Deep Clean".to_string(),
+                dimensions: Some(CreateProductsRequestDimensions {
+                    height: 2.0,
+                    length: 6.5,
+                    unit: CreateProductsRequestDimensionsUnit::In,
+                    width: 4.0,
+                }),
+                title: "Detailing brush".to_string(),
+                weight: Some(CreateProductsRequestWeight {
+                    unit: CreateProductsRequestWeightUnit::Oz,
+                    value: 8.0,
+                }),
                 account_id: None,
                 collect_shipping_address: None,
                 custom_cta: None,
@@ -40802,6 +40812,14 @@ async fn main() {
 <dd>
 
 **description:** `Option<Option<String>>` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Option<Option<CreateProductsRequestDimensions>>` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -40914,6 +40932,14 @@ async fn main() {
 <dd>
 
 **visibility:** `Option<String>` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Option<Option<CreateProductsRequestWeight>>` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -41094,6 +41120,10 @@ async fn main() {
         .update(
             &"id".to_string(),
             &UpdateProductsRequest {
+                weight: Some(UpdateProductsRequestWeight {
+                    unit: UpdateProductsRequestWeightUnit::Kg,
+                    value: 0.25,
+                }),
                 ..Default::default()
             },
             None,
@@ -41131,6 +41161,14 @@ async fn main() {
 <dd>
 
 **description:** `Option<Option<String>>` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Option<Option<UpdateProductsRequestDimensions>>` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -41195,6 +41233,14 @@ async fn main() {
 <dd>
 
 **visibility:** `Option<String>` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Option<Option<UpdateProductsRequestWeight>>` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>

@@ -3330,6 +3330,8 @@ src/api/types/product_affiliates_list_product_affiliates_response.rs
 src/api/types/product_affiliates_list_product_affiliates_response_page_info.rs
 src/api/types/product_affiliates_list_query_request.rs
 src/api/types/product_custom_cta.rs
+src/api/types/product_dimensions.rs
+src/api/types/product_dimensions_unit.rs
 src/api/types/product_experience.rs
 src/api/types/product_experience_app.rs
 src/api/types/product_gallery_image.rs
@@ -3346,10 +3348,16 @@ src/api/types/product_public_variant.rs
 src/api/types/product_public_variant_billing_type.rs
 src/api/types/product_public_variant_visibility.rs
 src/api/types/product_tax_code_product_types.rs
+src/api/types/product_weight.rs
+src/api/types/product_weight_unit.rs
 src/api/types/products_create_products_request_custom_cta.rs
+src/api/types/products_create_products_request_dimensions.rs
+src/api/types/products_create_products_request_dimensions_unit.rs
 src/api/types/products_create_products_request_gallery_images_item.rs
 src/api/types/products_create_products_request_global_affiliate_status.rs
 src/api/types/products_create_products_request_member_affiliate_status.rs
+src/api/types/products_create_products_request_weight.rs
+src/api/types/products_create_products_request_weight_unit.rs
 src/api/types/products_delete_products_response.rs
 src/api/types/products_list_products_request_billing_types_item.rs
 src/api/types/products_list_products_request_direction.rs
@@ -3373,7 +3381,11 @@ src/api/types/products_post_product_updated_payload.rs
 src/api/types/products_post_product_updated_payload_api_version.rs
 src/api/types/products_post_product_updated_payload_type.rs
 src/api/types/products_update_products_request_banner_image.rs
+src/api/types/products_update_products_request_dimensions.rs
+src/api/types/products_update_products_request_dimensions_unit.rs
 src/api/types/products_update_products_request_gallery_images_item.rs
+src/api/types/products_update_products_request_weight.rs
+src/api/types/products_update_products_request_weight_unit.rs
 src/api/types/promo_code.rs
 src/api/types/promo_code_affiliate.rs
 src/api/types/promo_code_affiliate_user.rs

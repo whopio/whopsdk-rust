@@ -241,7 +241,17 @@ impl ProductsClient {
     ///         .products
     ///         .create(
     ///             &CreateProductsRequest {
-    ///                 title: "Interior Deep Clean".to_string(),
+    ///                 dimensions: Some(CreateProductsRequestDimensions {
+    ///                     height: 2.0,
+    ///                     length: 6.5,
+    ///                     unit: CreateProductsRequestDimensionsUnit::In,
+    ///                     width: 4.0,
+    ///                 }),
+    ///                 title: "Detailing brush".to_string(),
+    ///                 weight: Some(CreateProductsRequestWeight {
+    ///                     unit: CreateProductsRequestWeightUnit::Oz,
+    ///                     value: 8.0,
+    ///                 }),
     ///                 account_id: None,
     ///                 collect_shipping_address: None,
     ///                 custom_cta: None,
@@ -431,6 +441,10 @@ impl ProductsClient {
     ///         .update(
     ///             &"id".to_string(),
     ///             &UpdateProductsRequest {
+    ///                 weight: Some(UpdateProductsRequestWeight {
+    ///                     unit: UpdateProductsRequestWeightUnit::Kg,
+    ///                     value: 0.25,
+    ///                 }),
     ///                 ..Default::default()
     ///             },
     ///             None,

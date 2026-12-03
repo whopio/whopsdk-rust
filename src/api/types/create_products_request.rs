@@ -20,6 +20,9 @@ pub struct CreateProductsRequest {
     /// A written description displayed on the product page. Maximum 1,500 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<CreateProductsRequestDimensions>,
     /// Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gallery_images: Option<Vec<CreateProductsRequestGalleryImagesItem>>,
@@ -62,6 +65,9 @@ pub struct CreateProductsRequest {
     /// Whether the product is visible to customers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub visibility: Option<String>,
+    /// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub weight: Option<CreateProductsRequestWeight>,
 }
 
 impl CreateProductsRequest {
@@ -79,6 +85,7 @@ pub struct CreateProductsRequestBuilder {
     custom_cta_url: Option<String>,
     custom_statement_descriptor: Option<String>,
     description: Option<String>,
+    dimensions: Option<CreateProductsRequestDimensions>,
     gallery_images: Option<Vec<CreateProductsRequestGalleryImagesItem>>,
     global_affiliate_percentage: Option<f64>,
     global_affiliate_status: Option<CreateProductsRequestGlobalAffiliateStatus>,
@@ -93,6 +100,7 @@ pub struct CreateProductsRequestBuilder {
     send_welcome_message: Option<bool>,
     title: Option<String>,
     visibility: Option<String>,
+    weight: Option<CreateProductsRequestWeight>,
 }
 
 impl CreateProductsRequestBuilder {
@@ -123,6 +131,11 @@ impl CreateProductsRequestBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn dimensions(mut self, value: CreateProductsRequestDimensions) -> Self {
+        self.dimensions = Some(value);
         self
     }
 
@@ -202,6 +215,11 @@ impl CreateProductsRequestBuilder {
         self
     }
 
+    pub fn weight(mut self, value: CreateProductsRequestWeight) -> Self {
+        self.weight = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`CreateProductsRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`title`](CreateProductsRequestBuilder::title)
@@ -213,6 +231,7 @@ impl CreateProductsRequestBuilder {
             custom_cta_url: self.custom_cta_url,
             custom_statement_descriptor: self.custom_statement_descriptor,
             description: self.description,
+            dimensions: self.dimensions,
             gallery_images: self.gallery_images,
             global_affiliate_percentage: self.global_affiliate_percentage,
             global_affiliate_status: self.global_affiliate_status,
@@ -229,6 +248,7 @@ impl CreateProductsRequestBuilder {
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,
             visibility: self.visibility,
+            weight: self.weight,
         })
     }
 }

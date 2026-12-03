@@ -9,6 +9,9 @@ pub struct Product {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub average_review_rating: f64,
+    /// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
+    #[serde(default)]
+    pub collect_shipping_address: bool,
     /// When the product was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
@@ -27,6 +30,9 @@ pub struct Product {
     /// Written description displayed on the product page. `null` if none is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<ProductDimensions>,
     #[serde(default)]
     pub experiences: Vec<ProductExperience>,
     /// External identifier stored on the product for your own reference.
@@ -100,6 +106,9 @@ pub struct Product {
     /// Whether the product is publicly visible, hidden, or archived.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub visibility: Option<String>,
+    /// Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub weight: Option<ProductWeight>,
 }
 
 impl Product {
@@ -113,12 +122,14 @@ impl Product {
 pub struct ProductBuilder {
     account: Option<HashMap<String, serde_json::Value>>,
     average_review_rating: Option<f64>,
+    collect_shipping_address: Option<bool>,
     created_at: Option<String>,
     custom_cta: Option<ProductCustomCta>,
     custom_cta_url: Option<String>,
     custom_statement_descriptor: Option<String>,
     default_variant: Option<ProductPublicVariant>,
     description: Option<String>,
+    dimensions: Option<ProductDimensions>,
     experiences: Option<Vec<ProductExperience>>,
     external_identifier: Option<String>,
     gallery_images: Option<Vec<ProductGalleryImage>>,
@@ -143,6 +154,7 @@ pub struct ProductBuilder {
     variants: Option<Vec<VariantListItem>>,
     verified: Option<bool>,
     visibility: Option<String>,
+    weight: Option<ProductWeight>,
 }
 
 impl ProductBuilder {
@@ -153,6 +165,11 @@ impl ProductBuilder {
 
     pub fn average_review_rating(mut self, value: f64) -> Self {
         self.average_review_rating = Some(value);
+        self
+    }
+
+    pub fn collect_shipping_address(mut self, value: bool) -> Self {
+        self.collect_shipping_address = Some(value);
         self
     }
 
@@ -183,6 +200,11 @@ impl ProductBuilder {
 
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = Some(value.into());
+        self
+    }
+
+    pub fn dimensions(mut self, value: ProductDimensions) -> Self {
+        self.dimensions = Some(value);
         self
     }
 
@@ -306,9 +328,15 @@ impl ProductBuilder {
         self
     }
 
+    pub fn weight(mut self, value: ProductWeight) -> Self {
+        self.weight = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`Product`].
     /// This method will fail if any of the following fields are not set:
     /// - [`average_review_rating`](ProductBuilder::average_review_rating)
+    /// - [`collect_shipping_address`](ProductBuilder::collect_shipping_address)
     /// - [`created_at`](ProductBuilder::created_at)
     /// - [`experiences`](ProductBuilder::experiences)
     /// - [`gallery_images`](ProductBuilder::gallery_images)
@@ -327,6 +355,9 @@ impl ProductBuilder {
             average_review_rating: self
                 .average_review_rating
                 .ok_or_else(|| BuildError::missing_field("average_review_rating"))?,
+            collect_shipping_address: self
+                .collect_shipping_address
+                .ok_or_else(|| BuildError::missing_field("collect_shipping_address"))?,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
@@ -335,6 +366,7 @@ impl ProductBuilder {
             custom_statement_descriptor: self.custom_statement_descriptor,
             default_variant: self.default_variant,
             description: self.description,
+            dimensions: self.dimensions,
             experiences: self
                 .experiences
                 .ok_or_else(|| BuildError::missing_field("experiences"))?,
@@ -379,6 +411,7 @@ impl ProductBuilder {
                 .verified
                 .ok_or_else(|| BuildError::missing_field("verified"))?,
             visibility: self.visibility,
+            weight: self.weight,
         })
     }
 }
