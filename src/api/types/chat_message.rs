@@ -53,6 +53,9 @@ pub struct ChatMessage {
     pub poll: Option<ChatMessagePoll>,
     #[serde(default)]
     pub reaction_counts: Vec<MessageReactionCount>,
+    /// Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.
+    #[serde(default)]
+    pub reply_count: i64,
     /// The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub replying_to_message: Option<Box<ChatMessage>>,
@@ -100,6 +103,7 @@ pub struct ChatMessageBuilder {
     plain_content: Option<String>,
     poll: Option<ChatMessagePoll>,
     reaction_counts: Option<Vec<MessageReactionCount>>,
+    reply_count: Option<i64>,
     replying_to_message: Option<Box<ChatMessage>>,
     replying_to_message_id: Option<String>,
     replying_to_user_id: Option<String>,
@@ -218,6 +222,11 @@ impl ChatMessageBuilder {
         self
     }
 
+    pub fn reply_count(mut self, value: i64) -> Self {
+        self.reply_count = Some(value);
+        self
+    }
+
     pub fn replying_to_message(mut self, value: Box<ChatMessage>) -> Self {
         self.replying_to_message = Some(value);
         self
@@ -258,6 +267,7 @@ impl ChatMessageBuilder {
     /// - [`message_type`](ChatMessageBuilder::message_type)
     /// - [`pinned`](ChatMessageBuilder::pinned)
     /// - [`reaction_counts`](ChatMessageBuilder::reaction_counts)
+    /// - [`reply_count`](ChatMessageBuilder::reply_count)
     /// - [`updated_at`](ChatMessageBuilder::updated_at)
     pub fn build(self) -> Result<ChatMessage, BuildError> {
         Ok(ChatMessage {
@@ -305,6 +315,9 @@ impl ChatMessageBuilder {
             reaction_counts: self
                 .reaction_counts
                 .ok_or_else(|| BuildError::missing_field("reaction_counts"))?,
+            reply_count: self
+                .reply_count
+                .ok_or_else(|| BuildError::missing_field("reply_count"))?,
             replying_to_message: self.replying_to_message,
             replying_to_message_id: self.replying_to_message_id,
             replying_to_user_id: self.replying_to_user_id,
