@@ -193,6 +193,97 @@ async fn stats_reports_build_watch_sends_the_request_its_read_sends() {
 }
 
 #[test]
+fn stats_reports_platform_trends_watch_takes_exactly_the_reads_parameters() {
+    fn same<'a, F, T>(
+        _read: fn(
+            &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a PlatformTrendsQueryRequest,
+            Option<RequestOptions>,
+        ) -> F,
+        _watch: fn(
+            &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a PlatformTrendsQueryRequest,
+            Option<RequestOptions>,
+            WatchOptions,
+        ) -> LiveStream<T>,
+    ) where
+        F: Future<Output = Result<T, ApiError>>,
+    {
+    }
+    same(
+        whop_sdk::api::resources::stats::reports::ReportsClient::platform_trends,
+        whop_sdk::api::resources::stats::reports::ReportsClient::watch_platform_trends,
+    );
+}
+
+#[allow(dead_code, clippy::result_large_err)]
+async fn stats_reports_platform_trends_wait_for_takes_the_reads_parameters(
+    client: &whop_sdk::api::resources::stats::reports::ReportsClient,
+    request: PlatformTrendsQueryRequest,
+    options: Option<RequestOptions>,
+) -> Result<PlatformTrendsReportsResponse, WaitForError<PlatformTrendsReportsResponse>> {
+    let _: Result<PlatformTrendsReportsResponse, ApiError> =
+        client.platform_trends(&request, options.clone()).await;
+    client
+        .wait_for_platform_trends(&request, options, |_| true, WaitForOptions::default())
+        .await
+}
+
+#[tokio::test]
+async fn stats_reports_platform_trends_watch_sends_the_request_its_read_sends() {
+    let server = common::Server::start(vec![
+        common::Reply::status(
+            404,
+            r#"{"error":{"message":"recorded"}}"#
+        );
+        2
+    ])
+    .await;
+    let whop = ApiClientBuilder::new(server.url())
+        .token("t")
+        .max_retries(0)
+        .build()
+        .unwrap();
+    let client = &whop.stats.reports;
+    let request: PlatformTrendsQueryRequest = serde_json::from_str(r#"{"breakdown_by":"business_type","columns":"columns 1/2","windows":"windows 1/2","time_zone":"time_zone 1/2","order":"gross_revenue","direction":"asc","convert_to":"convert_to 1/2","business_type":"business_type 1/2","industry_type":"industry_type 1/2","product_category":"product_category 1/2","account_country":"account_country 1/2","customer_country":"customer_country 1/2","blueprint":"blueprint 1/2","first":7,"after":"after 1/2","mode":"global"}"#).unwrap();
+    let options = Some(
+        RequestOptions::new()
+            .additional_header("X-Sample", "a/b")
+            .additional_query_param("sample", "a b/c"),
+    );
+
+    let read = client.platform_trends(&request, options.clone()).await;
+    let watched = client
+        .watch_platform_trends(&request, options, WatchOptions::default())
+        .next()
+        .await;
+
+    assert!(
+        matches!(read, Err(ApiError::NotFoundError { .. })),
+        "{read:?}"
+    );
+    assert!(matches!(watched, Some(Err(_))), "{watched:?}");
+    let requests = server.requests();
+    let [read, watched] = requests.as_slice() else {
+        panic!("{requests:?}");
+    };
+    assert_eq!(
+        (&watched.method, &watched.target),
+        (&read.method, &read.target)
+    );
+    assert_eq!(
+        watched.headers_except(&["accept", "prefer"]),
+        read.headers_except(&["accept", "prefer"])
+    );
+    assert_eq!(watched.header("accept"), Some("text/event-stream"));
+    assert_eq!(
+        watched.header("prefer"),
+        Some(r#"stream-patch="application/json-patch+json""#)
+    );
+    assert_eq!(read.header("prefer"), None);
+}
+
+#[test]
 fn stats_time_series_build_watch_takes_exactly_the_reads_parameters() {
     fn same<'a, F, T>(
         _read: fn(

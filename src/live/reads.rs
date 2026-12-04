@@ -81,6 +81,45 @@ impl crate::api::resources::stats::reports::ReportsClient {
     }
 }
 
+impl crate::api::resources::stats::reports::ReportsClient {
+    /// `platform_trends`'s answer now and each time it changes, until the stream closes for good, is
+    /// stopped or is dropped.
+    pub fn watch_platform_trends(
+        &self,
+        request: &PlatformTrendsQueryRequest,
+        options: Option<RequestOptions>,
+        live: WatchOptions,
+    ) -> LiveStream<PlatformTrendsReportsResponse> {
+        let request = request.to_owned();
+        super::watch(
+            &self.http_client,
+            options,
+            live,
+            move |http_client, options| {
+                let request = request.clone();
+                async move {
+                    let client = Self { http_client };
+                    client.platform_trends(&request, options).await
+                }
+            },
+        )
+    }
+
+    /// The first of `platform_trends`'s answers that `until` accepts, the current one included.
+    // WaitForError::FailWhen carries the answer itself, so a large answer makes a large error.
+    #[allow(clippy::result_large_err)]
+    pub async fn wait_for_platform_trends(
+        &self,
+        request: &PlatformTrendsQueryRequest,
+        options: Option<RequestOptions>,
+        until: impl FnMut(&PlatformTrendsReportsResponse) -> bool,
+        live: WaitForOptions<PlatformTrendsReportsResponse>,
+    ) -> Result<PlatformTrendsReportsResponse, WaitForError<PlatformTrendsReportsResponse>> {
+        let answers = self.watch_platform_trends(request, options, live.watch);
+        super::wait_for(answers, until, live.fail_when, live.timeout).await
+    }
+}
+
 impl crate::api::resources::stats::time_series::TimeSeriesClient {
     /// `build`'s answer now and each time it changes, until the stream closes for good, is
     /// stopped or is dropped.

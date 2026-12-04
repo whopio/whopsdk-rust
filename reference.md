@@ -2814,7 +2814,7 @@ async fn main() {
 <dl>
 <dd>
 
-Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
 </dd>
 </dl>
 </dd>
@@ -22789,6 +22789,7 @@ async fn main() {
                 name: None,
                 related_resource: None,
                 target_stats: None,
+                targeting_rules: None,
                 variants: None,
             },
             None,
@@ -22890,6 +22891,14 @@ async fn main() {
 <dd>
 
 **target_stats:** `Option<Vec<ExperimentStat>>` — The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targeting_rules:** `Option<Vec<CreateExperimentsRequestTargetingRulesItem>>` — Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
     
 </dd>
 </dl>
@@ -23196,6 +23205,14 @@ async fn main() {
 <dd>
 
 **related_resource:** `Option<ExperimentResourceReference>` — Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targeting_rules:** `Option<Vec<UpdateExperimentsRequestTargetingRulesItem>>` — Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
     
 </dd>
 </dl>
@@ -38272,7 +38289,7 @@ async fn main() {
 <dl>
 <dd>
 
-**payout_method_id:** `String` — The saved payout method to deliver to (a potk_ identifier).
+**payout_method_id:** `String` — The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for.
     
 </dd>
 </dl>
@@ -38425,7 +38442,7 @@ async fn main() {
 <dl>
 <dd>
 
-**payout_method_id:** `String` — The saved payout method to quote (a potk_ identifier).
+**payout_method_id:** `String` — The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
     
 </dd>
 </dl>
@@ -45645,7 +45662,7 @@ async fn main() {
 <dl>
 <dd>
 
-Attaches a carrier tracking number to a payment and begins tracking it.
+Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>
@@ -45898,7 +45915,7 @@ async fn main() {
 <dl>
 <dd>
 
-Updates a shipment's tracking number and re-tracks it with the carrier.
+Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>

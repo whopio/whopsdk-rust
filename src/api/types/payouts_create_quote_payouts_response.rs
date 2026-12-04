@@ -39,6 +39,9 @@ pub struct CreateQuotePayoutsResponse {
     #[serde(default)]
     pub net_amount: Money,
     pub object: CreateQuotePayoutsResponseObject,
+    /// The payout method the quote is for: the one you passed, or the account's default when you omit it.
+    #[serde(default)]
+    pub payout_method_id: String,
     /// Server-signed quote token to submit to POST /payouts.
     #[serde(default)]
     pub quote_token: String,
@@ -71,6 +74,7 @@ pub struct CreateQuotePayoutsResponseBuilder {
     market_exchange_rate_at: Option<DateTime<FixedOffset>>,
     net_amount: Option<Money>,
     object: Option<CreateQuotePayoutsResponseObject>,
+    payout_method_id: Option<String>,
     quote_token: Option<String>,
     recommended_method: Option<CreateQuotePayoutsResponseRecommendedMethod>,
     server_time: Option<DateTime<FixedOffset>>,
@@ -132,6 +136,11 @@ impl CreateQuotePayoutsResponseBuilder {
         self
     }
 
+    pub fn payout_method_id(mut self, value: impl Into<String>) -> Self {
+        self.payout_method_id = Some(value.into());
+        self
+    }
+
     pub fn quote_token(mut self, value: impl Into<String>) -> Self {
         self.quote_token = Some(value.into());
         self
@@ -160,6 +169,7 @@ impl CreateQuotePayoutsResponseBuilder {
     /// - [`id`](CreateQuotePayoutsResponseBuilder::id)
     /// - [`net_amount`](CreateQuotePayoutsResponseBuilder::net_amount)
     /// - [`object`](CreateQuotePayoutsResponseBuilder::object)
+    /// - [`payout_method_id`](CreateQuotePayoutsResponseBuilder::payout_method_id)
     /// - [`quote_token`](CreateQuotePayoutsResponseBuilder::quote_token)
     /// - [`server_time`](CreateQuotePayoutsResponseBuilder::server_time)
     pub fn build(self) -> Result<CreateQuotePayoutsResponse, BuildError> {
@@ -187,6 +197,9 @@ impl CreateQuotePayoutsResponseBuilder {
             object: self
                 .object
                 .ok_or_else(|| BuildError::missing_field("object"))?,
+            payout_method_id: self
+                .payout_method_id
+                .ok_or_else(|| BuildError::missing_field("payout_method_id"))?,
             quote_token: self
                 .quote_token
                 .ok_or_else(|| BuildError::missing_field("quote_token"))?,

@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateExperimentsRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub control: Option<UpdateExperimentsRequestControl>,
@@ -13,6 +13,9 @@ pub struct UpdateExperimentsRequest {
     /// Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub related_resource: Option<ExperimentResourceReference>,
+    /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub targeting_rules: Option<Vec<UpdateExperimentsRequestTargetingRulesItem>>,
     /// Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<UpdateExperimentsRequestVariantsItem>>,
@@ -34,6 +37,7 @@ pub struct UpdateExperimentsRequestBuilder {
     decision_mode: Option<UpdateExperimentsRequestDecisionMode>,
     hypothesis: Option<String>,
     related_resource: Option<ExperimentResourceReference>,
+    targeting_rules: Option<Vec<UpdateExperimentsRequestTargetingRulesItem>>,
     variants: Option<Vec<UpdateExperimentsRequestVariantsItem>>,
     account_id: Option<String>,
 }
@@ -59,6 +63,14 @@ impl UpdateExperimentsRequestBuilder {
         self
     }
 
+    pub fn targeting_rules(
+        mut self,
+        value: Vec<UpdateExperimentsRequestTargetingRulesItem>,
+    ) -> Self {
+        self.targeting_rules = Some(value);
+        self
+    }
+
     pub fn variants(mut self, value: Vec<UpdateExperimentsRequestVariantsItem>) -> Self {
         self.variants = Some(value);
         self
@@ -76,6 +88,7 @@ impl UpdateExperimentsRequestBuilder {
             decision_mode: self.decision_mode,
             hypothesis: self.hypothesis,
             related_resource: self.related_resource,
+            targeting_rules: self.targeting_rules,
             variants: self.variants,
             account_id: self.account_id,
         })

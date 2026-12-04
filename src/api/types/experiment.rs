@@ -59,6 +59,9 @@ pub struct Experiment {
     /// The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub target_stats: Option<Vec<ExperimentStat>>,
+    /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies.
+    #[serde(default)]
+    pub targeting_rules: Vec<ExperimentTargetingRulesItem>,
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
@@ -100,6 +103,7 @@ pub struct ExperimentBuilder {
     started_at: Option<String>,
     status: Option<ExperimentStatus>,
     target_stats: Option<Vec<ExperimentStat>>,
+    targeting_rules: Option<Vec<ExperimentTargetingRulesItem>>,
     updated_at: Option<DateTime<FixedOffset>>,
     variants: Option<Vec<ExperimentVariantsItem>>,
     winning_arm: Option<String>,
@@ -206,6 +210,11 @@ impl ExperimentBuilder {
         self
     }
 
+    pub fn targeting_rules(mut self, value: Vec<ExperimentTargetingRulesItem>) -> Self {
+        self.targeting_rules = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.updated_at = Some(value);
         self
@@ -232,6 +241,7 @@ impl ExperimentBuilder {
     /// - [`name`](ExperimentBuilder::name)
     /// - [`related_resource`](ExperimentBuilder::related_resource)
     /// - [`status`](ExperimentBuilder::status)
+    /// - [`targeting_rules`](ExperimentBuilder::targeting_rules)
     /// - [`variants`](ExperimentBuilder::variants)
     pub fn build(self) -> Result<Experiment, BuildError> {
         Ok(Experiment {
@@ -269,6 +279,9 @@ impl ExperimentBuilder {
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
             target_stats: self.target_stats,
+            targeting_rules: self
+                .targeting_rules
+                .ok_or_else(|| BuildError::missing_field("targeting_rules"))?,
             updated_at: self.updated_at,
             variants: self
                 .variants

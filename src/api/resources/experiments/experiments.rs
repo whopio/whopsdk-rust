@@ -202,6 +202,7 @@ impl ExperimentsClient {
     ///                 name: None,
     ///                 related_resource: None,
     ///                 target_stats: None,
+    ///                 targeting_rules: None,
     ///                 variants: None,
     ///             },
     ///             None,

@@ -34,6 +34,9 @@ pub struct CreateExperimentsRequest {
     /// The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub target_stats: Option<Vec<ExperimentStat>>,
+    /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub targeting_rules: Option<Vec<CreateExperimentsRequestTargetingRulesItem>>,
     /// Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<CreateExperimentsRequestVariantsItem>>,
@@ -59,6 +62,7 @@ pub struct CreateExperimentsRequestBuilder {
     name: Option<String>,
     related_resource: Option<ExperimentResourceReference>,
     target_stats: Option<Vec<ExperimentStat>>,
+    targeting_rules: Option<Vec<CreateExperimentsRequestTargetingRulesItem>>,
     variants: Option<Vec<CreateExperimentsRequestVariantsItem>>,
 }
 
@@ -118,6 +122,14 @@ impl CreateExperimentsRequestBuilder {
         self
     }
 
+    pub fn targeting_rules(
+        mut self,
+        value: Vec<CreateExperimentsRequestTargetingRulesItem>,
+    ) -> Self {
+        self.targeting_rules = Some(value);
+        self
+    }
+
     pub fn variants(mut self, value: Vec<CreateExperimentsRequestVariantsItem>) -> Self {
         self.variants = Some(value);
         self
@@ -144,6 +156,7 @@ impl CreateExperimentsRequestBuilder {
             name: self.name,
             related_resource: self.related_resource,
             target_stats: self.target_stats,
+            targeting_rules: self.targeting_rules,
             variants: self.variants,
         })
     }
