@@ -328,6 +328,8 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     SoftwareRentalTransaction,
     StripeDomesticProcessingFee,
     StripeInternationalProcessingFee,
+    SubaccountNegativeBalanceSettlementIncoming,
+    SubaccountNegativeBalanceSettlementOutgoing,
     SwapFee,
     TaxFilingFee,
     ThreeDsFixedFee,
@@ -886,6 +888,12 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::StripeInternationalProcessingFee => {
                 serializer.serialize_str("stripe_international_processing_fee")
             }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_incoming")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_outgoing")
+            }
             Self::SwapFee => serializer.serialize_str("swap_fee"),
             Self::TaxFilingFee => serializer.serialize_str("tax_filing_fee"),
             Self::ThreeDsFixedFee => serializer.serialize_str("three_ds_fixed_fee"),
@@ -1297,6 +1305,12 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "software_rental_transaction" => Ok(Self::SoftwareRentalTransaction),
             "stripe_domestic_processing_fee" => Ok(Self::StripeDomesticProcessingFee),
             "stripe_international_processing_fee" => Ok(Self::StripeInternationalProcessingFee),
+            "subaccount_negative_balance_settlement_incoming" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementIncoming)
+            }
+            "subaccount_negative_balance_settlement_outgoing" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementOutgoing)
+            }
             "swap_fee" => Ok(Self::SwapFee),
             "tax_filing_fee" => Ok(Self::TaxFilingFee),
             "three_ds_fixed_fee" => Ok(Self::ThreeDsFixedFee),
@@ -1724,6 +1738,12 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::StripeDomesticProcessingFee => write!(f, "stripe_domestic_processing_fee"),
             Self::StripeInternationalProcessingFee => {
                 write!(f, "stripe_international_processing_fee")
+            }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                write!(f, "subaccount_negative_balance_settlement_incoming")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                write!(f, "subaccount_negative_balance_settlement_outgoing")
             }
             Self::SwapFee => write!(f, "swap_fee"),
             Self::TaxFilingFee => write!(f, "tax_filing_fee"),

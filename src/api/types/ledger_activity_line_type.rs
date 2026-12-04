@@ -179,6 +179,8 @@ pub enum LedgerActivityLineType {
     LevelsRebate,
     MarketingExpense,
     PlatformBalanceTransferOutgoing,
+    SubaccountNegativeBalanceSettlementOutgoing,
+    SubaccountNegativeBalanceSettlementIncoming,
     PlatformBalanceTransferIncoming,
     InternalBalanceTransferOutgoing,
     InternalBalanceTransferIncoming,
@@ -650,6 +652,12 @@ impl Serialize for LedgerActivityLineType {
             Self::MarketingExpense => serializer.serialize_str("marketing_expense"),
             Self::PlatformBalanceTransferOutgoing => {
                 serializer.serialize_str("platform_balance_transfer_outgoing")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_outgoing")
+            }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_incoming")
             }
             Self::PlatformBalanceTransferIncoming => {
                 serializer.serialize_str("platform_balance_transfer_incoming")
@@ -1132,6 +1140,12 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "levels_rebate" => Ok(Self::LevelsRebate),
             "marketing_expense" => Ok(Self::MarketingExpense),
             "platform_balance_transfer_outgoing" => Ok(Self::PlatformBalanceTransferOutgoing),
+            "subaccount_negative_balance_settlement_outgoing" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementOutgoing)
+            }
+            "subaccount_negative_balance_settlement_incoming" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementIncoming)
+            }
             "platform_balance_transfer_incoming" => Ok(Self::PlatformBalanceTransferIncoming),
             "internal_balance_transfer_outgoing" => Ok(Self::InternalBalanceTransferOutgoing),
             "internal_balance_transfer_incoming" => Ok(Self::InternalBalanceTransferIncoming),
@@ -1543,6 +1557,12 @@ impl fmt::Display for LedgerActivityLineType {
             Self::MarketingExpense => write!(f, "marketing_expense"),
             Self::PlatformBalanceTransferOutgoing => {
                 write!(f, "platform_balance_transfer_outgoing")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                write!(f, "subaccount_negative_balance_settlement_outgoing")
+            }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                write!(f, "subaccount_negative_balance_settlement_incoming")
             }
             Self::PlatformBalanceTransferIncoming => {
                 write!(f, "platform_balance_transfer_incoming")

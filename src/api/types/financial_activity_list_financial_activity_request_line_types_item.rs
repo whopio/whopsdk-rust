@@ -146,6 +146,8 @@ pub enum ListFinancialActivityRequestLineTypesItem {
     SoftwareRentalTransaction,
     StripeDomesticProcessingFee,
     StripeInternationalProcessingFee,
+    SubaccountNegativeBalanceSettlementIncoming,
+    SubaccountNegativeBalanceSettlementOutgoing,
     SwapFee,
     ThreeDsFixedFee,
     Topup,
@@ -418,6 +420,12 @@ impl Serialize for ListFinancialActivityRequestLineTypesItem {
             Self::StripeInternationalProcessingFee => {
                 serializer.serialize_str("stripe_international_processing_fee")
             }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_incoming")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                serializer.serialize_str("subaccount_negative_balance_settlement_outgoing")
+            }
             Self::SwapFee => serializer.serialize_str("swap_fee"),
             Self::ThreeDsFixedFee => serializer.serialize_str("three_ds_fixed_fee"),
             Self::Topup => serializer.serialize_str("topup"),
@@ -617,6 +625,12 @@ impl<'de> Deserialize<'de> for ListFinancialActivityRequestLineTypesItem {
             "software_rental_transaction" => Ok(Self::SoftwareRentalTransaction),
             "stripe_domestic_processing_fee" => Ok(Self::StripeDomesticProcessingFee),
             "stripe_international_processing_fee" => Ok(Self::StripeInternationalProcessingFee),
+            "subaccount_negative_balance_settlement_incoming" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementIncoming)
+            }
+            "subaccount_negative_balance_settlement_outgoing" => {
+                Ok(Self::SubaccountNegativeBalanceSettlementOutgoing)
+            }
             "swap_fee" => Ok(Self::SwapFee),
             "three_ds_fixed_fee" => Ok(Self::ThreeDsFixedFee),
             "topup" => Ok(Self::Topup),
@@ -832,6 +846,12 @@ impl fmt::Display for ListFinancialActivityRequestLineTypesItem {
             Self::StripeDomesticProcessingFee => write!(f, "stripe_domestic_processing_fee"),
             Self::StripeInternationalProcessingFee => {
                 write!(f, "stripe_international_processing_fee")
+            }
+            Self::SubaccountNegativeBalanceSettlementIncoming => {
+                write!(f, "subaccount_negative_balance_settlement_incoming")
+            }
+            Self::SubaccountNegativeBalanceSettlementOutgoing => {
+                write!(f, "subaccount_negative_balance_settlement_outgoing")
             }
             Self::SwapFee => write!(f, "swap_fee"),
             Self::ThreeDsFixedFee => write!(f, "three_ds_fixed_fee"),
