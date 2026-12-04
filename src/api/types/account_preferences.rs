@@ -42,6 +42,15 @@ pub struct AccountPreferences {
     /// Customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub customer_tracking: Option<CustomerTrackingPreferences>,
+    /// Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it.
+    #[serde(default)]
+    pub dispute_alert_auto_refund_locked: bool,
+    /// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
+    #[serde(default)]
+    pub dispute_alert_auto_refund_minimum_usd: i64,
+    /// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+    #[serde(default)]
+    pub dispute_alert_auto_refund_threshold_usd: i64,
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
     #[serde(default)]
     pub dispute_fighter_enabled: bool,
@@ -126,6 +135,9 @@ pub struct AccountPreferencesBuilder {
     cards_notifications: Option<bool>,
     covers_subaccount_negative_balances: Option<bool>,
     customer_tracking: Option<CustomerTrackingPreferences>,
+    dispute_alert_auto_refund_locked: Option<bool>,
+    dispute_alert_auto_refund_minimum_usd: Option<i64>,
+    dispute_alert_auto_refund_threshold_usd: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
     economic_intelligence: Option<bool>,
     economic_intelligence_auto_renew: Option<bool>,
@@ -219,6 +231,21 @@ impl AccountPreferencesBuilder {
 
     pub fn customer_tracking(mut self, value: CustomerTrackingPreferences) -> Self {
         self.customer_tracking = Some(value);
+        self
+    }
+
+    pub fn dispute_alert_auto_refund_locked(mut self, value: bool) -> Self {
+        self.dispute_alert_auto_refund_locked = Some(value);
+        self
+    }
+
+    pub fn dispute_alert_auto_refund_minimum_usd(mut self, value: i64) -> Self {
+        self.dispute_alert_auto_refund_minimum_usd = Some(value);
+        self
+    }
+
+    pub fn dispute_alert_auto_refund_threshold_usd(mut self, value: i64) -> Self {
+        self.dispute_alert_auto_refund_threshold_usd = Some(value);
         self
     }
 
@@ -347,6 +374,9 @@ impl AccountPreferencesBuilder {
     /// - [`card_surcharge`](AccountPreferencesBuilder::card_surcharge)
     /// - [`cards_auto_top_up`](AccountPreferencesBuilder::cards_auto_top_up)
     /// - [`cards_notifications`](AccountPreferencesBuilder::cards_notifications)
+    /// - [`dispute_alert_auto_refund_locked`](AccountPreferencesBuilder::dispute_alert_auto_refund_locked)
+    /// - [`dispute_alert_auto_refund_minimum_usd`](AccountPreferencesBuilder::dispute_alert_auto_refund_minimum_usd)
+    /// - [`dispute_alert_auto_refund_threshold_usd`](AccountPreferencesBuilder::dispute_alert_auto_refund_threshold_usd)
     /// - [`dispute_fighter_enabled`](AccountPreferencesBuilder::dispute_fighter_enabled)
     /// - [`economic_intelligence`](AccountPreferencesBuilder::economic_intelligence)
     /// - [`economic_intelligence_auto_renew`](AccountPreferencesBuilder::economic_intelligence_auto_renew)
@@ -396,6 +426,19 @@ impl AccountPreferencesBuilder {
                 .ok_or_else(|| BuildError::missing_field("cards_notifications"))?,
             covers_subaccount_negative_balances: self.covers_subaccount_negative_balances,
             customer_tracking: self.customer_tracking,
+            dispute_alert_auto_refund_locked: self
+                .dispute_alert_auto_refund_locked
+                .ok_or_else(|| BuildError::missing_field("dispute_alert_auto_refund_locked"))?,
+            dispute_alert_auto_refund_minimum_usd: self
+                .dispute_alert_auto_refund_minimum_usd
+                .ok_or_else(|| {
+                    BuildError::missing_field("dispute_alert_auto_refund_minimum_usd")
+                })?,
+            dispute_alert_auto_refund_threshold_usd: self
+                .dispute_alert_auto_refund_threshold_usd
+                .ok_or_else(|| {
+                BuildError::missing_field("dispute_alert_auto_refund_threshold_usd")
+            })?,
             dispute_fighter_enabled: self
                 .dispute_fighter_enabled
                 .ok_or_else(|| BuildError::missing_field("dispute_fighter_enabled"))?,
