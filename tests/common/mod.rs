@@ -48,6 +48,16 @@ pub fn snapshot(answer: &str) -> String {
     format!("event: stream.snapshot\ndata: {data}\n\n")
 }
 
+/// `event` with an SSE `id`, as a server that honors the patch preference numbers its snapshots and
+/// patches.
+pub fn numbered(id: u64, event: &str) -> String {
+    format!("id: {id}\n{event}")
+}
+
+pub fn patch(id: u64, operations: &str) -> String {
+    format!("id: {id}\nevent: stream.patch\ndata: {operations}\n\n")
+}
+
 pub fn closed(reason: &str, status: Option<u16>) -> String {
     let status = status.map_or("null".to_string(), |status| status.to_string());
     format!("event: stream.closed\ndata: {{\"reason\":\"{reason}\",\"status\":{status}}}\n\n")
@@ -77,11 +87,11 @@ impl Recorded {
             .collect()
     }
 
-    pub fn headers_except(&self, name: &str) -> Vec<(String, String)> {
+    pub fn headers_except(&self, names: &[&str]) -> Vec<(String, String)> {
         let mut headers: Vec<_> = self
             .headers
             .iter()
-            .filter(|(each, _)| each != name)
+            .filter(|(each, _)| !names.contains(&each.as_str()))
             .cloned()
             .collect();
         headers.sort();

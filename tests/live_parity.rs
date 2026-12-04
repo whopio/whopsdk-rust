@@ -1,7 +1,7 @@
 //! Each live read's `watch` and `wait_for` take exactly the read's parameters, then their own
 //! options, and `watch` sends exactly the request the read sends, with
-//! `Accept: text/event-stream`. The read and its `watch` each send once to one recording server,
-//! with a sample for every parameter the read takes.
+//! `Accept: text/event-stream` and the JSON Patch preference. The read and its `watch` each send
+//! once to one recording server, with a sample for every parameter the read takes.
 
 mod common;
 
@@ -91,10 +91,15 @@ async fn stats_cohorts_build_watch_sends_the_request_its_read_sends() {
         (&read.method, &read.target)
     );
     assert_eq!(
-        watched.headers_except("accept"),
-        read.headers_except("accept")
+        watched.headers_except(&["accept", "prefer"]),
+        read.headers_except(&["accept", "prefer"])
     );
     assert_eq!(watched.header("accept"), Some("text/event-stream"));
+    assert_eq!(
+        watched.header("prefer"),
+        Some(r#"stream-patch="application/json-patch+json""#)
+    );
+    assert_eq!(read.header("prefer"), None);
 }
 
 #[test]
@@ -176,10 +181,15 @@ async fn stats_reports_build_watch_sends_the_request_its_read_sends() {
         (&read.method, &read.target)
     );
     assert_eq!(
-        watched.headers_except("accept"),
-        read.headers_except("accept")
+        watched.headers_except(&["accept", "prefer"]),
+        read.headers_except(&["accept", "prefer"])
     );
     assert_eq!(watched.header("accept"), Some("text/event-stream"));
+    assert_eq!(
+        watched.header("prefer"),
+        Some(r#"stream-patch="application/json-patch+json""#)
+    );
+    assert_eq!(read.header("prefer"), None);
 }
 
 #[test]
@@ -262,10 +272,15 @@ async fn stats_time_series_build_watch_sends_the_request_its_read_sends() {
         (&read.method, &read.target)
     );
     assert_eq!(
-        watched.headers_except("accept"),
-        read.headers_except("accept")
+        watched.headers_except(&["accept", "prefer"]),
+        read.headers_except(&["accept", "prefer"])
     );
     assert_eq!(watched.header("accept"), Some("text/event-stream"));
+    assert_eq!(
+        watched.header("prefer"),
+        Some(r#"stream-patch="application/json-patch+json""#)
+    );
+    assert_eq!(read.header("prefer"), None);
 }
 
 #[test]
@@ -358,8 +373,13 @@ async fn stats_time_series_retrieve_watch_sends_the_request_its_read_sends() {
         (&read.method, &read.target)
     );
     assert_eq!(
-        watched.headers_except("accept"),
-        read.headers_except("accept")
+        watched.headers_except(&["accept", "prefer"]),
+        read.headers_except(&["accept", "prefer"])
     );
     assert_eq!(watched.header("accept"), Some("text/event-stream"));
+    assert_eq!(
+        watched.header("prefer"),
+        Some(r#"stream-patch="application/json-patch+json""#)
+    );
+    assert_eq!(read.header("prefer"), None);
 }

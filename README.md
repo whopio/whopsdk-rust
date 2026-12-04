@@ -163,6 +163,9 @@ it ends. `WatchOptions` takes `max_backoff` and `on_disconnect`; `WaitForOptions
 `fail_when` and `timeout`. A stream reconnects on its own after a drop, and ends when the read stops
 being live. `whop_sdk::live` has the details.
 
+`watch` asks the API to send only what changed and applies it, so each answer is still the whole
+answer.
+
 ## OIDC Federation
 
 A workload can trade its cloud provider's OIDC identity token for a short-lived Whop access token

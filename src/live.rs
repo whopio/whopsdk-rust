@@ -51,10 +51,19 @@
 //! against a [`RequestExecutor`] that keeps the request instead of sending it: the URL the client's
 //! environment routes it to, the query, the body, the client's and the request options' headers.
 //! The generated client then sends exactly that, asking for the event stream, so its own auth,
-//! user agent and transport apply. Every answer is the generated read's: a snapshot, or an answer
-//! that is not an event stream, is handed back to the read through a second executor, so it is
-//! parsed as the read parses its response, and an error status is the error the read returns for
-//! it. The request options' `max_retries` does not apply, since `watch` reconnects itself.
+//! user agent and transport apply. Every answer is the generated read's: a snapshot, a patched
+//! answer, or an answer that is not an event stream, is handed back to the read through a second
+//! executor, so it is parsed as the read parses its response, and an error status is the error the
+//! read returns for it. The request options' `max_retries` does not apply, since `watch` reconnects
+//! itself.
+//!
+//! Each connection also asks for changes as JSON Patch, `Prefer:
+//! stream-patch="application/json-patch+json"`, added to any `Prefer` the read sends. A server that
+//! honors it sends the answer as a `stream.snapshot`, then each change as a `stream.patch`: an
+//! RFC 6902 operations array that applies to the answer the event before it built, its SSE `id` one
+//! past that event's. `watch` applies each one to the answer it holds and yields the whole patched
+//! answer, as it yields a snapshot; a snapshot may still come at any time and replaces the answer. A
+//! server that does not honor the preference sends snapshots alone.
 //!
 //! The client's `timeout` bounds connecting, not the stream. With your own `reqwest_client`, that
 //! client sends every connection: a total timeout on it ends each one, and `watch` reconnects.
@@ -66,6 +75,8 @@
 //! - any other close reconnects.
 //! - a stream that ends without a close, or no bytes for 45 seconds, is a drop: `on_disconnect`
 //!   gets the error, then it reconnects.
+//! - a `stream.patch` whose id does not follow the event before it, whose data is not JSON, or that
+//!   does not apply is a drop, [`LiveError::OutOfSync`]: the reconnect starts from a fresh snapshot.
 //! - a client error is the error the read returns for it, then the end, as the server ends a read on
 //!   one; 408, 429, a server error or a network error is a drop.
 //! - a server certificate that fails verification is the read's network error, then the end: every
@@ -92,16 +103,26 @@ use futures::future::BoxFuture;
 use futures::{Stream, StreamExt};
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
 use reqwest::{Request, Response};
+use serde_json::Value;
 use tokio::sync::watch as signal;
 use tokio::time::Instant;
 
 use crate::{ApiError, ByteStream, ClientConfig, HttpClient, RequestExecutor, RequestOptions};
 
+mod patch;
 mod reads;
 
+pub use patch::PatchError;
+
 const SNAPSHOT_EVENT: &str = "stream.snapshot";
+const PATCH_EVENT: &str = "stream.patch";
 const CLOSED_EVENT: &str = "stream.closed";
 const EVENT_STREAM: &str = "text/event-stream";
+const PREFER: &str = "prefer";
+// The preference each connection sends: changes as JSON Patch where the server supports them.
+const PATCH_PREFERENCE: &str = r#"stream-patch="application/json-patch+json""#;
+// The largest id a `stream.patch` may carry: the largest integer a JSON number holds exactly.
+const MAX_EVENT_ID: u64 = (1 << 53) - 1;
 pub const DEFAULT_MAX_BACKOFF: Duration = Duration::from_secs(30);
 pub const DEFAULT_WAIT_FOR_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -233,6 +254,8 @@ pub enum LiveError {
     Ended,
     /// No bytes arrived for this long.
     Idle(Duration),
+    /// A `stream.patch` event did not follow the event before it, or did not apply to its answer.
+    OutOfSync(OutOfSyncError),
 }
 
 impl fmt::Display for LiveError {
@@ -248,6 +271,7 @@ impl fmt::Display for LiveError {
             Self::Idle(idle) => {
                 write!(formatter, "No bytes arrived for {} seconds", idle.as_secs())
             }
+            Self::OutOfSync(error) => fmt::Display::fmt(error, formatter),
         }
     }
 }
@@ -256,6 +280,7 @@ impl std::error::Error for LiveError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Api(error) => Some(error),
+            Self::OutOfSync(error) => Some(error),
             _ => None,
         }
     }
@@ -264,6 +289,55 @@ impl std::error::Error for LiveError {
 impl From<ApiError> for LiveError {
     fn from(error: ApiError) -> Self {
         Self::Api(error)
+    }
+}
+
+/// Why `watch` could not follow a `stream.patch` event: what `on_disconnect` gets before it
+/// reconnects for a fresh snapshot.
+#[derive(Debug)]
+#[non_exhaustive]
+pub enum OutOfSyncError {
+    /// The patch came before any answer.
+    NoAnswer,
+    /// The patch's id is not one past the id of the event before it.
+    Gap {
+        id: Option<String>,
+        previous: Option<String>,
+    },
+    /// The patch's data is not JSON.
+    NotJson(serde_json::Error),
+    /// The patch does not apply to the answer.
+    DoesNotApply(PatchError),
+}
+
+impl fmt::Display for OutOfSyncError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NoAnswer => {
+                formatter.write_str("The stream sent a stream.patch before any answer")
+            }
+            Self::Gap { id, previous } => write!(
+                formatter,
+                "The stream sent a stream.patch with id {} after the event with id {}",
+                id.as_deref().unwrap_or("(none)"),
+                previous.as_deref().unwrap_or("(none)"),
+            ),
+            Self::NotJson(_) => {
+                formatter.write_str("The stream sent a stream.patch whose data is not JSON")
+            }
+            Self::DoesNotApply(_) => formatter
+                .write_str("The stream sent a stream.patch that does not apply to its answer"),
+        }
+    }
+}
+
+impl std::error::Error for OutOfSyncError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::NotJson(error) => Some(error),
+            Self::DoesNotApply(error) => Some(error),
+            _ => None,
+        }
     }
 }
 
@@ -457,7 +531,8 @@ enum Opened<T> {
 }
 
 enum Event {
-    Snapshot(String),
+    Snapshot { data: String, id: Option<String> },
+    Patch { data: String, id: Option<String> },
     Closed { reason: String, status: Option<u16> },
 }
 
@@ -501,11 +576,18 @@ where
                 continue;
             };
             match until_stopped(&mut self.stopped, connection.next_event()).await? {
-                Ok(Some(Event::Snapshot(data))) => {
-                    let answer = self.read.replay(data.into_bytes()).await;
-                    self.done = answer.is_err();
-                    return Some(answer.map_err(LiveError::Api));
+                Ok(Some(Event::Snapshot { data, id })) => {
+                    connection.hold(&data, id);
+                    return Some(self.answer(data.into_bytes()).await);
                 }
+                Ok(Some(Event::Patch { data, id })) => match connection.patch(&data, id) {
+                    Ok(answer) => return Some(self.answer(answer).await),
+                    Err(error) => {
+                        if let Some(error) = self.dropped(LiveError::OutOfSync(error)) {
+                            return Some(Err(error));
+                        }
+                    }
+                },
                 Ok(Some(Event::Closed { reason, status })) => {
                     self.connection = None;
                     if reason == "not_live"
@@ -532,6 +614,13 @@ where
                 }
             }
         }
+    }
+
+    // The read's answer to a 200 carrying `body`; one it cannot parse ends the stream.
+    async fn answer(&mut self, body: Vec<u8>) -> Result<T, LiveError> {
+        let answer = self.read.replay(body).await;
+        self.done = answer.is_err();
+        answer.map_err(LiveError::Api)
     }
 
     // A drop reconnects, after `on_disconnect` sees it; any other error is final.
@@ -583,7 +672,7 @@ async fn stop_signal(stopped: &mut signal::Receiver<bool>) {
 
 fn is_drop(error: &LiveError) -> bool {
     match error {
-        LiveError::Ended | LiveError::Idle(_) => true,
+        LiveError::Ended | LiveError::Idle(_) | LiveError::OutOfSync(_) => true,
         LiveError::Closed { .. } => false,
         LiveError::Api(ApiError::Network(error)) => !is_certificate_failure(error),
         LiveError::Api(error) => status_of(error).is_some_and(|status| {
@@ -650,6 +739,11 @@ where
             headers.insert(name.as_str().to_string(), value.to_string());
         }
         headers.insert(ACCEPT.as_str().to_string(), EVENT_STREAM.to_string());
+        let prefer = match headers.remove(PREFER) {
+            Some(prefer) => format!("{prefer}, {PATCH_PREFERENCE}"),
+            None => PATCH_PREFERENCE.to_string(),
+        };
+        headers.insert(PREFER.to_string(), prefer);
         let options = self.options.clone().unwrap_or_default();
         let options = RequestOptions {
             api_key: options.api_key,
@@ -786,6 +880,13 @@ struct Connection {
     buffer: Vec<u8>,
     parser: EventParser,
     ended: bool,
+    held: Option<Held>,
+}
+
+// The answer a connection's events built so far, and the id of the event that built it.
+struct Held {
+    answer: Value,
+    id: Option<String>,
 }
 
 impl Connection {
@@ -795,7 +896,35 @@ impl Connection {
             buffer: start,
             parser: EventParser::default(),
             ended: false,
+            held: None,
         }
+    }
+
+    // A snapshot replaces the answer the patches after it apply to, whatever its id. One that is not
+    // JSON holds nothing: the read's own parse of it ends the stream.
+    fn hold(&mut self, data: &str, id: Option<String>) {
+        self.held = serde_json::from_str::<Value>(data).ok().map(|mut answer| {
+            if let Value::Object(members) = &mut answer {
+                members.remove("event");
+            }
+            Held { answer, id }
+        });
+    }
+
+    // The answer a `stream.patch` makes of the one before it, whose id it must follow by one.
+    fn patch(&mut self, data: &str, id: Option<String>) -> Result<Vec<u8>, OutOfSyncError> {
+        let operations: Value = serde_json::from_str(data).map_err(OutOfSyncError::NotJson)?;
+        let held = self.held.as_mut().ok_or(OutOfSyncError::NoAnswer)?;
+        if !follows(id.as_deref(), held.id.as_deref()) {
+            return Err(OutOfSyncError::Gap {
+                id,
+                previous: held.id.clone(),
+            });
+        }
+        held.answer =
+            patch::apply_patch(&held.answer, &operations).map_err(OutOfSyncError::DoesNotApply)?;
+        held.id = id;
+        Ok(held.answer.to_string().into_bytes())
     }
 
     async fn next_event(&mut self) -> Result<Option<Event>, LiveError> {
@@ -837,6 +966,8 @@ impl Connection {
 struct EventParser {
     name: String,
     data: Vec<String>,
+    // The SSE last event id: an event without an `id` field keeps the one before it.
+    id: Option<String>,
 }
 
 impl EventParser {
@@ -847,7 +978,7 @@ impl EventParser {
             return if data.is_empty() {
                 None
             } else {
-                event(&name, data.join("\n"))
+                event(&name, data.join("\n"), self.id.clone())
             };
         }
         if line.starts_with(':') {
@@ -858,15 +989,17 @@ impl EventParser {
         match field {
             "event" => self.name = value.to_string(),
             "data" => self.data.push(value.to_string()),
+            "id" if !value.contains('\0') => self.id = Some(value.to_string()),
             _ => {}
         }
         None
     }
 }
 
-fn event(name: &str, data: String) -> Option<Event> {
+fn event(name: &str, data: String, id: Option<String>) -> Option<Event> {
     match name {
-        SNAPSHOT_EVENT => Some(Event::Snapshot(data)),
+        SNAPSHOT_EVENT => Some(Event::Snapshot { data, id }),
+        PATCH_EVENT => Some(Event::Patch { data, id }),
         CLOSED_EVENT => {
             let closed: serde_json::Value = serde_json::from_str(&data).unwrap_or_default();
             Some(Event::Closed {
@@ -882,6 +1015,18 @@ fn event(name: &str, data: String) -> Option<Event> {
             })
         }
         _ => None,
+    }
+}
+
+// Whether `id` is one past `previous`, both decimal integers.
+fn follows(id: Option<&str>, previous: Option<&str>) -> bool {
+    let number = |id: Option<&str>| {
+        id.filter(|id| !id.is_empty() && id.bytes().all(|byte| byte.is_ascii_digit()))
+            .and_then(|id| id.parse::<u64>().ok())
+    };
+    match (number(id), number(previous)) {
+        (Some(id), Some(previous)) => id <= MAX_EVENT_ID && previous.checked_add(1) == Some(id),
+        _ => false,
     }
 }
 
@@ -966,6 +1111,7 @@ mod tests {
         }
         assert!(is_drop(&LiveError::Ended));
         assert!(is_drop(&LiveError::Idle(IDLE_TIMEOUT)));
+        assert!(is_drop(&LiveError::OutOfSync(OutOfSyncError::NoAnswer)));
         assert!(!is_drop(&LiveError::Api(ApiError::InvalidHeader)));
         assert!(!is_drop(&LiveError::Closed {
             reason: "unreadable".to_string(),
@@ -984,7 +1130,9 @@ mod tests {
             "",
         ];
         let events: Vec<_> = lines.iter().filter_map(|line| parser.feed(line)).collect();
-        assert!(matches!(events.as_slice(), [Event::Snapshot(data)] if data == "{\"a\":\n1}"));
+        assert!(
+            matches!(events.as_slice(), [Event::Snapshot { data, id: None }] if data == "{\"a\":\n1}")
+        );
 
         let closed = [
             "event: stream.closed",
@@ -996,5 +1144,80 @@ mod tests {
             events.as_slice(),
             [Event::Closed { reason, status: Some(403) }] if reason == "not_live"
         ));
+    }
+
+    #[test]
+    fn keeps_the_last_event_id_for_an_event_without_one_and_ignores_one_with_a_nul() {
+        let mut parser = EventParser::default();
+        let lines = [
+            "id: 1",
+            "event: stream.snapshot",
+            "data: {}",
+            "",
+            "event: stream.patch",
+            "data: []",
+            "",
+            "id: 2\0",
+            "event: stream.patch",
+            "data: []",
+            "",
+            "id: 3",
+            "event: stream.patch",
+            "data: []",
+            "",
+        ];
+
+        let ids: Vec<_> = lines
+            .iter()
+            .filter_map(|line| parser.feed(line))
+            .map(|event| match event {
+                Event::Snapshot { id, .. } | Event::Patch { id, .. } => id,
+                Event::Closed { .. } => None,
+            })
+            .collect();
+
+        let id = |id: &str| Some(id.to_string());
+        assert_eq!(ids, [id("1"), id("1"), id("1"), id("3")]);
+    }
+
+    #[test]
+    fn a_patch_follows_only_the_event_one_before_it() {
+        assert!(follows(Some("2"), Some("1")));
+        assert!(follows(Some("10"), Some("09")));
+        assert!(follows(Some("9007199254740991"), Some("9007199254740990")));
+        for (id, previous) in [
+            (Some("3"), Some("1")),
+            (Some("1"), Some("1")),
+            (Some("1"), Some("2")),
+            (None, Some("1")),
+            (Some("2"), None),
+            (Some(""), Some("1")),
+            (Some("+2"), Some("1")),
+            (Some("2.0"), Some("1")),
+            (Some("9007199254740992"), Some("9007199254740991")),
+            (Some("18446744073709551616"), Some("18446744073709551615")),
+        ] {
+            assert!(!follows(id, previous), "{id:?} after {previous:?}");
+        }
+    }
+
+    #[test]
+    fn says_why_a_patch_is_out_of_sync() {
+        let messages = [
+            (
+                OutOfSyncError::NoAnswer,
+                "The stream sent a stream.patch before any answer",
+            ),
+            (
+                OutOfSyncError::Gap {
+                    id: Some("3".to_string()),
+                    previous: None,
+                },
+                "The stream sent a stream.patch with id 3 after the event with id (none)",
+            ),
+        ];
+        for (error, message) in messages {
+            assert_eq!(LiveError::OutOfSync(error).to_string(), message);
+        }
     }
 }
