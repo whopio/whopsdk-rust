@@ -13,6 +13,7 @@ pub enum ListEarningsRequestIncomeSourceItem {
     PartnerReward,
     VerifiedPartnerReferralPayback,
     CommissionAdvance,
+    Invest,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -33,6 +34,7 @@ impl Serialize for ListEarningsRequestIncomeSourceItem {
                 serializer.serialize_str("verified_partner_referral_payback")
             }
             Self::CommissionAdvance => serializer.serialize_str("commission_advance"),
+            Self::Invest => serializer.serialize_str("invest"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -52,6 +54,7 @@ impl<'de> Deserialize<'de> for ListEarningsRequestIncomeSourceItem {
             "partner_reward" => Ok(Self::PartnerReward),
             "verified_partner_referral_payback" => Ok(Self::VerifiedPartnerReferralPayback),
             "commission_advance" => Ok(Self::CommissionAdvance),
+            "invest" => Ok(Self::Invest),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -70,6 +73,7 @@ impl fmt::Display for ListEarningsRequestIncomeSourceItem {
             Self::PartnerReward => write!(f, "partner_reward"),
             Self::VerifiedPartnerReferralPayback => write!(f, "verified_partner_referral_payback"),
             Self::CommissionAdvance => write!(f, "commission_advance"),
+            Self::Invest => write!(f, "invest"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
