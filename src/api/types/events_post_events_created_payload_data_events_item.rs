@@ -30,7 +30,7 @@ pub struct PostEventsCreatedPayloadDataEventsItem {
     /// The page title.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// The page the event happened on.
+    /// The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     /// Who the event was about, as far as the page knew. Keys the event did not carry are left out.
