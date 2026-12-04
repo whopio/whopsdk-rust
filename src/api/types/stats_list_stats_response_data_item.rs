@@ -17,12 +17,12 @@ pub struct ListStatsResponseDataItem {
     /// Intervals of a time series of the metric. Empty when the metric has no time series.
     #[serde(default)]
     pub intervals: Vec<String>,
+    /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+    #[serde(default)]
+    pub is_live: bool,
     /// Key of the metric. Pass it in `metrics`.
     #[serde(default)]
     pub key: String,
-    /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
-    #[serde(default)]
-    pub live: bool,
     /// Params that each value of `mode` takes to name whose figures a read covers.
     #[serde(default)]
     pub mode_params: Vec<ListStatsResponseDataItemModeParamsItem>,
@@ -50,8 +50,8 @@ pub struct ListStatsResponseDataItemBuilder {
     cumulative_windows: Option<Vec<String>>,
     description: Option<String>,
     intervals: Option<Vec<String>>,
+    is_live: Option<bool>,
     key: Option<String>,
-    live: Option<bool>,
     mode_params: Option<Vec<ListStatsResponseDataItemModeParamsItem>>,
     modes: Option<Vec<String>>,
     properties: Option<Vec<ListStatsResponseDataItemPropertiesItem>>,
@@ -87,13 +87,13 @@ impl ListStatsResponseDataItemBuilder {
         self
     }
 
-    pub fn key(mut self, value: impl Into<String>) -> Self {
-        self.key = Some(value.into());
+    pub fn is_live(mut self, value: bool) -> Self {
+        self.is_live = Some(value);
         self
     }
 
-    pub fn live(mut self, value: bool) -> Self {
-        self.live = Some(value);
+    pub fn key(mut self, value: impl Into<String>) -> Self {
+        self.key = Some(value.into());
         self
     }
 
@@ -123,8 +123,8 @@ impl ListStatsResponseDataItemBuilder {
     /// - [`cohort_anchors`](ListStatsResponseDataItemBuilder::cohort_anchors)
     /// - [`cumulative_windows`](ListStatsResponseDataItemBuilder::cumulative_windows)
     /// - [`intervals`](ListStatsResponseDataItemBuilder::intervals)
+    /// - [`is_live`](ListStatsResponseDataItemBuilder::is_live)
     /// - [`key`](ListStatsResponseDataItemBuilder::key)
-    /// - [`live`](ListStatsResponseDataItemBuilder::live)
     /// - [`mode_params`](ListStatsResponseDataItemBuilder::mode_params)
     /// - [`modes`](ListStatsResponseDataItemBuilder::modes)
     /// - [`properties`](ListStatsResponseDataItemBuilder::properties)
@@ -144,8 +144,10 @@ impl ListStatsResponseDataItemBuilder {
             intervals: self
                 .intervals
                 .ok_or_else(|| BuildError::missing_field("intervals"))?,
+            is_live: self
+                .is_live
+                .ok_or_else(|| BuildError::missing_field("is_live"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            live: self.live.ok_or_else(|| BuildError::missing_field("live"))?,
             mode_params: self
                 .mode_params
                 .ok_or_else(|| BuildError::missing_field("mode_params"))?,
