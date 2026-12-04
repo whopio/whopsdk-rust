@@ -3746,6 +3746,9 @@ src/api/types/stats_list_stats_response_data_item.rs
 src/api/types/stats_list_stats_response_data_item_aggregations_item.rs
 src/api/types/stats_list_stats_response_data_item_cohort_anchors_item.rs
 src/api/types/stats_list_stats_response_data_item_cohort_anchors_item_mode.rs
+src/api/types/stats_list_stats_response_data_item_mode_params_item.rs
+src/api/types/stats_list_stats_response_data_item_mode_params_item_mode.rs
+src/api/types/stats_list_stats_response_data_item_mode_params_item_params_item.rs
 src/api/types/stats_list_stats_response_data_item_properties_item.rs
 src/api/types/stats_list_stats_response_data_item_unit.rs
 src/api/types/stats_page_info.rs

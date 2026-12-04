@@ -20,10 +20,16 @@ pub struct ListStatsResponseDataItem {
     /// Key of the metric. Pass it in `metrics`.
     #[serde(default)]
     pub key: String,
+    /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+    #[serde(default)]
+    pub live: bool,
+    /// Params that each value of `mode` takes to name whose figures a read covers.
+    #[serde(default)]
+    pub mode_params: Vec<ListStatsResponseDataItemModeParamsItem>,
     /// Values of `mode` that the metric takes.
     #[serde(default)]
     pub modes: Vec<String>,
-    /// Properties that filter the metric or break it down.
+    /// Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.
     #[serde(default)]
     pub properties: Vec<ListStatsResponseDataItemPropertiesItem>,
     /// Unit of the values of the metric.
@@ -45,6 +51,8 @@ pub struct ListStatsResponseDataItemBuilder {
     description: Option<String>,
     intervals: Option<Vec<String>>,
     key: Option<String>,
+    live: Option<bool>,
+    mode_params: Option<Vec<ListStatsResponseDataItemModeParamsItem>>,
     modes: Option<Vec<String>>,
     properties: Option<Vec<ListStatsResponseDataItemPropertiesItem>>,
     unit: Option<ListStatsResponseDataItemUnit>,
@@ -84,6 +92,16 @@ impl ListStatsResponseDataItemBuilder {
         self
     }
 
+    pub fn live(mut self, value: bool) -> Self {
+        self.live = Some(value);
+        self
+    }
+
+    pub fn mode_params(mut self, value: Vec<ListStatsResponseDataItemModeParamsItem>) -> Self {
+        self.mode_params = Some(value);
+        self
+    }
+
     pub fn modes(mut self, value: Vec<String>) -> Self {
         self.modes = Some(value);
         self
@@ -106,6 +124,8 @@ impl ListStatsResponseDataItemBuilder {
     /// - [`cumulative_windows`](ListStatsResponseDataItemBuilder::cumulative_windows)
     /// - [`intervals`](ListStatsResponseDataItemBuilder::intervals)
     /// - [`key`](ListStatsResponseDataItemBuilder::key)
+    /// - [`live`](ListStatsResponseDataItemBuilder::live)
+    /// - [`mode_params`](ListStatsResponseDataItemBuilder::mode_params)
     /// - [`modes`](ListStatsResponseDataItemBuilder::modes)
     /// - [`properties`](ListStatsResponseDataItemBuilder::properties)
     /// - [`unit`](ListStatsResponseDataItemBuilder::unit)
@@ -125,6 +145,10 @@ impl ListStatsResponseDataItemBuilder {
                 .intervals
                 .ok_or_else(|| BuildError::missing_field("intervals"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
+            live: self.live.ok_or_else(|| BuildError::missing_field("live"))?,
+            mode_params: self
+                .mode_params
+                .ok_or_else(|| BuildError::missing_field("mode_params"))?,
             modes: self
                 .modes
                 .ok_or_else(|| BuildError::missing_field("modes"))?,
