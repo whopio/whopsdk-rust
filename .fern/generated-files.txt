@@ -219,6 +219,8 @@ src/api/resources/shipments/mod.rs
 src/api/resources/shipments/shipments.rs
 src/api/resources/social_accounts/mod.rs
 src/api/resources/social_accounts/social_accounts.rs
+src/api/resources/stats/cohorts/mod.rs
+src/api/resources/stats/cohorts/stats_cohorts.rs
 src/api/resources/stats/mod.rs
 src/api/resources/stats/reports/mod.rs
 src/api/resources/stats/reports/stats_reports.rs
@@ -2292,6 +2294,7 @@ src/api/types/members_list_members_request_membership_status.rs
 src/api/types/members_list_members_request_most_recent_actions_item.rs
 src/api/types/members_list_members_request_order.rs
 src/api/types/members_list_members_request_status.rs
+src/api/types/members_list_members_request_support_status.rs
 src/api/types/members_list_members_response.rs
 src/api/types/members_list_members_response_page_info.rs
 src/api/types/members_list_query_request.rs
@@ -3711,6 +3714,13 @@ src/api/types/social_accounts_list_social_accounts_request_trust_level.rs
 src/api/types/social_accounts_list_social_accounts_response.rs
 src/api/types/social_accounts_list_social_accounts_response_page_info.rs
 src/api/types/specific_fee_origins.rs
+src/api/types/stats_cohorts.rs
+src/api/types/stats_cohorts_build_cohorts_request_interval.rs
+src/api/types/stats_cohorts_build_cohorts_request_mode.rs
+src/api/types/stats_cohorts_build_cohorts_response.rs
+src/api/types/stats_cohorts_build_query_request.rs
+src/api/types/stats_cohorts_cohorts_item.rs
+src/api/types/stats_cohorts_cohorts_item_points_item.rs
 src/api/types/stats_column.rs
 src/api/types/stats_column_aggregation.rs
 src/api/types/stats_column_type.rs
@@ -3718,6 +3728,8 @@ src/api/types/stats_column_unit.rs
 src/api/types/stats_list_stats_response.rs
 src/api/types/stats_list_stats_response_data_item.rs
 src/api/types/stats_list_stats_response_data_item_aggregations_item.rs
+src/api/types/stats_list_stats_response_data_item_cohort_anchors_item.rs
+src/api/types/stats_list_stats_response_data_item_cohort_anchors_item_mode.rs
 src/api/types/stats_list_stats_response_data_item_properties_item.rs
 src/api/types/stats_list_stats_response_data_item_unit.rs
 src/api/types/stats_page_info.rs

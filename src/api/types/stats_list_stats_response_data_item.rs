@@ -5,6 +5,9 @@ pub struct ListStatsResponseDataItem {
     /// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
     #[serde(default)]
     pub aggregations: Vec<ListStatsResponseDataItemAggregationsItem>,
+    /// Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+    #[serde(default)]
+    pub cohort_anchors: Vec<ListStatsResponseDataItemCohortAnchorsItem>,
     /// Values of `window` that the metric takes. Empty when it takes none.
     #[serde(default)]
     pub cumulative_windows: Vec<String>,
@@ -37,6 +40,7 @@ impl ListStatsResponseDataItem {
 #[non_exhaustive]
 pub struct ListStatsResponseDataItemBuilder {
     aggregations: Option<Vec<ListStatsResponseDataItemAggregationsItem>>,
+    cohort_anchors: Option<Vec<ListStatsResponseDataItemCohortAnchorsItem>>,
     cumulative_windows: Option<Vec<String>>,
     description: Option<String>,
     intervals: Option<Vec<String>>,
@@ -49,6 +53,14 @@ pub struct ListStatsResponseDataItemBuilder {
 impl ListStatsResponseDataItemBuilder {
     pub fn aggregations(mut self, value: Vec<ListStatsResponseDataItemAggregationsItem>) -> Self {
         self.aggregations = Some(value);
+        self
+    }
+
+    pub fn cohort_anchors(
+        mut self,
+        value: Vec<ListStatsResponseDataItemCohortAnchorsItem>,
+    ) -> Self {
+        self.cohort_anchors = Some(value);
         self
     }
 
@@ -90,6 +102,7 @@ impl ListStatsResponseDataItemBuilder {
     /// Consumes the builder and constructs a [`ListStatsResponseDataItem`].
     /// This method will fail if any of the following fields are not set:
     /// - [`aggregations`](ListStatsResponseDataItemBuilder::aggregations)
+    /// - [`cohort_anchors`](ListStatsResponseDataItemBuilder::cohort_anchors)
     /// - [`cumulative_windows`](ListStatsResponseDataItemBuilder::cumulative_windows)
     /// - [`intervals`](ListStatsResponseDataItemBuilder::intervals)
     /// - [`key`](ListStatsResponseDataItemBuilder::key)
@@ -101,6 +114,9 @@ impl ListStatsResponseDataItemBuilder {
             aggregations: self
                 .aggregations
                 .ok_or_else(|| BuildError::missing_field("aggregations"))?,
+            cohort_anchors: self
+                .cohort_anchors
+                .ok_or_else(|| BuildError::missing_field("cohort_anchors"))?,
             cumulative_windows: self
                 .cumulative_windows
                 .ok_or_else(|| BuildError::missing_field("cumulative_windows"))?,

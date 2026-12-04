@@ -2,12 +2,15 @@ use crate::api::*;
 use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
 use reqwest::Method;
 
+pub mod cohorts;
+pub use cohorts::CohortsClient;
 pub mod reports;
 pub use reports::ReportsClient;
 pub mod time_series;
 pub use time_series::TimeSeriesClient;
 pub struct StatsClient {
     pub http_client: HttpClient,
+    pub cohorts: CohortsClient,
     pub reports: ReportsClient,
     pub time_series: TimeSeriesClient,
 }
@@ -16,12 +19,13 @@ impl StatsClient {
     pub fn new(config: ClientConfig) -> Result<Self, ApiError> {
         Ok(Self {
             http_client: HttpClient::new(config.clone())?,
+            cohorts: CohortsClient::new(config.clone())?,
             reports: ReportsClient::new(config.clone())?,
             time_series: TimeSeriesClient::new(config.clone())?,
         })
     }
 
-    /// Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
+    /// Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
     ///
     /// # Arguments
     ///
@@ -54,7 +58,7 @@ impl StatsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self
@@ -276,7 +280,7 @@ impl StatsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self

@@ -39,6 +39,9 @@ pub struct MembersListQueryRequest {
     /// JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<String>,
+    /// Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub support_status: Option<ListMembersRequestSupportStatus>,
     /// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
@@ -92,6 +95,7 @@ pub struct MembersListQueryRequestBuilder {
     affiliate_id: Option<String>,
     buyer_account_ids: Option<Vec<Option<String>>>,
     metadata: Option<String>,
+    support_status: Option<ListMembersRequestSupportStatus>,
     query: Option<String>,
     created_after: Option<String>,
     created_before: Option<String>,
@@ -165,6 +169,11 @@ impl MembersListQueryRequestBuilder {
 
     pub fn metadata(mut self, value: impl Into<String>) -> Self {
         self.metadata = Some(value.into());
+        self
+    }
+
+    pub fn support_status(mut self, value: ListMembersRequestSupportStatus) -> Self {
+        self.support_status = Some(value);
         self
     }
 
@@ -252,6 +261,7 @@ impl MembersListQueryRequestBuilder {
                 .buyer_account_ids
                 .ok_or_else(|| BuildError::missing_field("buyer_account_ids"))?,
             metadata: self.metadata,
+            support_status: self.support_status,
             query: self.query,
             created_after: self.created_after,
             created_before: self.created_before,

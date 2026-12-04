@@ -38,6 +38,7 @@ impl MembersClient {
     /// * `affiliate_id` - Only return members this affiliate referred, prefixed `aff_`. Requires `affiliate:basic:read` and sorts by `created_at` only. Unknown IDs match nothing.
     /// * `buyer_account_ids` - Only return members bought by these accounts, prefixed `biz_`. Unknown IDs match nothing.
     /// * `metadata` - JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
+    /// * `support_status` - Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
     /// * `query` - Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     /// * `created_after` - Only members who joined after this ISO 8601 timestamp.
     /// * `created_before` - Only members who joined before this ISO 8601 timestamp.
@@ -82,6 +83,7 @@ impl MembersClient {
     ///                 most_recent_actions: vec![],
     ///                 membership_status: None,
     ///                 metadata: None,
+    ///                 support_status: None,
     ///                 query: None,
     ///                 created_after: None,
     ///                 created_before: None,
@@ -107,7 +109,7 @@ impl MembersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self
@@ -133,6 +135,7 @@ impl MembersClient {
                     .string("affiliate_id", request.affiliate_id.clone())
                     .string_array("buyer_account_ids", request.buyer_account_ids.clone())
                     .string("metadata", request.metadata.clone())
+                    .serialize("support_status", request.support_status.clone())
                     .structured_query("query", request.query.clone())
                     .string("created_after", request.created_after.clone())
                     .string("created_before", request.created_before.clone())
@@ -168,6 +171,7 @@ impl MembersClient {
             .string("affiliate_id", request.affiliate_id.clone())
             .string_array("buyer_account_ids", request.buyer_account_ids.clone())
             .string("metadata", request.metadata.clone())
+            .serialize("support_status", request.support_status.clone())
             .structured_query("query", request.query.clone())
             .string("created_after", request.created_after.clone())
             .string("created_before", request.created_before.clone())
@@ -277,7 +281,7 @@ impl MembersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self
@@ -331,7 +335,7 @@ impl MembersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self
@@ -395,7 +399,7 @@ impl MembersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self
@@ -460,7 +464,7 @@ impl MembersClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-03-2".to_string());
+                .or_insert_with(|| "2026-12-03-3".to_string());
             Some(o)
         };
         let base_url = self

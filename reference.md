@@ -29351,7 +29351,7 @@ async fn main() {
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, support_status: Option&lt;Option&lt;ListMembersRequestSupportStatus&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -29403,6 +29403,7 @@ async fn main() {
                 most_recent_actions: vec![],
                 membership_status: None,
                 metadata: None,
+                support_status: None,
                 query: None,
                 created_after: None,
                 created_before: None,
@@ -29521,6 +29522,14 @@ async fn main() {
 <dd>
 
 **metadata:** `Option<String>` — JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**support_status:** `Option<ListMembersRequestSupportStatus>` — Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
     
 </dd>
 </dl>
@@ -46365,7 +46374,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
+Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 </dd>
 </dl>
 </dd>
@@ -57730,6 +57739,175 @@ async fn main() {
 <dd>
 
 **return_url:** `Option<Option<String>>` — Where the buyer continues after completing an off-site step such as 3D Secure. An absolute https URL without credentials, at most 2,048 characters.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Stats Cohorts
+<details><summary><code>client.stats().cohorts.<a href="/src/api/resources/stats/cohorts/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildCohortsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, anchor: Option&lt;String&gt;, interval: Option&lt;BuildCohortsRequestInterval&gt;, ages: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildCohortsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .stats
+        .cohorts
+        .build(
+            &StatsCohortsBuildQueryRequest {
+                metrics: "metrics".to_string(),
+                anchor: "first_network_volume_usd".to_string(),
+                interval: BuildCohortsRequestInterval::Day,
+                ages: Some("0,1,2,3,6".to_string()),
+                mode: None,
+                account_id: None,
+                user_id: None,
+                period: None,
+                from: None,
+                to: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `network_volume_accounts` | Number of businesses with network volume. With mode=partners and account_id, it counts the businesses that the team of that partner organization referred. An interval counts the businesses with volume in that interval. Over a full period, it counts each business one time. |
+| `network_volume_members` | Number of team members with network volume. With mode=partners and account_id, it counts the members of that partner organization. A member counts when the businesses that the member referred had volume. An interval counts the members with volume in that interval. Over a full period, it counts each member one time. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partner_average_first_volume_seconds` | Average time in seconds from the sign-up of a business with a partner organization to its first day of network volume for that organization. Read it with mode=partners and the account_id of the organization. A series puts each business in the interval of its first volume. An interval with no first volume has no value. |
+| `partner_signed_up_businesses` | Number of businesses that signed up with a partner organization. Read it with mode=partners and the account_id of the organization. A business signs up on the UTC day that its first referral with the organization starts. A referred subaccount is not counted. Its volume counts under its parent. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildCohortsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**anchor:** `String` — Event that puts an owner in a cohort, such as `first_network_volume_usd`. Each metric must have the anchor in `cohort_anchors`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildCohortsRequestInterval` — Length of each cohort and of each age. Each metric must have the interval for the anchor.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ages:** `Option<String>` — Comma-separated ages to return, 1 to 120 whole numbers that increase, such as `0,1,2,3,6`. Defaults to every age the cohorts have reached.
     
 </dd>
 </dl>
