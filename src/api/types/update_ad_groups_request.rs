@@ -23,7 +23,7 @@ pub struct UpdateAdGroupsRequest {
     pub budget_type: Option<UpdateAdGroupsRequestBudgetType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub conversion_event: Option<ConversionEvent>,
-    /// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+    /// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub delivery_schedule: Option<UpdateAdGroupsRequestDeliverySchedule>,
     /// Age, gender, and automatic-audience targeting.

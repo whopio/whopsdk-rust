@@ -21,6 +21,9 @@ pub struct UpdateAdCampaignsRequest {
     /// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub campaign_type: Option<UpdateAdCampaignsRequestCampaignType>,
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_schedule: Option<UpdateAdCampaignsRequestDeliverySchedule>,
     /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub desired_cost_per_result: Option<f64>,
@@ -55,6 +58,7 @@ pub struct UpdateAdCampaignsRequestBuilder {
     budget_optimization: Option<UpdateAdCampaignsRequestBudgetOptimization>,
     budget_type: Option<UpdateAdCampaignsRequestBudgetType>,
     campaign_type: Option<UpdateAdCampaignsRequestCampaignType>,
+    delivery_schedule: Option<UpdateAdCampaignsRequestDeliverySchedule>,
     desired_cost_per_result: Option<f64>,
     ends_at: Option<String>,
     special_ad_categories: Option<Vec<UpdateAdCampaignsRequestSpecialAdCategoriesItem>>,
@@ -89,6 +93,11 @@ impl UpdateAdCampaignsRequestBuilder {
 
     pub fn campaign_type(mut self, value: UpdateAdCampaignsRequestCampaignType) -> Self {
         self.campaign_type = Some(value);
+        self
+    }
+
+    pub fn delivery_schedule(mut self, value: UpdateAdCampaignsRequestDeliverySchedule) -> Self {
+        self.delivery_schedule = Some(value);
         self
     }
 
@@ -133,6 +142,7 @@ impl UpdateAdCampaignsRequestBuilder {
             budget_optimization: self.budget_optimization,
             budget_type: self.budget_type,
             campaign_type: self.campaign_type,
+            delivery_schedule: self.delivery_schedule,
             desired_cost_per_result: self.desired_cost_per_result,
             ends_at: self.ends_at,
             special_ad_categories: self.special_ad_categories,

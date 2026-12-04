@@ -15,6 +15,7 @@ pub enum PostAdCampaignUpdatedPayloadDataDeliveryStatus {
     Issues,
     Scheduled,
     Completed,
+    OffSchedule,
     Active,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -35,6 +36,7 @@ impl Serialize for PostAdCampaignUpdatedPayloadDataDeliveryStatus {
             Self::Issues => serializer.serialize_str("issues"),
             Self::Scheduled => serializer.serialize_str("scheduled"),
             Self::Completed => serializer.serialize_str("completed"),
+            Self::OffSchedule => serializer.serialize_str("off_schedule"),
             Self::Active => serializer.serialize_str("active"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -56,6 +58,7 @@ impl<'de> Deserialize<'de> for PostAdCampaignUpdatedPayloadDataDeliveryStatus {
             "issues" => Ok(Self::Issues),
             "scheduled" => Ok(Self::Scheduled),
             "completed" => Ok(Self::Completed),
+            "off_schedule" => Ok(Self::OffSchedule),
             "active" => Ok(Self::Active),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -76,6 +79,7 @@ impl fmt::Display for PostAdCampaignUpdatedPayloadDataDeliveryStatus {
             Self::Issues => write!(f, "issues"),
             Self::Scheduled => write!(f, "scheduled"),
             Self::Completed => write!(f, "completed"),
+            Self::OffSchedule => write!(f, "off_schedule"),
             Self::Active => write!(f, "active"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

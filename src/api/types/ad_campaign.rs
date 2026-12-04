@@ -131,6 +131,9 @@ pub struct AdCampaign {
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     #[serde(default)]
     pub custom_event_values: HashMap<String, serde_json::Value>,
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_schedule: Option<AdGroupDeliverySchedule>,
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     pub delivery_status: AdCampaignDeliveryStatus,
     /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -165,6 +168,9 @@ pub struct AdCampaign {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub link_clicks: f64,
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_schedule_change_at: Option<String>,
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub objective: Option<AdCampaignObjective>,
@@ -299,6 +305,7 @@ pub struct AdCampaignBuilder {
     custom_conversions: Option<f64>,
     custom_event_counts: Option<HashMap<String, serde_json::Value>>,
     custom_event_values: Option<HashMap<String, serde_json::Value>>,
+    delivery_schedule: Option<AdGroupDeliverySchedule>,
     delivery_status: Option<AdCampaignDeliveryStatus>,
     desired_cost_per_result: Option<f64>,
     ends_at: Option<String>,
@@ -309,6 +316,7 @@ pub struct AdCampaignBuilder {
     lead_value: Option<f64>,
     leads: Option<f64>,
     link_clicks: Option<f64>,
+    next_schedule_change_at: Option<String>,
     objective: Option<AdCampaignObjective>,
     purchase_value: Option<f64>,
     purchases: Option<f64>,
@@ -497,6 +505,11 @@ impl AdCampaignBuilder {
         self
     }
 
+    pub fn delivery_schedule(mut self, value: AdGroupDeliverySchedule) -> Self {
+        self.delivery_schedule = Some(value);
+        self
+    }
+
     pub fn delivery_status(mut self, value: AdCampaignDeliveryStatus) -> Self {
         self.delivery_status = Some(value);
         self
@@ -544,6 +557,11 @@ impl AdCampaignBuilder {
 
     pub fn link_clicks(mut self, value: f64) -> Self {
         self.link_clicks = Some(value);
+        self
+    }
+
+    pub fn next_schedule_change_at(mut self, value: impl Into<String>) -> Self {
+        self.next_schedule_change_at = Some(value.into());
         self
     }
 
@@ -782,6 +800,7 @@ impl AdCampaignBuilder {
             custom_event_values: self
                 .custom_event_values
                 .ok_or_else(|| BuildError::missing_field("custom_event_values"))?,
+            delivery_schedule: self.delivery_schedule,
             delivery_status: self
                 .delivery_status
                 .ok_or_else(|| BuildError::missing_field("delivery_status"))?,
@@ -804,6 +823,7 @@ impl AdCampaignBuilder {
             link_clicks: self
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
+            next_schedule_change_at: self.next_schedule_change_at,
             objective: self.objective,
             purchase_value: self
                 .purchase_value

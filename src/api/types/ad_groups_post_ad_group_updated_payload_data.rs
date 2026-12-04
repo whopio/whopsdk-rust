@@ -32,7 +32,7 @@ pub struct PostAdGroupUpdatedPayloadData {
     /// When the ad group was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+    /// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub delivery_schedule: Option<AdGroupDeliverySchedule>,
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
@@ -65,6 +65,9 @@ pub struct PostAdGroupUpdatedPayloadData {
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub medium: Option<PostAdGroupUpdatedPayloadDataMedium>,
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_schedule_change_at: Option<String>,
     /// Locations targeted and excluded.
     #[serde(default)]
     pub regions: AdGroupRegions,
@@ -111,6 +114,7 @@ pub struct PostAdGroupUpdatedPayloadDataBuilder {
     languages: Option<Vec<String>>,
     learning_progress: Option<AdGroupLearningProgress>,
     medium: Option<PostAdGroupUpdatedPayloadDataMedium>,
+    next_schedule_change_at: Option<String>,
     regions: Option<AdGroupRegions>,
     starts_at: Option<String>,
     status: Option<PostAdGroupUpdatedPayloadDataStatus>,
@@ -224,6 +228,11 @@ impl PostAdGroupUpdatedPayloadDataBuilder {
         self
     }
 
+    pub fn next_schedule_change_at(mut self, value: impl Into<String>) -> Self {
+        self.next_schedule_change_at = Some(value.into());
+        self
+    }
+
     pub fn regions(mut self, value: AdGroupRegions) -> Self {
         self.regions = Some(value);
         self
@@ -305,6 +314,7 @@ impl PostAdGroupUpdatedPayloadDataBuilder {
                 .ok_or_else(|| BuildError::missing_field("languages"))?,
             learning_progress: self.learning_progress,
             medium: self.medium,
+            next_schedule_change_at: self.next_schedule_change_at,
             regions: self
                 .regions
                 .ok_or_else(|| BuildError::missing_field("regions"))?,

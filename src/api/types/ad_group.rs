@@ -132,7 +132,7 @@ pub struct AdGroup {
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     #[serde(default)]
     pub custom_event_values: HashMap<String, serde_json::Value>,
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+    /// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub delivery_schedule: Option<AdGroupDeliverySchedule>,
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
@@ -186,6 +186,9 @@ pub struct AdGroup {
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub medium: Option<AdGroupMedium>,
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_schedule_change_at: Option<String>,
     /// USD value of pixel-attributed purchases.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -327,6 +330,7 @@ pub struct AdGroupBuilder {
     learning_progress: Option<AdGroupLearningProgress>,
     link_clicks: Option<f64>,
     medium: Option<AdGroupMedium>,
+    next_schedule_change_at: Option<String>,
     purchase_value: Option<f64>,
     purchases: Option<f64>,
     reach: Option<f64>,
@@ -597,6 +601,11 @@ impl AdGroupBuilder {
         self
     }
 
+    pub fn next_schedule_change_at(mut self, value: impl Into<String>) -> Self {
+        self.next_schedule_change_at = Some(value.into());
+        self
+    }
+
     pub fn purchase_value(mut self, value: f64) -> Self {
         self.purchase_value = Some(value);
         self
@@ -854,6 +863,7 @@ impl AdGroupBuilder {
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
             medium: self.medium,
+            next_schedule_change_at: self.next_schedule_change_at,
             purchase_value: self
                 .purchase_value
                 .ok_or_else(|| BuildError::missing_field("purchase_value"))?,

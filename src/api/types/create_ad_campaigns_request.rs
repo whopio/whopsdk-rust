@@ -24,6 +24,9 @@ pub struct CreateAdCampaignsRequest {
     /// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub campaign_type: Option<CreateAdCampaignsRequestCampaignType>,
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_schedule: Option<CreateAdCampaignsRequestDeliverySchedule>,
     /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub desired_cost_per_result: Option<f64>,
@@ -58,6 +61,7 @@ pub struct CreateAdCampaignsRequestBuilder {
     budget_optimization: Option<CreateAdCampaignsRequestBudgetOptimization>,
     budget_type: Option<CreateAdCampaignsRequestBudgetType>,
     campaign_type: Option<CreateAdCampaignsRequestCampaignType>,
+    delivery_schedule: Option<CreateAdCampaignsRequestDeliverySchedule>,
     desired_cost_per_result: Option<f64>,
     ends_at: Option<String>,
     objective: Option<CreateAdCampaignsRequestObjective>,
@@ -97,6 +101,11 @@ impl CreateAdCampaignsRequestBuilder {
 
     pub fn campaign_type(mut self, value: CreateAdCampaignsRequestCampaignType) -> Self {
         self.campaign_type = Some(value);
+        self
+    }
+
+    pub fn delivery_schedule(mut self, value: CreateAdCampaignsRequestDeliverySchedule) -> Self {
+        self.delivery_schedule = Some(value);
         self
     }
 
@@ -145,6 +154,7 @@ impl CreateAdCampaignsRequestBuilder {
             budget_optimization: self.budget_optimization,
             budget_type: self.budget_type,
             campaign_type: self.campaign_type,
+            delivery_schedule: self.delivery_schedule,
             desired_cost_per_result: self.desired_cost_per_result,
             ends_at: self.ends_at,
             objective: self

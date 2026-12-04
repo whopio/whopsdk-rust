@@ -2123,6 +2123,7 @@ async fn main() {
                 budget_optimization: None,
                 budget_type: None,
                 campaign_type: None,
+                delivery_schedule: None,
                 desired_cost_per_result: None,
                 ends_at: None,
                 special_ad_categories: None,
@@ -2187,6 +2188,14 @@ async fn main() {
 <dd>
 
 **campaign_type:** `Option<CreateAdCampaignsRequestCampaignType>` — The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**delivery_schedule:** `Option<Option<CreateAdCampaignsRequestDeliverySchedule>>` — Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
     
 </dd>
 </dl>
@@ -2517,6 +2526,14 @@ async fn main() {
 <dd>
 
 **campaign_type:** `Option<UpdateAdCampaignsRequestCampaignType>` — Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**delivery_schedule:** `Option<Option<UpdateAdCampaignsRequestDeliverySchedule>>` — Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
     
 </dd>
 </dl>
@@ -3200,7 +3217,7 @@ async fn main() {
 <dl>
 <dd>
 
-**delivery_schedule:** `Option<Option<CreateAdGroupsRequestDeliverySchedule>>` — Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+**delivery_schedule:** `Option<Option<CreateAdGroupsRequestDeliverySchedule>>` — Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
     
 </dd>
 </dl>
@@ -3586,7 +3603,7 @@ async fn main() {
 <dl>
 <dd>
 
-**delivery_schedule:** `Option<Option<UpdateAdGroupsRequestDeliverySchedule>>` — Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+**delivery_schedule:** `Option<Option<UpdateAdGroupsRequestDeliverySchedule>>` — Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
     
 </dd>
 </dl>

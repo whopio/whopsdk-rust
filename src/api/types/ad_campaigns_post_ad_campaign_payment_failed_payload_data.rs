@@ -31,6 +31,9 @@ pub struct PostAdCampaignPaymentFailedPayloadData {
     /// When the campaign was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_schedule: Option<AdGroupDeliverySchedule>,
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     pub delivery_status: PostAdCampaignPaymentFailedPayloadDataDeliveryStatus,
     /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -44,6 +47,9 @@ pub struct PostAdCampaignPaymentFailedPayloadData {
     pub id: String,
     #[serde(default)]
     pub issues: Vec<AdPlatformIssue>,
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_schedule_change_at: Option<String>,
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub objective: Option<PostAdCampaignPaymentFailedPayloadDataObjective>,
@@ -88,11 +94,13 @@ pub struct PostAdCampaignPaymentFailedPayloadDataBuilder {
     budget_type: Option<PostAdCampaignPaymentFailedPayloadDataBudgetType>,
     campaign_type: Option<PostAdCampaignPaymentFailedPayloadDataCampaignType>,
     created_at: Option<String>,
+    delivery_schedule: Option<AdGroupDeliverySchedule>,
     delivery_status: Option<PostAdCampaignPaymentFailedPayloadDataDeliveryStatus>,
     desired_cost_per_result: Option<f64>,
     ends_at: Option<String>,
     id: Option<String>,
     issues: Option<Vec<AdPlatformIssue>>,
+    next_schedule_change_at: Option<String>,
     objective: Option<PostAdCampaignPaymentFailedPayloadDataObjective>,
     special_ad_categories:
         Option<Vec<PostAdCampaignPaymentFailedPayloadDataSpecialAdCategoriesItem>>,
@@ -156,6 +164,11 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
         self
     }
 
+    pub fn delivery_schedule(mut self, value: AdGroupDeliverySchedule) -> Self {
+        self.delivery_schedule = Some(value);
+        self
+    }
+
     pub fn delivery_status(
         mut self,
         value: PostAdCampaignPaymentFailedPayloadDataDeliveryStatus,
@@ -181,6 +194,11 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
 
     pub fn issues(mut self, value: Vec<AdPlatformIssue>) -> Self {
         self.issues = Some(value);
+        self
+    }
+
+    pub fn next_schedule_change_at(mut self, value: impl Into<String>) -> Self {
+        self.next_schedule_change_at = Some(value.into());
         self
     }
 
@@ -259,6 +277,7 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
+            delivery_schedule: self.delivery_schedule,
             delivery_status: self
                 .delivery_status
                 .ok_or_else(|| BuildError::missing_field("delivery_status"))?,
@@ -268,6 +287,7 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
             issues: self
                 .issues
                 .ok_or_else(|| BuildError::missing_field("issues"))?,
+            next_schedule_change_at: self.next_schedule_change_at,
             objective: self.objective,
             special_ad_categories: self
                 .special_ad_categories

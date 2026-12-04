@@ -72,7 +72,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -220,6 +220,7 @@ impl AdCampaignsClient {
     ///                 budget_optimization: None,
     ///                 budget_type: None,
     ///                 campaign_type: None,
+    ///                 delivery_schedule: None,
     ///                 desired_cost_per_result: None,
     ///                 ends_at: None,
     ///                 special_ad_categories: None,
@@ -239,7 +240,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -307,7 +308,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -366,7 +367,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -430,7 +431,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -484,7 +485,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -548,7 +549,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -602,7 +603,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -656,7 +657,7 @@ impl AdCampaignsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04".to_string());
+                .or_insert_with(|| "2026-12-04-1".to_string());
             Some(o)
         };
         let base_url = self

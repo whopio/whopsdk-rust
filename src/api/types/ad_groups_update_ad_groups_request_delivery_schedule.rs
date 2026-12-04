@@ -1,27 +1,27 @@
 pub use crate::prelude::*;
 
-/// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+/// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UpdateAdGroupsRequestDeliverySchedule {
-    /// Windows the ad group delivers in on Friday.
+    /// Windows the ad group runs in on Friday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub friday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleFridayItem>>,
-    /// Windows the ad group delivers in on Monday.
+    /// Windows the ad group runs in on Monday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub monday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleMondayItem>>,
-    /// Windows the ad group delivers in on Saturday.
+    /// Windows the ad group runs in on Saturday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub saturday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleSaturdayItem>>,
-    /// Windows the ad group delivers in on Sunday.
+    /// Windows the ad group runs in on Sunday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sunday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleSundayItem>>,
-    /// Windows the ad group delivers in on Thursday.
+    /// Windows the ad group runs in on Thursday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thursday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleThursdayItem>>,
-    /// Windows the ad group delivers in on Tuesday.
+    /// Windows the ad group runs in on Tuesday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tuesday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleTuesdayItem>>,
-    /// Windows the ad group delivers in on Wednesday.
+    /// Windows the ad group runs in on Wednesday.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub wednesday: Option<Vec<UpdateAdGroupsRequestDeliveryScheduleWednesdayItem>>,
 }

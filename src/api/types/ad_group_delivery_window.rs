@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct AdGroupDeliveryWindow {
-    /// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`; a window past midnight is split across two days.
+    /// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. A window past midnight is split across two days.
     #[serde(default)]
     pub end: String,
     /// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
