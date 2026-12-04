@@ -2079,6 +2079,7 @@ src/api/types/funnel_step_result.rs
 src/api/types/future_usage_types.rs
 src/api/types/generate_media_request.rs
 src/api/types/generate_pdf_invoices_request.rs
+src/api/types/generate_recommended_actions_request.rs
 src/api/types/gif.rs
 src/api/types/global_affiliate_statuses.rs
 src/api/types/grantable_authorized_user_roles.rs

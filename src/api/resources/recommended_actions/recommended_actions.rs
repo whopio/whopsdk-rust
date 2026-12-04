@@ -169,6 +169,68 @@ impl RecommendedActionsClient {
         )
     }
 
+    /// Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// Empty response
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .recommended_actions
+    ///         .generate(
+    ///             &GenerateRecommendedActionsRequest {
+    ///                 account_id: "biz_xxxxxxxxxxxxxx".to_string(),
+    ///                 prompt: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn generate(
+        &self,
+        request: &GenerateRecommendedActionsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<(), ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-04-1".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                "recommended_actions/generate",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Retrieves one recommended action.
     ///
     /// # Arguments

@@ -42552,6 +42552,87 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.recommended_actions.<a href="/src/api/resources/recommended_actions/client.rs">generate</a>(request: GenerateRecommendedActionsRequest) -> Result&lt;(), ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .recommended_actions
+        .generate(
+            &GenerateRecommendedActionsRequest {
+                account_id: "biz_xxxxxxxxxxxxxx".to_string(),
+                prompt: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account to generate new actions for, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `Option<String>` — Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.recommended_actions.<a href="/src/api/resources/recommended_actions/client.rs">retrieve</a>(id: String) -> Result&lt;RecommendedAction, ApiError&gt;</code></summary>
 <dl>
 <dd>
