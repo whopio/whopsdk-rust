@@ -34,6 +34,7 @@ pub enum LedgerActivityLineType {
     WhopProcessingFee,
     EconomicIntelligencePercentageFee,
     HighRiskMerchantFee,
+    DisputeInsuranceFee,
     FraudPreventionFee,
     BuyerFee,
     SalesTaxFee,
@@ -413,6 +414,7 @@ impl Serialize for LedgerActivityLineType {
                 serializer.serialize_str("economic_intelligence_percentage_fee")
             }
             Self::HighRiskMerchantFee => serializer.serialize_str("high_risk_merchant_fee"),
+            Self::DisputeInsuranceFee => serializer.serialize_str("dispute_insurance_fee"),
             Self::FraudPreventionFee => serializer.serialize_str("fraud_prevention_fee"),
             Self::BuyerFee => serializer.serialize_str("buyer_fee"),
             Self::SalesTaxFee => serializer.serialize_str("sales_tax_fee"),
@@ -979,6 +981,7 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "whop_processing_fee" => Ok(Self::WhopProcessingFee),
             "economic_intelligence_percentage_fee" => Ok(Self::EconomicIntelligencePercentageFee),
             "high_risk_merchant_fee" => Ok(Self::HighRiskMerchantFee),
+            "dispute_insurance_fee" => Ok(Self::DisputeInsuranceFee),
             "fraud_prevention_fee" => Ok(Self::FraudPreventionFee),
             "buyer_fee" => Ok(Self::BuyerFee),
             "sales_tax_fee" => Ok(Self::SalesTaxFee),
@@ -1368,6 +1371,7 @@ impl fmt::Display for LedgerActivityLineType {
                 write!(f, "economic_intelligence_percentage_fee")
             }
             Self::HighRiskMerchantFee => write!(f, "high_risk_merchant_fee"),
+            Self::DisputeInsuranceFee => write!(f, "dispute_insurance_fee"),
             Self::FraudPreventionFee => write!(f, "fraud_prevention_fee"),
             Self::BuyerFee => write!(f, "buyer_fee"),
             Self::SalesTaxFee => write!(f, "sales_tax_fee"),

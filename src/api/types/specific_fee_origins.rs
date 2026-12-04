@@ -37,6 +37,7 @@ pub enum SpecificFeeOrigins {
     RevsharePercentageFee,
     ApplicationFee,
     HighRiskMerchantFee,
+    DisputeInsuranceFee,
     EconomicIntelligencePercentageFee,
     PaymentReturnFee,
     /// This variant is used for forward compatibility.
@@ -100,6 +101,7 @@ impl Serialize for SpecificFeeOrigins {
             Self::RevsharePercentageFee => serializer.serialize_str("revshare_percentage_fee"),
             Self::ApplicationFee => serializer.serialize_str("application_fee"),
             Self::HighRiskMerchantFee => serializer.serialize_str("high_risk_merchant_fee"),
+            Self::DisputeInsuranceFee => serializer.serialize_str("dispute_insurance_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 serializer.serialize_str("economic_intelligence_percentage_fee")
             }
@@ -146,6 +148,7 @@ impl<'de> Deserialize<'de> for SpecificFeeOrigins {
             "revshare_percentage_fee" => Ok(Self::RevsharePercentageFee),
             "application_fee" => Ok(Self::ApplicationFee),
             "high_risk_merchant_fee" => Ok(Self::HighRiskMerchantFee),
+            "dispute_insurance_fee" => Ok(Self::DisputeInsuranceFee),
             "economic_intelligence_percentage_fee" => Ok(Self::EconomicIntelligencePercentageFee),
             "payment_return_fee" => Ok(Self::PaymentReturnFee),
             _ => Ok(Self::__Unknown(value)),
@@ -191,6 +194,7 @@ impl fmt::Display for SpecificFeeOrigins {
             Self::RevsharePercentageFee => write!(f, "revshare_percentage_fee"),
             Self::ApplicationFee => write!(f, "application_fee"),
             Self::HighRiskMerchantFee => write!(f, "high_risk_merchant_fee"),
+            Self::DisputeInsuranceFee => write!(f, "dispute_insurance_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 write!(f, "economic_intelligence_percentage_fee")
             }

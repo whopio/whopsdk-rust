@@ -46,6 +46,7 @@ pub enum RetrieveFinancialReportsRequestLineTypesItem {
     CurrencyConversionOutgoing,
     DisputeAlertFee,
     DisputeHoldAdjustment,
+    DisputeInsuranceFee,
     DisputeRepresentmentFee,
     EconomicIntelligencePercentageFee,
     ExternalCardLoadDeposit,
@@ -233,6 +234,7 @@ impl Serialize for RetrieveFinancialReportsRequestLineTypesItem {
             }
             Self::DisputeAlertFee => serializer.serialize_str("dispute_alert_fee"),
             Self::DisputeHoldAdjustment => serializer.serialize_str("dispute_hold_adjustment"),
+            Self::DisputeInsuranceFee => serializer.serialize_str("dispute_insurance_fee"),
             Self::DisputeRepresentmentFee => serializer.serialize_str("dispute_representment_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 serializer.serialize_str("economic_intelligence_percentage_fee")
@@ -499,6 +501,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsRequestLineTypesItem {
             "currency_conversion_outgoing" => Ok(Self::CurrencyConversionOutgoing),
             "dispute_alert_fee" => Ok(Self::DisputeAlertFee),
             "dispute_hold_adjustment" => Ok(Self::DisputeHoldAdjustment),
+            "dispute_insurance_fee" => Ok(Self::DisputeInsuranceFee),
             "dispute_representment_fee" => Ok(Self::DisputeRepresentmentFee),
             "economic_intelligence_percentage_fee" => Ok(Self::EconomicIntelligencePercentageFee),
             "external_card_load_deposit" => Ok(Self::ExternalCardLoadDeposit),
@@ -686,6 +689,7 @@ impl fmt::Display for RetrieveFinancialReportsRequestLineTypesItem {
             Self::CurrencyConversionOutgoing => write!(f, "currency_conversion_outgoing"),
             Self::DisputeAlertFee => write!(f, "dispute_alert_fee"),
             Self::DisputeHoldAdjustment => write!(f, "dispute_hold_adjustment"),
+            Self::DisputeInsuranceFee => write!(f, "dispute_insurance_fee"),
             Self::DisputeRepresentmentFee => write!(f, "dispute_representment_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 write!(f, "economic_intelligence_percentage_fee")
