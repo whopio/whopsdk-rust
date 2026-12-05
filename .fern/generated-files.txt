@@ -3496,12 +3496,14 @@ src/api/types/receipt_v_2_order.rs
 src/api/types/recommended_action.rs
 src/api/types/recommended_action_changed_resource.rs
 src/api/types/recommended_action_changed_resource_resource_type.rs
+src/api/types/recommended_action_checkout_change_preview.rs
 src/api/types/recommended_action_checkout_preview_side.rs
 src/api/types/recommended_action_preview.rs
 src/api/types/recommended_action_stat.rs
 src/api/types/recommended_action_stat_direction.rs
 src/api/types/recommended_action_status.rs
 src/api/types/recommended_action_type.rs
+src/api/types/recommended_action_website_preview.rs
 src/api/types/recommended_action_workflow.rs
 src/api/types/recommended_action_workflow_step.rs
 src/api/types/recommended_action_workflow_step_status.rs
