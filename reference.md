@@ -27224,6 +27224,403 @@ async fn main() {
 </dl>
 </details>
 
+## Imports
+<details><summary><code>client.imports.<a href="/src/api/resources/imports/client.rs">list</a>(account_id: Option&lt;String&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListImportsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListImportsRequestDirection&gt;&gt;) -> Result&lt;ListImportsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the account's imports, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .imports
+        .list(
+            &ImportsListQueryRequest {
+                account_id: "account_id".to_string(),
+                first: None,
+                after: None,
+                last: None,
+                before: None,
+                order: None,
+                direction: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — Account ID, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Option<i64>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<ListImportsRequestOrder>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<ListImportsRequestDirection>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/src/api/resources/imports/client.rs">create</a>(request: CreateImportsRequest) -> Result&lt;Import, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an import and reads the source for a preview. Poll the import until `status` is `ready`, then confirm it. Imports never email or charge customers: quotes and invoices arrive as unsent drafts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .imports
+        .create(
+            &CreateImportsRequest {
+                account_id: "biz_xxxxxxxxxxxxxx".to_string(),
+                source: CreateImportsRequestSource::Jobber,
+                file_ids: None,
+                products_visible: None,
+                types: None,
+                url: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account to import into, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file_ids:** `Option<Vec<String>>` — The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**products_visible:** `Option<bool>` — Whether imported products are visible on the storefront.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Option<Vec<CreateImportsRequestTypesItem>>` — Which data types to preview. Defaults to all the source has.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `Option<String>` — The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/src/api/resources/imports/client.rs">retrieve</a>(id: String) -> Result&lt;Import, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an import: its preview counts, its progress per data type and the first 100 records that failed. Poll it while `status` is `previewing` or `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.imports.retrieve(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/src/api/resources/imports/client.rs">confirm</a>(id: String, request: ConfirmImportsRequest) -> Result&lt;Import, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts writing a `ready` import. Only one import per source runs at a time for an account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .imports
+        .confirm(
+            &"id".to_string(),
+            &ConfirmImportsRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**products_visible:** `Option<bool>` — Whether imported products are visible on the storefront. Defaults to the value set when the import was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Option<Vec<ConfirmImportsRequestTypesItem>>` — Which of the import's data types to write. Defaults to all of them.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Invoices
 <details><summary><code>client.invoices.<a href="/src/api/resources/invoices/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListInvoicesRequestStatus&gt;&gt;, overdue: Option&lt;Option&lt;bool&gt;&gt;, scheduled: Option&lt;Option&lt;bool&gt;&gt;, member_id: Option&lt;Option&lt;String&gt;&gt;, product_id: Option&lt;Option&lt;String&gt;&gt;, variant_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListInvoicesRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListInvoicesRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListInvoicesResponse, ApiError&gt;</code></summary>
 <dl>

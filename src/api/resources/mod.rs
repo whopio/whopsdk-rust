@@ -57,6 +57,7 @@
 //! - **ForumPosts**
 //! - **Forums**
 //! - **IdentityProfiles**
+//! - **Imports**
 //! - **Invoices**
 //! - **LedgerAccounts**
 //! - **Livestreams**
@@ -164,6 +165,7 @@ pub mod financing_applications;
 pub mod forum_posts;
 pub mod forums;
 pub mod identity_profiles;
+pub mod imports;
 pub mod invoices;
 pub mod ledger_accounts;
 pub mod ledgers;
@@ -268,6 +270,7 @@ pub struct Whop {
     pub forum_posts: ForumPostsClient,
     pub forums: ForumsClient,
     pub identity_profiles: IdentityProfilesClient,
+    pub imports: ImportsClient,
     pub invoices: InvoicesClient,
     pub ledger_accounts: LedgerAccountsClient,
     pub livestreams: LivestreamsClient,
@@ -705,6 +708,13 @@ impl Whop {
                     .to_string();
                 IdentityProfilesClient::new(cfg)?
             },
+            imports: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                ImportsClient::new(cfg)?
+            },
             invoices: {
                 let mut cfg = config.clone();
                 cfg.base_url = cfg
@@ -1087,6 +1097,7 @@ pub use financing_applications::FinancingApplicationsClient;
 pub use forum_posts::ForumPostsClient;
 pub use forums::ForumsClient;
 pub use identity_profiles::IdentityProfilesClient;
+pub use imports::ImportsClient;
 pub use invoices::InvoicesClient;
 pub use ledger_accounts::LedgerAccountsClient;
 pub use ledgers::LedgersClient;
