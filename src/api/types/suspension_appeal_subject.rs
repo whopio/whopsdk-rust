@@ -35,7 +35,7 @@ pub struct SuspensionAppealSubject {
     /// Why the account was suspended. `null` when the suspension has no current code.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub suspension_code: Option<SuspensionAppealSubjectSuspensionCode>,
-    /// Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned.
+    /// Always `null`. Whop no longer shares the location behind a suspension.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub suspension_country: Option<String>,
     /// Why the account was suspended, as one sentence written for the account holder in the request's locale. `null` when the account is not suspended. Also `null` for a personal account that has no current `suspension_code` but has a reason on file.
