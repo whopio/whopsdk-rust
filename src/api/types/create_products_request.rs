@@ -56,7 +56,7 @@ pub struct CreateProductsRequest {
     /// The URL slug for the product's public link.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub route: Option<String>,
-    /// Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+    /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_welcome_message: Option<bool>,
     /// The display name of the product. Maximum 80 characters.
