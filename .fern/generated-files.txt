@@ -1043,6 +1043,8 @@ src/api/types/automation_steps_list_query_request.rs
 src/api/types/automation_steps_update_automation_steps_request_action_type.rs
 src/api/types/automation_trigger_event.rs
 src/api/types/automations_create_automations_request_trigger_event.rs
+src/api/types/automations_create_automations_request_trigger_filter_value.rs
+src/api/types/automations_create_automations_request_trigger_filter_value_three_item.rs
 src/api/types/automations_list_automations_request_direction.rs
 src/api/types/automations_list_automations_request_order.rs
 src/api/types/automations_list_automations_request_status.rs
@@ -1053,6 +1055,8 @@ src/api/types/automations_list_query_request.rs
 src/api/types/automations_trigger_automations_request_members.rs
 src/api/types/automations_update_automations_request_status.rs
 src/api/types/automations_update_automations_request_trigger_event.rs
+src/api/types/automations_update_automations_request_trigger_filter_value.rs
+src/api/types/automations_update_automations_request_trigger_filter_value_three_item.rs
 src/api/types/badges_query_request.rs
 src/api/types/billing_reasons.rs
 src/api/types/bounties_create_bounties_request_business_goal_type.rs

@@ -10982,6 +10982,7 @@ async fn main() {
                 name: "Welcome".to_string(),
                 account_id: None,
                 trigger_event: None,
+                trigger_filter: None,
             },
             None,
         )
@@ -11018,6 +11019,14 @@ async fn main() {
 <dd>
 
 **trigger_event:** `Option<Option<CreateAutomationsRequestTriggerEvent>>` — The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_filter:** `Option<Option<std::collections::HashMap<String, Option<CreateAutomationsRequestTriggerFilterValue>>>>` — Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
     
 </dd>
 </dl>
@@ -11251,6 +11260,14 @@ async fn main() {
 <dd>
 
 **trigger_event:** `Option<Option<UpdateAutomationsRequestTriggerEvent>>` — The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_filter:** `Option<Option<std::collections::HashMap<String, Option<UpdateAutomationsRequestTriggerFilterValue>>>>` — Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
     
 </dd>
 </dl>

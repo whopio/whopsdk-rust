@@ -14,6 +14,9 @@ pub struct UpdateAutomationsRequest {
     /// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub trigger_event: Option<UpdateAutomationsRequestTriggerEvent>,
+    /// Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trigger_filter: Option<HashMap<String, Option<UpdateAutomationsRequestTriggerFilterValue>>>,
 }
 
 impl UpdateAutomationsRequest {
@@ -29,6 +32,7 @@ pub struct UpdateAutomationsRequestBuilder {
     secrets: Option<HashMap<String, Option<String>>>,
     status: Option<UpdateAutomationsRequestStatus>,
     trigger_event: Option<UpdateAutomationsRequestTriggerEvent>,
+    trigger_filter: Option<HashMap<String, Option<UpdateAutomationsRequestTriggerFilterValue>>>,
 }
 
 impl UpdateAutomationsRequestBuilder {
@@ -52,6 +56,14 @@ impl UpdateAutomationsRequestBuilder {
         self
     }
 
+    pub fn trigger_filter(
+        mut self,
+        value: HashMap<String, Option<UpdateAutomationsRequestTriggerFilterValue>>,
+    ) -> Self {
+        self.trigger_filter = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`UpdateAutomationsRequest`].
     pub fn build(self) -> Result<UpdateAutomationsRequest, BuildError> {
         Ok(UpdateAutomationsRequest {
@@ -59,6 +71,7 @@ impl UpdateAutomationsRequestBuilder {
             secrets: self.secrets,
             status: self.status,
             trigger_event: self.trigger_event,
+            trigger_filter: self.trigger_filter,
         })
     }
 }

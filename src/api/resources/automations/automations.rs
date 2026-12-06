@@ -194,6 +194,7 @@ impl AutomationsClient {
     ///                 name: "Welcome".to_string(),
     ///                 account_id: None,
     ///                 trigger_event: None,
+    ///                 trigger_filter: None,
     ///             },
     ///             None,
     ///         )

@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Automation {
     /// ID of the account the automation belongs to, prefixed `biz_`.
     #[serde(default)]
@@ -44,6 +44,9 @@ pub struct Automation {
     /// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub trigger_event: Option<AutomationTriggerEvent>,
+    /// Webhook body fields the triggering event must match to enroll its member. `null` for every event.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trigger_filter: Option<HashMap<String, serde_json::Value>>,
     /// When the automation was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -73,6 +76,7 @@ pub struct AutomationBuilder {
     status: Option<AutomationStatus>,
     total_enrollments_count: Option<i64>,
     trigger_event: Option<AutomationTriggerEvent>,
+    trigger_filter: Option<HashMap<String, serde_json::Value>>,
     updated_at: Option<String>,
 }
 
@@ -152,6 +156,11 @@ impl AutomationBuilder {
         self
     }
 
+    pub fn trigger_filter(mut self, value: HashMap<String, serde_json::Value>) -> Self {
+        self.trigger_filter = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -206,6 +215,7 @@ impl AutomationBuilder {
                 .total_enrollments_count
                 .ok_or_else(|| BuildError::missing_field("total_enrollments_count"))?,
             trigger_event: self.trigger_event,
+            trigger_filter: self.trigger_filter,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
