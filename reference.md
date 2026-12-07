@@ -45974,7 +45974,7 @@ async fn main() {
 </details>
 
 ## Shipments
-<details><summary><code>client.shipments.<a href="/src/api/resources/shipments/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListShipmentsRequestStatus&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListShipmentsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListShipmentsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListShipmentsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.shipments.<a href="/src/api/resources/shipments/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListShipmentsRequestStatus&gt;&gt;, membership_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListShipmentsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListShipmentsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListShipmentsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -46015,6 +46015,7 @@ async fn main() {
         .list(
             &ShipmentsListQueryRequest {
                 payment_id: vec![Some("pay_xxxxxxxxxxxxxx".to_string())],
+                membership_id: Some("mem_xxxxxxxxxxxxxx".to_string()),
                 user_id: Some("me".to_string()),
                 account_id: None,
                 status: None,
@@ -46062,6 +46063,14 @@ async fn main() {
 <dd>
 
 **payment_id:** `Option<String>` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**membership_id:** `Option<String>` — Only shipments for this membership's order, prefixed `mem_`.
     
 </dd>
 </dl>
@@ -46157,7 +46166,7 @@ async fn main() {
 <dl>
 <dd>
 
-Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
+Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
 </dd>
 </dl>
 </dd>
@@ -46185,7 +46194,10 @@ async fn main() {
         .shipments
         .create(
             &CreateShipmentsRequest {
-                payment_id: "pay_xxxxxxxxxxxxxx".to_string(),
+                line_items: vec![CreateShipmentsRequestLineItemsItem {
+                    line_item_id: "li_xxxxxxxxxxxxxx".to_string(),
+                    ..Default::default()
+                }],
                 tracking_number: "1Z999AA10123456784".to_string(),
                 account_id: None,
             },
@@ -46215,7 +46227,7 @@ async fn main() {
 <dl>
 <dd>
 
-**payment_id:** `String` — The payment to attach the shipment to, prefixed `pay_`.
+**line_items:** `Vec<CreateShipmentsRequestLineItemsItem>` — The payment lines this box carries. The payments come from these lines.
     
 </dd>
 </dl>
@@ -46410,7 +46422,7 @@ async fn main() {
 <dl>
 <dd>
 
-Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 </dd>
 </dl>
 </dd>
@@ -46439,7 +46451,7 @@ async fn main() {
         .update(
             &"id".to_string(),
             &UpdateShipmentsRequest {
-                tracking_number: "9400111899223456789012".to_string(),
+                ..Default::default()
             },
             None,
         )
@@ -46467,7 +46479,15 @@ async fn main() {
 <dl>
 <dd>
 
-**tracking_number:** `String` — The new carrier-assigned tracking number.
+**line_items:** `Option<Vec<UpdateShipmentsRequestLineItemsItem>>` — The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tracking_number:** `Option<String>` — The new carrier-assigned tracking number.
     
 </dd>
 </dl>

@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Shipment {
     /// The account that owns this shipment, prefixed `biz_`.
     #[serde(default)]
@@ -16,9 +16,13 @@ pub struct Shipment {
     /// Shipment ID, prefixed `ship_`.
     #[serde(default)]
     pub id: String,
-    /// The payment this shipment fulfills, prefixed `pay_`.
     #[serde(default)]
-    pub payment_id: String,
+    pub line_items: Vec<ShipmentLineItem>,
+    /// The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub membership_id: Option<String>,
+    #[serde(default)]
+    pub payment_ids: Vec<String>,
     /// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product: Option<ShipmentProduct>,
@@ -49,7 +53,9 @@ pub struct ShipmentBuilder {
     checkpoints: Option<Vec<ShipmentCheckpoint>>,
     created_at: Option<String>,
     id: Option<String>,
-    payment_id: Option<String>,
+    line_items: Option<Vec<ShipmentLineItem>>,
+    membership_id: Option<String>,
+    payment_ids: Option<Vec<String>>,
     product: Option<ShipmentProduct>,
     status: Option<ShipmentStatus>,
     tracking_number: Option<String>,
@@ -83,8 +89,18 @@ impl ShipmentBuilder {
         self
     }
 
-    pub fn payment_id(mut self, value: impl Into<String>) -> Self {
-        self.payment_id = Some(value.into());
+    pub fn line_items(mut self, value: Vec<ShipmentLineItem>) -> Self {
+        self.line_items = Some(value);
+        self
+    }
+
+    pub fn membership_id(mut self, value: impl Into<String>) -> Self {
+        self.membership_id = Some(value.into());
+        self
+    }
+
+    pub fn payment_ids(mut self, value: Vec<String>) -> Self {
+        self.payment_ids = Some(value);
         self
     }
 
@@ -119,7 +135,8 @@ impl ShipmentBuilder {
     /// - [`checkpoints`](ShipmentBuilder::checkpoints)
     /// - [`created_at`](ShipmentBuilder::created_at)
     /// - [`id`](ShipmentBuilder::id)
-    /// - [`payment_id`](ShipmentBuilder::payment_id)
+    /// - [`line_items`](ShipmentBuilder::line_items)
+    /// - [`payment_ids`](ShipmentBuilder::payment_ids)
     /// - [`status`](ShipmentBuilder::status)
     /// - [`tracking_number`](ShipmentBuilder::tracking_number)
     /// - [`tracking_url`](ShipmentBuilder::tracking_url)
@@ -137,9 +154,13 @@ impl ShipmentBuilder {
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            payment_id: self
-                .payment_id
-                .ok_or_else(|| BuildError::missing_field("payment_id"))?,
+            line_items: self
+                .line_items
+                .ok_or_else(|| BuildError::missing_field("line_items"))?,
+            membership_id: self.membership_id,
+            payment_ids: self
+                .payment_ids
+                .ok_or_else(|| BuildError::missing_field("payment_ids"))?,
             product: self.product,
             status: self
                 .status

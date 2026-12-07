@@ -3739,6 +3739,7 @@ src/api/types/shipment_checkpoint.rs
 src/api/types/shipment_checkpoint_status.rs
 src/api/types/shipment_legacy.rs
 src/api/types/shipment_legacy_payment.rs
+src/api/types/shipment_line_item.rs
 src/api/types/shipment_list_item.rs
 src/api/types/shipment_list_item_payment.rs
 src/api/types/shipment_lookup.rs
@@ -3746,6 +3747,7 @@ src/api/types/shipment_product.rs
 src/api/types/shipment_status.rs
 src/api/types/shipment_statuses.rs
 src/api/types/shipment_substatuses.rs
+src/api/types/shipments_create_shipments_request_line_items_item.rs
 src/api/types/shipments_list_query_request.rs
 src/api/types/shipments_list_shipments_request_direction.rs
 src/api/types/shipments_list_shipments_request_order.rs
@@ -3758,6 +3760,7 @@ src/api/types/shipments_post_shipment_created_payload_type.rs
 src/api/types/shipments_post_shipment_updated_payload.rs
 src/api/types/shipments_post_shipment_updated_payload_api_version.rs
 src/api/types/shipments_post_shipment_updated_payload_type.rs
+src/api/types/shipments_update_shipments_request_line_items_item.rs
 src/api/types/shipping_address_changed_webhook_address.rs
 src/api/types/shipping_address_changed_webhook_data.rs
 src/api/types/shipping_address_changed_webhook_line_item.rs
