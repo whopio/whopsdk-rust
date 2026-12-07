@@ -44,6 +44,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dispute_fighter_enabled: Option<bool>,
+    /// Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dispute_insurance_status: Option<UpdatePreferencesRequestDisputeInsuranceStatus>,
     /// `false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub economic_intelligence_auto_renew: Option<bool>,
@@ -109,6 +112,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     covers_subaccount_negative_balances: Option<bool>,
     customer_tracking: Option<UpdatePreferencesRequestCustomerTracking>,
     dispute_fighter_enabled: Option<bool>,
+    dispute_insurance_status: Option<UpdatePreferencesRequestDisputeInsuranceStatus>,
     economic_intelligence_auto_renew: Option<bool>,
     economic_intelligence_duration_key:
         Option<UpdatePreferencesRequestEconomicIntelligenceDurationKey>,
@@ -199,6 +203,14 @@ impl UpdateAccountPreferencesRequestBuilder {
 
     pub fn dispute_fighter_enabled(mut self, value: bool) -> Self {
         self.dispute_fighter_enabled = Some(value);
+        self
+    }
+
+    pub fn dispute_insurance_status(
+        mut self,
+        value: UpdatePreferencesRequestDisputeInsuranceStatus,
+    ) -> Self {
+        self.dispute_insurance_status = Some(value);
         self
     }
 
@@ -296,6 +308,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             covers_subaccount_negative_balances: self.covers_subaccount_negative_balances,
             customer_tracking: self.customer_tracking,
             dispute_fighter_enabled: self.dispute_fighter_enabled,
+            dispute_insurance_status: self.dispute_insurance_status,
             economic_intelligence_auto_renew: self.economic_intelligence_auto_renew,
             economic_intelligence_duration_key: self.economic_intelligence_duration_key,
             failed_payment_emails: self.failed_payment_emails,
