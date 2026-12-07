@@ -1569,6 +1569,7 @@ src/api/types/create_request.rs
 src/api/types/create_resolution_center_cases_request.rs
 src/api/types/create_setup_intents_request.rs
 src/api/types/create_shipments_request.rs
+src/api/types/create_shopify_external_account.rs
 src/api/types/create_suspension_appeals_request.rs
 src/api/types/create_swaps_request.rs
 src/api/types/create_team_members_request.rs

@@ -9,7 +9,7 @@ pub struct SocialAccountsListQueryRequest {
     /// The User that the external accounts are connected to. Provide either this or account_id.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
-    /// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+    /// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<ListSocialAccountsRequestPlatform>,
     /// Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.

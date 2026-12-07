@@ -15,6 +15,7 @@ pub enum ExternalAccountPlatform {
     Quickbooks,
     Aimerce,
     Stripe,
+    Shopify,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -34,6 +35,7 @@ impl Serialize for ExternalAccountPlatform {
             Self::Quickbooks => serializer.serialize_str("quickbooks"),
             Self::Aimerce => serializer.serialize_str("aimerce"),
             Self::Stripe => serializer.serialize_str("stripe"),
+            Self::Shopify => serializer.serialize_str("shopify"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -54,6 +56,7 @@ impl<'de> Deserialize<'de> for ExternalAccountPlatform {
             "quickbooks" => Ok(Self::Quickbooks),
             "aimerce" => Ok(Self::Aimerce),
             "stripe" => Ok(Self::Stripe),
+            "shopify" => Ok(Self::Shopify),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -73,6 +76,7 @@ impl fmt::Display for ExternalAccountPlatform {
             Self::Quickbooks => write!(f, "quickbooks"),
             Self::Aimerce => write!(f, "aimerce"),
             Self::Stripe => write!(f, "stripe"),
+            Self::Shopify => write!(f, "shopify"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

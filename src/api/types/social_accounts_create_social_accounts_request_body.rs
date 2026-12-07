@@ -25,6 +25,13 @@ pub enum CreateSocialAccountsRequestBody {
         data: CreateKlaviyoExternalAccount,
     },
 
+    #[serde(rename = "shopify")]
+    #[non_exhaustive]
+    Shopify {
+        #[serde(flatten)]
+        data: CreateShopifyExternalAccount,
+    },
+
     #[serde(rename = "tiktok")]
     #[non_exhaustive]
     Tiktok {
@@ -50,6 +57,10 @@ impl CreateSocialAccountsRequestBody {
 
     pub fn klaviyo(data: CreateKlaviyoExternalAccount) -> Self {
         Self::Klaviyo { data }
+    }
+
+    pub fn shopify(data: CreateShopifyExternalAccount) -> Self {
+        Self::Shopify { data }
     }
 
     pub fn tiktok(data: CreateTiktokExternalAccount) -> Self {
