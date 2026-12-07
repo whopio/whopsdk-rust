@@ -3239,6 +3239,7 @@ pub mod recommended_action_changed_resource;
 pub mod recommended_action_changed_resource_resource_type;
 pub mod recommended_action_checkout_change_preview;
 pub mod recommended_action_checkout_preview_side;
+pub mod recommended_action_email_preview;
 pub mod recommended_action_preview;
 pub mod recommended_action_stat;
 pub mod recommended_action_stat_direction;
@@ -7681,6 +7682,7 @@ pub use recommended_action_changed_resource_resource_type::{RecommendedActionCha
 pub use recommended_action_changed_resource::{RecommendedActionChangedResource};
 pub use recommended_action_checkout_change_preview::{RecommendedActionCheckoutChangePreview};
 pub use recommended_action_checkout_preview_side::{RecommendedActionCheckoutPreviewSide};
+pub use recommended_action_email_preview::{RecommendedActionEmailPreview};
 pub use recommended_action_preview::{RecommendedActionPreview};
 pub use recommended_action_stat_direction::{RecommendedActionStatDirection};
 pub use recommended_action_stat::{RecommendedActionStat};

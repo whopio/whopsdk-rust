@@ -6,6 +6,8 @@ pub enum RecommendedActionPreview {
     RecommendedActionWebsitePreview(RecommendedActionWebsitePreview),
 
     RecommendedActionCheckoutChangePreview(RecommendedActionCheckoutChangePreview),
+
+    RecommendedActionEmailPreview(RecommendedActionEmailPreview),
 }
 
 impl RecommendedActionPreview {
@@ -15,6 +17,10 @@ impl RecommendedActionPreview {
 
     pub fn is_recommended_action_checkout_change_preview(&self) -> bool {
         matches!(self, Self::RecommendedActionCheckoutChangePreview(_))
+    }
+
+    pub fn is_recommended_action_email_preview(&self) -> bool {
+        matches!(self, Self::RecommendedActionEmailPreview(_))
     }
 
     pub fn as_recommended_action_website_preview(
@@ -52,6 +58,20 @@ impl RecommendedActionPreview {
             _ => None,
         }
     }
+
+    pub fn as_recommended_action_email_preview(&self) -> Option<&RecommendedActionEmailPreview> {
+        match self {
+            Self::RecommendedActionEmailPreview(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_recommended_action_email_preview(self) -> Option<RecommendedActionEmailPreview> {
+        match self {
+            Self::RecommendedActionEmailPreview(value) => Some(value),
+            _ => None,
+        }
+    }
 }
 
 impl fmt::Display for RecommendedActionPreview {
@@ -63,6 +83,11 @@ impl fmt::Display for RecommendedActionPreview {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::RecommendedActionCheckoutChangePreview(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::RecommendedActionEmailPreview(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

@@ -6,6 +6,7 @@ pub use crate::prelude::*;
 pub enum RecommendedActionType {
     AddCancelOffer,
     CreateMessageAutomation,
+    CreateEmailAutomation,
     ImproveLandingPage,
     FixBrokenWebsite,
     CloneAndAbTestSite,
@@ -20,6 +21,7 @@ impl Serialize for RecommendedActionType {
         match self {
             Self::AddCancelOffer => serializer.serialize_str("add_cancel_offer"),
             Self::CreateMessageAutomation => serializer.serialize_str("create_message_automation"),
+            Self::CreateEmailAutomation => serializer.serialize_str("create_email_automation"),
             Self::ImproveLandingPage => serializer.serialize_str("improve_landing_page"),
             Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
             Self::CloneAndAbTestSite => serializer.serialize_str("clone_and_ab_test_site"),
@@ -35,6 +37,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
         match value.as_str() {
             "add_cancel_offer" => Ok(Self::AddCancelOffer),
             "create_message_automation" => Ok(Self::CreateMessageAutomation),
+            "create_email_automation" => Ok(Self::CreateEmailAutomation),
             "improve_landing_page" => Ok(Self::ImproveLandingPage),
             "fix_broken_website" => Ok(Self::FixBrokenWebsite),
             "clone_and_ab_test_site" => Ok(Self::CloneAndAbTestSite),
@@ -49,6 +52,7 @@ impl fmt::Display for RecommendedActionType {
         match self {
             Self::AddCancelOffer => write!(f, "add_cancel_offer"),
             Self::CreateMessageAutomation => write!(f, "create_message_automation"),
+            Self::CreateEmailAutomation => write!(f, "create_email_automation"),
             Self::ImproveLandingPage => write!(f, "improve_landing_page"),
             Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
             Self::CloneAndAbTestSite => write!(f, "clone_and_ab_test_site"),
