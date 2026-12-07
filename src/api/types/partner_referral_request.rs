@@ -29,6 +29,9 @@ pub struct PartnerReferralRequest {
     /// The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
+    /// Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// Public profile of the partner associated with this referral request.
     #[serde(default)]
     pub partner: UserSummary,
@@ -72,6 +75,7 @@ pub struct PartnerReferralRequestBuilder {
     lead: Option<PartnerReferralRequestLead>,
     max_redemptions: Option<i64>,
     member_id: Option<String>,
+    name: Option<String>,
     partner: Option<UserSummary>,
     referring_account: Option<AccountSummary>,
     request_type: Option<PartnerReferralRequestRequestType>,
@@ -125,6 +129,11 @@ impl PartnerReferralRequestBuilder {
 
     pub fn member_id(mut self, value: impl Into<String>) -> Self {
         self.member_id = Some(value.into());
+        self
+    }
+
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
         self
     }
 
@@ -189,6 +198,7 @@ impl PartnerReferralRequestBuilder {
             lead: self.lead,
             max_redemptions: self.max_redemptions,
             member_id: self.member_id,
+            name: self.name,
             partner: self
                 .partner
                 .ok_or_else(|| BuildError::missing_field("partner"))?,

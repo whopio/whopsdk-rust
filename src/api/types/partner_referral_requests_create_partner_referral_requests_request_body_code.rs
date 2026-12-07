@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+/// Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CreatePartnerReferralRequestsRequestBodyCode {
     /// The partner's team membership on the business this link is made for, prefixed `ausr_`. Omit for a personal link.
@@ -15,7 +15,10 @@ pub struct CreatePartnerReferralRequestsRequestBodyCode {
     /// The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
-    /// Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner.
+    /// Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub partner_id: Option<String>,
     /// Create or retrieve a reusable referral link without requesting attribution for an existing business.
@@ -35,6 +38,7 @@ pub struct CreatePartnerReferralRequestsRequestBodyCodeBuilder {
     code: Option<String>,
     max_redemptions: Option<i64>,
     member_id: Option<String>,
+    name: Option<String>,
     partner_id: Option<String>,
     request_type: Option<CreatePartnerReferralRequestsRequestBodyCodeRequestType>,
 }
@@ -60,6 +64,11 @@ impl CreatePartnerReferralRequestsRequestBodyCodeBuilder {
         self
     }
 
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
     pub fn partner_id(mut self, value: impl Into<String>) -> Self {
         self.partner_id = Some(value.into());
         self
@@ -82,6 +91,7 @@ impl CreatePartnerReferralRequestsRequestBodyCodeBuilder {
             code: self.code,
             max_redemptions: self.max_redemptions,
             member_id: self.member_id,
+            name: self.name,
             partner_id: self.partner_id,
             request_type: self
                 .request_type

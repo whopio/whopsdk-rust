@@ -10,6 +10,10 @@ pub struct PostEventsCreatedPayloadDataEventsItemContext {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ad_set_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub alart: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aleid: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub fbclid: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gbraid: Option<String>,
@@ -22,9 +26,13 @@ pub struct PostEventsCreatedPayloadDataEventsItemContext {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub msclkid: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub newsbreak_cid: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub rdt_cid: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sccid: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tblci: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ttclid: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -57,14 +65,18 @@ pub struct PostEventsCreatedPayloadDataEventsItemContextBuilder {
     ad_campaign_id: Option<String>,
     ad_id: Option<String>,
     ad_set_id: Option<String>,
+    alart: Option<String>,
+    aleid: Option<String>,
     fbclid: Option<String>,
     gbraid: Option<String>,
     gclid: Option<String>,
     ig_sid: Option<String>,
     li_fat_id: Option<String>,
     msclkid: Option<String>,
+    newsbreak_cid: Option<String>,
     rdt_cid: Option<String>,
     sccid: Option<String>,
+    tblci: Option<String>,
     ttclid: Option<String>,
     twclid: Option<String>,
     utm_campaign: Option<String>,
@@ -89,6 +101,16 @@ impl PostEventsCreatedPayloadDataEventsItemContextBuilder {
 
     pub fn ad_set_id(mut self, value: impl Into<String>) -> Self {
         self.ad_set_id = Some(value.into());
+        self
+    }
+
+    pub fn alart(mut self, value: impl Into<String>) -> Self {
+        self.alart = Some(value.into());
+        self
+    }
+
+    pub fn aleid(mut self, value: impl Into<String>) -> Self {
+        self.aleid = Some(value.into());
         self
     }
 
@@ -122,6 +144,11 @@ impl PostEventsCreatedPayloadDataEventsItemContextBuilder {
         self
     }
 
+    pub fn newsbreak_cid(mut self, value: impl Into<String>) -> Self {
+        self.newsbreak_cid = Some(value.into());
+        self
+    }
+
     pub fn rdt_cid(mut self, value: impl Into<String>) -> Self {
         self.rdt_cid = Some(value.into());
         self
@@ -129,6 +156,11 @@ impl PostEventsCreatedPayloadDataEventsItemContextBuilder {
 
     pub fn sccid(mut self, value: impl Into<String>) -> Self {
         self.sccid = Some(value.into());
+        self
+    }
+
+    pub fn tblci(mut self, value: impl Into<String>) -> Self {
+        self.tblci = Some(value.into());
         self
     }
 
@@ -183,14 +215,18 @@ impl PostEventsCreatedPayloadDataEventsItemContextBuilder {
             ad_campaign_id: self.ad_campaign_id,
             ad_id: self.ad_id,
             ad_set_id: self.ad_set_id,
+            alart: self.alart,
+            aleid: self.aleid,
             fbclid: self.fbclid,
             gbraid: self.gbraid,
             gclid: self.gclid,
             ig_sid: self.ig_sid,
             li_fat_id: self.li_fat_id,
             msclkid: self.msclkid,
+            newsbreak_cid: self.newsbreak_cid,
             rdt_cid: self.rdt_cid,
             sccid: self.sccid,
+            tblci: self.tblci,
             ttclid: self.ttclid,
             twclid: self.twclid,
             utm_campaign: self.utm_campaign,

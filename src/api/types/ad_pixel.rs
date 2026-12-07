@@ -14,7 +14,7 @@ pub struct AdPixel {
     /// Why the ad platform rejected the last delivery. Null unless `status` is `errored`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error_message: Option<String>,
-    /// The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+    /// The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
     #[serde(default)]
     pub external_id: String,
     /// Ad pixel ID, prefixed `adpx_`.

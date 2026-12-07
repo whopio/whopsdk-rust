@@ -4105,6 +4105,7 @@ src/api/types/update_memberships_request.rs
 src/api/types/update_messages_request.rs
 src/api/types/update_methods_request.rs
 src/api/types/update_overrides_request.rs
+src/api/types/update_partner_referral_requests_request.rs
 src/api/types/update_payment_rules_request.rs
 src/api/types/update_payments_request.rs
 src/api/types/update_permissions_apps_request.rs

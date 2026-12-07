@@ -191,6 +191,7 @@ pub enum PermissionAction {
     PartnerReferralRequestCreate,
     PartnerReferralRequestDecline,
     PartnerReferralRequestRead,
+    PartnerReferralRequestUpdate,
     PaymentBasicExport,
     PaymentBasicRead,
     PaymentCharge,
@@ -562,6 +563,9 @@ impl Serialize for PermissionAction {
             Self::PartnerReferralRequestRead => {
                 serializer.serialize_str("partner:referral_request:read")
             }
+            Self::PartnerReferralRequestUpdate => {
+                serializer.serialize_str("partner:referral_request:update")
+            }
             Self::PaymentBasicExport => serializer.serialize_str("payment:basic:export"),
             Self::PaymentBasicRead => serializer.serialize_str("payment:basic:read"),
             Self::PaymentCharge => serializer.serialize_str("payment:charge"),
@@ -916,6 +920,7 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "partner:referral_request:create" => Ok(Self::PartnerReferralRequestCreate),
             "partner:referral_request:decline" => Ok(Self::PartnerReferralRequestDecline),
             "partner:referral_request:read" => Ok(Self::PartnerReferralRequestRead),
+            "partner:referral_request:update" => Ok(Self::PartnerReferralRequestUpdate),
             "payment:basic:export" => Ok(Self::PaymentBasicExport),
             "payment:basic:read" => Ok(Self::PaymentBasicRead),
             "payment:charge" => Ok(Self::PaymentCharge),
@@ -1229,6 +1234,7 @@ impl fmt::Display for PermissionAction {
             Self::PartnerReferralRequestCreate => write!(f, "partner:referral_request:create"),
             Self::PartnerReferralRequestDecline => write!(f, "partner:referral_request:decline"),
             Self::PartnerReferralRequestRead => write!(f, "partner:referral_request:read"),
+            Self::PartnerReferralRequestUpdate => write!(f, "partner:referral_request:update"),
             Self::PaymentBasicExport => write!(f, "payment:basic:export"),
             Self::PaymentBasicRead => write!(f, "payment:basic:read"),
             Self::PaymentCharge => write!(f, "payment:charge"),
