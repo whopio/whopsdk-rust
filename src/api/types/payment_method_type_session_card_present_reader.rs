@@ -2,15 +2,15 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct PaymentMethodTypeSessionCardPresentReader {
-    /// The location the reader registers against. Pass it with `secret` when the reader connects.
+    /// The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
     #[serde(default)]
     pub location_id: String,
-    /// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country.
+    /// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub on_behalf_of_account: Option<String>,
     /// The platform the session was created for.
     pub platform: PaymentMethodTypeSessionCardPresentReaderPlatform,
-    /// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.
+    /// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.
     #[serde(default)]
     pub secret: String,
 }

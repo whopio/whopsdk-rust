@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PaymentNextActionCollectCardPresentData {
-    /// The client secret the reader collects and confirms this payment with. Treat it as a secret.
+    /// The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.
     #[serde(default)]
     pub client_secret: String,
 }
