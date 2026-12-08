@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+/// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreateProductsRequestTaxCategory {

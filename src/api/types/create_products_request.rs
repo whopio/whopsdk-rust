@@ -47,7 +47,7 @@ pub struct CreateProductsRequest {
     /// Custom key-value pairs to store on the product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, serde_json::Value>>,
-    /// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
+    /// Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code_id: Option<String>,
     /// A URL to redirect the customer to after purchase.
@@ -59,7 +59,7 @@ pub struct CreateProductsRequest {
     /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_welcome_message: Option<bool>,
-    /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+    /// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tax_category: Option<CreateProductsRequestTaxCategory>,
     /// The display name of the product. Maximum 80 characters.

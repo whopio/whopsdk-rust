@@ -77,7 +77,7 @@ pub struct UpdateAccountsRequest {
     /// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub privacy_policy: Option<UpdateAccountsRequestPrivacyPolicy>,
-    /// ID of the tax classification code applied by default to the account's products. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+    /// Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code_id: Option<String>,
     /// Whether the account requires authorized users to have two-factor authentication enabled.
