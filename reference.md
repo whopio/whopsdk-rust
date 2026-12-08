@@ -34815,7 +34815,7 @@ async fn main() {
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.payment_method_types.<a href="/src/api/resources/payment_method_types/client.rs">retrieve_card_present_onboarding</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, platform: Option&lt;RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform&gt;) -> Result&lt;CardPresentOnboarding, ApiError&gt;</code></summary>
 <dl>
 <dd>

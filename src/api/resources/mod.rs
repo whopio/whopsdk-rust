@@ -69,7 +69,7 @@
 //! - **Partner Referral Requests**
 //! - **Partners**
 //! - **Payment Method Domains**
-//! - **Payment Method Types**
+//! - **PaymentMethodTypes**
 //! - **PaymentMethods**
 //! - **Payment Quotes**
 //! - **Payment Rules**
