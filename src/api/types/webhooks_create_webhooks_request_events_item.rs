@@ -85,6 +85,7 @@ pub enum CreateWebhooksRequestEventsItem {
     AdCampaignDeleted,
     AdCampaignClaimEnded,
     AdCampaignClaimEnding,
+    AdCampaignChangesSuggested,
     AdGroupCreated,
     AdGroupUpdated,
     AdGroupDeleted,
@@ -226,6 +227,9 @@ impl Serialize for CreateWebhooksRequestEventsItem {
             Self::AdCampaignDeleted => serializer.serialize_str("ad_campaign.deleted"),
             Self::AdCampaignClaimEnded => serializer.serialize_str("ad_campaign.claim_ended"),
             Self::AdCampaignClaimEnding => serializer.serialize_str("ad_campaign.claim_ending"),
+            Self::AdCampaignChangesSuggested => {
+                serializer.serialize_str("ad_campaign.changes_suggested")
+            }
             Self::AdGroupCreated => serializer.serialize_str("ad_group.created"),
             Self::AdGroupUpdated => serializer.serialize_str("ad_group.updated"),
             Self::AdGroupDeleted => serializer.serialize_str("ad_group.deleted"),
@@ -342,6 +346,7 @@ impl<'de> Deserialize<'de> for CreateWebhooksRequestEventsItem {
             "ad_campaign.deleted" => Ok(Self::AdCampaignDeleted),
             "ad_campaign.claim_ended" => Ok(Self::AdCampaignClaimEnded),
             "ad_campaign.claim_ending" => Ok(Self::AdCampaignClaimEnding),
+            "ad_campaign.changes_suggested" => Ok(Self::AdCampaignChangesSuggested),
             "ad_group.created" => Ok(Self::AdGroupCreated),
             "ad_group.updated" => Ok(Self::AdGroupUpdated),
             "ad_group.deleted" => Ok(Self::AdGroupDeleted),
@@ -461,6 +466,7 @@ impl fmt::Display for CreateWebhooksRequestEventsItem {
             Self::AdCampaignDeleted => write!(f, "ad_campaign.deleted"),
             Self::AdCampaignClaimEnded => write!(f, "ad_campaign.claim_ended"),
             Self::AdCampaignClaimEnding => write!(f, "ad_campaign.claim_ending"),
+            Self::AdCampaignChangesSuggested => write!(f, "ad_campaign.changes_suggested"),
             Self::AdGroupCreated => write!(f, "ad_group.created"),
             Self::AdGroupUpdated => write!(f, "ad_group.updated"),
             Self::AdGroupDeleted => write!(f, "ad_group.deleted"),

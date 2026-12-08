@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub struct ListEarningsResponseDataItemResourceFive {
+pub struct ListEarningsResponseDataItemResourceSix {
     /// The referred business that qualified.
     #[serde(default)]
     pub business_id: String,
@@ -11,25 +11,25 @@ pub struct ListEarningsResponseDataItemResourceFive {
     /// The referral link reward the business qualified for, prefixed `prwd_`.
     #[serde(default)]
     pub id: String,
-    pub object: ListEarningsResponseDataItemResourceFiveObject,
+    pub object: ListEarningsResponseDataItemResourceSixObject,
 }
 
-impl ListEarningsResponseDataItemResourceFive {
-    pub fn builder() -> ListEarningsResponseDataItemResourceFiveBuilder {
-        <ListEarningsResponseDataItemResourceFiveBuilder as Default>::default()
+impl ListEarningsResponseDataItemResourceSix {
+    pub fn builder() -> ListEarningsResponseDataItemResourceSixBuilder {
+        <ListEarningsResponseDataItemResourceSixBuilder as Default>::default()
     }
 }
 
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
-pub struct ListEarningsResponseDataItemResourceFiveBuilder {
+pub struct ListEarningsResponseDataItemResourceSixBuilder {
     business_id: Option<String>,
     created_at: Option<DateTime<FixedOffset>>,
     id: Option<String>,
-    object: Option<ListEarningsResponseDataItemResourceFiveObject>,
+    object: Option<ListEarningsResponseDataItemResourceSixObject>,
 }
 
-impl ListEarningsResponseDataItemResourceFiveBuilder {
+impl ListEarningsResponseDataItemResourceSixBuilder {
     pub fn business_id(mut self, value: impl Into<String>) -> Self {
         self.business_id = Some(value.into());
         self
@@ -45,19 +45,19 @@ impl ListEarningsResponseDataItemResourceFiveBuilder {
         self
     }
 
-    pub fn object(mut self, value: ListEarningsResponseDataItemResourceFiveObject) -> Self {
+    pub fn object(mut self, value: ListEarningsResponseDataItemResourceSixObject) -> Self {
         self.object = Some(value);
         self
     }
 
-    /// Consumes the builder and constructs a [`ListEarningsResponseDataItemResourceFive`].
+    /// Consumes the builder and constructs a [`ListEarningsResponseDataItemResourceSix`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`business_id`](ListEarningsResponseDataItemResourceFiveBuilder::business_id)
-    /// - [`created_at`](ListEarningsResponseDataItemResourceFiveBuilder::created_at)
-    /// - [`id`](ListEarningsResponseDataItemResourceFiveBuilder::id)
-    /// - [`object`](ListEarningsResponseDataItemResourceFiveBuilder::object)
-    pub fn build(self) -> Result<ListEarningsResponseDataItemResourceFive, BuildError> {
-        Ok(ListEarningsResponseDataItemResourceFive {
+    /// - [`business_id`](ListEarningsResponseDataItemResourceSixBuilder::business_id)
+    /// - [`created_at`](ListEarningsResponseDataItemResourceSixBuilder::created_at)
+    /// - [`id`](ListEarningsResponseDataItemResourceSixBuilder::id)
+    /// - [`object`](ListEarningsResponseDataItemResourceSixBuilder::object)
+    pub fn build(self) -> Result<ListEarningsResponseDataItemResourceSix, BuildError> {
+        Ok(ListEarningsResponseDataItemResourceSix {
             business_id: self
                 .business_id
                 .ok_or_else(|| BuildError::missing_field("business_id"))?,

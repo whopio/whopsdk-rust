@@ -30,6 +30,8 @@ pub struct Account {
     /// Payment rails enabled for this account, each `active`, `inactive`, or `pending` (onboarding or review in progress). Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub capabilities: Option<AccountCapabilities>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_present_readiness: Option<Vec<AccountCardPresentReadiness>>,
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards: Option<AccountCards>,
@@ -271,6 +273,7 @@ pub struct AccountBuilder {
     can_transfer_pending_balance_to_children: Option<bool>,
     cancellation_policy: Option<File>,
     capabilities: Option<AccountCapabilities>,
+    card_present_readiness: Option<Vec<AccountCardPresentReadiness>>,
     cards: Option<AccountCards>,
     collect_vat_id: Option<bool>,
     company_formation: Option<AccountCompanyFormation>,
@@ -389,6 +392,11 @@ impl AccountBuilder {
 
     pub fn capabilities(mut self, value: AccountCapabilities) -> Self {
         self.capabilities = Some(value);
+        self
+    }
+
+    pub fn card_present_readiness(mut self, value: Vec<AccountCardPresentReadiness>) -> Self {
+        self.card_present_readiness = Some(value);
         self
     }
 
@@ -805,6 +813,7 @@ impl AccountBuilder {
                 })?,
             cancellation_policy: self.cancellation_policy,
             capabilities: self.capabilities,
+            card_present_readiness: self.card_present_readiness,
             cards: self.cards,
             collect_vat_id: self
                 .collect_vat_id

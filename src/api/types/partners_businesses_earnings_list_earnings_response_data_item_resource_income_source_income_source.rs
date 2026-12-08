@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Which income source that commission is on.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
+pub enum ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
     Sales,
     AdSpend,
     Transfer,
@@ -20,7 +20,7 @@ pub enum ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
+impl Serialize for ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::Sales => serializer.serialize_str("sales"),
@@ -41,7 +41,7 @@ impl Serialize for ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
     }
 }
 
-impl<'de> Deserialize<'de> for ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
+impl<'de> Deserialize<'de> for ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -61,7 +61,7 @@ impl<'de> Deserialize<'de> for ListEarningsResponseDataItemResourceCreatedAtInco
     }
 }
 
-impl fmt::Display for ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
+impl fmt::Display for ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Sales => write!(f, "sales"),

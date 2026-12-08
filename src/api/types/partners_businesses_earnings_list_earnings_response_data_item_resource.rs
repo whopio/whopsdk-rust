@@ -15,11 +15,15 @@ pub enum ListEarningsResponseDataItemResource {
         ListEarningsResponseDataItemResourceMerchantName,
     ),
 
+    ListEarningsResponseDataItemResourceFour(ListEarningsResponseDataItemResourceFour),
+
     ListEarningsResponseDataItemResourceSlug(ListEarningsResponseDataItemResourceSlug),
 
-    ListEarningsResponseDataItemResourceFive(ListEarningsResponseDataItemResourceFive),
+    ListEarningsResponseDataItemResourceSix(ListEarningsResponseDataItemResourceSix),
 
-    ListEarningsResponseDataItemResourceCreatedAt(ListEarningsResponseDataItemResourceCreatedAt),
+    ListEarningsResponseDataItemResourceIncomeSource(
+        ListEarningsResponseDataItemResourceIncomeSource,
+    ),
 }
 
 impl ListEarningsResponseDataItemResource {
@@ -47,16 +51,23 @@ impl ListEarningsResponseDataItemResource {
         )
     }
 
+    pub fn is_list_earnings_response_data_item_resource_four(&self) -> bool {
+        matches!(self, Self::ListEarningsResponseDataItemResourceFour(_))
+    }
+
     pub fn is_list_earnings_response_data_item_resource_slug(&self) -> bool {
         matches!(self, Self::ListEarningsResponseDataItemResourceSlug(_))
     }
 
-    pub fn is_list_earnings_response_data_item_resource_five(&self) -> bool {
-        matches!(self, Self::ListEarningsResponseDataItemResourceFive(_))
+    pub fn is_list_earnings_response_data_item_resource_six(&self) -> bool {
+        matches!(self, Self::ListEarningsResponseDataItemResourceSix(_))
     }
 
-    pub fn is_list_earnings_response_data_item_resource_created_at(&self) -> bool {
-        matches!(self, Self::ListEarningsResponseDataItemResourceCreatedAt(_))
+    pub fn is_list_earnings_response_data_item_resource_income_source(&self) -> bool {
+        matches!(
+            self,
+            Self::ListEarningsResponseDataItemResourceIncomeSource(_)
+        )
     }
 
     pub fn as_optional_list_earnings_response_data_item_resource_alternative_payment_method(
@@ -135,6 +146,24 @@ impl ListEarningsResponseDataItemResource {
         }
     }
 
+    pub fn as_list_earnings_response_data_item_resource_four(
+        &self,
+    ) -> Option<&ListEarningsResponseDataItemResourceFour> {
+        match self {
+            Self::ListEarningsResponseDataItemResourceFour(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_list_earnings_response_data_item_resource_four(
+        self,
+    ) -> Option<ListEarningsResponseDataItemResourceFour> {
+        match self {
+            Self::ListEarningsResponseDataItemResourceFour(value) => Some(value),
+            _ => None,
+        }
+    }
+
     pub fn as_list_earnings_response_data_item_resource_slug(
         &self,
     ) -> Option<&ListEarningsResponseDataItemResourceSlug> {
@@ -153,38 +182,38 @@ impl ListEarningsResponseDataItemResource {
         }
     }
 
-    pub fn as_list_earnings_response_data_item_resource_five(
+    pub fn as_list_earnings_response_data_item_resource_six(
         &self,
-    ) -> Option<&ListEarningsResponseDataItemResourceFive> {
+    ) -> Option<&ListEarningsResponseDataItemResourceSix> {
         match self {
-            Self::ListEarningsResponseDataItemResourceFive(value) => Some(value),
+            Self::ListEarningsResponseDataItemResourceSix(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_list_earnings_response_data_item_resource_five(
+    pub fn into_list_earnings_response_data_item_resource_six(
         self,
-    ) -> Option<ListEarningsResponseDataItemResourceFive> {
+    ) -> Option<ListEarningsResponseDataItemResourceSix> {
         match self {
-            Self::ListEarningsResponseDataItemResourceFive(value) => Some(value),
+            Self::ListEarningsResponseDataItemResourceSix(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn as_list_earnings_response_data_item_resource_created_at(
+    pub fn as_list_earnings_response_data_item_resource_income_source(
         &self,
-    ) -> Option<&ListEarningsResponseDataItemResourceCreatedAt> {
+    ) -> Option<&ListEarningsResponseDataItemResourceIncomeSource> {
         match self {
-            Self::ListEarningsResponseDataItemResourceCreatedAt(value) => Some(value),
+            Self::ListEarningsResponseDataItemResourceIncomeSource(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_list_earnings_response_data_item_resource_created_at(
+    pub fn into_list_earnings_response_data_item_resource_income_source(
         self,
-    ) -> Option<ListEarningsResponseDataItemResourceCreatedAt> {
+    ) -> Option<ListEarningsResponseDataItemResourceIncomeSource> {
         match self {
-            Self::ListEarningsResponseDataItemResourceCreatedAt(value) => Some(value),
+            Self::ListEarningsResponseDataItemResourceIncomeSource(value) => Some(value),
             _ => None,
         }
     }

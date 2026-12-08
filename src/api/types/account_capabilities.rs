@@ -8,7 +8,7 @@ pub struct AccountCapabilities {
     pub accept_bnpl_payments: AccountCapabilitiesAcceptBnplPayments,
     /// Card payins, including Apple Pay and Google Pay
     pub accept_card_payments: AccountCapabilitiesAcceptCardPayments,
-    /// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+    /// In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform.
     pub accept_card_present_payments: AccountCapabilitiesAcceptCardPresentPayments,
     /// Deposits by bank wire or ACH to the account's virtual bank account
     pub bank_deposit: AccountCapabilitiesBankDeposit,

@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+/// In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AccountCapabilitiesAcceptCardPresentPayments {

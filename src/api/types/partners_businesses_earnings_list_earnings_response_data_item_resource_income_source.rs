@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub struct ListEarningsResponseDataItemResourceCreatedAt {
+pub struct ListEarningsResponseDataItemResourceIncomeSource {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
     pub created_at: DateTime<FixedOffset>,
@@ -9,26 +9,26 @@ pub struct ListEarningsResponseDataItemResourceCreatedAt {
     #[serde(default)]
     pub id: String,
     /// Which income source that commission is on.
-    pub income_source: ListEarningsResponseDataItemResourceCreatedAtIncomeSource,
-    pub object: ListEarningsResponseDataItemResourceCreatedAtObject,
+    pub income_source: ListEarningsResponseDataItemResourceIncomeSourceIncomeSource,
+    pub object: ListEarningsResponseDataItemResourceIncomeSourceObject,
 }
 
-impl ListEarningsResponseDataItemResourceCreatedAt {
-    pub fn builder() -> ListEarningsResponseDataItemResourceCreatedAtBuilder {
-        <ListEarningsResponseDataItemResourceCreatedAtBuilder as Default>::default()
+impl ListEarningsResponseDataItemResourceIncomeSource {
+    pub fn builder() -> ListEarningsResponseDataItemResourceIncomeSourceBuilder {
+        <ListEarningsResponseDataItemResourceIncomeSourceBuilder as Default>::default()
     }
 }
 
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
-pub struct ListEarningsResponseDataItemResourceCreatedAtBuilder {
+pub struct ListEarningsResponseDataItemResourceIncomeSourceBuilder {
     created_at: Option<DateTime<FixedOffset>>,
     id: Option<String>,
-    income_source: Option<ListEarningsResponseDataItemResourceCreatedAtIncomeSource>,
-    object: Option<ListEarningsResponseDataItemResourceCreatedAtObject>,
+    income_source: Option<ListEarningsResponseDataItemResourceIncomeSourceIncomeSource>,
+    object: Option<ListEarningsResponseDataItemResourceIncomeSourceObject>,
 }
 
-impl ListEarningsResponseDataItemResourceCreatedAtBuilder {
+impl ListEarningsResponseDataItemResourceIncomeSourceBuilder {
     pub fn created_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.created_at = Some(value);
         self
@@ -41,25 +41,25 @@ impl ListEarningsResponseDataItemResourceCreatedAtBuilder {
 
     pub fn income_source(
         mut self,
-        value: ListEarningsResponseDataItemResourceCreatedAtIncomeSource,
+        value: ListEarningsResponseDataItemResourceIncomeSourceIncomeSource,
     ) -> Self {
         self.income_source = Some(value);
         self
     }
 
-    pub fn object(mut self, value: ListEarningsResponseDataItemResourceCreatedAtObject) -> Self {
+    pub fn object(mut self, value: ListEarningsResponseDataItemResourceIncomeSourceObject) -> Self {
         self.object = Some(value);
         self
     }
 
-    /// Consumes the builder and constructs a [`ListEarningsResponseDataItemResourceCreatedAt`].
+    /// Consumes the builder and constructs a [`ListEarningsResponseDataItemResourceIncomeSource`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`created_at`](ListEarningsResponseDataItemResourceCreatedAtBuilder::created_at)
-    /// - [`id`](ListEarningsResponseDataItemResourceCreatedAtBuilder::id)
-    /// - [`income_source`](ListEarningsResponseDataItemResourceCreatedAtBuilder::income_source)
-    /// - [`object`](ListEarningsResponseDataItemResourceCreatedAtBuilder::object)
-    pub fn build(self) -> Result<ListEarningsResponseDataItemResourceCreatedAt, BuildError> {
-        Ok(ListEarningsResponseDataItemResourceCreatedAt {
+    /// - [`created_at`](ListEarningsResponseDataItemResourceIncomeSourceBuilder::created_at)
+    /// - [`id`](ListEarningsResponseDataItemResourceIncomeSourceBuilder::id)
+    /// - [`income_source`](ListEarningsResponseDataItemResourceIncomeSourceBuilder::income_source)
+    /// - [`object`](ListEarningsResponseDataItemResourceIncomeSourceBuilder::object)
+    pub fn build(self) -> Result<ListEarningsResponseDataItemResourceIncomeSource, BuildError> {
+        Ok(ListEarningsResponseDataItemResourceIncomeSource {
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,

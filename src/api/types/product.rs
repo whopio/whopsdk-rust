@@ -79,7 +79,7 @@ pub struct Product {
     /// User who owns the account selling this product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owner_user: Option<HashMap<String, serde_json::Value>>,
-    /// Tax classification code for this product, or `null` if no tax code is set.
+    /// Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code: Option<HashMap<String, serde_json::Value>>,
     /// Published customer reviews for this product.
@@ -89,6 +89,12 @@ pub struct Product {
     /// URL slug for the product's public link.
     #[serde(default)]
     pub route: String,
+    /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tax_category: Option<ProductTaxCategory>,
+    /// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tax_category_set_by: Option<ProductTaxCategorySetBy>,
     /// Product display name shown to customers.
     #[serde(default)]
     pub title: String,
@@ -148,6 +154,8 @@ pub struct ProductBuilder {
     product_tax_code: Option<HashMap<String, serde_json::Value>>,
     published_reviews_count: Option<f64>,
     route: Option<String>,
+    tax_category: Option<ProductTaxCategory>,
+    tax_category_set_by: Option<ProductTaxCategorySetBy>,
     title: Option<String>,
     updated_at: Option<String>,
     variant_attributes: Option<HashMap<String, serde_json::Value>>,
@@ -298,6 +306,16 @@ impl ProductBuilder {
         self
     }
 
+    pub fn tax_category(mut self, value: ProductTaxCategory) -> Self {
+        self.tax_category = Some(value);
+        self
+    }
+
+    pub fn tax_category_set_by(mut self, value: ProductTaxCategorySetBy) -> Self {
+        self.tax_category_set_by = Some(value);
+        self
+    }
+
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -399,6 +417,8 @@ impl ProductBuilder {
             route: self
                 .route
                 .ok_or_else(|| BuildError::missing_field("route"))?,
+            tax_category: self.tax_category,
+            tax_category_set_by: self.tax_category_set_by,
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,

@@ -12,6 +12,9 @@ pub struct ExposuresQueryRequest {
     /// Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flag_key: Option<String>,
+    /// Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
+    #[serde(default)]
+    pub flag_keys: Vec<Option<String>>,
     /// Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
@@ -35,6 +38,7 @@ pub struct ExposuresQueryRequestBuilder {
     subject: Option<ExposuresExperimentsRequestSubject>,
     related_resource: Option<ExperimentResourceReference>,
     flag_key: Option<String>,
+    flag_keys: Option<Vec<Option<String>>>,
     account_id: Option<String>,
     properties: Option<String>,
     log_exposure: Option<bool>,
@@ -56,6 +60,11 @@ impl ExposuresQueryRequestBuilder {
         self
     }
 
+    pub fn flag_keys(mut self, value: Vec<Option<String>>) -> Self {
+        self.flag_keys = Some(value);
+        self
+    }
+
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
         self
@@ -72,11 +81,16 @@ impl ExposuresQueryRequestBuilder {
     }
 
     /// Consumes the builder and constructs a [`ExposuresQueryRequest`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`flag_keys`](ExposuresQueryRequestBuilder::flag_keys)
     pub fn build(self) -> Result<ExposuresQueryRequest, BuildError> {
         Ok(ExposuresQueryRequest {
             subject: self.subject,
             related_resource: self.related_resource,
             flag_key: self.flag_key,
+            flag_keys: self
+                .flag_keys
+                .ok_or_else(|| BuildError::missing_field("flag_keys"))?,
             account_id: self.account_id,
             properties: self.properties,
             log_exposure: self.log_exposure,

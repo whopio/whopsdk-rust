@@ -61,7 +61,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -126,7 +126,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -168,6 +168,7 @@ impl AdsClient {
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `last` - Number of results to return from the end of the range.
     /// * `before` - Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// * `include_total_count` - Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -209,6 +210,7 @@ impl AdsClient {
     ///                 after: None,
     ///                 last: None,
     ///                 before: None,
+    ///                 include_total_count: None,
     ///             },
     ///             None,
     ///         )
@@ -224,7 +226,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -257,6 +259,7 @@ impl AdsClient {
                     .string("after", request.after.clone())
                     .int("last", request.last.clone())
                     .string("before", request.before.clone())
+                    .bool("include_total_count", request.include_total_count.clone())
                     .build(),
                 options,
             )
@@ -288,6 +291,7 @@ impl AdsClient {
             .int("first", request.first.clone())
             .int("last", request.last.clone())
             .string("before", request.before.clone())
+            .bool("include_total_count", request.include_total_count.clone())
             .build();
         let options_clone = options.clone();
 
@@ -386,7 +390,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -454,7 +458,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -513,7 +517,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -577,7 +581,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -641,7 +645,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -705,7 +709,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -755,7 +759,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -805,7 +809,7 @@ impl AdsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self

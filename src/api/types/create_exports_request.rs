@@ -13,6 +13,9 @@ pub struct CreateExportsRequest {
     pub filters: Option<HashMap<String, serde_json::Value>>,
     /// The resource to export, e.g. `payouts`, `receipts`, or `members`.
     pub resource: CreateExportsRequestResource,
+    /// Whether to send an email when the export is ready. Defaults to `true`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub send_email: Option<bool>,
     /// IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
@@ -31,6 +34,7 @@ pub struct CreateExportsRequestBuilder {
     columns: Option<Vec<String>>,
     filters: Option<HashMap<String, serde_json::Value>>,
     resource: Option<CreateExportsRequestResource>,
+    send_email: Option<bool>,
     timezone: Option<String>,
 }
 
@@ -55,6 +59,11 @@ impl CreateExportsRequestBuilder {
         self
     }
 
+    pub fn send_email(mut self, value: bool) -> Self {
+        self.send_email = Some(value);
+        self
+    }
+
     pub fn timezone(mut self, value: impl Into<String>) -> Self {
         self.timezone = Some(value.into());
         self
@@ -71,6 +80,7 @@ impl CreateExportsRequestBuilder {
             resource: self
                 .resource
                 .ok_or_else(|| BuildError::missing_field("resource"))?,
+            send_email: self.send_email,
             timezone: self.timezone,
         })
     }

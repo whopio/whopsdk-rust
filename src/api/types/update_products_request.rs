@@ -23,12 +23,15 @@ pub struct UpdateProductsRequest {
     /// Custom key-value pairs to store on the product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, serde_json::Value>>,
-    /// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+    /// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code_id: Option<String>,
     /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_welcome_message: Option<bool>,
+    /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tax_category: Option<UpdateProductsRequestTaxCategory>,
     /// The display name of the product. Maximum 80 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -58,6 +61,7 @@ pub struct UpdateProductsRequestBuilder {
     metadata: Option<HashMap<String, serde_json::Value>>,
     product_tax_code_id: Option<String>,
     send_welcome_message: Option<bool>,
+    tax_category: Option<UpdateProductsRequestTaxCategory>,
     title: Option<String>,
     visibility: Option<String>,
     weight: Option<UpdateProductsRequestWeight>,
@@ -109,6 +113,11 @@ impl UpdateProductsRequestBuilder {
         self
     }
 
+    pub fn tax_category(mut self, value: UpdateProductsRequestTaxCategory) -> Self {
+        self.tax_category = Some(value);
+        self
+    }
+
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -136,6 +145,7 @@ impl UpdateProductsRequestBuilder {
             metadata: self.metadata,
             product_tax_code_id: self.product_tax_code_id,
             send_welcome_message: self.send_welcome_message,
+            tax_category: self.tax_category,
             title: self.title,
             visibility: self.visibility,
             weight: self.weight,

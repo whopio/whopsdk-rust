@@ -54,6 +54,9 @@ pub struct AdGroupsListQueryRequest {
     /// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
+    /// Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include_total_count: Option<bool>,
 }
 
 impl AdGroupsListQueryRequest {
@@ -82,6 +85,7 @@ pub struct AdGroupsListQueryRequestBuilder {
     after: Option<String>,
     last: Option<i64>,
     before: Option<String>,
+    include_total_count: Option<bool>,
 }
 
 impl AdGroupsListQueryRequestBuilder {
@@ -170,6 +174,11 @@ impl AdGroupsListQueryRequestBuilder {
         self
     }
 
+    pub fn include_total_count(mut self, value: bool) -> Self {
+        self.include_total_count = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`AdGroupsListQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`ad_campaign_ids`](AdGroupsListQueryRequestBuilder::ad_campaign_ids)
@@ -194,6 +203,7 @@ impl AdGroupsListQueryRequestBuilder {
             after: self.after,
             last: self.last,
             before: self.before,
+            include_total_count: self.include_total_count,
         })
     }
 }

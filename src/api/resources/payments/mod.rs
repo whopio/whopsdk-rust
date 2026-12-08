@@ -139,7 +139,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -389,7 +389,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -493,7 +493,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -582,7 +582,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -601,7 +601,7 @@ impl PaymentsClient {
             .await
     }
 
-    /// Updates a payment's `shipping_address` or `return_url`.
+    /// Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
     ///
     /// # Arguments
     ///
@@ -646,7 +646,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -709,7 +709,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -772,7 +772,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -826,7 +826,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -880,7 +880,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -944,7 +944,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -998,7 +998,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -1052,7 +1052,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -1115,7 +1115,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -1180,7 +1180,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
@@ -1245,7 +1245,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-1".to_string());
+                .or_insert_with(|| "2026-12-08-2".to_string());
             Some(o)
         };
         let base_url = self
