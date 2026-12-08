@@ -865,6 +865,7 @@ src/api/types/ai_chat_notification_preferences.rs
 src/api/types/ai_chat_user.rs
 src/api/types/ai_chats_create_ai_chats_request_message_attachments_item.rs
 src/api/types/ai_chats_list_ai_chats_response.rs
+src/api/types/ai_chats_list_ai_chats_response_page_info.rs
 src/api/types/ai_chats_list_query_request.rs
 src/api/types/api_key.rs
 src/api/types/api_key_api_version_date.rs

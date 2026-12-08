@@ -1,6 +1,5 @@
 pub use crate::prelude::*;
 
-/// An AI-powered chat conversation belonging to a user, with optional scheduled automation.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct AiChatListItem {
     /// The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime.

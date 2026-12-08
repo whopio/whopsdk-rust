@@ -1,6 +1,5 @@
 pub use crate::prelude::*;
 
-/// The user who owns this AI chat conversation.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct AiChatListItemUser {
     /// The unique identifier for the user.

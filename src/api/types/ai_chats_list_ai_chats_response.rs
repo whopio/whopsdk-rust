@@ -1,14 +1,11 @@
 pub use crate::prelude::*;
 
-/// The connection type for AiChat.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ListAiChatsResponse {
-    /// A list of nodes.
     #[serde(default)]
     pub data: Vec<AiChatListItem>,
-    /// Information to aid in pagination.
     #[serde(default)]
-    pub page_info: PageInfo,
+    pub page_info: ListAiChatsResponsePageInfo,
 }
 
 impl ListAiChatsResponse {
@@ -21,7 +18,7 @@ impl ListAiChatsResponse {
 #[non_exhaustive]
 pub struct ListAiChatsResponseBuilder {
     data: Option<Vec<AiChatListItem>>,
-    page_info: Option<PageInfo>,
+    page_info: Option<ListAiChatsResponsePageInfo>,
 }
 
 impl ListAiChatsResponseBuilder {
@@ -30,7 +27,7 @@ impl ListAiChatsResponseBuilder {
         self
     }
 
-    pub fn page_info(mut self, value: PageInfo) -> Self {
+    pub fn page_info(mut self, value: ListAiChatsResponsePageInfo) -> Self {
         self.page_info = Some(value);
         self
     }

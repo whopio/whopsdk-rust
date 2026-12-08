@@ -16,15 +16,13 @@ impl AiChatsClient {
 
     /// Returns a paginated list of AI chat threads for the current authenticated user.
     ///
-    /// Required permissions:
-    /// - `ai_chat:read`
-    ///
     /// # Arguments
     ///
-    /// * `after` - Returns the elements in the list that come after the specified cursor.
-    /// * `before` - Returns the elements in the list that come before the specified cursor.
-    /// * `first` - Returns the first _n_ elements from the list.
-    /// * `last` - Returns the last _n_ elements from the list.
+    /// * `first` - Number of results to return from the start of the range.
+    /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    /// * `last` - Number of results to return from the end of the range.
+    /// * `before` - Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// * `agent_identifier` - Only return chats handled by this agent.
     /// * `account_id` - Only return chats associated with this business account.
     /// * `only_active_crons` - When true, returns only chats with an active cron schedule
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -49,8 +47,6 @@ impl AiChatsClient {
     ///         .ai_chats
     ///         .list(
     ///             &AiChatsListQueryRequest {
-    ///                 first: Some(42),
-    ///                 last: Some(42),
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -81,10 +77,10 @@ impl AiChatsClient {
                 "ai_chats",
                 None,
                 QueryBuilder::new()
-                    .string("after", request.after.clone())
-                    .string("before", request.before.clone())
                     .int("first", request.first.clone())
+                    .string("after", request.after.clone())
                     .int("last", request.last.clone())
+                    .string("before", request.before.clone())
                     .serialize("agent_identifier", request.agent_identifier.clone())
                     .string("account_id", request.account_id.clone())
                     .bool("only_active_crons", request.only_active_crons.clone())
@@ -101,9 +97,9 @@ impl AiChatsClient {
     ) -> Result<AsyncPaginator<serde_json::Value>, ApiError> {
         let http_client = std::sync::Arc::new(self.http_client.clone());
         let base_query_params = QueryBuilder::new()
-            .string("before", request.before.clone())
             .int("first", request.first.clone())
             .int("last", request.last.clone())
+            .string("before", request.before.clone())
             .serialize("agent_identifier", request.agent_identifier.clone())
             .string("account_id", request.account_id.clone())
             .bool("only_active_crons", request.only_active_crons.clone())

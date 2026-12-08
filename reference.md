@@ -5987,7 +5987,7 @@ async fn main() {
 </details>
 
 ## AiChats
-<details><summary><code>client.ai_chats.<a href="/src/api/resources/ai_chats/client.rs">list</a>(after: Option&lt;Option&lt;String&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, agent_identifier: Option&lt;Option&lt;AiChatAgentIdentifiers&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, only_active_crons: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListAiChatsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.ai_chats.<a href="/src/api/resources/ai_chats/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, agent_identifier: Option&lt;Option&lt;AiChatAgentIdentifiers&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, only_active_crons: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListAiChatsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -6000,9 +6000,6 @@ async fn main() {
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -6030,8 +6027,6 @@ async fn main() {
         .ai_chats
         .list(
             &AiChatsListQueryRequest {
-                first: Some(42),
-                last: Some(42),
                 ..Default::default()
             },
             None,
@@ -6052,7 +6047,7 @@ async fn main() {
 <dl>
 <dd>
 
-**after:** `Option<String>` — Returns the elements in the list that come after the specified cursor.
+**first:** `Option<i64>` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -6060,7 +6055,7 @@ async fn main() {
 <dl>
 <dd>
 
-**before:** `Option<String>` — Returns the elements in the list that come before the specified cursor.
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -6068,7 +6063,7 @@ async fn main() {
 <dl>
 <dd>
 
-**first:** `Option<i64>` — Returns the first _n_ elements from the list.
+**last:** `Option<i64>` — Number of results to return from the end of the range.
     
 </dd>
 </dl>
@@ -6076,7 +6071,7 @@ async fn main() {
 <dl>
 <dd>
 
-**last:** `Option<i64>` — Returns the last _n_ elements from the list.
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -6084,7 +6079,7 @@ async fn main() {
 <dl>
 <dd>
 
-**agent_identifier:** `Option<AiChatAgentIdentifiers>` 
+**agent_identifier:** `Option<AiChatAgentIdentifiers>` — Only return chats handled by this agent.
     
 </dd>
 </dl>
