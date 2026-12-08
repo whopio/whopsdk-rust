@@ -23,6 +23,9 @@ pub struct Membership {
     /// Free-text explanation provided when canceling. `null` when no reason was provided.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancellation_reason: Option<String>,
+    /// The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has `cancel_at_period_end` set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. `null` when no date is set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cancels_at: Option<String>,
     /// How renewals are collected. `charge_automatically` charges the saved payment method each period; `send_invoice` emails the buyer an invoice each period. `null` when not set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub collection_method: Option<MembershipCollectionMethod>,
@@ -120,6 +123,7 @@ pub struct MembershipBuilder {
     cancel_option: Option<MembershipCancelOption>,
     canceled_at: Option<String>,
     cancellation_reason: Option<String>,
+    cancels_at: Option<String>,
     collection_method: Option<MembershipCollectionMethod>,
     created_at: Option<String>,
     current_period_end: Option<String>,
@@ -182,6 +186,11 @@ impl MembershipBuilder {
 
     pub fn cancellation_reason(mut self, value: impl Into<String>) -> Self {
         self.cancellation_reason = Some(value.into());
+        self
+    }
+
+    pub fn cancels_at(mut self, value: impl Into<String>) -> Self {
+        self.cancels_at = Some(value.into());
         self
     }
 
@@ -346,6 +355,7 @@ impl MembershipBuilder {
             cancel_option: self.cancel_option,
             canceled_at: self.canceled_at,
             cancellation_reason: self.cancellation_reason,
+            cancels_at: self.cancels_at,
             collection_method: self.collection_method,
             created_at: self
                 .created_at
