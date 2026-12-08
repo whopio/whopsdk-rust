@@ -51,6 +51,9 @@ pub struct ChannelsListQueryRequest {
     /// `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requested: Option<bool>,
+    /// `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub has_messages: Option<bool>,
     /// The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListChannelsRequestOrder>,
@@ -66,7 +69,7 @@ pub struct ChannelsListQueryRequest {
     /// Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub include_deleted: Option<bool>,
-    /// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+    /// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_after: Option<String>,
     /// Return only channels created before this ISO 8601 timestamp.
@@ -102,6 +105,7 @@ pub struct ChannelsListQueryRequestBuilder {
     pinned: Option<bool>,
     viewed: Option<bool>,
     requested: Option<bool>,
+    has_messages: Option<bool>,
     order: Option<ListChannelsRequestOrder>,
     include_members: Option<ListChannelsRequestIncludeMembers>,
     include_last_message: Option<bool>,
@@ -193,6 +197,11 @@ impl ChannelsListQueryRequestBuilder {
         self
     }
 
+    pub fn has_messages(mut self, value: bool) -> Self {
+        self.has_messages = Some(value);
+        self
+    }
+
     pub fn order(mut self, value: ListChannelsRequestOrder) -> Self {
         self.order = Some(value);
         self
@@ -254,6 +263,7 @@ impl ChannelsListQueryRequestBuilder {
             pinned: self.pinned,
             viewed: self.viewed,
             requested: self.requested,
+            has_messages: self.has_messages,
             order: self.order,
             include_members: self.include_members,
             include_last_message: self.include_last_message,

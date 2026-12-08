@@ -14201,7 +14201,7 @@ async fn main() {
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/src/api/resources/channels/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;, support_role: Option&lt;Option&lt;ListChannelsRequestSupportRole&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, external_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListChannelsRequestStatus&gt;&gt;, awaiting_reply: Option&lt;Option&lt;bool&gt;&gt;, unread: Option&lt;Option&lt;bool&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, viewed: Option&lt;Option&lt;bool&gt;&gt;, requested: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListChannelsRequestOrder&gt;&gt;, include_members: Option&lt;Option&lt;Option&lt;ListChannelsRequestIncludeMembers&gt;&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, direction: Option&lt;Option&lt;ListChannelsRequestDirection&gt;&gt;, include_deleted: Option&lt;Option&lt;bool&gt;&gt;, updated_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListChannelsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;, support_role: Option&lt;Option&lt;ListChannelsRequestSupportRole&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, external_id: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListChannelsRequestStatus&gt;&gt;, awaiting_reply: Option&lt;Option&lt;bool&gt;&gt;, unread: Option&lt;Option&lt;bool&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, viewed: Option&lt;Option&lt;bool&gt;&gt;, requested: Option&lt;Option&lt;bool&gt;&gt;, has_messages: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListChannelsRequestOrder&gt;&gt;, include_members: Option&lt;Option&lt;Option&lt;ListChannelsRequestIncludeMembers&gt;&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, direction: Option&lt;Option&lt;ListChannelsRequestDirection&gt;&gt;, include_deleted: Option&lt;Option&lt;bool&gt;&gt;, updated_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListChannelsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -14257,6 +14257,7 @@ async fn main() {
                 pinned: None,
                 viewed: None,
                 requested: None,
+                has_messages: None,
                 order: None,
                 include_members: None,
                 include_last_message: None,
@@ -14412,6 +14413,14 @@ async fn main() {
 <dl>
 <dd>
 
+**has_messages:** `Option<bool>` — `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `Option<ListChannelsRequestOrder>` — The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
     
 </dd>
@@ -14452,7 +14461,7 @@ async fn main() {
 <dl>
 <dd>
 
-**updated_after:** `Option<String>` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+**updated_after:** `Option<String>` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
     
 </dd>
 </dl>
