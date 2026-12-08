@@ -53,9 +53,9 @@ pub struct RetrievePreferencesResponse {
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
     #[serde(default)]
     pub dispute_fighter_enabled: bool,
-    /// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
+    /// The account's dispute insurance. Set `enabled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enabled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub dispute_insurance_status: Option<RetrievePreferencesResponseDisputeInsuranceStatus>,
+    pub dispute_insurance: Option<AccountDisputeInsurance>,
     /// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`.
     #[serde(default)]
     pub economic_intelligence: bool,
@@ -146,7 +146,7 @@ pub struct RetrievePreferencesResponseBuilder {
     dispute_alert_auto_refund_minimum_usd: Option<i64>,
     dispute_alert_auto_refund_threshold_usd: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
-    dispute_insurance_status: Option<RetrievePreferencesResponseDisputeInsuranceStatus>,
+    dispute_insurance: Option<AccountDisputeInsurance>,
     economic_intelligence: Option<bool>,
     economic_intelligence_auto_renew: Option<bool>,
     economic_intelligence_ends_at: Option<String>,
@@ -273,11 +273,8 @@ impl RetrievePreferencesResponseBuilder {
         self
     }
 
-    pub fn dispute_insurance_status(
-        mut self,
-        value: RetrievePreferencesResponseDisputeInsuranceStatus,
-    ) -> Self {
-        self.dispute_insurance_status = Some(value);
+    pub fn dispute_insurance(mut self, value: AccountDisputeInsurance) -> Self {
+        self.dispute_insurance = Some(value);
         self
     }
 
@@ -475,7 +472,7 @@ impl RetrievePreferencesResponseBuilder {
             dispute_fighter_enabled: self
                 .dispute_fighter_enabled
                 .ok_or_else(|| BuildError::missing_field("dispute_fighter_enabled"))?,
-            dispute_insurance_status: self.dispute_insurance_status,
+            dispute_insurance: self.dispute_insurance,
             economic_intelligence: self
                 .economic_intelligence
                 .ok_or_else(|| BuildError::missing_field("economic_intelligence"))?,

@@ -10,6 +10,9 @@ pub struct AccountPaymentControls {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub dispute_alert_fee_usd: Option<f64>,
+    /// The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dispute_insurance: Option<AccountDisputeInsurance>,
     /// Whether 3-D Secure is forced on every card payment at checkout. The account cannot bypass it while set.
     #[serde(rename = "enforce_3ds")]
     #[serde(default)]
@@ -56,6 +59,7 @@ impl AccountPaymentControls {
 pub struct AccountPaymentControlsBuilder {
     dispute_alert_auto_refund: Option<AccountDisputeAlertAutoRefundControl>,
     dispute_alert_fee_usd: Option<f64>,
+    dispute_insurance: Option<AccountDisputeInsurance>,
     enforce3ds: Option<bool>,
     financing_disabled: Option<bool>,
     high_risk_processing_fee_percentage: Option<f64>,
@@ -80,6 +84,11 @@ impl AccountPaymentControlsBuilder {
 
     pub fn dispute_alert_fee_usd(mut self, value: f64) -> Self {
         self.dispute_alert_fee_usd = Some(value);
+        self
+    }
+
+    pub fn dispute_insurance(mut self, value: AccountDisputeInsurance) -> Self {
+        self.dispute_insurance = Some(value);
         self
     }
 
@@ -169,6 +178,7 @@ impl AccountPaymentControlsBuilder {
                 .dispute_alert_auto_refund
                 .ok_or_else(|| BuildError::missing_field("dispute_alert_auto_refund"))?,
             dispute_alert_fee_usd: self.dispute_alert_fee_usd,
+            dispute_insurance: self.dispute_insurance,
             enforce3ds: self
                 .enforce3ds
                 .ok_or_else(|| BuildError::missing_field("enforce3ds"))?,

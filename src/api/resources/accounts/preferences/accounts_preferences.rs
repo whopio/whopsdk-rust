@@ -52,7 +52,7 @@ impl PreferencesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04-3".to_string());
+                .or_insert_with(|| "2026-12-07".to_string());
             Some(o)
         };
         let base_url = self
@@ -78,7 +78,7 @@ impl PreferencesClient {
     /// - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
     /// - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
     /// - `payment:manage`: `off_session_payment_rules`.
-    /// - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance_status`.
+    /// - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
     /// - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
     /// - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
     /// - `affiliate:update`: `affiliate_program`.
@@ -129,7 +129,7 @@ impl PreferencesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-04-3".to_string());
+                .or_insert_with(|| "2026-12-07".to_string());
             Some(o)
         };
         let base_url = self
