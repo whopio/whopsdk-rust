@@ -6,6 +6,8 @@ pub struct ClaimClaimLinksResponse {
     /// Amount each claim receives.
     #[serde(default)]
     pub amount: String,
+    /// Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
+    pub claim_status: ClaimClaimLinksResponseClaimStatus,
     /// Shareable claim URL. Null when retrieving by ID without claim-link management access.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub claim_url: Option<String>,
@@ -55,6 +57,7 @@ impl ClaimClaimLinksResponse {
 #[non_exhaustive]
 pub struct ClaimClaimLinksResponseBuilder {
     amount: Option<String>,
+    claim_status: Option<ClaimClaimLinksResponseClaimStatus>,
     claim_url: Option<String>,
     claimable: Option<bool>,
     code: Option<String>,
@@ -74,6 +77,11 @@ pub struct ClaimClaimLinksResponseBuilder {
 impl ClaimClaimLinksResponseBuilder {
     pub fn amount(mut self, value: impl Into<String>) -> Self {
         self.amount = Some(value.into());
+        self
+    }
+
+    pub fn claim_status(mut self, value: ClaimClaimLinksResponseClaimStatus) -> Self {
+        self.claim_status = Some(value);
         self
     }
 
@@ -150,6 +158,7 @@ impl ClaimClaimLinksResponseBuilder {
     /// Consumes the builder and constructs a [`ClaimClaimLinksResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`amount`](ClaimClaimLinksResponseBuilder::amount)
+    /// - [`claim_status`](ClaimClaimLinksResponseBuilder::claim_status)
     /// - [`claimable`](ClaimClaimLinksResponseBuilder::claimable)
     /// - [`created_at`](ClaimClaimLinksResponseBuilder::created_at)
     /// - [`currency`](ClaimClaimLinksResponseBuilder::currency)
@@ -166,6 +175,9 @@ impl ClaimClaimLinksResponseBuilder {
             amount: self
                 .amount
                 .ok_or_else(|| BuildError::missing_field("amount"))?,
+            claim_status: self
+                .claim_status
+                .ok_or_else(|| BuildError::missing_field("claim_status"))?,
             claim_url: self.claim_url,
             claimable: self
                 .claimable

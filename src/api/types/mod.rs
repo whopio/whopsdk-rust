@@ -1142,6 +1142,7 @@ pub mod checkout_session_branding_font_family;
 pub mod checkout_session_payment_method_configuration;
 pub mod checkout_shapes;
 pub mod claim_links_claim_claim_links_response;
+pub mod claim_links_claim_claim_links_response_claim_status;
 pub mod claim_links_claim_claim_links_response_object;
 pub mod claim_links_claim_claim_links_response_sender;
 pub mod claim_links_claim_claim_links_response_source;
@@ -4704,6 +4705,7 @@ pub use claim_links_retrieve_claim_links_response_sender::{RetrieveClaimLinksRes
 pub use claim_links_retrieve_claim_links_response_source::{RetrieveClaimLinksResponseSource};
 pub use claim_links_retrieve_claim_links_response_status::{RetrieveClaimLinksResponseStatus};
 pub use claim_links_retrieve_claim_links_response::{RetrieveClaimLinksResponse};
+pub use claim_links_claim_claim_links_response_claim_status::{ClaimClaimLinksResponseClaimStatus};
 pub use claim_links_claim_claim_links_response_object::{ClaimClaimLinksResponseObject};
 pub use claim_links_claim_claim_links_response_sender::{ClaimClaimLinksResponseSender};
 pub use claim_links_claim_claim_links_response_source::{ClaimClaimLinksResponseSource};

@@ -1406,6 +1406,7 @@ src/api/types/checkout_session_branding_font_family.rs
 src/api/types/checkout_session_payment_method_configuration.rs
 src/api/types/checkout_shapes.rs
 src/api/types/claim_links_claim_claim_links_response.rs
+src/api/types/claim_links_claim_claim_links_response_claim_status.rs
 src/api/types/claim_links_claim_claim_links_response_object.rs
 src/api/types/claim_links_claim_claim_links_response_sender.rs
 src/api/types/claim_links_claim_claim_links_response_source.rs
