@@ -15,6 +15,9 @@ pub struct AdCampaign {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub added_to_carts: f64,
+    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    #[serde(default)]
+    pub allows_optimizations: bool,
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -277,6 +280,7 @@ pub struct AdCampaignBuilder {
     account_ads_certifications: Option<Vec<AdsCertification>>,
     added_to_cart_value: Option<f64>,
     added_to_carts: Option<f64>,
+    allows_optimizations: Option<bool>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_currency: Option<String>,
@@ -362,6 +366,11 @@ impl AdCampaignBuilder {
 
     pub fn added_to_carts(mut self, value: f64) -> Self {
         self.added_to_carts = Some(value);
+        self
+    }
+
+    pub fn allows_optimizations(mut self, value: bool) -> Self {
+        self.allows_optimizations = Some(value);
         self
     }
 
@@ -695,6 +704,7 @@ impl AdCampaignBuilder {
     /// - [`account_ads_certifications`](AdCampaignBuilder::account_ads_certifications)
     /// - [`added_to_cart_value`](AdCampaignBuilder::added_to_cart_value)
     /// - [`added_to_carts`](AdCampaignBuilder::added_to_carts)
+    /// - [`allows_optimizations`](AdCampaignBuilder::allows_optimizations)
     /// - [`budget_currency`](AdCampaignBuilder::budget_currency)
     /// - [`campaign_type`](AdCampaignBuilder::campaign_type)
     /// - [`click_through_rate`](AdCampaignBuilder::click_through_rate)
@@ -744,6 +754,9 @@ impl AdCampaignBuilder {
             added_to_carts: self
                 .added_to_carts
                 .ok_or_else(|| BuildError::missing_field("added_to_carts"))?,
+            allows_optimizations: self
+                .allows_optimizations
+                .ok_or_else(|| BuildError::missing_field("allows_optimizations"))?,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_currency: self

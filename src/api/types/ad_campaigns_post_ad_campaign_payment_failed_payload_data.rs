@@ -7,6 +7,9 @@ pub struct PostAdCampaignPaymentFailedPayloadData {
     pub account: Option<StorefrontAccount>,
     #[serde(default)]
     pub account_ads_certifications: Vec<AdsCertification>,
+    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    #[serde(default)]
+    pub allows_optimizations: bool,
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -87,6 +90,7 @@ impl PostAdCampaignPaymentFailedPayloadData {
 pub struct PostAdCampaignPaymentFailedPayloadDataBuilder {
     account: Option<StorefrontAccount>,
     account_ads_certifications: Option<Vec<AdsCertification>>,
+    allows_optimizations: Option<bool>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_currency: Option<String>,
@@ -120,6 +124,11 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
 
     pub fn account_ads_certifications(mut self, value: Vec<AdsCertification>) -> Self {
         self.account_ads_certifications = Some(value);
+        self
+    }
+
+    pub fn allows_optimizations(mut self, value: bool) -> Self {
+        self.allows_optimizations = Some(value);
         self
     }
 
@@ -248,6 +257,7 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
     /// Consumes the builder and constructs a [`PostAdCampaignPaymentFailedPayloadData`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account_ads_certifications`](PostAdCampaignPaymentFailedPayloadDataBuilder::account_ads_certifications)
+    /// - [`allows_optimizations`](PostAdCampaignPaymentFailedPayloadDataBuilder::allows_optimizations)
     /// - [`budget_currency`](PostAdCampaignPaymentFailedPayloadDataBuilder::budget_currency)
     /// - [`campaign_type`](PostAdCampaignPaymentFailedPayloadDataBuilder::campaign_type)
     /// - [`created_at`](PostAdCampaignPaymentFailedPayloadDataBuilder::created_at)
@@ -264,6 +274,9 @@ impl PostAdCampaignPaymentFailedPayloadDataBuilder {
             account_ads_certifications: self
                 .account_ads_certifications
                 .ok_or_else(|| BuildError::missing_field("account_ads_certifications"))?,
+            allows_optimizations: self
+                .allows_optimizations
+                .ok_or_else(|| BuildError::missing_field("allows_optimizations"))?,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_currency: self

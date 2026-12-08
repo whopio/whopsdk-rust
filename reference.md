@@ -2118,6 +2118,7 @@ async fn main() {
                 objective: CreateAdCampaignsRequestObjective::Awareness,
                 title: "Now hiring mobile detailers — Austin".to_string(),
                 account_id: None,
+                allows_optimizations: None,
                 budget_amount: None,
                 budget_amount_local: None,
                 budget_optimization: None,
@@ -2148,6 +2149,14 @@ async fn main() {
 <dd>
 
 **account_id:** `Option<String>` — The account to create the campaign under. Defaults to the account-scoped key's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allows_optimizations:** `Option<bool>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
     
 </dd>
 </dl>
@@ -2486,6 +2495,14 @@ async fn main() {
 <dd>
 
 **id:** `String` — The ad campaign ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allows_optimizations:** `Option<bool>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
     
 </dd>
 </dl>

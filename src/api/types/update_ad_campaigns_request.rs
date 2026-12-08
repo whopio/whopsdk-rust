@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateAdCampaignsRequest {
+    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allows_optimizations: Option<bool>,
     /// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -53,6 +56,7 @@ impl UpdateAdCampaignsRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UpdateAdCampaignsRequestBuilder {
+    allows_optimizations: Option<bool>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_optimization: Option<UpdateAdCampaignsRequestBudgetOptimization>,
@@ -68,6 +72,11 @@ pub struct UpdateAdCampaignsRequestBuilder {
 }
 
 impl UpdateAdCampaignsRequestBuilder {
+    pub fn allows_optimizations(mut self, value: bool) -> Self {
+        self.allows_optimizations = Some(value);
+        self
+    }
+
     pub fn budget_amount(mut self, value: f64) -> Self {
         self.budget_amount = Some(value);
         self
@@ -137,6 +146,7 @@ impl UpdateAdCampaignsRequestBuilder {
     /// Consumes the builder and constructs a [`UpdateAdCampaignsRequest`].
     pub fn build(self) -> Result<UpdateAdCampaignsRequest, BuildError> {
         Ok(UpdateAdCampaignsRequest {
+            allows_optimizations: self.allows_optimizations,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_optimization: self.budget_optimization,

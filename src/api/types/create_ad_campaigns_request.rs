@@ -5,6 +5,9 @@ pub struct CreateAdCampaignsRequest {
     /// The account to create the campaign under. Defaults to the account-scoped key's own account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
+    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allows_optimizations: Option<bool>,
     /// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -56,6 +59,7 @@ impl CreateAdCampaignsRequest {
 #[non_exhaustive]
 pub struct CreateAdCampaignsRequestBuilder {
     account_id: Option<String>,
+    allows_optimizations: Option<bool>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_optimization: Option<CreateAdCampaignsRequestBudgetOptimization>,
@@ -73,6 +77,11 @@ pub struct CreateAdCampaignsRequestBuilder {
 impl CreateAdCampaignsRequestBuilder {
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
+        self
+    }
+
+    pub fn allows_optimizations(mut self, value: bool) -> Self {
+        self.allows_optimizations = Some(value);
         self
     }
 
@@ -149,6 +158,7 @@ impl CreateAdCampaignsRequestBuilder {
     pub fn build(self) -> Result<CreateAdCampaignsRequest, BuildError> {
         Ok(CreateAdCampaignsRequest {
             account_id: self.account_id,
+            allows_optimizations: self.allows_optimizations,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_optimization: self.budget_optimization,
