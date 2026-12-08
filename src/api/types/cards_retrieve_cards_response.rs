@@ -46,7 +46,7 @@ pub struct RetrieveCardsResponse {
     /// Total spend in the last 30 days, in cents.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub spent_last_month: Option<i64>,
-    /// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+    /// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<RetrieveCardsResponseStatus>,
     /// The card type.

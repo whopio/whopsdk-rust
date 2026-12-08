@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+/// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum PostCardCanceledPayloadDataStatus {
@@ -8,6 +8,8 @@ pub enum PostCardCanceledPayloadDataStatus {
     Frozen,
     Canceled,
     Invited,
+    Pending,
+    ManualReview,
     Denied,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -21,6 +23,8 @@ impl Serialize for PostCardCanceledPayloadDataStatus {
             Self::Frozen => serializer.serialize_str("frozen"),
             Self::Canceled => serializer.serialize_str("canceled"),
             Self::Invited => serializer.serialize_str("invited"),
+            Self::Pending => serializer.serialize_str("pending"),
+            Self::ManualReview => serializer.serialize_str("manual_review"),
             Self::Denied => serializer.serialize_str("denied"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -35,6 +39,8 @@ impl<'de> Deserialize<'de> for PostCardCanceledPayloadDataStatus {
             "frozen" => Ok(Self::Frozen),
             "canceled" => Ok(Self::Canceled),
             "invited" => Ok(Self::Invited),
+            "pending" => Ok(Self::Pending),
+            "manual_review" => Ok(Self::ManualReview),
             "denied" => Ok(Self::Denied),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -48,6 +54,8 @@ impl fmt::Display for PostCardCanceledPayloadDataStatus {
             Self::Frozen => write!(f, "frozen"),
             Self::Canceled => write!(f, "canceled"),
             Self::Invited => write!(f, "invited"),
+            Self::Pending => write!(f, "pending"),
+            Self::ManualReview => write!(f, "manual_review"),
             Self::Denied => write!(f, "denied"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
