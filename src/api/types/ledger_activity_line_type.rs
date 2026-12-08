@@ -33,6 +33,8 @@ pub enum LedgerActivityLineType {
     ThreeDsFixedFee,
     WhopProcessingFee,
     EconomicIntelligencePercentageFee,
+    EconomicIntelligenceIncomeExpense,
+    EconomicIntelligenceIncomeReceipt,
     HighRiskMerchantFee,
     DisputeInsuranceFee,
     FraudPreventionFee,
@@ -414,6 +416,12 @@ impl Serialize for LedgerActivityLineType {
             Self::WhopProcessingFee => serializer.serialize_str("whop_processing_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 serializer.serialize_str("economic_intelligence_percentage_fee")
+            }
+            Self::EconomicIntelligenceIncomeExpense => {
+                serializer.serialize_str("economic_intelligence_income_expense")
+            }
+            Self::EconomicIntelligenceIncomeReceipt => {
+                serializer.serialize_str("economic_intelligence_income_receipt")
             }
             Self::HighRiskMerchantFee => serializer.serialize_str("high_risk_merchant_fee"),
             Self::DisputeInsuranceFee => serializer.serialize_str("dispute_insurance_fee"),
@@ -988,6 +996,8 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "three_ds_fixed_fee" => Ok(Self::ThreeDsFixedFee),
             "whop_processing_fee" => Ok(Self::WhopProcessingFee),
             "economic_intelligence_percentage_fee" => Ok(Self::EconomicIntelligencePercentageFee),
+            "economic_intelligence_income_expense" => Ok(Self::EconomicIntelligenceIncomeExpense),
+            "economic_intelligence_income_receipt" => Ok(Self::EconomicIntelligenceIncomeReceipt),
             "high_risk_merchant_fee" => Ok(Self::HighRiskMerchantFee),
             "dispute_insurance_fee" => Ok(Self::DisputeInsuranceFee),
             "fraud_prevention_fee" => Ok(Self::FraudPreventionFee),
@@ -1383,6 +1393,12 @@ impl fmt::Display for LedgerActivityLineType {
             Self::WhopProcessingFee => write!(f, "whop_processing_fee"),
             Self::EconomicIntelligencePercentageFee => {
                 write!(f, "economic_intelligence_percentage_fee")
+            }
+            Self::EconomicIntelligenceIncomeExpense => {
+                write!(f, "economic_intelligence_income_expense")
+            }
+            Self::EconomicIntelligenceIncomeReceipt => {
+                write!(f, "economic_intelligence_income_receipt")
             }
             Self::HighRiskMerchantFee => write!(f, "high_risk_merchant_fee"),
             Self::DisputeInsuranceFee => write!(f, "dispute_insurance_fee"),
