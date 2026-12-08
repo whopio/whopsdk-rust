@@ -67,6 +67,9 @@ pub struct Invoice {
     pub payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_id: Option<String>,
+    /// A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pdf_download_url: Option<String>,
     /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quote: Option<InvoiceQuote>,
@@ -140,6 +143,7 @@ pub struct InvoiceBuilder {
     paid_at: Option<String>,
     payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
     payment_method_id: Option<String>,
+    pdf_download_url: Option<String>,
     quote: Option<InvoiceQuote>,
     recipient_emails: Option<Vec<String>>,
     scheduled_charge_at: Option<String>,
@@ -300,6 +304,11 @@ impl InvoiceBuilder {
         self
     }
 
+    pub fn pdf_download_url(mut self, value: impl Into<String>) -> Self {
+        self.pdf_download_url = Some(value.into());
+        self
+    }
+
     pub fn quote(mut self, value: InvoiceQuote) -> Self {
         self.quote = Some(value);
         self
@@ -450,6 +459,7 @@ impl InvoiceBuilder {
             paid_at: self.paid_at,
             payment_method_configuration: self.payment_method_configuration,
             payment_method_id: self.payment_method_id,
+            pdf_download_url: self.pdf_download_url,
             quote: self.quote,
             recipient_emails: self
                 .recipient_emails

@@ -53,6 +53,7 @@ impl TimeSeriesClient {
     /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
     /// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    /// * `breakdown_limit` - With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     /// * `window` - Trailing span that each value includes, such as `30d`. Each metric must have the window.
     /// * `interval` - Length of each row of the series. Each metric must have the interval.
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -89,6 +90,7 @@ impl TimeSeriesClient {
     ///                 to: None,
     ///                 compare_to: None,
     ///                 breakdown_by: None,
+    ///                 breakdown_limit: None,
     ///                 window: None,
     ///             },
     ///             None,
@@ -129,6 +131,7 @@ impl TimeSeriesClient {
                     .string("to", request.to.clone())
                     .serialize("compare_to", request.compare_to.clone())
                     .string("breakdown_by", request.breakdown_by.clone())
+                    .int("breakdown_limit", request.breakdown_limit.clone())
                     .string("window", request.window.clone())
                     .serialize("interval", Some(request.interval.clone()))
                     .build(),

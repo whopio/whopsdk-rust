@@ -59,6 +59,9 @@ pub struct StatsReportsBuildQueryRequest {
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
     #[serde(skip_serializing_if = "Option::is_none")]
     pub breakdown_by: Option<String>,
+    /// With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub breakdown_limit: Option<i64>,
     /// Trailing span that each value includes, such as `30d`. Each metric must have the window.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub window: Option<String>,
@@ -101,6 +104,7 @@ pub struct StatsReportsBuildQueryRequestBuilder {
     to: Option<String>,
     compare_to: Option<BuildReportsRequestCompareTo>,
     breakdown_by: Option<String>,
+    breakdown_limit: Option<i64>,
     window: Option<String>,
     aggregation: Option<BuildReportsRequestAggregation>,
     interval: Option<String>,
@@ -161,6 +165,11 @@ impl StatsReportsBuildQueryRequestBuilder {
         self
     }
 
+    pub fn breakdown_limit(mut self, value: i64) -> Self {
+        self.breakdown_limit = Some(value);
+        self
+    }
+
     pub fn window(mut self, value: impl Into<String>) -> Self {
         self.window = Some(value.into());
         self
@@ -213,6 +222,7 @@ impl StatsReportsBuildQueryRequestBuilder {
             to: self.to,
             compare_to: self.compare_to,
             breakdown_by: self.breakdown_by,
+            breakdown_limit: self.breakdown_limit,
             window: self.window,
             aggregation: self.aggregation,
             interval: self.interval,

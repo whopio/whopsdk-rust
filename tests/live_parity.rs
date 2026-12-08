@@ -154,7 +154,7 @@ async fn stats_reports_build_watch_sends_the_request_its_read_sends() {
         .build()
         .unwrap();
     let client = &whop.stats.reports;
-    let request: StatsReportsBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","window":"window 1/2","aggregation":"sum","interval":"interval 1/2","order":"order 1/2","direction":"desc","first":7,"after":"after 1/2"}"#).unwrap();
+    let request: StatsReportsBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","aggregation":"sum","interval":"interval 1/2","order":"order 1/2","direction":"desc","first":7,"after":"after 1/2"}"#).unwrap();
     let options = Some(
         RequestOptions::new()
             .additional_header("X-Sample", "a/b")
@@ -336,7 +336,7 @@ async fn stats_time_series_build_watch_sends_the_request_its_read_sends() {
         .build()
         .unwrap();
     let client = &whop.stats.time_series;
-    let request: StatsTimeSeriesBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","window":"window 1/2","interval":"hour"}"#).unwrap();
+    let request: StatsTimeSeriesBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","interval":"hour"}"#).unwrap();
     let options = Some(
         RequestOptions::new()
             .additional_header("X-Sample", "a/b")

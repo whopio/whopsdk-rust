@@ -58557,7 +58557,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildReportsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildReportsRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, aggregation: Option&lt;Option&lt;BuildReportsRequestAggregation&gt;&gt;, interval: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;BuildReportsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildReportsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildReportsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildReportsRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, aggregation: Option&lt;Option&lt;BuildReportsRequestAggregation&gt;&gt;, interval: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;BuildReportsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildReportsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -58608,6 +58608,7 @@ async fn main() {
                 to: None,
                 compare_to: None,
                 breakdown_by: None,
+                breakdown_limit: None,
                 window: None,
                 aggregation: None,
                 interval: None,
@@ -58737,6 +58738,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
 | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_limit:** `Option<i64>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     
 </dd>
 </dl>
@@ -59179,7 +59188,7 @@ async fn main() {
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildTimeSeriesRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildTimeSeriesRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, interval: Option&lt;BuildTimeSeriesRequestInterval&gt;) -> Result&lt;BuildTimeSeriesResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildTimeSeriesRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildTimeSeriesRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, interval: Option&lt;BuildTimeSeriesRequestInterval&gt;) -> Result&lt;BuildTimeSeriesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -59231,6 +59240,7 @@ async fn main() {
                 to: None,
                 compare_to: None,
                 breakdown_by: None,
+                breakdown_limit: None,
                 window: None,
             },
             None,
@@ -59354,6 +59364,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
 | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_limit:** `Option<i64>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     
 </dd>
 </dl>

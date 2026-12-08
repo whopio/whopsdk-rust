@@ -53,6 +53,7 @@ impl ReportsClient {
     /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
     /// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    /// * `breakdown_limit` - With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     /// * `window` - Trailing span that each value includes, such as `30d`. Each metric must have the window.
     /// * `aggregation` - How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
     /// * `interval` - Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
@@ -93,6 +94,7 @@ impl ReportsClient {
     ///                 to: None,
     ///                 compare_to: None,
     ///                 breakdown_by: None,
+    ///                 breakdown_limit: None,
     ///                 window: None,
     ///                 aggregation: None,
     ///                 interval: None,
@@ -139,6 +141,7 @@ impl ReportsClient {
                     .string("to", request.to.clone())
                     .serialize("compare_to", request.compare_to.clone())
                     .string("breakdown_by", request.breakdown_by.clone())
+                    .int("breakdown_limit", request.breakdown_limit.clone())
                     .string("window", request.window.clone())
                     .serialize("aggregation", request.aggregation.clone())
                     .string("interval", request.interval.clone())

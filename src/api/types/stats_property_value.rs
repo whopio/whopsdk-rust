@@ -2,9 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct StatsPropertyValue {
-    /// Value of the property, such as `payments` for `source`.
-    #[serde(default)]
-    pub id: String,
+    /// Value of the property, such as `payments` for `source`. `null` for the row that `breakdown_limit` sums the rest into.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
     /// Name of the value.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -35,11 +35,9 @@ impl StatsPropertyValueBuilder {
     }
 
     /// Consumes the builder and constructs a [`StatsPropertyValue`].
-    /// This method will fail if any of the following fields are not set:
-    /// - [`id`](StatsPropertyValueBuilder::id)
     pub fn build(self) -> Result<StatsPropertyValue, BuildError> {
         Ok(StatsPropertyValue {
-            id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            id: self.id,
             name: self.name,
         })
     }
