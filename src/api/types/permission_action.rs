@@ -182,6 +182,7 @@ pub enum PermissionAction {
     PartnerCommissionAdvanceAccept,
     PartnerCommissionAdvanceUpdate,
     PartnerCreate,
+    PartnerDealParticipantsUpdate,
     PartnerEmailRead,
     PartnerFeesUpdate,
     PartnerHandoff,
@@ -544,6 +545,9 @@ impl Serialize for PermissionAction {
                 serializer.serialize_str("partner:commission_advance:update")
             }
             Self::PartnerCreate => serializer.serialize_str("partner:create"),
+            Self::PartnerDealParticipantsUpdate => {
+                serializer.serialize_str("partner:deal_participants:update")
+            }
             Self::PartnerEmailRead => serializer.serialize_str("partner:email:read"),
             Self::PartnerFeesUpdate => serializer.serialize_str("partner:fees:update"),
             Self::PartnerHandoff => serializer.serialize_str("partner:handoff"),
@@ -911,6 +915,7 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "partner:commission_advance:accept" => Ok(Self::PartnerCommissionAdvanceAccept),
             "partner:commission_advance:update" => Ok(Self::PartnerCommissionAdvanceUpdate),
             "partner:create" => Ok(Self::PartnerCreate),
+            "partner:deal_participants:update" => Ok(Self::PartnerDealParticipantsUpdate),
             "partner:email:read" => Ok(Self::PartnerEmailRead),
             "partner:fees:update" => Ok(Self::PartnerFeesUpdate),
             "partner:handoff" => Ok(Self::PartnerHandoff),
@@ -1225,6 +1230,7 @@ impl fmt::Display for PermissionAction {
             Self::PartnerCommissionAdvanceAccept => write!(f, "partner:commission_advance:accept"),
             Self::PartnerCommissionAdvanceUpdate => write!(f, "partner:commission_advance:update"),
             Self::PartnerCreate => write!(f, "partner:create"),
+            Self::PartnerDealParticipantsUpdate => write!(f, "partner:deal_participants:update"),
             Self::PartnerEmailRead => write!(f, "partner:email:read"),
             Self::PartnerFeesUpdate => write!(f, "partner:fees:update"),
             Self::PartnerHandoff => write!(f, "partner:handoff"),
