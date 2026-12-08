@@ -288,6 +288,73 @@ impl VerificationsClient {
             .await
     }
 
+    /// Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - Verification profile ID, prefixed `idpf_`.
+    /// * `account_id` - Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .verifications
+    ///         .delete(
+    ///             &"id".to_string(),
+    ///             &VerificationsDeleteQueryRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn delete(
+        &self,
+        id: &str,
+        request: &VerificationsDeleteQueryRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<DeleteVerificationsResponse, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-08-3".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::DELETE,
+                &format!("verifications/{}", id),
+                None,
+                QueryBuilder::new()
+                    .string("account_id", request.account_id.clone())
+                    .build(),
+                options,
+            )
+            .await
+    }
+
     /// Updates profile details or submits answers for items returned in `requested_information`. Approved verifications from a supported provider can update names, birth date, phone, country, address, business name, business structure, and tax IDs. The verification returns to review without creating a new verification. Owners, documents, and registration details remain locked after approval. Business verifications can update details, `documents`, and `owners` while still collecting information. Call Create Verification again after completing the details to send the business for review. During review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. Owners can still be added, changed, or removed while the review waits on them. Otherwise, only missing owner documents can be sent.
     ///
     /// # Arguments

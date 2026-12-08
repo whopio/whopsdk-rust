@@ -8,6 +8,9 @@ pub struct CreateVerificationsResponse {
     /// Address on the verification profile. `null` when no address is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub address: Option<CreateVerificationsResponseAddress>,
+    /// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+    #[serde(default)]
+    pub available_actions: Vec<CreateVerificationsResponseAvailableActionsItem>,
     /// Legal business name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_name: Option<String>,
@@ -84,6 +87,7 @@ impl CreateVerificationsResponse {
 pub struct CreateVerificationsResponseBuilder {
     account_ids: Option<Vec<String>>,
     address: Option<CreateVerificationsResponseAddress>,
+    available_actions: Option<Vec<CreateVerificationsResponseAvailableActionsItem>>,
     business_name: Option<String>,
     business_structure: Option<String>,
     country: Option<String>,
@@ -116,6 +120,14 @@ impl CreateVerificationsResponseBuilder {
 
     pub fn address(mut self, value: CreateVerificationsResponseAddress) -> Self {
         self.address = Some(value);
+        self
+    }
+
+    pub fn available_actions(
+        mut self,
+        value: Vec<CreateVerificationsResponseAvailableActionsItem>,
+    ) -> Self {
+        self.available_actions = Some(value);
         self
     }
 
@@ -238,6 +250,7 @@ impl CreateVerificationsResponseBuilder {
     /// Consumes the builder and constructs a [`CreateVerificationsResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account_ids`](CreateVerificationsResponseBuilder::account_ids)
+    /// - [`available_actions`](CreateVerificationsResponseBuilder::available_actions)
     /// - [`owners`](CreateVerificationsResponseBuilder::owners)
     pub fn build(self) -> Result<CreateVerificationsResponse, BuildError> {
         Ok(CreateVerificationsResponse {
@@ -245,6 +258,9 @@ impl CreateVerificationsResponseBuilder {
                 .account_ids
                 .ok_or_else(|| BuildError::missing_field("account_ids"))?,
             address: self.address,
+            available_actions: self
+                .available_actions
+                .ok_or_else(|| BuildError::missing_field("available_actions"))?,
             business_name: self.business_name,
             business_structure: self.business_structure,
             country: self.country,

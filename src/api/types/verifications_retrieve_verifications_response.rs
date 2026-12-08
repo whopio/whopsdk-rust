@@ -8,6 +8,9 @@ pub struct RetrieveVerificationsResponse {
     /// Address on the verification profile. `null` when no address is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub address: Option<RetrieveVerificationsResponseAddress>,
+    /// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+    #[serde(default)]
+    pub available_actions: Vec<RetrieveVerificationsResponseAvailableActionsItem>,
     /// Legal business name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_name: Option<String>,
@@ -84,6 +87,7 @@ impl RetrieveVerificationsResponse {
 pub struct RetrieveVerificationsResponseBuilder {
     account_ids: Option<Vec<String>>,
     address: Option<RetrieveVerificationsResponseAddress>,
+    available_actions: Option<Vec<RetrieveVerificationsResponseAvailableActionsItem>>,
     business_name: Option<String>,
     business_structure: Option<String>,
     country: Option<String>,
@@ -116,6 +120,14 @@ impl RetrieveVerificationsResponseBuilder {
 
     pub fn address(mut self, value: RetrieveVerificationsResponseAddress) -> Self {
         self.address = Some(value);
+        self
+    }
+
+    pub fn available_actions(
+        mut self,
+        value: Vec<RetrieveVerificationsResponseAvailableActionsItem>,
+    ) -> Self {
+        self.available_actions = Some(value);
         self
     }
 
@@ -241,6 +253,7 @@ impl RetrieveVerificationsResponseBuilder {
     /// Consumes the builder and constructs a [`RetrieveVerificationsResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account_ids`](RetrieveVerificationsResponseBuilder::account_ids)
+    /// - [`available_actions`](RetrieveVerificationsResponseBuilder::available_actions)
     /// - [`owners`](RetrieveVerificationsResponseBuilder::owners)
     pub fn build(self) -> Result<RetrieveVerificationsResponse, BuildError> {
         Ok(RetrieveVerificationsResponse {
@@ -248,6 +261,9 @@ impl RetrieveVerificationsResponseBuilder {
                 .account_ids
                 .ok_or_else(|| BuildError::missing_field("account_ids"))?,
             address: self.address,
+            available_actions: self
+                .available_actions
+                .ok_or_else(|| BuildError::missing_field("available_actions"))?,
             business_name: self.business_name,
             business_structure: self.business_structure,
             country: self.country,

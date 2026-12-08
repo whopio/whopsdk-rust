@@ -52075,6 +52075,87 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.verifications.<a href="/src/api/resources/verifications/client.rs">delete</a>(id: String, account_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;DeleteVerificationsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .verifications
+        .delete(
+            &"id".to_string(),
+            &VerificationsDeleteQueryRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Verification profile ID, prefixed `idpf_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.verifications.<a href="/src/api/resources/verifications/client.rs">update</a>(id: String, request: UpdateVerificationsRequestBody) -> Result&lt;UpdateVerificationsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
