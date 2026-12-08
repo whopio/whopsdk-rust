@@ -1982,6 +1982,7 @@ src/api/types/external_accounts_list_external_accounts_request_trust_level.rs
 src/api/types/external_accounts_list_external_accounts_response.rs
 src/api/types/external_accounts_list_external_accounts_response_page_info.rs
 src/api/types/external_accounts_list_query_request.rs
+src/api/types/external_message.rs
 src/api/types/external_message_email.rs
 src/api/types/external_message_email_object.rs
 src/api/types/external_message_email_status.rs

@@ -33,7 +33,7 @@ pub struct ChatMessage {
     pub embeds: Vec<Embed>,
     /// The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub external_message: Option<ExternalMessageEmail>,
+    pub external_message: Option<ExternalMessage>,
     #[serde(default)]
     pub gifs: Vec<Gif>,
     /// Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent.
@@ -93,7 +93,7 @@ pub struct ChatMessageBuilder {
     deleted_at: Option<String>,
     edited: Option<bool>,
     embeds: Option<Vec<Embed>>,
-    external_message: Option<ExternalMessageEmail>,
+    external_message: Option<ExternalMessage>,
     gifs: Option<Vec<Gif>>,
     id: Option<String>,
     link_previews: Option<Vec<MessageLinkPreview>>,
@@ -172,7 +172,7 @@ impl ChatMessageBuilder {
         self
     }
 
-    pub fn external_message(mut self, value: ExternalMessageEmail) -> Self {
+    pub fn external_message(mut self, value: ExternalMessage) -> Self {
         self.external_message = Some(value);
         self
     }
