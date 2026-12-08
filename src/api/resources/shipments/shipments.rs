@@ -21,6 +21,7 @@ impl ShipmentsClient {
     /// * `account_id` - The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     /// * `status` - Filter to shipments with this delivery status.
     /// * `payment_id` - Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    /// * `membership_id` - Only shipments for this membership's order, prefixed `mem_`.
     /// * `user_id` - `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     /// * `created_before` - Return shipments created before this ISO 8601 timestamp.
     /// * `created_after` - Return shipments created after this ISO 8601 timestamp.
@@ -53,6 +54,7 @@ impl ShipmentsClient {
     ///         .list(
     ///             &ShipmentsListQueryRequest {
     ///                 payment_id: vec![Some("pay_xxxxxxxxxxxxxx".to_string())],
+    ///                 membership_id: Some("mem_xxxxxxxxxxxxxx".to_string()),
     ///                 user_id: Some("me".to_string()),
     ///                 account_id: None,
     ///                 status: None,
@@ -79,7 +81,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08".to_string());
+                .or_insert_with(|| "2026-12-08-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -96,6 +98,7 @@ impl ShipmentsClient {
                     .string("account_id", request.account_id.clone())
                     .serialize("status", request.status.clone())
                     .string_array("payment_id", request.payment_id.clone())
+                    .string("membership_id", request.membership_id.clone())
                     .string("user_id", request.user_id.clone())
                     .string("created_before", request.created_before.clone())
                     .string("created_after", request.created_after.clone())
@@ -121,6 +124,7 @@ impl ShipmentsClient {
             .string("account_id", request.account_id.clone())
             .serialize("status", request.status.clone())
             .string_array("payment_id", request.payment_id.clone())
+            .string("membership_id", request.membership_id.clone())
             .string("user_id", request.user_id.clone())
             .string("created_before", request.created_before.clone())
             .string("created_after", request.created_after.clone())
@@ -185,7 +189,7 @@ impl ShipmentsClient {
         )
     }
 
-    /// Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
+    /// Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
     ///
     /// # Arguments
     ///
@@ -211,7 +215,10 @@ impl ShipmentsClient {
     ///         .shipments
     ///         .create(
     ///             &CreateShipmentsRequest {
-    ///                 payment_id: "pay_xxxxxxxxxxxxxx".to_string(),
+    ///                 line_items: vec![CreateShipmentsRequestLineItemsItem {
+    ///                     line_item_id: "li_xxxxxxxxxxxxxx".to_string(),
+    ///                     ..Default::default()
+    ///                 }],
     ///                 tracking_number: "1Z999AA10123456784".to_string(),
     ///                 account_id: None,
     ///             },
@@ -229,7 +236,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08".to_string());
+                .or_insert_with(|| "2026-12-08-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -293,7 +300,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08".to_string());
+                .or_insert_with(|| "2026-12-08-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -347,7 +354,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08".to_string());
+                .or_insert_with(|| "2026-12-08-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -366,7 +373,7 @@ impl ShipmentsClient {
             .await
     }
 
-    /// Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+    /// Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
     ///
     /// # Arguments
     ///
@@ -394,7 +401,7 @@ impl ShipmentsClient {
     ///         .update(
     ///             &"id".to_string(),
     ///             &UpdateShipmentsRequest {
-    ///                 tracking_number: "9400111899223456789012".to_string(),
+    ///                 ..Default::default()
     ///             },
     ///             None,
     ///         )
@@ -411,7 +418,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08".to_string());
+                .or_insert_with(|| "2026-12-08-1".to_string());
             Some(o)
         };
         let base_url = self
