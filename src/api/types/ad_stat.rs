@@ -11,6 +11,8 @@ pub struct AdStat {
     /// The ad's ID, prefixed `ad_`, as sent.
     #[serde(default)]
     pub ad_id: String,
+    #[serde(default)]
+    pub breakdowns: Vec<AdStatBreakdown>,
     /// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
     #[serde(default)]
     pub clicks: i64,
@@ -37,6 +39,7 @@ pub struct AdStatBuilder {
     ad_campaign_id: Option<String>,
     ad_group_id: Option<String>,
     ad_id: Option<String>,
+    breakdowns: Option<Vec<AdStatBreakdown>>,
     clicks: Option<i64>,
     hour_started_at: Option<String>,
     impressions: Option<i64>,
@@ -56,6 +59,11 @@ impl AdStatBuilder {
 
     pub fn ad_id(mut self, value: impl Into<String>) -> Self {
         self.ad_id = Some(value.into());
+        self
+    }
+
+    pub fn breakdowns(mut self, value: Vec<AdStatBreakdown>) -> Self {
+        self.breakdowns = Some(value);
         self
     }
 
@@ -84,6 +92,7 @@ impl AdStatBuilder {
     /// - [`ad_campaign_id`](AdStatBuilder::ad_campaign_id)
     /// - [`ad_group_id`](AdStatBuilder::ad_group_id)
     /// - [`ad_id`](AdStatBuilder::ad_id)
+    /// - [`breakdowns`](AdStatBuilder::breakdowns)
     /// - [`clicks`](AdStatBuilder::clicks)
     /// - [`hour_started_at`](AdStatBuilder::hour_started_at)
     /// - [`impressions`](AdStatBuilder::impressions)
@@ -99,6 +108,9 @@ impl AdStatBuilder {
             ad_id: self
                 .ad_id
                 .ok_or_else(|| BuildError::missing_field("ad_id"))?,
+            breakdowns: self
+                .breakdowns
+                .ok_or_else(|| BuildError::missing_field("breakdowns"))?,
             clicks: self
                 .clicks
                 .ok_or_else(|| BuildError::missing_field("clicks"))?,

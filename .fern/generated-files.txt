@@ -783,6 +783,8 @@ src/api/types/ad_platform_issue_category.rs
 src/api/types/ad_platform_issue_resource_type.rs
 src/api/types/ad_result_event.rs
 src/api/types/ad_stat.rs
+src/api/types/ad_stat_breakdown.rs
+src/api/types/ad_stat_breakdown_dimension.rs
 src/api/types/ad_status.rs
 src/api/types/ad_text.rs
 src/api/types/add_co_host_livestreams_request.rs
@@ -818,6 +820,10 @@ src/api/types/ads_report_issues_ads_request_issues_item.rs
 src/api/types/ads_report_issues_ads_request_issues_item_policy.rs
 src/api/types/ads_report_issues_ads_request_issues_item_reason.rs
 src/api/types/ads_report_issues_ads_response.rs
+src/api/types/ads_report_stats_ads_request_breakdowns_item.rs
+src/api/types/ads_report_stats_ads_request_breakdowns_item_dimension.rs
+src/api/types/ads_report_stats_ads_request_breakdowns_item_impressions.rs
+src/api/types/ads_report_stats_ads_request_breakdowns_item_spend.rs
 src/api/types/ads_report_stats_ads_request_impressions.rs
 src/api/types/ads_report_stats_ads_request_spend.rs
 src/api/types/ads_retrieve_ads_request_attribution_model.rs
