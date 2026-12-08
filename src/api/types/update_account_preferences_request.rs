@@ -26,6 +26,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancellation_emails: Option<bool>,
+    /// Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_present_enabled: Option<bool>,
     /// The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub card_surcharge: Option<UpdatePreferencesRequestCardSurcharge>,
@@ -106,6 +109,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     affiliate_program: Option<UpdatePreferencesRequestAffiliateProgram>,
     apple_iap_fee_payer: Option<UpdatePreferencesRequestAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
+    card_present_enabled: Option<bool>,
     card_surcharge: Option<UpdatePreferencesRequestCardSurcharge>,
     cards_auto_top_up: Option<bool>,
     cards_notifications: Option<bool>,
@@ -173,6 +177,11 @@ impl UpdateAccountPreferencesRequestBuilder {
 
     pub fn cancellation_emails(mut self, value: bool) -> Self {
         self.cancellation_emails = Some(value);
+        self
+    }
+
+    pub fn card_present_enabled(mut self, value: bool) -> Self {
+        self.card_present_enabled = Some(value);
         self
     }
 
@@ -299,6 +308,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             affiliate_program: self.affiliate_program,
             apple_iap_fee_payer: self.apple_iap_fee_payer,
             cancellation_emails: self.cancellation_emails,
+            card_present_enabled: self.card_present_enabled,
             card_surcharge: self.card_surcharge,
             cards_auto_top_up: self.cards_auto_top_up,
             cards_notifications: self.cards_notifications,

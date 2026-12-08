@@ -8,6 +8,8 @@ pub struct AccountCapabilities {
     pub accept_bnpl_payments: AccountCapabilitiesAcceptBnplPayments,
     /// Card payins, including Apple Pay and Google Pay
     pub accept_card_payments: AccountCapabilitiesAcceptCardPayments,
+    /// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+    pub accept_card_present_payments: AccountCapabilitiesAcceptCardPresentPayments,
     /// Deposits by bank wire or ACH to the account's virtual bank account
     pub bank_deposit: AccountCapabilitiesBankDeposit,
     /// Balance top-ups by charging a stored payment method
@@ -40,6 +42,7 @@ pub struct AccountCapabilitiesBuilder {
     accept_bank_payments: Option<AccountCapabilitiesAcceptBankPayments>,
     accept_bnpl_payments: Option<AccountCapabilitiesAcceptBnplPayments>,
     accept_card_payments: Option<AccountCapabilitiesAcceptCardPayments>,
+    accept_card_present_payments: Option<AccountCapabilitiesAcceptCardPresentPayments>,
     bank_deposit: Option<AccountCapabilitiesBankDeposit>,
     card_deposit: Option<AccountCapabilitiesCardDeposit>,
     card_issuing: Option<AccountCapabilitiesCardIssuing>,
@@ -64,6 +67,14 @@ impl AccountCapabilitiesBuilder {
 
     pub fn accept_card_payments(mut self, value: AccountCapabilitiesAcceptCardPayments) -> Self {
         self.accept_card_payments = Some(value);
+        self
+    }
+
+    pub fn accept_card_present_payments(
+        mut self,
+        value: AccountCapabilitiesAcceptCardPresentPayments,
+    ) -> Self {
+        self.accept_card_present_payments = Some(value);
         self
     }
 
@@ -117,6 +128,7 @@ impl AccountCapabilitiesBuilder {
     /// - [`accept_bank_payments`](AccountCapabilitiesBuilder::accept_bank_payments)
     /// - [`accept_bnpl_payments`](AccountCapabilitiesBuilder::accept_bnpl_payments)
     /// - [`accept_card_payments`](AccountCapabilitiesBuilder::accept_card_payments)
+    /// - [`accept_card_present_payments`](AccountCapabilitiesBuilder::accept_card_present_payments)
     /// - [`bank_deposit`](AccountCapabilitiesBuilder::bank_deposit)
     /// - [`card_deposit`](AccountCapabilitiesBuilder::card_deposit)
     /// - [`card_issuing`](AccountCapabilitiesBuilder::card_issuing)
@@ -137,6 +149,9 @@ impl AccountCapabilitiesBuilder {
             accept_card_payments: self
                 .accept_card_payments
                 .ok_or_else(|| BuildError::missing_field("accept_card_payments"))?,
+            accept_card_present_payments: self
+                .accept_card_present_payments
+                .ok_or_else(|| BuildError::missing_field("accept_card_present_payments"))?,
             bank_deposit: self
                 .bank_deposit
                 .ok_or_else(|| BuildError::missing_field("bank_deposit"))?,

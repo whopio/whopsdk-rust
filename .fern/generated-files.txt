@@ -281,6 +281,7 @@ src/api/types/account_capabilities.rs
 src/api/types/account_capabilities_accept_bank_payments.rs
 src/api/types/account_capabilities_accept_bnpl_payments.rs
 src/api/types/account_capabilities_accept_card_payments.rs
+src/api/types/account_capabilities_accept_card_present_payments.rs
 src/api/types/account_capabilities_bank_deposit.rs
 src/api/types/account_capabilities_card_deposit.rs
 src/api/types/account_capabilities_card_issuing.rs

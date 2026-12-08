@@ -27,6 +27,9 @@ pub struct AccountPreferences {
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     #[serde(default)]
     pub cancellation_emails: bool,
+    /// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.
+    #[serde(default)]
+    pub card_present_enabled: bool,
     /// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
     #[serde(default)]
     pub card_surcharge: CardSurchargePreferences,
@@ -133,6 +136,7 @@ pub struct AccountPreferencesBuilder {
     affiliate_program: Option<AccountAffiliateProgram>,
     apple_iap_fee_payer: Option<AccountPreferencesAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
+    card_present_enabled: Option<bool>,
     card_surcharge: Option<CardSurchargePreferences>,
     cards_auto_top_up: Option<bool>,
     cards_notifications: Option<bool>,
@@ -210,6 +214,11 @@ impl AccountPreferencesBuilder {
 
     pub fn cancellation_emails(mut self, value: bool) -> Self {
         self.cancellation_emails = Some(value);
+        self
+    }
+
+    pub fn card_present_enabled(mut self, value: bool) -> Self {
+        self.card_present_enabled = Some(value);
         self
     }
 
@@ -380,6 +389,7 @@ impl AccountPreferencesBuilder {
     /// - [`affiliate_program`](AccountPreferencesBuilder::affiliate_program)
     /// - [`apple_iap_fee_payer`](AccountPreferencesBuilder::apple_iap_fee_payer)
     /// - [`cancellation_emails`](AccountPreferencesBuilder::cancellation_emails)
+    /// - [`card_present_enabled`](AccountPreferencesBuilder::card_present_enabled)
     /// - [`card_surcharge`](AccountPreferencesBuilder::card_surcharge)
     /// - [`cards_auto_top_up`](AccountPreferencesBuilder::cards_auto_top_up)
     /// - [`cards_notifications`](AccountPreferencesBuilder::cards_notifications)
@@ -424,6 +434,9 @@ impl AccountPreferencesBuilder {
             cancellation_emails: self
                 .cancellation_emails
                 .ok_or_else(|| BuildError::missing_field("cancellation_emails"))?,
+            card_present_enabled: self
+                .card_present_enabled
+                .ok_or_else(|| BuildError::missing_field("card_present_enabled"))?,
             card_surcharge: self
                 .card_surcharge
                 .ok_or_else(|| BuildError::missing_field("card_surcharge"))?,
