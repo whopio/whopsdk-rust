@@ -21,7 +21,7 @@ pub struct PaymentsSummaryQueryRequest {
     /// Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several.
     #[serde(default)]
     pub currencies: Vec<Option<String>>,
-    /// Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
+    /// Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]

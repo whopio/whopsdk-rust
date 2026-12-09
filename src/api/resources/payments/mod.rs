@@ -45,7 +45,7 @@ impl PaymentsClient {
     /// * `substatuses` - Only payments whose `substatus` is any of these. Repeat the parameter to pass several. `incomplete` also matches payments that report `incomplete` because no finer status was recorded. A purchase Whop's risk checks blocked reports `failed`, so `failed` matches it and `blocked` does not.
     /// * `billing_reasons` - Only payments charged for any of these reasons, with the same meanings as `billing_reason`. Repeat the parameter to pass several. Combined with `billing_reason` when both are sent.
     /// * `currencies` - Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. Combined with `currency` when both are sent.
-    /// * `min_amount` - Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount `order=amount` sorts by. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax, so a 995 price with tax added does not match `995`: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
+    /// * `min_amount` - Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount `order=amount` sorts by. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A 995 price with tax added does not match `995`, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
     /// * `max_amount` - Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax, in the currency each payment was presented in. Inclusive and compared to the cent. Must not be less than `min_amount`.
     /// * `variant_ids` - Only payments priced by any of these variants, each prefixed `plan_`. Repeat the parameter to pass several. Combined with `variant_id` when both are sent.
     /// * `product_ids` - Only payments for any of these products, each prefixed `prod_`. Repeat the parameter to pass several. Combined with `product_id` when both are sent.
@@ -139,7 +139,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -389,7 +389,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -418,7 +418,7 @@ impl PaymentsClient {
     /// * `substatuses` - Only payments whose `substatus` is any of these. Repeat the parameter to pass several.
     /// * `billing_reasons` - Only payments charged for any of these reasons. Repeat the parameter to pass several.
     /// * `currencies` - Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several.
-    /// * `min_amount` - Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
+    /// * `min_amount` - Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
     /// * `max_amount` - Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax. Inclusive and compared to the cent. Must not be less than `min_amount`.
     /// * `variant_ids` - Only payments priced by any of these variants, each prefixed `plan_`. Repeat the parameter to pass several.
     /// * `product_ids` - Only payments for any of these products, each prefixed `prod_`. Repeat the parameter to pass several.
@@ -493,7 +493,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -582,7 +582,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -646,7 +646,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -709,7 +709,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -772,7 +772,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -826,7 +826,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -880,7 +880,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -944,7 +944,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -998,7 +998,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -1052,7 +1052,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -1115,7 +1115,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -1180,7 +1180,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self
@@ -1245,7 +1245,7 @@ impl PaymentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-4".to_string());
+                .or_insert_with(|| "2026-12-08-5".to_string());
             Some(o)
         };
         let base_url = self

@@ -2987,6 +2987,9 @@ src/api/types/payment_rules_replace_payment_rules_request_conditions_all_item_fi
 src/api/types/payment_rules_replace_payment_rules_request_conditions_all_item_operator.rs
 src/api/types/payment_status.rs
 src/api/types/payment_status_status.rs
+src/api/types/payment_tax.rs
+src/api/types/payment_tax_jurisdiction.rs
+src/api/types/payment_tax_jurisdiction_level.rs
 src/api/types/payment_transaction_statuses.rs
 src/api/types/payment_transaction_types.rs
 src/api/types/payment_verification_checks.rs

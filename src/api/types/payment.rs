@@ -124,9 +124,6 @@ pub struct Payment {
     /// How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub presentment_refunded_amount: Option<Money>,
-    /// The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub presentment_tax_amount: Option<Money>,
     /// The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub presentment_total: Option<Money>,
@@ -136,7 +133,7 @@ pub struct Payment {
     /// The promo code applied at checkout, prefixed `promo_`, or null.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub promo_code_id: Option<String>,
-    /// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
+    /// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quote_id: Option<String>,
     /// Whop-hosted URL where the buyer can sign in and complete 3D Secure for an off-session charge the bank challenged — a subscription renewal or a saved-card payment. Null when recovery is unavailable, you lack `member:basic:read`, or in list responses. Retrieve the payment for it.
@@ -191,15 +188,9 @@ pub struct Payment {
     /// The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub surcharge: Option<Money>,
-    /// The sales tax or VAT collected. Null when no tax applied.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_amount: Option<Money>,
-    /// Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_behavior: Option<ReceiptTaxBehaviors>,
-    /// How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
+    /// Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
     #[serde(default)]
-    pub tax_refunded_amount: Money,
+    pub tax: PaymentTax,
     /// True when the buyer completed 3D Secure for this payment.
     #[serde(default)]
     pub three_ds_verified: bool,
@@ -282,7 +273,6 @@ pub struct PaymentBuilder {
     payment_rule_matches: Option<Vec<PaymentRuleMatch>>,
     payments_failed: Option<f64>,
     presentment_refunded_amount: Option<Money>,
-    presentment_tax_amount: Option<Money>,
     presentment_total: Option<Money>,
     product_id: Option<String>,
     promo_code_id: Option<String>,
@@ -304,9 +294,7 @@ pub struct PaymentBuilder {
     substatus: Option<FriendlyReceiptStatus>,
     subtotal: Option<Money>,
     surcharge: Option<Money>,
-    tax_amount: Option<Money>,
-    tax_behavior: Option<ReceiptTaxBehaviors>,
-    tax_refunded_amount: Option<Money>,
+    tax: Option<PaymentTax>,
     three_ds_verified: Option<bool>,
     total: Option<Money>,
     updated_at: Option<String>,
@@ -525,11 +513,6 @@ impl PaymentBuilder {
         self
     }
 
-    pub fn presentment_tax_amount(mut self, value: Money) -> Self {
-        self.presentment_tax_amount = Some(value);
-        self
-    }
-
     pub fn presentment_total(mut self, value: Money) -> Self {
         self.presentment_total = Some(value);
         self
@@ -638,18 +621,8 @@ impl PaymentBuilder {
         self
     }
 
-    pub fn tax_amount(mut self, value: Money) -> Self {
-        self.tax_amount = Some(value);
-        self
-    }
-
-    pub fn tax_behavior(mut self, value: ReceiptTaxBehaviors) -> Self {
-        self.tax_behavior = Some(value);
-        self
-    }
-
-    pub fn tax_refunded_amount(mut self, value: Money) -> Self {
-        self.tax_refunded_amount = Some(value);
+    pub fn tax(mut self, value: PaymentTax) -> Self {
+        self.tax = Some(value);
         self
     }
 
@@ -718,7 +691,7 @@ impl PaymentBuilder {
     /// - [`retryable`](PaymentBuilder::retryable)
     /// - [`status`](PaymentBuilder::status)
     /// - [`substatus`](PaymentBuilder::substatus)
-    /// - [`tax_refunded_amount`](PaymentBuilder::tax_refunded_amount)
+    /// - [`tax`](PaymentBuilder::tax)
     /// - [`three_ds_verified`](PaymentBuilder::three_ds_verified)
     /// - [`updated_at`](PaymentBuilder::updated_at)
     /// - [`voidable`](PaymentBuilder::voidable)
@@ -781,7 +754,6 @@ impl PaymentBuilder {
                 .payments_failed
                 .ok_or_else(|| BuildError::missing_field("payments_failed"))?,
             presentment_refunded_amount: self.presentment_refunded_amount,
-            presentment_tax_amount: self.presentment_tax_amount,
             presentment_total: self.presentment_total,
             product_id: self.product_id,
             promo_code_id: self.promo_code_id,
@@ -811,11 +783,7 @@ impl PaymentBuilder {
                 .ok_or_else(|| BuildError::missing_field("substatus"))?,
             subtotal: self.subtotal,
             surcharge: self.surcharge,
-            tax_amount: self.tax_amount,
-            tax_behavior: self.tax_behavior,
-            tax_refunded_amount: self
-                .tax_refunded_amount
-                .ok_or_else(|| BuildError::missing_field("tax_refunded_amount"))?,
+            tax: self.tax.ok_or_else(|| BuildError::missing_field("tax"))?,
             three_ds_verified: self
                 .three_ds_verified
                 .ok_or_else(|| BuildError::missing_field("three_ds_verified"))?,
