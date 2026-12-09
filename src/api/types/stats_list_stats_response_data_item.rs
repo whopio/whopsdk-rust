@@ -5,7 +5,7 @@ pub struct ListStatsResponseDataItem {
     /// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
     #[serde(default)]
     pub aggregations: Vec<ListStatsResponseDataItemAggregationsItem>,
-    /// Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+    /// Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none.
     #[serde(default)]
     pub cohort_anchors: Vec<ListStatsResponseDataItemCohortAnchorsItem>,
     /// Values of `window` that the metric takes. Empty when it takes none.
@@ -20,7 +20,7 @@ pub struct ListStatsResponseDataItem {
     /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
     #[serde(default)]
     pub is_live: bool,
-    /// Key of the metric. Pass it in `metrics`.
+    /// Key of the metric. Pass it as `metric` in the path, or in `additional_metrics`.
     #[serde(default)]
     pub key: String,
     /// Params that each value of `mode` takes to name whose figures a read covers.

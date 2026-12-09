@@ -47019,7 +47019,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 </dd>
 </dl>
 </dd>
@@ -58492,430 +58492,7 @@ async fn main() {
 </dl>
 </details>
 
-## Stats Cohorts
-<details><summary><code>client.stats().cohorts.<a href="/src/api/resources/stats/cohorts/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildCohortsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, anchor: Option&lt;String&gt;, interval: Option&lt;BuildCohortsRequestInterval&gt;, ages: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildCohortsResponse, ApiError&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```rust
-use whop_sdk::prelude::*;
-
-#[tokio::main]
-async fn main() {
-    let config = ClientConfig {
-        token: Some("<token>".to_string()),
-        ..Default::default()
-    };
-    let client = Whop::new(config).expect("Failed to build client");
-    client
-        .stats
-        .cohorts
-        .build(
-            &StatsCohortsBuildQueryRequest {
-                metrics: "metrics".to_string(),
-                anchor: "first_network_volume_usd".to_string(),
-                interval: BuildCohortsRequestInterval::Day,
-                ages: Some("0,1,2,3,6".to_string()),
-                mode: None,
-                account_id: None,
-                user_id: None,
-                period: None,
-                from: None,
-                to: None,
-            },
-            None,
-        )
-        .await;
-}
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**metrics:** `String` 
-
-Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
-
-| Metric | Description |
-| --- | --- |
-| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
-| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**mode:** `Option<BuildCohortsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**anchor:** `String` — Event that puts an owner in a cohort, such as `first_network_volume_usd`. Each metric must have the anchor in `cohort_anchors`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**interval:** `BuildCohortsRequestInterval` — Length of each cohort and of each age. Each metric must have the interval for the anchor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**ages:** `Option<String>` — Comma-separated ages to return, 1 to 120 whole numbers that increase, such as `0,1,2,3,6`. Defaults to every age the cohorts have reached.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Stats Reports
-<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildReportsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildReportsRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, aggregation: Option&lt;Option&lt;BuildReportsRequestAggregation&gt;&gt;, interval: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;BuildReportsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildReportsResponse, ApiError&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```rust
-use whop_sdk::prelude::*;
-
-#[tokio::main]
-async fn main() {
-    let config = ClientConfig {
-        token: Some("<token>".to_string()),
-        ..Default::default()
-    };
-    let client = Whop::new(config).expect("Failed to build client");
-    client
-        .stats
-        .reports
-        .build(
-            &StatsReportsBuildQueryRequest {
-                metrics: "metrics".to_string(),
-                mode: None,
-                account_id: None,
-                account_ids: None,
-                user_id: None,
-                period: None,
-                from: None,
-                to: None,
-                compare_to: None,
-                breakdown_by: None,
-                breakdown_limit: None,
-                window: None,
-                aggregation: None,
-                interval: None,
-                order: None,
-                direction: None,
-                first: None,
-                after: None,
-            },
-            None,
-        )
-        .await;
-}
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**metrics:** `String` 
-
-Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
-
-| Metric | Description |
-| --- | --- |
-| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
-| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**mode:** `Option<BuildReportsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**account_ids:** `Option<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**compare_to:** `Option<BuildReportsRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**breakdown_by:** `Option<String>` 
-
-Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
-
-| Property | Description |
-| --- | --- |
-| `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
-| `account_country` | Country of the account. |
-| `business_type` | Business type of the account, such as `education`. |
-| `category` | Category of the ledger line, such as `application_fee`. |
-| `customer_country` | Country of the customer who paid. |
-| `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
-| `industry_type` | Industry type of the account. Each industry type is in one business type. |
-| `member` | Member of the team of a partner organization, prefixed `mber_`. |
-| `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
-| `product_category` | Category of the product that was sold. |
-| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
-| `status` | Status of the records a metric counts, such as `pending` or `completed`. |
-| `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**breakdown_limit:** `Option<i64>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**window:** `Option<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**aggregation:** `Option<BuildReportsRequestAggregation>` — How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**interval:** `Option<String>` — Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order:** `Option<String>` — Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**direction:** `Option<BuildReportsRequestDirection>` — Direction of the ranking. Defaults to `desc`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Option<i64>` — Number of results to return from the start of the range.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">partner_revenue_lines</a>(referring_account_id: Option&lt;String&gt;, breakdown_by: Option&lt;Option&lt;PartnerRevenueLinesReportsRequestBreakdownBy&gt;&gt;, columns: Option&lt;Option&lt;String&gt;&gt;, windows: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, revenue_line: Option&lt;Option&lt;String&gt;&gt;, income_source: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;PartnerRevenueLinesReportsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;PartnerRevenueLinesReportsRequestDirection&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, mode: Option&lt;Option&lt;PartnerRevenueLinesReportsRequestMode&gt;&gt;) -> Result&lt;PartnerRevenueLinesReportsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
@@ -59290,8 +58867,7 @@ async fn main() {
 </dl>
 </details>
 
-## Stats TimeSeries
-<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">build</a>(metrics: Option&lt;String&gt;, mode: Option&lt;Option&lt;BuildTimeSeriesRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildTimeSeriesRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, interval: Option&lt;BuildTimeSeriesRequestInterval&gt;) -> Result&lt;BuildTimeSeriesResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.stats().reports.<a href="/src/api/resources/stats/reports/client.rs">build</a>(metric: String, additional_metrics: Option&lt;Option&lt;String&gt;&gt;, mode: Option&lt;Option&lt;BuildReportsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildReportsRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, aggregation: Option&lt;Option&lt;BuildReportsRequestAggregation&gt;&gt;, interval: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;BuildReportsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildReportsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -59303,7 +58879,7 @@ async fn main() {
 <dl>
 <dd>
 
-Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
+Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/{metric}/time_series`.
 </dd>
 </dl>
 </dd>
@@ -59329,22 +58905,11 @@ async fn main() {
     let client = Whop::new(config).expect("Failed to build client");
     client
         .stats
-        .time_series
+        .reports
         .build(
-            &StatsTimeSeriesBuildQueryRequest {
-                metrics: "metrics".to_string(),
-                interval: BuildTimeSeriesRequestInterval::Hour,
-                mode: None,
-                account_id: None,
-                account_ids: None,
-                user_id: None,
-                period: None,
-                from: None,
-                to: None,
-                compare_to: None,
-                breakdown_by: None,
-                breakdown_limit: None,
-                window: None,
+            &"metric".to_string(),
+            &StatsReportsBuildQueryRequest {
+                ..Default::default()
             },
             None,
         )
@@ -59364,9 +58929,9 @@ async fn main() {
 <dl>
 <dd>
 
-**metrics:** `String` 
+**metric:** `String` 
 
-Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+Key of the primary metric to read. List the metrics with `GET /stats`.
 
 | Metric | Description |
 | --- | --- |
@@ -59384,7 +58949,15 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 <dl>
 <dd>
 
-**mode:** `Option<BuildTimeSeriesRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+**additional_metrics:** `Option<String>` — Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildReportsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
     
 </dd>
 </dl>
@@ -59440,7 +59013,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 <dl>
 <dd>
 
-**compare_to:** `Option<BuildTimeSeriesRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+**compare_to:** `Option<BuildReportsRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
     
 </dd>
 </dl>
@@ -59490,7 +59063,47 @@ Property that splits the answer into one row for each value, such as `source`. E
 <dl>
 <dd>
 
-**interval:** `BuildTimeSeriesRequestInterval` — Length of each row of the series. Each metric must have the interval.
+**aggregation:** `Option<BuildReportsRequestAggregation>` — How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `Option<String>` — Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<String>` — Metric that ranks the rows, by its value in the first period. Defaults to the path metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<BuildReportsRequestDirection>` — Direction of the ranking. Defaults to `desc`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -59502,6 +59115,7 @@ Property that splits the answer into one row for each value, such as `source`. E
 </dl>
 </details>
 
+## Stats TimeSeries
 <details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">retrieve</a>(metric: String, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;String&gt;, to: Option&lt;String&gt;, interval: Option&lt;Option&lt;RetrieveTimeSeriesRequestInterval&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, convert_to: Option&lt;Option&lt;String&gt;&gt;, currency: Option&lt;Option&lt;String&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, payment_method: Option&lt;Option&lt;String&gt;&gt;, card_network: Option&lt;Option&lt;String&gt;&gt;, dispute_reason: Option&lt;Option&lt;String&gt;&gt;, source: Option&lt;Option&lt;String&gt;&gt;, hostname: Option&lt;Option&lt;String&gt;&gt;, page: Option&lt;Option&lt;String&gt;&gt;, device_type: Option&lt;Option&lt;String&gt;&gt;, country_code: Option&lt;Option&lt;String&gt;&gt;, event_name: Option&lt;Option&lt;String&gt;&gt;, event_type: Option&lt;Option&lt;RetrieveTimeSeriesRequestEventType&gt;&gt;, custom_name: Option&lt;Option&lt;String&gt;&gt;, segment: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, merchant: Option&lt;Option&lt;String&gt;&gt;, fee_type: Option&lt;Option&lt;String&gt;&gt;, product: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;String&gt;&gt;, most_recent_action: Option&lt;Option&lt;String&gt;&gt;, referred_user_id: Option&lt;Option&lt;String&gt;&gt;, snapshot_window: Option&lt;Option&lt;RetrieveTimeSeriesRequestSnapshotWindow&gt;&gt;, event: Option&lt;Option&lt;String&gt;&gt;, business_type: Option&lt;Option&lt;String&gt;&gt;, industry_type: Option&lt;Option&lt;String&gt;&gt;, product_category: Option&lt;Option&lt;String&gt;&gt;, account_country: Option&lt;Option&lt;String&gt;&gt;, issuer: Option&lt;Option&lt;String&gt;&gt;, webhook_id: Option&lt;Option&lt;String&gt;&gt;, conversion_window: Option&lt;Option&lt;String&gt;&gt;, mature_only: Option&lt;Option&lt;bool&gt;&gt;, steps: Option&lt;Option&lt;RetrieveTimeSeriesRequestSteps&gt;&gt;, compare_to: Option&lt;Option&lt;String&gt;&gt;, confidence_level: Option&lt;Option&lt;f64&gt;&gt;, contactable: Option&lt;Option&lt;bool&gt;&gt;, has_purchased: Option&lt;Option&lt;bool&gt;&gt;, first_seen_after: Option&lt;Option&lt;String&gt;&gt;, first_seen_before: Option&lt;Option&lt;String&gt;&gt;, last_seen_after: Option&lt;Option&lt;String&gt;&gt;, last_seen_before: Option&lt;Option&lt;String&gt;&gt;, first_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, last_seen_within_days: Option&lt;Option&lt;i64&gt;&gt;, known: Option&lt;Option&lt;bool&gt;&gt;, has_email: Option&lt;Option&lt;bool&gt;&gt;, has_phone: Option&lt;Option&lt;bool&gt;&gt;, ltv_gt: Option&lt;Option&lt;f64&gt;&gt;, ltv_gte: Option&lt;Option&lt;f64&gt;&gt;, ltv_lt: Option&lt;Option&lt;f64&gt;&gt;, ltv_lte: Option&lt;Option&lt;f64&gt;&gt;, aov_gt: Option&lt;Option&lt;f64&gt;&gt;, aov_gte: Option&lt;Option&lt;f64&gt;&gt;, aov_lt: Option&lt;Option&lt;f64&gt;&gt;, aov_lte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_gte: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lt: Option&lt;Option&lt;f64&gt;&gt;, purchase_count_lte: Option&lt;Option&lt;f64&gt;&gt;, event_count_gt: Option&lt;Option&lt;f64&gt;&gt;, event_count_gte: Option&lt;Option&lt;f64&gt;&gt;, event_count_lt: Option&lt;Option&lt;f64&gt;&gt;, event_count_lte: Option&lt;Option&lt;f64&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, team_lead_id: Option&lt;Option&lt;String&gt;&gt;, activity: Option&lt;Option&lt;RetrieveTimeSeriesRequestActivity&gt;&gt;, earning_partner_id: Option&lt;Option&lt;String&gt;&gt;, first_sale_after: Option&lt;Option&lt;String&gt;&gt;, first_sale_before: Option&lt;Option&lt;String&gt;&gt;, income_source: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, mode: Option&lt;Option&lt;RetrieveTimeSeriesRequestMode&gt;&gt;) -> Result&lt;RetrieveTimeSeriesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
@@ -60311,6 +59925,402 @@ async fn main() {
 <dd>
 
 **runner_ids:** `Option<String>` — Runner user ids (user_...) to scope the series to; the series sums the figures of the campaigns they hold. Available on metrics that list runner_ids.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.stats().time_series.<a href="/src/api/resources/stats/time_series/client.rs">build</a>(metric: String, additional_metrics: Option&lt;Option&lt;String&gt;&gt;, mode: Option&lt;Option&lt;BuildTimeSeriesRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, account_ids: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, compare_to: Option&lt;Option&lt;BuildTimeSeriesRequestCompareTo&gt;&gt;, breakdown_by: Option&lt;Option&lt;String&gt;&gt;, breakdown_limit: Option&lt;Option&lt;i64&gt;&gt;, window: Option&lt;Option&lt;String&gt;&gt;, interval: Option&lt;BuildTimeSeriesRequestInterval&gt;) -> Result&lt;BuildTimeSeriesResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .stats
+        .time_series
+        .build(
+            &"metric".to_string(),
+            &StatsTimeSeriesBuildQueryRequest {
+                interval: BuildTimeSeriesRequestInterval::Hour,
+                additional_metrics: None,
+                mode: None,
+                account_id: None,
+                account_ids: None,
+                user_id: None,
+                period: None,
+                from: None,
+                to: None,
+                compare_to: None,
+                breakdown_by: None,
+                breakdown_limit: None,
+                window: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metric:** `String` 
+
+Key of the primary metric to read. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**additional_metrics:** `Option<String>` — Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildTimeSeriesRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_ids:** `Option<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compare_to:** `Option<BuildTimeSeriesRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_by:** `Option<String>` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `category` | Category of the ledger line, such as `application_fee`. |
+| `customer_country` | Country of the customer who paid. |
+| `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+| `status` | Status of the records a metric counts, such as `pending` or `completed`. |
+| `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdown_limit:** `Option<i64>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `Option<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildTimeSeriesRequestInterval` — Length of each row of the series. Each metric must have the interval.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Stats Cohorts
+<details><summary><code>client.stats().cohorts.<a href="/src/api/resources/stats/cohorts/client.rs">build</a>(metric: String, additional_metrics: Option&lt;Option&lt;String&gt;&gt;, mode: Option&lt;Option&lt;BuildCohortsRequestMode&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, period: Option&lt;Option&lt;String&gt;&gt;, from: Option&lt;Option&lt;String&gt;&gt;, to: Option&lt;Option&lt;String&gt;&gt;, anchor: Option&lt;String&gt;, interval: Option&lt;BuildCohortsRequestInterval&gt;, ages: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;BuildCohortsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .stats
+        .cohorts
+        .build(
+            &"metric".to_string(),
+            &StatsCohortsBuildQueryRequest {
+                anchor: "first_network_volume_usd".to_string(),
+                interval: BuildCohortsRequestInterval::Day,
+                ages: Some("0,1,2,3,6".to_string()),
+                additional_metrics: None,
+                mode: None,
+                account_id: None,
+                user_id: None,
+                period: None,
+                from: None,
+                to: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metric:** `String` 
+
+Key of the primary metric to read. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**additional_metrics:** `Option<String>` — Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Option<BuildCohortsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `Option<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Option<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Option<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**anchor:** `String` — Event that puts an owner in a cohort, such as `first_network_volume_usd`. Each metric must have the anchor in `cohort_anchors`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildCohortsRequestInterval` — Length of each cohort and of each age. Each metric must have the interval for the anchor.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ages:** `Option<String>` — Comma-separated ages to return, 1 to 120 whole numbers that increase, such as `0,1,2,3,6`. Defaults to every age the cohorts have reached.
     
 </dd>
 </dl>

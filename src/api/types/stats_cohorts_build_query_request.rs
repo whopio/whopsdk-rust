@@ -3,19 +3,9 @@ pub use crate::prelude::*;
 /// Query parameters for build
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct StatsCohortsBuildQueryRequest {
-    /// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
-    ///
-    /// | Metric | Description |
-    /// | --- | --- |
-    /// | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-    /// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-    /// | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-    /// | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-    /// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
-    /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-    /// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-    #[serde(default)]
-    pub metrics: String,
+    /// Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_metrics: Option<String>,
     /// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mode: Option<BuildCohortsRequestMode>,
@@ -53,7 +43,7 @@ impl StatsCohortsBuildQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct StatsCohortsBuildQueryRequestBuilder {
-    metrics: Option<String>,
+    additional_metrics: Option<String>,
     mode: Option<BuildCohortsRequestMode>,
     account_id: Option<String>,
     user_id: Option<String>,
@@ -66,8 +56,8 @@ pub struct StatsCohortsBuildQueryRequestBuilder {
 }
 
 impl StatsCohortsBuildQueryRequestBuilder {
-    pub fn metrics(mut self, value: impl Into<String>) -> Self {
-        self.metrics = Some(value.into());
+    pub fn additional_metrics(mut self, value: impl Into<String>) -> Self {
+        self.additional_metrics = Some(value.into());
         self
     }
 
@@ -118,14 +108,11 @@ impl StatsCohortsBuildQueryRequestBuilder {
 
     /// Consumes the builder and constructs a [`StatsCohortsBuildQueryRequest`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`metrics`](StatsCohortsBuildQueryRequestBuilder::metrics)
     /// - [`anchor`](StatsCohortsBuildQueryRequestBuilder::anchor)
     /// - [`interval`](StatsCohortsBuildQueryRequestBuilder::interval)
     pub fn build(self) -> Result<StatsCohortsBuildQueryRequest, BuildError> {
         Ok(StatsCohortsBuildQueryRequest {
-            metrics: self
-                .metrics
-                .ok_or_else(|| BuildError::missing_field("metrics"))?,
+            additional_metrics: self.additional_metrics,
             mode: self.mode,
             account_id: self.account_id,
             user_id: self.user_id,

@@ -8,7 +8,7 @@ pub struct StatsCohorts {
     /// One entry for each cohort that has data, oldest first.
     #[serde(default)]
     pub cohorts: Vec<StatsCohortsCohortsItem>,
-    /// Each requested metric, in the order of `metrics`.
+    /// The path metric first, then any `additional_metrics` in order.
     #[serde(default)]
     pub columns: Vec<StatsColumn>,
     /// When the data was read, as an ISO 8601 timestamp.

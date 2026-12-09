@@ -17,11 +17,13 @@ fn stats_cohorts_build_watch_takes_exactly_the_reads_parameters() {
     fn same<'a, F, T>(
         _read: fn(
             &'a whop_sdk::api::resources::stats::cohorts::CohortsClient,
+            &'a str,
             &'a StatsCohortsBuildQueryRequest,
             Option<RequestOptions>,
         ) -> F,
         _watch: fn(
             &'a whop_sdk::api::resources::stats::cohorts::CohortsClient,
+            &'a str,
             &'a StatsCohortsBuildQueryRequest,
             Option<RequestOptions>,
             WatchOptions,
@@ -39,12 +41,20 @@ fn stats_cohorts_build_watch_takes_exactly_the_reads_parameters() {
 #[allow(dead_code, clippy::result_large_err)]
 async fn stats_cohorts_build_wait_for_takes_the_reads_parameters(
     client: &whop_sdk::api::resources::stats::cohorts::CohortsClient,
+    metric: String,
     request: StatsCohortsBuildQueryRequest,
     options: Option<RequestOptions>,
 ) -> Result<BuildCohortsResponse, WaitForError<BuildCohortsResponse>> {
-    let _: Result<BuildCohortsResponse, ApiError> = client.build(&request, options.clone()).await;
+    let _: Result<BuildCohortsResponse, ApiError> =
+        client.build(&metric, &request, options.clone()).await;
     client
-        .wait_for_build(&request, options, |_| true, WaitForOptions::default())
+        .wait_for_build(
+            &metric,
+            &request,
+            options,
+            |_| true,
+            WaitForOptions::default(),
+        )
         .await
 }
 
@@ -64,16 +74,17 @@ async fn stats_cohorts_build_watch_sends_the_request_its_read_sends() {
         .build()
         .unwrap();
     let client = &whop.stats.cohorts;
-    let request: StatsCohortsBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","anchor":"anchor 1/2","interval":"day","ages":"ages 1/2"}"#).unwrap();
+    let metric: String = "metric 1/2".to_string();
+    let request: StatsCohortsBuildQueryRequest = serde_json::from_str(r#"{"additional_metrics":"additional_metrics 1/2","mode":"global","account_id":"account_id 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","anchor":"anchor 1/2","interval":"day","ages":"ages 1/2"}"#).unwrap();
     let options = Some(
         RequestOptions::new()
             .additional_header("X-Sample", "a/b")
             .additional_query_param("sample", "a b/c"),
     );
 
-    let read = client.build(&request, options.clone()).await;
+    let read = client.build(&metric, &request, options.clone()).await;
     let watched = client
-        .watch_build(&request, options, WatchOptions::default())
+        .watch_build(&metric, &request, options, WatchOptions::default())
         .next()
         .await;
 
@@ -107,11 +118,13 @@ fn stats_reports_build_watch_takes_exactly_the_reads_parameters() {
     fn same<'a, F, T>(
         _read: fn(
             &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a str,
             &'a StatsReportsBuildQueryRequest,
             Option<RequestOptions>,
         ) -> F,
         _watch: fn(
             &'a whop_sdk::api::resources::stats::reports::ReportsClient,
+            &'a str,
             &'a StatsReportsBuildQueryRequest,
             Option<RequestOptions>,
             WatchOptions,
@@ -129,12 +142,20 @@ fn stats_reports_build_watch_takes_exactly_the_reads_parameters() {
 #[allow(dead_code, clippy::result_large_err)]
 async fn stats_reports_build_wait_for_takes_the_reads_parameters(
     client: &whop_sdk::api::resources::stats::reports::ReportsClient,
+    metric: String,
     request: StatsReportsBuildQueryRequest,
     options: Option<RequestOptions>,
 ) -> Result<BuildReportsResponse, WaitForError<BuildReportsResponse>> {
-    let _: Result<BuildReportsResponse, ApiError> = client.build(&request, options.clone()).await;
+    let _: Result<BuildReportsResponse, ApiError> =
+        client.build(&metric, &request, options.clone()).await;
     client
-        .wait_for_build(&request, options, |_| true, WaitForOptions::default())
+        .wait_for_build(
+            &metric,
+            &request,
+            options,
+            |_| true,
+            WaitForOptions::default(),
+        )
         .await
 }
 
@@ -154,16 +175,17 @@ async fn stats_reports_build_watch_sends_the_request_its_read_sends() {
         .build()
         .unwrap();
     let client = &whop.stats.reports;
-    let request: StatsReportsBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","aggregation":"sum","interval":"interval 1/2","order":"order 1/2","direction":"desc","first":7,"after":"after 1/2"}"#).unwrap();
+    let metric: String = "metric 1/2".to_string();
+    let request: StatsReportsBuildQueryRequest = serde_json::from_str(r#"{"additional_metrics":"additional_metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","aggregation":"sum","interval":"interval 1/2","order":"order 1/2","direction":"desc","first":7,"after":"after 1/2"}"#).unwrap();
     let options = Some(
         RequestOptions::new()
             .additional_header("X-Sample", "a/b")
             .additional_query_param("sample", "a b/c"),
     );
 
-    let read = client.build(&request, options.clone()).await;
+    let read = client.build(&metric, &request, options.clone()).await;
     let watched = client
-        .watch_build(&request, options, WatchOptions::default())
+        .watch_build(&metric, &request, options, WatchOptions::default())
         .next()
         .await;
 
@@ -288,11 +310,13 @@ fn stats_time_series_build_watch_takes_exactly_the_reads_parameters() {
     fn same<'a, F, T>(
         _read: fn(
             &'a whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+            &'a str,
             &'a StatsTimeSeriesBuildQueryRequest,
             Option<RequestOptions>,
         ) -> F,
         _watch: fn(
             &'a whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+            &'a str,
             &'a StatsTimeSeriesBuildQueryRequest,
             Option<RequestOptions>,
             WatchOptions,
@@ -310,13 +334,20 @@ fn stats_time_series_build_watch_takes_exactly_the_reads_parameters() {
 #[allow(dead_code, clippy::result_large_err)]
 async fn stats_time_series_build_wait_for_takes_the_reads_parameters(
     client: &whop_sdk::api::resources::stats::time_series::TimeSeriesClient,
+    metric: String,
     request: StatsTimeSeriesBuildQueryRequest,
     options: Option<RequestOptions>,
 ) -> Result<BuildTimeSeriesResponse, WaitForError<BuildTimeSeriesResponse>> {
     let _: Result<BuildTimeSeriesResponse, ApiError> =
-        client.build(&request, options.clone()).await;
+        client.build(&metric, &request, options.clone()).await;
     client
-        .wait_for_build(&request, options, |_| true, WaitForOptions::default())
+        .wait_for_build(
+            &metric,
+            &request,
+            options,
+            |_| true,
+            WaitForOptions::default(),
+        )
         .await
 }
 
@@ -336,16 +367,17 @@ async fn stats_time_series_build_watch_sends_the_request_its_read_sends() {
         .build()
         .unwrap();
     let client = &whop.stats.time_series;
-    let request: StatsTimeSeriesBuildQueryRequest = serde_json::from_str(r#"{"metrics":"metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","interval":"hour"}"#).unwrap();
+    let metric: String = "metric 1/2".to_string();
+    let request: StatsTimeSeriesBuildQueryRequest = serde_json::from_str(r#"{"additional_metrics":"additional_metrics 1/2","mode":"global","account_id":"account_id 1/2","account_ids":"account_ids 1/2","user_id":"user_id 1/2","period":"period 1/2","from":"from 1/2","to":"to 1/2","compare_to":"previous_period","breakdown_by":"breakdown_by 1/2","breakdown_limit":7,"window":"window 1/2","interval":"hour"}"#).unwrap();
     let options = Some(
         RequestOptions::new()
             .additional_header("X-Sample", "a/b")
             .additional_query_param("sample", "a b/c"),
     );
 
-    let read = client.build(&request, options.clone()).await;
+    let read = client.build(&metric, &request, options.clone()).await;
     let watched = client
-        .watch_build(&request, options, WatchOptions::default())
+        .watch_build(&metric, &request, options, WatchOptions::default())
         .next()
         .await;
 

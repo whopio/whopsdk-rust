@@ -13,11 +13,11 @@ impl CohortsClient {
         })
     }
 
-    /// Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+    /// Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
     ///
     /// # Arguments
     ///
-    /// * `metrics` - Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+    /// * `metric` - Key of the primary metric to read. List the metrics with `GET /stats`.
     ///
     /// | Metric | Description |
     /// | --- | --- |
@@ -28,6 +28,7 @@ impl CohortsClient {
     /// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
     /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
     /// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
+    /// * `additional_metrics` - Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
     /// * `mode` - Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
     /// * `account_id` - Account to read, prefixed `biz_`. Defaults to the account of your credential.
     /// * `user_id` - User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
@@ -59,11 +60,12 @@ impl CohortsClient {
     ///         .stats
     ///         .cohorts
     ///         .build(
+    ///             &"metric".to_string(),
     ///             &StatsCohortsBuildQueryRequest {
-    ///                 metrics: "metrics".to_string(),
     ///                 anchor: "first_network_volume_usd".to_string(),
     ///                 interval: BuildCohortsRequestInterval::Day,
     ///                 ages: Some("0,1,2,3,6".to_string()),
+    ///                 additional_metrics: None,
     ///                 mode: None,
     ///                 account_id: None,
     ///                 user_id: None,
@@ -78,6 +80,7 @@ impl CohortsClient {
     /// ```
     pub async fn build(
         &self,
+        metric: &str,
         request: &StatsCohortsBuildQueryRequest,
         options: Option<RequestOptions>,
     ) -> Result<BuildCohortsResponse, ApiError> {
@@ -85,7 +88,7 @@ impl CohortsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-08-3".to_string());
+                .or_insert_with(|| "2026-12-08-4".to_string());
             Some(o)
         };
         let base_url = self
@@ -96,10 +99,10 @@ impl CohortsClient {
             .execute_request_with_base_url(
                 base_url,
                 Method::GET,
-                "stats/cohorts",
+                &format!("stats/{}/cohorts", metric),
                 None,
                 QueryBuilder::new()
-                    .string("metrics", request.metrics.clone())
+                    .string("additional_metrics", request.additional_metrics.clone())
                     .serialize("mode", request.mode.clone())
                     .string("account_id", request.account_id.clone())
                     .string("user_id", request.user_id.clone())

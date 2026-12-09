@@ -8,20 +8,23 @@ impl crate::api::resources::stats::cohorts::CohortsClient {
     /// stopped or is dropped.
     pub fn watch_build(
         &self,
+        metric: &str,
         request: &StatsCohortsBuildQueryRequest,
         options: Option<RequestOptions>,
         live: WatchOptions,
     ) -> LiveStream<BuildCohortsResponse> {
+        let metric = metric.to_owned();
         let request = request.to_owned();
         super::watch(
             &self.http_client,
             options,
             live,
             move |http_client, options| {
+                let metric = metric.clone();
                 let request = request.clone();
                 async move {
                     let client = Self { http_client };
-                    client.build(&request, options).await
+                    client.build(&metric, &request, options).await
                 }
             },
         )
@@ -32,12 +35,13 @@ impl crate::api::resources::stats::cohorts::CohortsClient {
     #[allow(clippy::result_large_err)]
     pub async fn wait_for_build(
         &self,
+        metric: &str,
         request: &StatsCohortsBuildQueryRequest,
         options: Option<RequestOptions>,
         until: impl FnMut(&BuildCohortsResponse) -> bool,
         live: WaitForOptions<BuildCohortsResponse>,
     ) -> Result<BuildCohortsResponse, WaitForError<BuildCohortsResponse>> {
-        let answers = self.watch_build(request, options, live.watch);
+        let answers = self.watch_build(metric, request, options, live.watch);
         super::wait_for(answers, until, live.fail_when, live.timeout).await
     }
 }
@@ -47,20 +51,23 @@ impl crate::api::resources::stats::reports::ReportsClient {
     /// stopped or is dropped.
     pub fn watch_build(
         &self,
+        metric: &str,
         request: &StatsReportsBuildQueryRequest,
         options: Option<RequestOptions>,
         live: WatchOptions,
     ) -> LiveStream<BuildReportsResponse> {
+        let metric = metric.to_owned();
         let request = request.to_owned();
         super::watch(
             &self.http_client,
             options,
             live,
             move |http_client, options| {
+                let metric = metric.clone();
                 let request = request.clone();
                 async move {
                     let client = Self { http_client };
-                    client.build(&request, options).await
+                    client.build(&metric, &request, options).await
                 }
             },
         )
@@ -71,12 +78,13 @@ impl crate::api::resources::stats::reports::ReportsClient {
     #[allow(clippy::result_large_err)]
     pub async fn wait_for_build(
         &self,
+        metric: &str,
         request: &StatsReportsBuildQueryRequest,
         options: Option<RequestOptions>,
         until: impl FnMut(&BuildReportsResponse) -> bool,
         live: WaitForOptions<BuildReportsResponse>,
     ) -> Result<BuildReportsResponse, WaitForError<BuildReportsResponse>> {
-        let answers = self.watch_build(request, options, live.watch);
+        let answers = self.watch_build(metric, request, options, live.watch);
         super::wait_for(answers, until, live.fail_when, live.timeout).await
     }
 }
@@ -125,20 +133,23 @@ impl crate::api::resources::stats::time_series::TimeSeriesClient {
     /// stopped or is dropped.
     pub fn watch_build(
         &self,
+        metric: &str,
         request: &StatsTimeSeriesBuildQueryRequest,
         options: Option<RequestOptions>,
         live: WatchOptions,
     ) -> LiveStream<BuildTimeSeriesResponse> {
+        let metric = metric.to_owned();
         let request = request.to_owned();
         super::watch(
             &self.http_client,
             options,
             live,
             move |http_client, options| {
+                let metric = metric.clone();
                 let request = request.clone();
                 async move {
                     let client = Self { http_client };
-                    client.build(&request, options).await
+                    client.build(&metric, &request, options).await
                 }
             },
         )
@@ -149,12 +160,13 @@ impl crate::api::resources::stats::time_series::TimeSeriesClient {
     #[allow(clippy::result_large_err)]
     pub async fn wait_for_build(
         &self,
+        metric: &str,
         request: &StatsTimeSeriesBuildQueryRequest,
         options: Option<RequestOptions>,
         until: impl FnMut(&BuildTimeSeriesResponse) -> bool,
         live: WaitForOptions<BuildTimeSeriesResponse>,
     ) -> Result<BuildTimeSeriesResponse, WaitForError<BuildTimeSeriesResponse>> {
-        let answers = self.watch_build(request, options, live.watch);
+        let answers = self.watch_build(metric, request, options, live.watch);
         super::wait_for(answers, until, live.fail_when, live.timeout).await
     }
 }
