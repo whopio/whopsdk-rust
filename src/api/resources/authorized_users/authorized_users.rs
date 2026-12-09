@@ -251,7 +251,7 @@ impl AuthorizedUsersClient {
     ///
     /// # Arguments
     ///
-    /// * `id` - The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+    /// * `id` - The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -311,7 +311,7 @@ impl AuthorizedUsersClient {
     ///
     /// # Arguments
     ///
-    /// * `id` - The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+    /// * `id` - The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
     /// * `account_id` - The ID of the company the authorized user belongs to. Optional if the authorized user ID is provided.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///

@@ -907,9 +907,7 @@ src/api/types/app_api_key.rs
 src/api/types/app_app_type.rs
 src/api/types/app_banner_image.rs
 src/api/types/app_build.rs
-src/api/types/app_build_list_item.rs
 src/api/types/app_build_platform.rs
-src/api/types/app_build_platforms.rs
 src/api/types/app_build_status.rs
 src/api/types/app_build_statuses.rs
 src/api/types/app_build_supported_app_view_types_item.rs
