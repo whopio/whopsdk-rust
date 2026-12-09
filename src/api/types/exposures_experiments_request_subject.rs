@@ -7,6 +7,8 @@ pub struct ExposuresExperimentsRequestSubject {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub anonymous_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub member_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
 }
 
@@ -21,6 +23,7 @@ impl ExposuresExperimentsRequestSubject {
 pub struct ExposuresExperimentsRequestSubjectBuilder {
     account_id: Option<String>,
     anonymous_id: Option<String>,
+    member_id: Option<String>,
     user_id: Option<String>,
 }
 
@@ -35,6 +38,11 @@ impl ExposuresExperimentsRequestSubjectBuilder {
         self
     }
 
+    pub fn member_id(mut self, value: impl Into<String>) -> Self {
+        self.member_id = Some(value.into());
+        self
+    }
+
     pub fn user_id(mut self, value: impl Into<String>) -> Self {
         self.user_id = Some(value.into());
         self
@@ -45,6 +53,7 @@ impl ExposuresExperimentsRequestSubjectBuilder {
         Ok(ExposuresExperimentsRequestSubject {
             account_id: self.account_id,
             anonymous_id: self.anonymous_id,
+            member_id: self.member_id,
             user_id: self.user_id,
         })
     }

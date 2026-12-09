@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for exposures
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ExposuresQueryRequest {
-    /// Bucketing subject: the user, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
+    /// Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub subject: Option<ExposuresExperimentsRequestSubject>,
     /// Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments.

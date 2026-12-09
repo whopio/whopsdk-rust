@@ -5,7 +5,7 @@ pub struct CreateExperimentsRequest {
     /// Owning account ID. Required; ownership cannot change.
     #[serde(default)]
     pub account_id: String,
-    /// Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation.
+    /// Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bucket_by: Option<CreateExperimentsRequestBucketBy>,
     #[serde(skip_serializing_if = "Option::is_none")]
