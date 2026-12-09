@@ -66,6 +66,9 @@ pub struct DomainsListQueryRequest {
     /// Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transfer: Option<ListDomainsRequestTransfer>,
+    /// Only domains with a finished audit of this kind, such as `pixel`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audit_type: Option<ListDomainsRequestAuditType>,
 }
 
 impl DomainsListQueryRequest {
@@ -98,6 +101,7 @@ pub struct DomainsListQueryRequestBuilder {
     pixel: Option<ListDomainsRequestPixel>,
     email: Option<ListDomainsRequestEmail>,
     transfer: Option<ListDomainsRequestTransfer>,
+    audit_type: Option<ListDomainsRequestAuditType>,
 }
 
 impl DomainsListQueryRequestBuilder {
@@ -206,6 +210,11 @@ impl DomainsListQueryRequestBuilder {
         self
     }
 
+    pub fn audit_type(mut self, value: ListDomainsRequestAuditType) -> Self {
+        self.audit_type = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`DomainsListQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`tlds`](DomainsListQueryRequestBuilder::tlds)
@@ -232,6 +241,7 @@ impl DomainsListQueryRequestBuilder {
             pixel: self.pixel,
             email: self.email,
             transfer: self.transfer,
+            audit_type: self.audit_type,
         })
     }
 }

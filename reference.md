@@ -19684,7 +19684,7 @@ async fn main() {
 </details>
 
 ## Domains
-<details><summary><code>client.domains.<a href="/src/api/resources/domains/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, app_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListDomainsRequestStatus&gt;&gt;, order: Option&lt;Option&lt;ListDomainsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListDomainsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, search: Option&lt;Option&lt;String&gt;&gt;, domain: Option&lt;Option&lt;String&gt;&gt;, verification: Option&lt;Option&lt;ListDomainsRequestVerification&gt;&gt;, registration: Option&lt;Option&lt;ListDomainsRequestRegistration&gt;&gt;, platform: Option&lt;Option&lt;ListDomainsRequestPlatform&gt;&gt;, subdomain: Option&lt;Option&lt;ListDomainsRequestSubdomain&gt;&gt;, website: Option&lt;Option&lt;ListDomainsRequestWebsite&gt;&gt;, apple_pay: Option&lt;Option&lt;ListDomainsRequestApplePay&gt;&gt;, pixel: Option&lt;Option&lt;ListDomainsRequestPixel&gt;&gt;, email: Option&lt;Option&lt;ListDomainsRequestEmail&gt;&gt;, transfer: Option&lt;Option&lt;ListDomainsRequestTransfer&gt;&gt;) -> Result&lt;ListDomainsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.domains.<a href="/src/api/resources/domains/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, app_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListDomainsRequestStatus&gt;&gt;, order: Option&lt;Option&lt;ListDomainsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListDomainsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, search: Option&lt;Option&lt;String&gt;&gt;, domain: Option&lt;Option&lt;String&gt;&gt;, verification: Option&lt;Option&lt;ListDomainsRequestVerification&gt;&gt;, registration: Option&lt;Option&lt;ListDomainsRequestRegistration&gt;&gt;, platform: Option&lt;Option&lt;ListDomainsRequestPlatform&gt;&gt;, subdomain: Option&lt;Option&lt;ListDomainsRequestSubdomain&gt;&gt;, website: Option&lt;Option&lt;ListDomainsRequestWebsite&gt;&gt;, apple_pay: Option&lt;Option&lt;ListDomainsRequestApplePay&gt;&gt;, pixel: Option&lt;Option&lt;ListDomainsRequestPixel&gt;&gt;, email: Option&lt;Option&lt;ListDomainsRequestEmail&gt;&gt;, transfer: Option&lt;Option&lt;ListDomainsRequestTransfer&gt;&gt;, audit_type: Option&lt;Option&lt;ListDomainsRequestAuditType&gt;&gt;) -> Result&lt;ListDomainsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -19747,6 +19747,7 @@ async fn main() {
                 pixel: None,
                 email: None,
                 transfer: None,
+                audit_type: None,
             },
             None,
         )
@@ -19927,6 +19928,14 @@ async fn main() {
 <dd>
 
 **transfer:** `Option<ListDomainsRequestTransfer>` — Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audit_type:** `Option<ListDomainsRequestAuditType>` — Only domains with a finished audit of this kind, such as `pixel`.
     
 </dd>
 </dl>
@@ -20395,7 +20404,7 @@ async fn main() {
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
 </dd>
 </dl>
 </dd>

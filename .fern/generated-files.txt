@@ -1728,6 +1728,11 @@ src/api/types/domain_list_item.rs
 src/api/types/domain_list_item_status.rs
 src/api/types/domain_owner.rs
 src/api/types/domain_pixel.rs
+src/api/types/domain_pixel_audit.rs
+src/api/types/domain_pixel_audit_fix.rs
+src/api/types/domain_pixel_audit_recording.rs
+src/api/types/domain_pixel_audit_status.rs
+src/api/types/domain_pixel_audit_verdict.rs
 src/api/types/domain_pixel_state.rs
 src/api/types/domain_platform.rs
 src/api/types/domain_platform_state.rs
@@ -1760,6 +1765,7 @@ src/api/types/domains_create_domains_request_transfer_destination.rs
 src/api/types/domains_create_domains_request_verification.rs
 src/api/types/domains_create_domains_request_website.rs
 src/api/types/domains_list_domains_request_apple_pay.rs
+src/api/types/domains_list_domains_request_audit_type.rs
 src/api/types/domains_list_domains_request_direction.rs
 src/api/types/domains_list_domains_request_email.rs
 src/api/types/domains_list_domains_request_order.rs

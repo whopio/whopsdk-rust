@@ -41,6 +41,7 @@ impl DomainsClient {
     /// * `pixel` - Only domains with pixel in this state, such as `ready`, or `any` for every domain that has pixel.
     /// * `email` - Only domains with email in this state, such as `ready`, or `any` for every domain that has email.
     /// * `transfer` - Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
+    /// * `audit_type` - Only domains with a finished audit of this kind, such as `pixel`.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -84,6 +85,7 @@ impl DomainsClient {
     ///                 pixel: None,
     ///                 email: None,
     ///                 transfer: None,
+    ///                 audit_type: None,
     ///             },
     ///             None,
     ///         )
@@ -134,6 +136,7 @@ impl DomainsClient {
                     .serialize("pixel", request.pixel.clone())
                     .serialize("email", request.email.clone())
                     .serialize("transfer", request.transfer.clone())
+                    .serialize("audit_type", request.audit_type.clone())
                     .build(),
                 options,
             )
@@ -167,6 +170,7 @@ impl DomainsClient {
             .serialize("pixel", request.pixel.clone())
             .serialize("email", request.email.clone())
             .serialize("transfer", request.transfer.clone())
+            .serialize("audit_type", request.audit_type.clone())
             .build();
         let options_clone = options.clone();
 
@@ -476,7 +480,7 @@ impl DomainsClient {
             .await
     }
 
-    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
     ///
     /// # Arguments
     ///
