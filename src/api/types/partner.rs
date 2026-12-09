@@ -5,7 +5,7 @@ pub struct Partner {
     /// The business whose `payout_rates` these are, prefixed `biz_`, when the request sent `account_id`. `null` when the rates are the caller's own.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
-    /// Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed.
+    /// Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional.
     #[serde(default)]
     pub certification_complete: bool,
     /// When the user joined the partner program, as an ISO 8601 timestamp. Null when they have not joined.
