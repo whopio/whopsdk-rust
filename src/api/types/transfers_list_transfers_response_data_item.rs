@@ -10,7 +10,7 @@ pub struct ListTransfersResponseDataItem {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
     pub created_at: DateTime<FixedOffset>,
-    /// Business account or user receiving the transfer.
+    /// Business account or user receiving the transfer. Null on Capital funding transfers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub destination: Option<ListTransfersResponseDataItemDestination>,
     /// Recorded failure time. Null unless the transfer has failed.
@@ -38,7 +38,7 @@ pub struct ListTransfersResponseDataItem {
     pub notes: Option<String>,
     /// The object type.
     pub object: ListTransfersResponseDataItemObject,
-    /// Business account or user sending the transfer.
+    /// Business account or user sending the transfer. Null on Capital funding transfers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<ListTransfersResponseDataItemOrigin>,
     /// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.

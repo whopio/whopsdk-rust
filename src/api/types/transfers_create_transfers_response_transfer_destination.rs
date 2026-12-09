@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Business account or user receiving the transfer.
+/// Business account or user receiving the transfer. Null on Capital funding transfers.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CreateTransfersResponseTransferDestination {
     /// Account or user ID.
