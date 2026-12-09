@@ -32,6 +32,9 @@ pub struct PaymentBankTransfer {
     /// The receiving bank's name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bank_name: Option<String>,
+    /// The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beneficiary_address: Option<String>,
     /// The account holder's tax or identity document number, where the local system needs it to send.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beneficiary_document: Option<String>,
@@ -86,6 +89,7 @@ pub struct PaymentBankTransferBuilder {
     bank_code: Option<String>,
     bank_code_label: Option<String>,
     bank_name: Option<String>,
+    beneficiary_address: Option<String>,
     beneficiary_document: Option<String>,
     beneficiary_document_type: Option<String>,
     beneficiary_name: Option<String>,
@@ -147,6 +151,11 @@ impl PaymentBankTransferBuilder {
 
     pub fn bank_name(mut self, value: impl Into<String>) -> Self {
         self.bank_name = Some(value.into());
+        self
+    }
+
+    pub fn beneficiary_address(mut self, value: impl Into<String>) -> Self {
+        self.beneficiary_address = Some(value.into());
         self
     }
 
@@ -218,6 +227,7 @@ impl PaymentBankTransferBuilder {
             bank_code: self.bank_code,
             bank_code_label: self.bank_code_label,
             bank_name: self.bank_name,
+            beneficiary_address: self.beneficiary_address,
             beneficiary_document: self.beneficiary_document,
             beneficiary_document_type: self.beneficiary_document_type,
             beneficiary_name: self.beneficiary_name,
