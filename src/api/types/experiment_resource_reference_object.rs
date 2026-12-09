@@ -9,6 +9,7 @@ pub enum ExperimentResourceReferenceObject {
     Plan,
     Account,
     CheckoutConfiguration,
+    Automation,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -23,6 +24,7 @@ impl Serialize for ExperimentResourceReferenceObject {
             Self::Plan => serializer.serialize_str("plan"),
             Self::Account => serializer.serialize_str("account"),
             Self::CheckoutConfiguration => serializer.serialize_str("checkout_configuration"),
+            Self::Automation => serializer.serialize_str("automation"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -38,6 +40,7 @@ impl<'de> Deserialize<'de> for ExperimentResourceReferenceObject {
             "plan" => Ok(Self::Plan),
             "account" => Ok(Self::Account),
             "checkout_configuration" => Ok(Self::CheckoutConfiguration),
+            "automation" => Ok(Self::Automation),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -52,6 +55,7 @@ impl fmt::Display for ExperimentResourceReferenceObject {
             Self::Plan => write!(f, "plan"),
             Self::Account => write!(f, "account"),
             Self::CheckoutConfiguration => write!(f, "checkout_configuration"),
+            Self::Automation => write!(f, "automation"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
