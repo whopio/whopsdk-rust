@@ -19,6 +19,8 @@ pub enum AutomationTriggerEvent {
     ResolutionCenterCaseDecided,
     CourseLessonInteractionCompleted,
     EventsCreated,
+    ShipmentCreated,
+    ShipmentUpdated,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -52,6 +54,8 @@ impl Serialize for AutomationTriggerEvent {
                 serializer.serialize_str("course_lesson_interaction.completed")
             }
             Self::EventsCreated => serializer.serialize_str("events.created"),
+            Self::ShipmentCreated => serializer.serialize_str("shipment.created"),
+            Self::ShipmentUpdated => serializer.serialize_str("shipment.updated"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -78,6 +82,8 @@ impl<'de> Deserialize<'de> for AutomationTriggerEvent {
             "resolution_center_case.decided" => Ok(Self::ResolutionCenterCaseDecided),
             "course_lesson_interaction.completed" => Ok(Self::CourseLessonInteractionCompleted),
             "events.created" => Ok(Self::EventsCreated),
+            "shipment.created" => Ok(Self::ShipmentCreated),
+            "shipment.updated" => Ok(Self::ShipmentUpdated),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -105,6 +111,8 @@ impl fmt::Display for AutomationTriggerEvent {
                 write!(f, "course_lesson_interaction.completed")
             }
             Self::EventsCreated => write!(f, "events.created"),
+            Self::ShipmentCreated => write!(f, "shipment.created"),
+            Self::ShipmentUpdated => write!(f, "shipment.updated"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
