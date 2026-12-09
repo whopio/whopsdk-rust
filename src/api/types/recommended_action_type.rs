@@ -4,12 +4,10 @@ pub use crate::prelude::*;
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum RecommendedActionType {
-    AddCancelOffer,
     CreateMessageAutomation,
     CreateEmailAutomation,
     ImproveLandingPage,
     FixBrokenWebsite,
-    CloneAndAbTestSite,
     CreateWebsite,
     OptimizeCheckout,
     /// This variant is used for forward compatibility.
@@ -20,12 +18,10 @@ pub enum RecommendedActionType {
 impl Serialize for RecommendedActionType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
-            Self::AddCancelOffer => serializer.serialize_str("add_cancel_offer"),
             Self::CreateMessageAutomation => serializer.serialize_str("create_message_automation"),
             Self::CreateEmailAutomation => serializer.serialize_str("create_email_automation"),
             Self::ImproveLandingPage => serializer.serialize_str("improve_landing_page"),
             Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
-            Self::CloneAndAbTestSite => serializer.serialize_str("clone_and_ab_test_site"),
             Self::CreateWebsite => serializer.serialize_str("create_website"),
             Self::OptimizeCheckout => serializer.serialize_str("optimize_checkout"),
             Self::__Unknown(val) => serializer.serialize_str(val),
@@ -37,12 +33,10 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
-            "add_cancel_offer" => Ok(Self::AddCancelOffer),
             "create_message_automation" => Ok(Self::CreateMessageAutomation),
             "create_email_automation" => Ok(Self::CreateEmailAutomation),
             "improve_landing_page" => Ok(Self::ImproveLandingPage),
             "fix_broken_website" => Ok(Self::FixBrokenWebsite),
-            "clone_and_ab_test_site" => Ok(Self::CloneAndAbTestSite),
             "create_website" => Ok(Self::CreateWebsite),
             "optimize_checkout" => Ok(Self::OptimizeCheckout),
             _ => Ok(Self::__Unknown(value)),
@@ -53,12 +47,10 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
 impl fmt::Display for RecommendedActionType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::AddCancelOffer => write!(f, "add_cancel_offer"),
             Self::CreateMessageAutomation => write!(f, "create_message_automation"),
             Self::CreateEmailAutomation => write!(f, "create_email_automation"),
             Self::ImproveLandingPage => write!(f, "improve_landing_page"),
             Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
-            Self::CloneAndAbTestSite => write!(f, "clone_and_ab_test_site"),
             Self::CreateWebsite => write!(f, "create_website"),
             Self::OptimizeCheckout => write!(f, "optimize_checkout"),
             Self::__Unknown(val) => write!(f, "{}", val),
