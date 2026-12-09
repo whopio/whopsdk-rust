@@ -13,7 +13,7 @@ pub struct DomainPixelAudit {
     /// What the latest audit found, in one plain sentence for the account's owner, with the account's own numbers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub headline: Option<String>,
-    /// When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now.
+    /// When checking the domain with `pixel_audit` can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub next_check_at: Option<String>,
     #[serde(default)]

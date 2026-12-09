@@ -1895,7 +1895,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists the ad campaigns for an account, with stats over the requested window.
+Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 </dd>
 </dl>
 </dd>
@@ -20392,7 +20392,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.domains.<a href="/src/api/resources/domains/client.rs">check</a>(id: String) -> Result&lt;Domain, ApiError&gt;</code></summary>
+<details><summary><code>client.domains.<a href="/src/api/resources/domains/client.rs">check</a>(id: String, request: CheckDomainsRequest) -> Result&lt;Domain, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -20404,7 +20404,7 @@ async fn main() {
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 </dd>
 </dl>
 </dd>
@@ -20428,7 +20428,16 @@ async fn main() {
         ..Default::default()
     };
     let client = Whop::new(config).expect("Failed to build client");
-    client.domains.check(&"id".to_string(), None).await;
+    client
+        .domains
+        .check(
+            &"id".to_string(),
+            &CheckDomainsRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
 }
 ```
 </dd>
@@ -20445,6 +20454,14 @@ async fn main() {
 <dd>
 
 **id:** `String` — Domain ID, prefixed `dom_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pixel_audit:** `Option<bool>` — Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
     
 </dd>
 </dl>

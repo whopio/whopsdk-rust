@@ -1342,6 +1342,7 @@ src/api/types/chat_message_message_type.rs
 src/api/types/chat_message_poll.rs
 src/api/types/chat_message_poll_option.rs
 src/api/types/chat_reaction.rs
+src/api/types/check_domains_request.rs
 src/api/types/checkout_configuration.rs
 src/api/types/checkout_configuration_currency.rs
 src/api/types/checkout_configuration_list_item.rs
