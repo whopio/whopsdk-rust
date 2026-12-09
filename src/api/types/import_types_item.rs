@@ -9,7 +9,6 @@ pub enum ImportTypesItem {
     Quotes,
     Invoices,
     Subscriptions,
-    PaymentMethods,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -23,7 +22,6 @@ impl Serialize for ImportTypesItem {
             Self::Quotes => serializer.serialize_str("quotes"),
             Self::Invoices => serializer.serialize_str("invoices"),
             Self::Subscriptions => serializer.serialize_str("subscriptions"),
-            Self::PaymentMethods => serializer.serialize_str("payment_methods"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -38,7 +36,6 @@ impl<'de> Deserialize<'de> for ImportTypesItem {
             "quotes" => Ok(Self::Quotes),
             "invoices" => Ok(Self::Invoices),
             "subscriptions" => Ok(Self::Subscriptions),
-            "payment_methods" => Ok(Self::PaymentMethods),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -52,7 +49,6 @@ impl fmt::Display for ImportTypesItem {
             Self::Quotes => write!(f, "quotes"),
             Self::Invoices => write!(f, "invoices"),
             Self::Subscriptions => write!(f, "subscriptions"),
-            Self::PaymentMethods => write!(f, "payment_methods"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

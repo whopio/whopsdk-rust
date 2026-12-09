@@ -31,14 +31,14 @@ pub struct Import {
     /// When the import started writing, as an ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub started_at: Option<String>,
-    /// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final.
+    /// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final.
     pub status: ImportStatus,
     #[serde(default)]
     pub types: Vec<ImportTypesItem>,
     /// When the import last changed, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
-    /// The store or creator page address. Null for file and Stripe sources.
+    /// The store or creator page address. Null for file sources.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }

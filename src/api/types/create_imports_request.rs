@@ -11,12 +11,12 @@ pub struct CreateImportsRequest {
     /// Whether imported products are visible on the storefront.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub products_visible: Option<bool>,
-    /// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+    /// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
     pub source: CreateImportsRequestSource,
     /// Which data types to preview. Defaults to all the source has.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub types: Option<Vec<CreateImportsRequestTypesItem>>,
-    /// The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+    /// The store or creator page address. Required for store sources (every source except the file sources).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }
