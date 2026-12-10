@@ -2164,6 +2164,7 @@ pub mod membership_affiliate;
 pub mod membership_affiliate_applies_to_payments;
 pub mod membership_affiliate_commission_source;
 pub mod membership_affiliate_commission_type;
+pub mod membership_cancel_discount;
 pub mod membership_cancel_option;
 pub mod membership_cancellation_modes;
 pub mod membership_collection_method;
@@ -7382,6 +7383,7 @@ pub use membership_affiliate_applies_to_payments::{MembershipAffiliateAppliesToP
 pub use membership_affiliate_commission_source::{MembershipAffiliateCommissionSource};
 pub use membership_affiliate_commission_type::{MembershipAffiliateCommissionType};
 pub use membership_affiliate::{MembershipAffiliate};
+pub use membership_cancel_discount::{MembershipCancelDiscount};
 pub use membership_cancellation_modes::{MembershipCancellationModes};
 pub use membership_external_account_platform::{MembershipExternalAccountPlatform};
 pub use membership_external_account::{MembershipExternalAccount};

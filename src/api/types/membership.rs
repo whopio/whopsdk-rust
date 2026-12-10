@@ -14,6 +14,9 @@ pub struct Membership {
     /// Whether the membership is set to cancel when the current billing period ends. Only meaningful for recurring variants.
     #[serde(default)]
     pub cancel_at_period_end: bool,
+    /// Cancellation discount the buyer can accept instead of canceling. `null` unless the caller is the buyer, and always in webhooks. Also `null` when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cancel_discount: Option<MembershipCancelDiscount>,
     /// The category the member picked for why they canceled. `null` when no category was picked.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancel_option: Option<MembershipCancelOption>,
@@ -120,6 +123,7 @@ pub struct MembershipBuilder {
     affiliate: Option<MembershipAffiliate>,
     billing_period_days: Option<i64>,
     cancel_at_period_end: Option<bool>,
+    cancel_discount: Option<MembershipCancelDiscount>,
     cancel_option: Option<MembershipCancelOption>,
     canceled_at: Option<String>,
     cancellation_reason: Option<String>,
@@ -171,6 +175,11 @@ impl MembershipBuilder {
 
     pub fn cancel_at_period_end(mut self, value: bool) -> Self {
         self.cancel_at_period_end = Some(value);
+        self
+    }
+
+    pub fn cancel_discount(mut self, value: MembershipCancelDiscount) -> Self {
+        self.cancel_discount = Some(value);
         self
     }
 
@@ -352,6 +361,7 @@ impl MembershipBuilder {
             cancel_at_period_end: self
                 .cancel_at_period_end
                 .ok_or_else(|| BuildError::missing_field("cancel_at_period_end"))?,
+            cancel_discount: self.cancel_discount,
             cancel_option: self.cancel_option,
             canceled_at: self.canceled_at,
             cancellation_reason: self.cancellation_reason,

@@ -2428,6 +2428,7 @@ src/api/types/membership_affiliate.rs
 src/api/types/membership_affiliate_applies_to_payments.rs
 src/api/types/membership_affiliate_commission_source.rs
 src/api/types/membership_affiliate_commission_type.rs
+src/api/types/membership_cancel_discount.rs
 src/api/types/membership_cancel_option.rs
 src/api/types/membership_cancellation_modes.rs
 src/api/types/membership_collection_method.rs
