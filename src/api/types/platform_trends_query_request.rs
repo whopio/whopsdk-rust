@@ -48,7 +48,7 @@ pub struct PlatformTrendsQueryRequest {
     /// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub after: Option<String>,
-    /// Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    /// Whose figures the report reads, one of the modes the report has.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mode: Option<PlatformTrendsReportsRequestMode>,
 }

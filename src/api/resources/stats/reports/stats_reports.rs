@@ -29,7 +29,7 @@ impl ReportsClient {
     /// * `convert_to` - Currency code to return money in. Defaults to `usd`.
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    /// * `mode` - Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    /// * `mode` - Whose figures the report reads, one of the modes the report has.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -133,7 +133,7 @@ impl ReportsClient {
     /// * `blueprint` - Only counts payments to businesses with an app created from one of these comma-separated blueprint app IDs, such as `app_xxxxxxxxxxxxxx`.
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    /// * `mode` - Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    /// * `mode` - Whose figures the report reads, one of the modes the report has.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns

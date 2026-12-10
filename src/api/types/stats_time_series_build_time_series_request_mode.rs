@@ -3,7 +3,6 @@ pub use crate::prelude::*;
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum BuildTimeSeriesRequestMode {
-    Global,
     Owner,
     Partners,
     Platforms,
@@ -16,7 +15,6 @@ pub enum BuildTimeSeriesRequestMode {
 impl Serialize for BuildTimeSeriesRequestMode {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
-            Self::Global => serializer.serialize_str("global"),
             Self::Owner => serializer.serialize_str("owner"),
             Self::Partners => serializer.serialize_str("partners"),
             Self::Platforms => serializer.serialize_str("platforms"),
@@ -30,7 +28,6 @@ impl<'de> Deserialize<'de> for BuildTimeSeriesRequestMode {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
-            "global" => Ok(Self::Global),
             "owner" => Ok(Self::Owner),
             "partners" => Ok(Self::Partners),
             "platforms" => Ok(Self::Platforms),
@@ -43,7 +40,6 @@ impl<'de> Deserialize<'de> for BuildTimeSeriesRequestMode {
 impl fmt::Display for BuildTimeSeriesRequestMode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Global => write!(f, "global"),
             Self::Owner => write!(f, "owner"),
             Self::Partners => write!(f, "partners"),
             Self::Platforms => write!(f, "platforms"),
