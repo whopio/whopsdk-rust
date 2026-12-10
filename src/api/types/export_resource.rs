@@ -42,6 +42,7 @@ pub enum ExportResource {
     ChildCompanies,
     LedgerLines,
     WithdrawalLines,
+    Wrapped,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -88,6 +89,7 @@ impl Serialize for ExportResource {
             Self::ChildCompanies => serializer.serialize_str("child_companies"),
             Self::LedgerLines => serializer.serialize_str("ledger_lines"),
             Self::WithdrawalLines => serializer.serialize_str("withdrawal_lines"),
+            Self::Wrapped => serializer.serialize_str("wrapped"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -135,6 +137,7 @@ impl<'de> Deserialize<'de> for ExportResource {
             "child_companies" => Ok(Self::ChildCompanies),
             "ledger_lines" => Ok(Self::LedgerLines),
             "withdrawal_lines" => Ok(Self::WithdrawalLines),
+            "wrapped" => Ok(Self::Wrapped),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -181,6 +184,7 @@ impl fmt::Display for ExportResource {
             Self::ChildCompanies => write!(f, "child_companies"),
             Self::LedgerLines => write!(f, "ledger_lines"),
             Self::WithdrawalLines => write!(f, "withdrawal_lines"),
+            Self::Wrapped => write!(f, "wrapped"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
