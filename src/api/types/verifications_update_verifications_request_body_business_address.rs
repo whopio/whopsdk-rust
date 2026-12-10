@@ -33,6 +33,9 @@ pub struct UpdateVerificationsRequestBodyBusinessAddress {
     /// Last name of the business representative.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operating_address: Option<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress>,
     /// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owners: Option<Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>>,
@@ -76,6 +79,7 @@ pub struct UpdateVerificationsRequestBodyBusinessAddressBuilder {
     first_name: Option<String>,
     incorporation_date: Option<NaiveDate>,
     last_name: Option<String>,
+    operating_address: Option<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress>,
     owners: Option<Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>>,
     phone: Option<String>,
     place_of_incorporation: Option<String>,
@@ -143,6 +147,14 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
         self
     }
 
+    pub fn operating_address(
+        mut self,
+        value: UpdateVerificationsRequestBodyBusinessAddressOperatingAddress,
+    ) -> Self {
+        self.operating_address = Some(value);
+        self
+    }
+
     pub fn owners(
         mut self,
         value: Vec<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>,
@@ -197,6 +209,7 @@ impl UpdateVerificationsRequestBodyBusinessAddressBuilder {
             first_name: self.first_name,
             incorporation_date: self.incorporation_date,
             last_name: self.last_name,
+            operating_address: self.operating_address,
             owners: self.owners,
             phone: self.phone,
             place_of_incorporation: self.place_of_incorporation,

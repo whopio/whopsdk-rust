@@ -44,6 +44,9 @@ pub struct UpdateVerificationsResponse {
     pub kind: Option<UpdateVerificationsResponseKind>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operating_address: Option<UpdateVerificationsResponseOperatingAddress>,
     /// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
     #[serde(default)]
     pub owners: Vec<UpdateVerificationsResponseOwnersItem>,
@@ -100,6 +103,7 @@ pub struct UpdateVerificationsResponseBuilder {
     incorporation_date: Option<String>,
     kind: Option<UpdateVerificationsResponseKind>,
     last_name: Option<String>,
+    operating_address: Option<UpdateVerificationsResponseOperatingAddress>,
     owners: Option<Vec<UpdateVerificationsResponseOwnersItem>>,
     phone: Option<String>,
     place_of_incorporation: Option<String>,
@@ -191,6 +195,11 @@ impl UpdateVerificationsResponseBuilder {
         self
     }
 
+    pub fn operating_address(mut self, value: UpdateVerificationsResponseOperatingAddress) -> Self {
+        self.operating_address = Some(value);
+        self
+    }
+
     pub fn owners(mut self, value: Vec<UpdateVerificationsResponseOwnersItem>) -> Self {
         self.owners = Some(value);
         self
@@ -273,6 +282,7 @@ impl UpdateVerificationsResponseBuilder {
             incorporation_date: self.incorporation_date,
             kind: self.kind,
             last_name: self.last_name,
+            operating_address: self.operating_address,
             owners: self
                 .owners
                 .ok_or_else(|| BuildError::missing_field("owners"))?,

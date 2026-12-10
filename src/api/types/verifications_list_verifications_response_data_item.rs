@@ -44,6 +44,9 @@ pub struct ListVerificationsResponseDataItem {
     pub kind: Option<ListVerificationsResponseDataItemKind>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operating_address: Option<ListVerificationsResponseDataItemOperatingAddress>,
     /// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
     #[serde(default)]
     pub owners: Vec<ListVerificationsResponseDataItemOwnersItem>,
@@ -101,6 +104,7 @@ pub struct ListVerificationsResponseDataItemBuilder {
     incorporation_date: Option<String>,
     kind: Option<ListVerificationsResponseDataItemKind>,
     last_name: Option<String>,
+    operating_address: Option<ListVerificationsResponseDataItemOperatingAddress>,
     owners: Option<Vec<ListVerificationsResponseDataItemOwnersItem>>,
     phone: Option<String>,
     place_of_incorporation: Option<String>,
@@ -195,6 +199,14 @@ impl ListVerificationsResponseDataItemBuilder {
         self
     }
 
+    pub fn operating_address(
+        mut self,
+        value: ListVerificationsResponseDataItemOperatingAddress,
+    ) -> Self {
+        self.operating_address = Some(value);
+        self
+    }
+
     pub fn owners(mut self, value: Vec<ListVerificationsResponseDataItemOwnersItem>) -> Self {
         self.owners = Some(value);
         self
@@ -277,6 +289,7 @@ impl ListVerificationsResponseDataItemBuilder {
             incorporation_date: self.incorporation_date,
             kind: self.kind,
             last_name: self.last_name,
+            operating_address: self.operating_address,
             owners: self
                 .owners
                 .ok_or_else(|| BuildError::missing_field("owners"))?,
