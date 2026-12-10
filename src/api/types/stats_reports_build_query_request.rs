@@ -37,13 +37,19 @@ pub struct StatsReportsBuildQueryRequest {
     /// | `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
     /// | `account_country` | Country of the account. |
     /// | `business_type` | Business type of the account, such as `education`. |
+    /// | `card_brand` | Card brand used for the payment, such as visa or amex. |
+    /// | `card_funding` | Card funding type, such as credit, debit or prepaid. |
+    /// | `card_segment` | Card segment reported by the provider, such as consumer or commercial. |
     /// | `category` | Category of the ledger line, such as `application_fee`. |
     /// | `customer_country` | Country of the customer who paid. |
     /// | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
     /// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
     /// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
     /// | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
+    /// | `payment_attribution` | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
+    /// | `product` | Product that was sold. |
     /// | `product_category` | Category of the product that was sold. |
+    /// | `psp` | Processor account associated with the payment or fee. |
     /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
     /// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
