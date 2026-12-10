@@ -380,6 +380,9 @@ src/api/types/account_tax_identifier.rs
 src/api/types/account_tax_identifier_tax_id_type.rs
 src/api/types/account_tax_remitted_by.rs
 src/api/types/account_tax_type.rs
+src/api/types/account_tax_validation.rs
+src/api/types/account_tax_validation_reason.rs
+src/api/types/account_tax_validation_status.rs
 src/api/types/account_three_ds_level.rs
 src/api/types/account_wallet.rs
 src/api/types/account_wallet_network.rs
