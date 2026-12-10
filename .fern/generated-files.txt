@@ -2354,8 +2354,8 @@ src/api/types/media_generate_media_request_resolution.rs
 src/api/types/media_generate_media_request_type.rs
 src/api/types/member.rs
 src/api/types/member_access_level.rs
-src/api/types/member_last_activity_message.rs
-src/api/types/member_last_activity_message_type.rs
+src/api/types/member_last_activity.rs
+src/api/types/member_last_activity_event_event_name.rs
 src/api/types/member_legacy.rs
 src/api/types/member_legacy_company.rs
 src/api/types/member_legacy_user.rs

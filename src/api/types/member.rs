@@ -31,9 +31,9 @@ pub struct Member {
     /// When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_accessed_at: Option<String>,
-    /// What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
+    /// What happened at `last_activity_at`: a message in the member's support chat, or an event such as a successful payment. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub last_activity: Option<MemberLastActivityMessage>,
+    pub last_activity: Option<MemberLastActivity>,
     /// When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_activity_at: Option<String>,
@@ -88,7 +88,7 @@ pub struct MemberBuilder {
     id: Option<String>,
     joined_at: Option<String>,
     last_accessed_at: Option<String>,
-    last_activity: Option<MemberLastActivityMessage>,
+    last_activity: Option<MemberLastActivity>,
     last_activity_at: Option<String>,
     metadata: Option<HashMap<String, serde_json::Value>>,
     most_recent_action: Option<MemberMostRecentAction>,
@@ -153,7 +153,7 @@ impl MemberBuilder {
         self
     }
 
-    pub fn last_activity(mut self, value: MemberLastActivityMessage) -> Self {
+    pub fn last_activity(mut self, value: MemberLastActivity) -> Self {
         self.last_activity = Some(value);
         self
     }
