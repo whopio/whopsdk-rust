@@ -10,6 +10,8 @@ pub enum RecommendedActionType {
     FixBrokenWebsite,
     CreateWebsite,
     OptimizeCheckout,
+    AddPaymentMethod,
+    MakeCheckoutOnbrand,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -24,6 +26,8 @@ impl Serialize for RecommendedActionType {
             Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
             Self::CreateWebsite => serializer.serialize_str("create_website"),
             Self::OptimizeCheckout => serializer.serialize_str("optimize_checkout"),
+            Self::AddPaymentMethod => serializer.serialize_str("add_payment_method"),
+            Self::MakeCheckoutOnbrand => serializer.serialize_str("make_checkout_onbrand"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -39,6 +43,8 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "fix_broken_website" => Ok(Self::FixBrokenWebsite),
             "create_website" => Ok(Self::CreateWebsite),
             "optimize_checkout" => Ok(Self::OptimizeCheckout),
+            "add_payment_method" => Ok(Self::AddPaymentMethod),
+            "make_checkout_onbrand" => Ok(Self::MakeCheckoutOnbrand),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -53,6 +59,8 @@ impl fmt::Display for RecommendedActionType {
             Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
             Self::CreateWebsite => write!(f, "create_website"),
             Self::OptimizeCheckout => write!(f, "optimize_checkout"),
+            Self::AddPaymentMethod => write!(f, "add_payment_method"),
+            Self::MakeCheckoutOnbrand => write!(f, "make_checkout_onbrand"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
