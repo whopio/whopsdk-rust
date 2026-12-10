@@ -12,6 +12,7 @@ pub enum RecommendedActionType {
     OptimizeCheckout,
     AddPaymentMethod,
     MakeCheckoutOnbrand,
+    CreateAndLaunchAdCampaign,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -28,6 +29,9 @@ impl Serialize for RecommendedActionType {
             Self::OptimizeCheckout => serializer.serialize_str("optimize_checkout"),
             Self::AddPaymentMethod => serializer.serialize_str("add_payment_method"),
             Self::MakeCheckoutOnbrand => serializer.serialize_str("make_checkout_onbrand"),
+            Self::CreateAndLaunchAdCampaign => {
+                serializer.serialize_str("create_and_launch_ad_campaign")
+            }
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -45,6 +49,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "optimize_checkout" => Ok(Self::OptimizeCheckout),
             "add_payment_method" => Ok(Self::AddPaymentMethod),
             "make_checkout_onbrand" => Ok(Self::MakeCheckoutOnbrand),
+            "create_and_launch_ad_campaign" => Ok(Self::CreateAndLaunchAdCampaign),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -61,6 +66,7 @@ impl fmt::Display for RecommendedActionType {
             Self::OptimizeCheckout => write!(f, "optimize_checkout"),
             Self::AddPaymentMethod => write!(f, "add_payment_method"),
             Self::MakeCheckoutOnbrand => write!(f, "make_checkout_onbrand"),
+            Self::CreateAndLaunchAdCampaign => write!(f, "create_and_launch_ad_campaign"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

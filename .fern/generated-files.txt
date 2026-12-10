@@ -3554,6 +3554,8 @@ src/api/types/receipt_status.rs
 src/api/types/receipt_tax_behaviors.rs
 src/api/types/receipt_v_2_order.rs
 src/api/types/recommended_action.rs
+src/api/types/recommended_action_ad_video_preview.rs
+src/api/types/recommended_action_ad_video_preview_call_to_action.rs
 src/api/types/recommended_action_changed_resource.rs
 src/api/types/recommended_action_changed_resource_resource_type.rs
 src/api/types/recommended_action_checkout_change_preview.rs
