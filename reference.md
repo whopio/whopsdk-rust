@@ -21474,7 +21474,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.events.<a href="/src/api/resources/events/client.rs">create</a>(request: CreateEventsRequest) -> Result&lt;CreateEventsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.events.<a href="/src/api/resources/events/client.rs">create</a>(request: CreateEventsRequestBody) -> Result&lt;CreateEventsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -21486,7 +21486,7 @@ async fn main() {
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -21513,204 +21513,37 @@ async fn main() {
     client
         .events
         .create(
-            &CreateEventsRequest {
+            &CreateEventsRequestBody::EventInput(EventInput {
                 account_id: "biz_xxxxxxxxxxxxxx".to_string(),
-                event_name: "coating_deposit_paid".to_string(),
-                action_source: None,
-                app_build_id: None,
-                app_id: None,
-                context: None,
-                currency: None,
-                custom_name: None,
-                duration: None,
-                event_id: None,
-                event_time: None,
-                product_id: None,
-                referrer_url: None,
-                resumed: None,
+                actor: None,
+                address: None,
+                applied_sample_rate: None,
+                client: None,
+                deduplication_key: None,
+                device: None,
+                duration_ms: None,
+                error: None,
+                items: None,
+                metadata: None,
+                name: None,
+                network: None,
+                occurred_at: None,
+                outcome: None,
+                page: None,
+                performance: None,
+                sent_at: None,
                 source: None,
-                title: None,
-                url: None,
-                user: None,
+                subject: None,
+                target_element: None,
+                text: None,
+                r#type: EventInputType::View,
                 value: None,
-                variant_id: None,
-            },
+            }),
             None,
         )
         .await;
 }
 ```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**account_id:** `String` — The account to associate with this event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**action_source:** `Option<Option<CreateEventsRequestActionSource>>` — Where the event originated.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_build_id:** `Option<Option<String>>` — The build of the hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_id:** `Option<Option<String>>` — The hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**context:** `Option<Option<CreateEventsRequestContext>>` — Tracking and attribution context.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `Option<Option<CreateEventsRequestCurrency>>` — ISO 4217 currency code.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**custom_name:** `Option<Option<String>>` — Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**duration:** `Option<Option<i64>>` — For 'leave' events: milliseconds the visitor spent on the page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_id:** `Option<Option<String>>` — Client-provided identifier for deduplication. Generated if omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_name:** `String` 
-
-The type of event.
-
-Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_time:** `Option<Option<String>>` — When the event occurred. Defaults to now.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**product_id:** `Option<Option<String>>` — The product associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referrer_url:** `Option<Option<String>>` — The referring URL.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**resumed:** `Option<Option<bool>>` — For 'page' events: true when the page was restored from the back/forward cache.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**source:** `Option<Option<String>>` — For 'identify' events: where the identity was captured (url, form, manual, iframe).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `Option<Option<String>>` — For 'page' events: the document title.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**url:** `Option<Option<String>>` — The URL where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user:** `Option<Option<CreateEventsRequestUser>>` — User identity and profile data.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**value:** `Option<Option<f64>>` — Monetary value associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**variant_id:** `Option<Option<String>>` — The variant associated with the event.
-    
 </dd>
 </dl>
 </dd>
