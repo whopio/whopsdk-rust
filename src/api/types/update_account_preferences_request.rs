@@ -44,6 +44,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub customer_tracking: Option<UpdatePreferencesRequestCustomerTracking>,
+    /// Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dispute_alert_auto_refund_threshold_usd: Option<i64>,
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dispute_fighter_enabled: Option<bool>,
@@ -115,6 +118,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     cards_notifications: Option<bool>,
     covers_subaccount_negative_balances: Option<bool>,
     customer_tracking: Option<UpdatePreferencesRequestCustomerTracking>,
+    dispute_alert_auto_refund_threshold_usd: Option<i64>,
     dispute_fighter_enabled: Option<bool>,
     dispute_insurance: Option<UpdatePreferencesRequestDisputeInsurance>,
     economic_intelligence_auto_renew: Option<bool>,
@@ -207,6 +211,11 @@ impl UpdateAccountPreferencesRequestBuilder {
 
     pub fn customer_tracking(mut self, value: UpdatePreferencesRequestCustomerTracking) -> Self {
         self.customer_tracking = Some(value);
+        self
+    }
+
+    pub fn dispute_alert_auto_refund_threshold_usd(mut self, value: i64) -> Self {
+        self.dispute_alert_auto_refund_threshold_usd = Some(value);
         self
     }
 
@@ -314,6 +323,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             cards_notifications: self.cards_notifications,
             covers_subaccount_negative_balances: self.covers_subaccount_negative_balances,
             customer_tracking: self.customer_tracking,
+            dispute_alert_auto_refund_threshold_usd: self.dispute_alert_auto_refund_threshold_usd,
             dispute_fighter_enabled: self.dispute_fighter_enabled,
             dispute_insurance: self.dispute_insurance,
             economic_intelligence_auto_renew: self.economic_intelligence_auto_renew,
