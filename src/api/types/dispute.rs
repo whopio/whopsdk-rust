@@ -39,7 +39,7 @@ pub struct Dispute {
     /// The dispute fee charged to the account, in the currency it was collected in. `null` when `fee_charged` is false.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fee: Option<Money>,
-    /// Whether Whop charged the account a dispute fee for this one. `false` when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry.
+    /// Whether Whop charged the account a dispute fee for this one. `false` for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it.
     #[serde(default)]
     pub fee_charged: bool,
     /// Dispute ID, prefixed `dspt_`.
