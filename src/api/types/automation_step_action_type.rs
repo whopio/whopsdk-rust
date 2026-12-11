@@ -1,12 +1,13 @@
 pub use crate::prelude::*;
 
-/// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+/// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AutomationStepActionType {
     Wait,
     Email,
     Message,
+    LogicBranch,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -18,6 +19,7 @@ impl Serialize for AutomationStepActionType {
             Self::Wait => serializer.serialize_str("wait"),
             Self::Email => serializer.serialize_str("email"),
             Self::Message => serializer.serialize_str("message"),
+            Self::LogicBranch => serializer.serialize_str("logic_branch"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -30,6 +32,7 @@ impl<'de> Deserialize<'de> for AutomationStepActionType {
             "wait" => Ok(Self::Wait),
             "email" => Ok(Self::Email),
             "message" => Ok(Self::Message),
+            "logic_branch" => Ok(Self::LogicBranch),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -41,6 +44,7 @@ impl fmt::Display for AutomationStepActionType {
             Self::Wait => write!(f, "wait"),
             Self::Email => write!(f, "email"),
             Self::Message => write!(f, "message"),
+            Self::LogicBranch => write!(f, "logic_branch"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

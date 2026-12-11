@@ -2,12 +2,12 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AutomationStep {
-    /// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+    /// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
     pub action_type: AutomationStepActionType,
     /// ID of the automation the step belongs to, prefixed `ato_`.
     #[serde(default)]
     pub automation_id: String,
-    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
+    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
     pub config: AutomationStepConfig,
     /// When the step was created, as an ISO 8601 timestamp.
     #[serde(default)]
@@ -20,6 +20,9 @@ pub struct AutomationStep {
     /// Identifies the same step across versions. A new step gets a key no step of the automation has used.
     #[serde(default)]
     pub key: i64,
+    /// The branch of `previous_step_id` this step runs on, as that step's `config.branches` spells it. `null` unless the previous step is a `logic_branch`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub previous_step_branch: Option<String>,
     /// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub previous_step_id: Option<String>,
@@ -29,7 +32,7 @@ pub struct AutomationStep {
     /// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sender: Option<AutomationStepSender>,
-    /// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+    /// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_code: Option<String>,
     /// When the step was last updated, as an ISO 8601 timestamp.
@@ -59,6 +62,7 @@ pub struct AutomationStepBuilder {
     id: Option<String>,
     issues: Option<Vec<String>>,
     key: Option<i64>,
+    previous_step_branch: Option<String>,
     previous_step_id: Option<String>,
     purpose: Option<AutomationStepPurpose>,
     sender: Option<AutomationStepSender>,
@@ -101,6 +105,11 @@ impl AutomationStepBuilder {
 
     pub fn key(mut self, value: i64) -> Self {
         self.key = Some(value);
+        self
+    }
+
+    pub fn previous_step_branch(mut self, value: impl Into<String>) -> Self {
+        self.previous_step_branch = Some(value.into());
         self
     }
 
@@ -170,6 +179,7 @@ impl AutomationStepBuilder {
                 .issues
                 .ok_or_else(|| BuildError::missing_field("issues"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
+            previous_step_branch: self.previous_step_branch,
             previous_step_id: self.previous_step_id,
             purpose: self.purpose,
             sender: self.sender,

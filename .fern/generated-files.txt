@@ -1045,6 +1045,7 @@ src/api/types/automation_enrollments_list_query_request.rs
 src/api/types/automation_status.rs
 src/api/types/automation_step.rs
 src/api/types/automation_step_action_type.rs
+src/api/types/automation_step_branch_config.rs
 src/api/types/automation_step_config.rs
 src/api/types/automation_step_email_config.rs
 src/api/types/automation_step_message_config.rs

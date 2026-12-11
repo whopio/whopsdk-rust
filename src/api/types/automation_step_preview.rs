@@ -2,12 +2,15 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct AutomationStepPreview {
-    /// The step's action type: `email` or `message`.
+    /// The step's action type: `email`, `message` or `logic_branch`.
     pub action_type: AutomationStepPreviewActionType,
+    /// The branch the member takes. `null` unless a `logic_branch` step branched.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch: Option<String>,
     /// The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. `null` unless an `email` step sends.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub html: Option<String>,
-    /// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation.
+    /// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches.
     pub outcome: AutomationStepPreviewOutcome,
     /// The inbox preview line after the subject. `null` when the email has none.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -33,6 +36,7 @@ impl AutomationStepPreview {
 #[non_exhaustive]
 pub struct AutomationStepPreviewBuilder {
     action_type: Option<AutomationStepPreviewActionType>,
+    branch: Option<String>,
     html: Option<String>,
     outcome: Option<AutomationStepPreviewOutcome>,
     preheader: Option<String>,
@@ -44,6 +48,11 @@ pub struct AutomationStepPreviewBuilder {
 impl AutomationStepPreviewBuilder {
     pub fn action_type(mut self, value: AutomationStepPreviewActionType) -> Self {
         self.action_type = Some(value);
+        self
+    }
+
+    pub fn branch(mut self, value: impl Into<String>) -> Self {
+        self.branch = Some(value.into());
         self
     }
 
@@ -86,6 +95,7 @@ impl AutomationStepPreviewBuilder {
             action_type: self
                 .action_type
                 .ok_or_else(|| BuildError::missing_field("action_type"))?,
+            branch: self.branch,
             html: self.html,
             outcome: self
                 .outcome

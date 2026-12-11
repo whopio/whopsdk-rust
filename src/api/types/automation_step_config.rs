@@ -8,6 +8,8 @@ pub enum AutomationStepConfig {
     AutomationStepEmailConfig(AutomationStepEmailConfig),
 
     AutomationStepMessageConfig(AutomationStepMessageConfig),
+
+    AutomationStepBranchConfig(AutomationStepBranchConfig),
 }
 
 impl AutomationStepConfig {
@@ -21,6 +23,10 @@ impl AutomationStepConfig {
 
     pub fn is_automation_step_message_config(&self) -> bool {
         matches!(self, Self::AutomationStepMessageConfig(_))
+    }
+
+    pub fn is_automation_step_branch_config(&self) -> bool {
+        matches!(self, Self::AutomationStepBranchConfig(_))
     }
 
     pub fn as_automation_step_wait_config(&self) -> Option<&AutomationStepWaitConfig> {
@@ -64,6 +70,20 @@ impl AutomationStepConfig {
             _ => None,
         }
     }
+
+    pub fn as_automation_step_branch_config(&self) -> Option<&AutomationStepBranchConfig> {
+        match self {
+            Self::AutomationStepBranchConfig(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_automation_step_branch_config(self) -> Option<AutomationStepBranchConfig> {
+        match self {
+            Self::AutomationStepBranchConfig(value) => Some(value),
+            _ => None,
+        }
+    }
 }
 
 impl fmt::Display for AutomationStepConfig {
@@ -80,6 +100,11 @@ impl fmt::Display for AutomationStepConfig {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::AutomationStepMessageConfig(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::AutomationStepBranchConfig(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

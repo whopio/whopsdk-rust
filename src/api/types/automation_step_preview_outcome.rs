@@ -1,12 +1,13 @@
 pub use crate::prelude::*;
 
-/// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation.
+/// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AutomationStepPreviewOutcome {
     Sent,
     Skipped,
     Exited,
+    Branched,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -18,6 +19,7 @@ impl Serialize for AutomationStepPreviewOutcome {
             Self::Sent => serializer.serialize_str("sent"),
             Self::Skipped => serializer.serialize_str("skipped"),
             Self::Exited => serializer.serialize_str("exited"),
+            Self::Branched => serializer.serialize_str("branched"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -30,6 +32,7 @@ impl<'de> Deserialize<'de> for AutomationStepPreviewOutcome {
             "sent" => Ok(Self::Sent),
             "skipped" => Ok(Self::Skipped),
             "exited" => Ok(Self::Exited),
+            "branched" => Ok(Self::Branched),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -41,6 +44,7 @@ impl fmt::Display for AutomationStepPreviewOutcome {
             Self::Sent => write!(f, "sent"),
             Self::Skipped => write!(f, "skipped"),
             Self::Exited => write!(f, "exited"),
+            Self::Branched => write!(f, "branched"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
