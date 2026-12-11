@@ -5053,8 +5053,8 @@ async fn main() {
         .decline(
             &"id".to_string(),
             &DeclineAdsRequest {
+                note: "This promotes last year's cohort.".to_string(),
                 reason: DeclineAdsRequestReason::OffBrand,
-                note: None,
             },
             None,
         )
@@ -5082,7 +5082,7 @@ async fn main() {
 <dl>
 <dd>
 
-**note:** `Option<String>` — More detail on why you decline the ad.
+**note:** `String` — What to change in the ad. The user who added the ad sees this note.
     
 </dd>
 </dl>

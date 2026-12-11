@@ -121,7 +121,7 @@ pub struct Ad {
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     #[serde(default)]
     pub custom_event_values: HashMap<String, serde_json::Value>,
-    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decline_note: Option<String>,
     /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.

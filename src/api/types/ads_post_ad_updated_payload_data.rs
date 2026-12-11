@@ -21,7 +21,7 @@ pub struct PostAdUpdatedPayloadData {
     pub created_at: String,
     #[serde(default)]
     pub creatives: Vec<AdCreative>,
-    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decline_note: Option<String>,
     /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
