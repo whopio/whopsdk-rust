@@ -1431,14 +1431,6 @@ async fn main() {
     
 </dd>
 </dl>
-
-<dl>
-<dd>
-
-**industry_type:** `Option<serde_json::Value>` 
-    
-</dd>
-</dl>
 </dd>
 </dl>
 

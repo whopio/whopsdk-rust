@@ -8,9 +8,6 @@ pub struct AppApiKey {
     /// The key's secret token, sent as a bearer token to authenticate requests on the app's behalf.
     #[serde(default)]
     pub token: String,
-    /// The unique identifier for the private api key.
-    #[serde(default)]
-    pub id: String,
 }
 
 impl AppApiKey {
@@ -24,7 +21,6 @@ impl AppApiKey {
 pub struct AppApiKeyBuilder {
     created_at: Option<String>,
     token: Option<String>,
-    id: Option<String>,
 }
 
 impl AppApiKeyBuilder {
@@ -38,16 +34,10 @@ impl AppApiKeyBuilder {
         self
     }
 
-    pub fn id(mut self, value: impl Into<String>) -> Self {
-        self.id = Some(value.into());
-        self
-    }
-
     /// Consumes the builder and constructs a [`AppApiKey`].
     /// This method will fail if any of the following fields are not set:
     /// - [`created_at`](AppApiKeyBuilder::created_at)
     /// - [`token`](AppApiKeyBuilder::token)
-    /// - [`id`](AppApiKeyBuilder::id)
     pub fn build(self) -> Result<AppApiKey, BuildError> {
         Ok(AppApiKey {
             created_at: self
@@ -56,7 +46,6 @@ impl AppApiKeyBuilder {
             token: self
                 .token
                 .ok_or_else(|| BuildError::missing_field("token"))?,
-            id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
         })
     }
 }

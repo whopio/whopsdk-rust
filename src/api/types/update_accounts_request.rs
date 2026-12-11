@@ -148,8 +148,6 @@ pub struct UpdateAccountsRequest {
     /// Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub whop_partner_enabled: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub industry_type: Option<serde_json::Value>,
 }
 
 impl UpdateAccountsRequest {
@@ -209,7 +207,6 @@ pub struct UpdateAccountsRequestBuilder {
     use_logo_as_opengraph_image_fallback: Option<bool>,
     website: Option<String>,
     whop_partner_enabled: Option<bool>,
-    industry_type: Option<serde_json::Value>,
 }
 
 impl UpdateAccountsRequestBuilder {
@@ -462,11 +459,6 @@ impl UpdateAccountsRequestBuilder {
         self
     }
 
-    pub fn industry_type(mut self, value: serde_json::Value) -> Self {
-        self.industry_type = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`UpdateAccountsRequest`].
     pub fn build(self) -> Result<UpdateAccountsRequest, BuildError> {
         Ok(UpdateAccountsRequest {
@@ -518,7 +510,6 @@ impl UpdateAccountsRequestBuilder {
             use_logo_as_opengraph_image_fallback: self.use_logo_as_opengraph_image_fallback,
             website: self.website,
             whop_partner_enabled: self.whop_partner_enabled,
-            industry_type: self.industry_type,
         })
     }
 }
