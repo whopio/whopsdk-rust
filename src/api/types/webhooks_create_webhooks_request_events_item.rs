@@ -4,6 +4,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreateWebhooksRequestEventsItem {
     AccountUpdated,
+    AccountDeleted,
     AccountFinancingApproved,
     AccountFinancingDenied,
     AccountFinancingDisabled,
@@ -118,6 +119,7 @@ impl Serialize for CreateWebhooksRequestEventsItem {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::AccountUpdated => serializer.serialize_str("account.updated"),
+            Self::AccountDeleted => serializer.serialize_str("account.deleted"),
             Self::AccountFinancingApproved => {
                 serializer.serialize_str("account.financing_approved")
             }
@@ -265,6 +267,7 @@ impl<'de> Deserialize<'de> for CreateWebhooksRequestEventsItem {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
             "account.updated" => Ok(Self::AccountUpdated),
+            "account.deleted" => Ok(Self::AccountDeleted),
             "account.financing_approved" => Ok(Self::AccountFinancingApproved),
             "account.financing_denied" => Ok(Self::AccountFinancingDenied),
             "account.financing_disabled" => Ok(Self::AccountFinancingDisabled),
@@ -381,6 +384,7 @@ impl fmt::Display for CreateWebhooksRequestEventsItem {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::AccountUpdated => write!(f, "account.updated"),
+            Self::AccountDeleted => write!(f, "account.deleted"),
             Self::AccountFinancingApproved => write!(f, "account.financing_approved"),
             Self::AccountFinancingDenied => write!(f, "account.financing_denied"),
             Self::AccountFinancingDisabled => write!(f, "account.financing_disabled"),

@@ -490,6 +490,9 @@ src/api/types/accounts_list_accounts_response.rs
 src/api/types/accounts_list_accounts_response_page_info.rs
 src/api/types/accounts_list_query_request.rs
 src/api/types/accounts_me_query_request.rs
+src/api/types/accounts_post_account_deleted_payload.rs
+src/api/types/accounts_post_account_deleted_payload_api_version.rs
+src/api/types/accounts_post_account_deleted_payload_type.rs
 src/api/types/accounts_post_account_updated_payload.rs
 src/api/types/accounts_post_account_updated_payload_api_version.rs
 src/api/types/accounts_post_account_updated_payload_type.rs
