@@ -40,6 +40,8 @@ pub struct PostAdUpdatedPayloadData {
     pub issues: Vec<AdPlatformIssue>,
     #[serde(default)]
     pub primary_texts: Vec<AdText>,
+    #[serde(default)]
+    pub reference_files: Vec<File>,
     /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     pub status: PostAdUpdatedPayloadDataStatus,
     /// Display title of the ad.
@@ -80,6 +82,7 @@ pub struct PostAdUpdatedPayloadDataBuilder {
     id: Option<String>,
     issues: Option<Vec<AdPlatformIssue>>,
     primary_texts: Option<Vec<AdText>>,
+    reference_files: Option<Vec<File>>,
     status: Option<PostAdUpdatedPayloadDataStatus>,
     title: Option<String>,
     updated_at: Option<String>,
@@ -163,6 +166,11 @@ impl PostAdUpdatedPayloadDataBuilder {
         self
     }
 
+    pub fn reference_files(mut self, value: Vec<File>) -> Self {
+        self.reference_files = Some(value);
+        self
+    }
+
     pub fn status(mut self, value: PostAdUpdatedPayloadDataStatus) -> Self {
         self.status = Some(value);
         self
@@ -201,6 +209,7 @@ impl PostAdUpdatedPayloadDataBuilder {
     /// - [`id`](PostAdUpdatedPayloadDataBuilder::id)
     /// - [`issues`](PostAdUpdatedPayloadDataBuilder::issues)
     /// - [`primary_texts`](PostAdUpdatedPayloadDataBuilder::primary_texts)
+    /// - [`reference_files`](PostAdUpdatedPayloadDataBuilder::reference_files)
     /// - [`status`](PostAdUpdatedPayloadDataBuilder::status)
     /// - [`updated_at`](PostAdUpdatedPayloadDataBuilder::updated_at)
     /// - [`url_parameters`](PostAdUpdatedPayloadDataBuilder::url_parameters)
@@ -241,6 +250,9 @@ impl PostAdUpdatedPayloadDataBuilder {
             primary_texts: self
                 .primary_texts
                 .ok_or_else(|| BuildError::missing_field("primary_texts"))?,
+            reference_files: self
+                .reference_files
+                .ok_or_else(|| BuildError::missing_field("reference_files"))?,
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,

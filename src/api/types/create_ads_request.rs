@@ -26,6 +26,9 @@ pub struct CreateAdsRequest {
     /// The primary text shown in the ad body. Several entries make text variations.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub primary_texts: Option<Vec<CreateAdsRequestPrimaryTextsItem>>,
+    /// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reference_files: Option<Vec<CreateAdsRequestReferenceFilesItem>>,
     /// The display name of the ad.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -54,6 +57,7 @@ pub struct CreateAdsRequestBuilder {
     descriptions: Option<Vec<CreateAdsRequestDescriptionsItem>>,
     headlines: Option<Vec<CreateAdsRequestHeadlinesItem>>,
     primary_texts: Option<Vec<CreateAdsRequestPrimaryTextsItem>>,
+    reference_files: Option<Vec<CreateAdsRequestReferenceFilesItem>>,
     title: Option<String>,
     url: Option<String>,
     url_parameters: Option<HashMap<String, serde_json::Value>>,
@@ -100,6 +104,11 @@ impl CreateAdsRequestBuilder {
         self
     }
 
+    pub fn reference_files(mut self, value: Vec<CreateAdsRequestReferenceFilesItem>) -> Self {
+        self.reference_files = Some(value);
+        self
+    }
+
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -126,6 +135,7 @@ impl CreateAdsRequestBuilder {
             descriptions: self.descriptions,
             headlines: self.headlines,
             primary_texts: self.primary_texts,
+            reference_files: self.reference_files,
             title: self.title,
             url: self.url,
             url_parameters: self.url_parameters,

@@ -173,6 +173,8 @@ pub struct Ad {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub reach: f64,
+    #[serde(default)]
+    pub reference_files: Vec<File>,
     /// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub result_event: Option<AdResultEvent>,
@@ -299,6 +301,7 @@ pub struct AdBuilder {
     purchase_value: Option<f64>,
     purchases: Option<f64>,
     reach: Option<f64>,
+    reference_files: Option<Vec<File>>,
     result_event: Option<AdResultEvent>,
     result_event_name: Option<String>,
     results: Option<f64>,
@@ -551,6 +554,11 @@ impl AdBuilder {
         self
     }
 
+    pub fn reference_files(mut self, value: Vec<File>) -> Self {
+        self.reference_files = Some(value);
+        self
+    }
+
     pub fn result_event(mut self, value: AdResultEvent) -> Self {
         self.result_event = Some(value);
         self
@@ -679,6 +687,7 @@ impl AdBuilder {
     /// - [`purchase_value`](AdBuilder::purchase_value)
     /// - [`purchases`](AdBuilder::purchases)
     /// - [`reach`](AdBuilder::reach)
+    /// - [`reference_files`](AdBuilder::reference_files)
     /// - [`return_on_ad_spend`](AdBuilder::return_on_ad_spend)
     /// - [`schedule_value`](AdBuilder::schedule_value)
     /// - [`schedules`](AdBuilder::schedules)
@@ -799,6 +808,9 @@ impl AdBuilder {
             reach: self
                 .reach
                 .ok_or_else(|| BuildError::missing_field("reach"))?,
+            reference_files: self
+                .reference_files
+                .ok_or_else(|| BuildError::missing_field("reference_files"))?,
             result_event: self.result_event,
             result_event_name: self.result_event_name,
             results: self.results,

@@ -810,6 +810,7 @@ src/api/types/ads_create_ads_request_creatives_item_format.rs
 src/api/types/ads_create_ads_request_descriptions_item.rs
 src/api/types/ads_create_ads_request_headlines_item.rs
 src/api/types/ads_create_ads_request_primary_texts_item.rs
+src/api/types/ads_create_ads_request_reference_files_item.rs
 src/api/types/ads_decline_ads_request_reason.rs
 src/api/types/ads_delete_ads_response.rs
 src/api/types/ads_duplicate_ads_response.rs
@@ -847,6 +848,7 @@ src/api/types/ads_update_ads_request_creatives_item_format.rs
 src/api/types/ads_update_ads_request_descriptions_item.rs
 src/api/types/ads_update_ads_request_headlines_item.rs
 src/api/types/ads_update_ads_request_primary_texts_item.rs
+src/api/types/ads_update_ads_request_reference_files_item.rs
 src/api/types/affiliate.rs
 src/api/types/affiliate_applies_to_payments.rs
 src/api/types/affiliate_applies_to_products.rs

@@ -5,7 +5,7 @@ pub struct UpdateAdsRequest {
     /// The call-to-action button shown on the ad.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub call_to_action: Option<UpdateAdsRequestCallToAction>,
-    /// The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+    /// The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creatives: Option<Vec<UpdateAdsRequestCreativesItem>>,
     /// The description shown on the ad.
@@ -17,6 +17,9 @@ pub struct UpdateAdsRequest {
     /// The primary text shown in the ad body. Several entries make text variations.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub primary_texts: Option<Vec<UpdateAdsRequestPrimaryTextsItem>>,
+    /// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reference_files: Option<Vec<UpdateAdsRequestReferenceFilesItem>>,
     /// The display name of the ad.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -42,6 +45,7 @@ pub struct UpdateAdsRequestBuilder {
     descriptions: Option<Vec<UpdateAdsRequestDescriptionsItem>>,
     headlines: Option<Vec<UpdateAdsRequestHeadlinesItem>>,
     primary_texts: Option<Vec<UpdateAdsRequestPrimaryTextsItem>>,
+    reference_files: Option<Vec<UpdateAdsRequestReferenceFilesItem>>,
     title: Option<String>,
     url: Option<String>,
     url_parameters: Option<HashMap<String, serde_json::Value>>,
@@ -73,6 +77,11 @@ impl UpdateAdsRequestBuilder {
         self
     }
 
+    pub fn reference_files(mut self, value: Vec<UpdateAdsRequestReferenceFilesItem>) -> Self {
+        self.reference_files = Some(value);
+        self
+    }
+
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -96,6 +105,7 @@ impl UpdateAdsRequestBuilder {
             descriptions: self.descriptions,
             headlines: self.headlines,
             primary_texts: self.primary_texts,
+            reference_files: self.reference_files,
             title: self.title,
             url: self.url,
             url_parameters: self.url_parameters,
