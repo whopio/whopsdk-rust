@@ -334,7 +334,7 @@ impl MembershipsClient {
             .await
     }
 
-    /// Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+    /// Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
     ///
     /// # Arguments
     ///
@@ -588,6 +588,71 @@ impl MembershipsClient {
                 base_url,
                 Method::POST,
                 &format!("memberships/{}/cancel", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - Membership ID (`mem_` tag).
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .memberships
+    ///         .change_variant(
+    ///             &"id".to_string(),
+    ///             &ChangeVariantMembershipsRequest {
+    ///                 variant_id: "plan_xxxxxxxxxxxxxx".to_string(),
+    ///                 proration_behavior: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn change_variant(
+        &self,
+        id: &str,
+        request: &ChangeVariantMembershipsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<Membership, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-09-1".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("memberships/{}/change_variant", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,

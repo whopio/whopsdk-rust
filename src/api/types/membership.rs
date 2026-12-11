@@ -55,6 +55,9 @@ pub struct Membership {
     /// The variant's current up-front price, in the variant's currency. A list price, not necessarily what the buyer paid. `amount` is `"0.00"` when the first charge is free.
     #[serde(default)]
     pub initial_price: Money,
+    /// The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub latest_variant_change: Option<LatestMembershipVariantChange>,
     /// The software license key for this membership. Only present when the product includes a software licensing experience.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub license_key: Option<String>,
@@ -91,6 +94,9 @@ pub struct Membership {
     /// The variant's renewal price, in the variant's currency, after any promo code that still applies. A membership billed in the buyer's local currency is charged this price converted at the exchange rate on each billing date. `null` for non-renewing memberships.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub renewal_price: Option<Money>,
+    /// The variant scheduled to replace the current variant at renewal, prefixed `plan_`. `null` when no change is scheduled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scheduled_variant_id: Option<String>,
     /// Paid installments counted so far on a split pay membership. `null` when the membership is not on split pay, or before its first installment is counted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub split_pay_current_payments: Option<i64>,
@@ -137,6 +143,7 @@ pub struct MembershipBuilder {
     feedback_option: Option<MembershipFeedbackOption>,
     id: Option<String>,
     initial_price: Option<Money>,
+    latest_variant_change: Option<LatestMembershipVariantChange>,
     license_key: Option<String>,
     manage_url: Option<String>,
     member: Option<MembershipMember>,
@@ -149,6 +156,7 @@ pub struct MembershipBuilder {
     product_id: Option<String>,
     promo_code_id: Option<String>,
     renewal_price: Option<Money>,
+    scheduled_variant_id: Option<String>,
     split_pay_current_payments: Option<i64>,
     split_pay_required_payments: Option<i64>,
     status: Option<MembershipStatus>,
@@ -248,6 +256,11 @@ impl MembershipBuilder {
         self
     }
 
+    pub fn latest_variant_change(mut self, value: LatestMembershipVariantChange) -> Self {
+        self.latest_variant_change = Some(value);
+        self
+    }
+
     pub fn license_key(mut self, value: impl Into<String>) -> Self {
         self.license_key = Some(value.into());
         self
@@ -305,6 +318,11 @@ impl MembershipBuilder {
 
     pub fn renewal_price(mut self, value: Money) -> Self {
         self.renewal_price = Some(value);
+        self
+    }
+
+    pub fn scheduled_variant_id(mut self, value: impl Into<String>) -> Self {
+        self.scheduled_variant_id = Some(value.into());
         self
     }
 
@@ -379,6 +397,7 @@ impl MembershipBuilder {
             initial_price: self
                 .initial_price
                 .ok_or_else(|| BuildError::missing_field("initial_price"))?,
+            latest_variant_change: self.latest_variant_change,
             license_key: self.license_key,
             manage_url: self.manage_url,
             member: self.member,
@@ -397,6 +416,7 @@ impl MembershipBuilder {
                 .ok_or_else(|| BuildError::missing_field("product_id"))?,
             promo_code_id: self.promo_code_id,
             renewal_price: self.renewal_price,
+            scheduled_variant_id: self.scheduled_variant_id,
             split_pay_current_payments: self.split_pay_current_payments,
             split_pay_required_payments: self.split_pay_required_payments,
             status: self

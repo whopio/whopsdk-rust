@@ -1309,6 +1309,7 @@ src/api/types/cashback_rules_list_cashback_rules_response.rs
 src/api/types/cashback_rules_list_cashback_rules_response_page_info.rs
 src/api/types/cashback_rules_list_query_request.rs
 src/api/types/challenge_passkeys_request.rs
+src/api/types/change_variant_memberships_request.rs
 src/api/types/channel.rs
 src/api/types/channel_account.rs
 src/api/types/channel_kind.rs
@@ -2274,6 +2275,8 @@ src/api/types/invoices_update_invoices_request_items_item_variant_visibility.rs
 src/api/types/invoices_update_invoices_request_payment_method_configuration.rs
 src/api/types/issue_invoices_request.rs
 src/api/types/languages.rs
+src/api/types/latest_membership_variant_change.rs
+src/api/types/latest_membership_variant_change_status.rs
 src/api/types/leaderboard_query_request.rs
 src/api/types/ledger_account.rs
 src/api/types/ledger_account_balances_item.rs
@@ -2465,6 +2468,7 @@ src/api/types/membership_most_recent_action.rs
 src/api/types/membership_product.rs
 src/api/types/membership_status.rs
 src/api/types/memberships_assign_affiliate_memberships_request_commission_type.rs
+src/api/types/memberships_change_variant_memberships_request_proration_behavior.rs
 src/api/types/memberships_invite_memberships_response.rs
 src/api/types/memberships_list_memberships_request_direction.rs
 src/api/types/memberships_list_memberships_request_order.rs

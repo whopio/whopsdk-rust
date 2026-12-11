@@ -11,6 +11,7 @@ pub enum BillingReasons {
     Manual,
     Subscription,
     AddOn,
+    VariantChange,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -26,6 +27,7 @@ impl Serialize for BillingReasons {
             Self::Manual => serializer.serialize_str("manual"),
             Self::Subscription => serializer.serialize_str("subscription"),
             Self::AddOn => serializer.serialize_str("add_on"),
+            Self::VariantChange => serializer.serialize_str("variant_change"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -42,6 +44,7 @@ impl<'de> Deserialize<'de> for BillingReasons {
             "manual" => Ok(Self::Manual),
             "subscription" => Ok(Self::Subscription),
             "add_on" => Ok(Self::AddOn),
+            "variant_change" => Ok(Self::VariantChange),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -57,6 +60,7 @@ impl fmt::Display for BillingReasons {
             Self::Manual => write!(f, "manual"),
             Self::Subscription => write!(f, "subscription"),
             Self::AddOn => write!(f, "add_on"),
+            Self::VariantChange => write!(f, "variant_change"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

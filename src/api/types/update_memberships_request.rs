@@ -27,6 +27,9 @@ pub struct UpdateMembershipsRequest {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub renewal_price: Option<f64>,
+    /// The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scheduled_variant_id: Option<String>,
 }
 
 impl UpdateMembershipsRequest {
@@ -45,6 +48,7 @@ pub struct UpdateMembershipsRequestBuilder {
     metadata: Option<HashMap<String, serde_json::Value>>,
     payment_method_id: Option<String>,
     renewal_price: Option<f64>,
+    scheduled_variant_id: Option<String>,
 }
 
 impl UpdateMembershipsRequestBuilder {
@@ -83,6 +87,11 @@ impl UpdateMembershipsRequestBuilder {
         self
     }
 
+    pub fn scheduled_variant_id(mut self, value: impl Into<String>) -> Self {
+        self.scheduled_variant_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`UpdateMembershipsRequest`].
     pub fn build(self) -> Result<UpdateMembershipsRequest, BuildError> {
         Ok(UpdateMembershipsRequest {
@@ -93,6 +102,7 @@ impl UpdateMembershipsRequestBuilder {
             metadata: self.metadata,
             payment_method_id: self.payment_method_id,
             renewal_price: self.renewal_price,
+            scheduled_variant_id: self.scheduled_variant_id,
         })
     }
 }
