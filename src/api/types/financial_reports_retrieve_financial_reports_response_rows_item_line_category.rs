@@ -58,6 +58,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     CapitalWithholdingReversal,
     CardInterchange,
     CardInterchangeReceivable,
+    CardIssuingFee,
     CardLoadDeposit,
     CardLoadTransfer,
     CardSpendAuthorization,
@@ -245,6 +246,7 @@ pub enum RetrieveFinancialReportsResponseRowsItemLineCategory {
     PspBankPullClearing,
     PspBankPullSettlement,
     PspBillingFee,
+    PspCardIssuingFee,
     PspClawbackFee,
     PspClawbackSettlement,
     PspClawbackSettlementReversal,
@@ -444,6 +446,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::CardInterchangeReceivable => {
                 serializer.serialize_str("card_interchange_receivable")
             }
+            Self::CardIssuingFee => serializer.serialize_str("card_issuing_fee"),
             Self::CardLoadDeposit => serializer.serialize_str("card_load_deposit"),
             Self::CardLoadTransfer => serializer.serialize_str("card_load_transfer"),
             Self::CardSpendAuthorization => serializer.serialize_str("card_spend_authorization"),
@@ -771,6 +774,7 @@ impl Serialize for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PspBankPullClearing => serializer.serialize_str("psp_bank_pull_clearing"),
             Self::PspBankPullSettlement => serializer.serialize_str("psp_bank_pull_settlement"),
             Self::PspBillingFee => serializer.serialize_str("psp_billing_fee"),
+            Self::PspCardIssuingFee => serializer.serialize_str("psp_card_issuing_fee"),
             Self::PspClawbackFee => serializer.serialize_str("psp_clawback_fee"),
             Self::PspClawbackSettlement => serializer.serialize_str("psp_clawback_settlement"),
             Self::PspClawbackSettlementReversal => {
@@ -1021,6 +1025,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "capital_withholding_reversal" => Ok(Self::CapitalWithholdingReversal),
             "card_interchange" => Ok(Self::CardInterchange),
             "card_interchange_receivable" => Ok(Self::CardInterchangeReceivable),
+            "card_issuing_fee" => Ok(Self::CardIssuingFee),
             "card_load_deposit" => Ok(Self::CardLoadDeposit),
             "card_load_transfer" => Ok(Self::CardLoadTransfer),
             "card_spend_authorization" => Ok(Self::CardSpendAuthorization),
@@ -1228,6 +1233,7 @@ impl<'de> Deserialize<'de> for RetrieveFinancialReportsResponseRowsItemLineCateg
             "psp_bank_pull_clearing" => Ok(Self::PspBankPullClearing),
             "psp_bank_pull_settlement" => Ok(Self::PspBankPullSettlement),
             "psp_billing_fee" => Ok(Self::PspBillingFee),
+            "psp_card_issuing_fee" => Ok(Self::PspCardIssuingFee),
             "psp_clawback_fee" => Ok(Self::PspClawbackFee),
             "psp_clawback_settlement" => Ok(Self::PspClawbackSettlement),
             "psp_clawback_settlement_reversal" => Ok(Self::PspClawbackSettlementReversal),
@@ -1415,6 +1421,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::CapitalWithholdingReversal => write!(f, "capital_withholding_reversal"),
             Self::CardInterchange => write!(f, "card_interchange"),
             Self::CardInterchangeReceivable => write!(f, "card_interchange_receivable"),
+            Self::CardIssuingFee => write!(f, "card_issuing_fee"),
             Self::CardLoadDeposit => write!(f, "card_load_deposit"),
             Self::CardLoadTransfer => write!(f, "card_load_transfer"),
             Self::CardSpendAuthorization => write!(f, "card_spend_authorization"),
@@ -1662,6 +1669,7 @@ impl fmt::Display for RetrieveFinancialReportsResponseRowsItemLineCategory {
             Self::PspBankPullClearing => write!(f, "psp_bank_pull_clearing"),
             Self::PspBankPullSettlement => write!(f, "psp_bank_pull_settlement"),
             Self::PspBillingFee => write!(f, "psp_billing_fee"),
+            Self::PspCardIssuingFee => write!(f, "psp_card_issuing_fee"),
             Self::PspClawbackFee => write!(f, "psp_clawback_fee"),
             Self::PspClawbackSettlement => write!(f, "psp_clawback_settlement"),
             Self::PspClawbackSettlementReversal => write!(f, "psp_clawback_settlement_reversal"),

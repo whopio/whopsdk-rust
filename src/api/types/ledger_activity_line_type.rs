@@ -158,6 +158,8 @@ pub enum LedgerActivityLineType {
     CardInterchange,
     PlatformInterchangeShareExpense,
     PlatformInterchangeSharePayable,
+    CardIssuingFee,
+    PspCardIssuingFee,
     AccountSettlement,
     CurrencyConversionOutgoing,
     CurrencyConversionIncoming,
@@ -626,6 +628,8 @@ impl Serialize for LedgerActivityLineType {
             Self::PlatformInterchangeSharePayable => {
                 serializer.serialize_str("platform_interchange_share_payable")
             }
+            Self::CardIssuingFee => serializer.serialize_str("card_issuing_fee"),
+            Self::PspCardIssuingFee => serializer.serialize_str("psp_card_issuing_fee"),
             Self::AccountSettlement => serializer.serialize_str("account_settlement"),
             Self::CurrencyConversionOutgoing => {
                 serializer.serialize_str("currency_conversion_outgoing")
@@ -1127,6 +1131,8 @@ impl<'de> Deserialize<'de> for LedgerActivityLineType {
             "card_interchange" => Ok(Self::CardInterchange),
             "platform_interchange_share_expense" => Ok(Self::PlatformInterchangeShareExpense),
             "platform_interchange_share_payable" => Ok(Self::PlatformInterchangeSharePayable),
+            "card_issuing_fee" => Ok(Self::CardIssuingFee),
+            "psp_card_issuing_fee" => Ok(Self::PspCardIssuingFee),
             "account_settlement" => Ok(Self::AccountSettlement),
             "currency_conversion_outgoing" => Ok(Self::CurrencyConversionOutgoing),
             "currency_conversion_incoming" => Ok(Self::CurrencyConversionIncoming),
@@ -1549,6 +1555,8 @@ impl fmt::Display for LedgerActivityLineType {
             Self::PlatformInterchangeSharePayable => {
                 write!(f, "platform_interchange_share_payable")
             }
+            Self::CardIssuingFee => write!(f, "card_issuing_fee"),
+            Self::PspCardIssuingFee => write!(f, "psp_card_issuing_fee"),
             Self::AccountSettlement => write!(f, "account_settlement"),
             Self::CurrencyConversionOutgoing => write!(f, "currency_conversion_outgoing"),
             Self::CurrencyConversionIncoming => write!(f, "currency_conversion_incoming"),
