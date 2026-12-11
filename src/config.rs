@@ -46,7 +46,7 @@ impl Default for ClientConfig {
                 ("X-Fern-Language".to_string(), "Rust".to_string()),
                 ("Api-Version-Date".to_string(), "2026-12-09-3".to_string()),
                 ("X-Fern-SDK-Name".to_string(), "whop_sdk".to_string()),
-                ("X-Fern-SDK-Version".to_string(), "2.8.1".to_string()),
+                ("X-Fern-SDK-Version".to_string(), "2.9.0".to_string()),
             ]),
             user_agent: "Api Rust SDK".to_string(),
             reqwest_client: None,

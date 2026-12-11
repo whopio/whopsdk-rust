@@ -35,7 +35,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-whop_sdk = "2.8.1"
+whop_sdk = "2.9.0"
 ```
 
 Or install via cargo:

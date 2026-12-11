@@ -1,6 +1,6 @@
 [package]
 name = "whop_sdk"
-version = "2.8.1"
+version = "2.9.0"
 edition = "2021"
 description = "The official Rust SDK for the Whop API."
 license = "Apache-2.0"
