@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The resource to export, e.g. `payouts`, `receipts`, or `members`.
+/// The resource to export, such as `payouts`, `receipts`, or `members`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreateExportsRequestResource {
@@ -31,6 +31,7 @@ pub enum CreateExportsRequestResource {
     Webhooks,
     Members,
     Receipts,
+    TaxReports,
     UnclaimedMemberships,
     Memberships,
     TrackingLinks,
@@ -75,6 +76,7 @@ impl Serialize for CreateExportsRequestResource {
             Self::Webhooks => serializer.serialize_str("webhooks"),
             Self::Members => serializer.serialize_str("members"),
             Self::Receipts => serializer.serialize_str("receipts"),
+            Self::TaxReports => serializer.serialize_str("tax_reports"),
             Self::UnclaimedMemberships => serializer.serialize_str("unclaimed_memberships"),
             Self::Memberships => serializer.serialize_str("memberships"),
             Self::TrackingLinks => serializer.serialize_str("tracking_links"),
@@ -120,6 +122,7 @@ impl<'de> Deserialize<'de> for CreateExportsRequestResource {
             "webhooks" => Ok(Self::Webhooks),
             "members" => Ok(Self::Members),
             "receipts" => Ok(Self::Receipts),
+            "tax_reports" => Ok(Self::TaxReports),
             "unclaimed_memberships" => Ok(Self::UnclaimedMemberships),
             "memberships" => Ok(Self::Memberships),
             "tracking_links" => Ok(Self::TrackingLinks),
@@ -164,6 +167,7 @@ impl fmt::Display for CreateExportsRequestResource {
             Self::Webhooks => write!(f, "webhooks"),
             Self::Members => write!(f, "members"),
             Self::Receipts => write!(f, "receipts"),
+            Self::TaxReports => write!(f, "tax_reports"),
             Self::UnclaimedMemberships => write!(f, "unclaimed_memberships"),
             Self::Memberships => write!(f, "memberships"),
             Self::TrackingLinks => write!(f, "tracking_links"),

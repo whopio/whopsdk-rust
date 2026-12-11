@@ -8,15 +8,15 @@ pub struct CreateExportsRequest {
     /// Column keys to include. Empty means all columns for the resource.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub columns: Option<Vec<String>>,
-    /// Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+    /// Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filters: Option<HashMap<String, serde_json::Value>>,
-    /// The resource to export, e.g. `payouts`, `receipts`, or `members`.
+    /// The resource to export, such as `payouts`, `receipts`, or `members`.
     pub resource: CreateExportsRequestResource,
     /// Whether to send an email when the export is ready. Defaults to `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_email: Option<bool>,
-    /// IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
+    /// IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
 }
