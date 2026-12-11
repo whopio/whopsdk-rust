@@ -9,6 +9,9 @@ pub struct Product {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub average_review_rating: f64,
+    /// Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub business_type: Option<String>,
     /// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
     #[serde(default)]
     pub collect_shipping_address: bool,
@@ -39,6 +42,8 @@ pub struct Product {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub external_identifier: Option<String>,
     #[serde(default)]
+    pub faq: Vec<ProductFaq>,
+    #[serde(default)]
     pub gallery_images: Vec<ProductGalleryImage>,
     /// Commission rate affiliates earn through the global affiliate program.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -54,6 +59,9 @@ pub struct Product {
     /// Product ID, prefixed `prod_`.
     #[serde(default)]
     pub id: String,
+    /// Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub industry_type: Option<String>,
     #[serde(default)]
     pub labels: Vec<String>,
     /// Logo image URL shown on product pages and in search results. `null` when the product has no logo.
@@ -79,6 +87,9 @@ pub struct Product {
     /// User who owns the account selling this product.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owner_user: Option<HashMap<String, serde_json::Value>>,
+    /// Display settings of the product page.
+    #[serde(default)]
+    pub product_page_config: ProductPageConfig,
     /// Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code: Option<HashMap<String, serde_json::Value>>,
@@ -128,6 +139,7 @@ impl Product {
 pub struct ProductBuilder {
     account: Option<HashMap<String, serde_json::Value>>,
     average_review_rating: Option<f64>,
+    business_type: Option<String>,
     collect_shipping_address: Option<bool>,
     created_at: Option<String>,
     custom_cta: Option<ProductCustomCta>,
@@ -138,11 +150,13 @@ pub struct ProductBuilder {
     dimensions: Option<ProductDimensions>,
     experiences: Option<Vec<ProductExperience>>,
     external_identifier: Option<String>,
+    faq: Option<Vec<ProductFaq>>,
     gallery_images: Option<Vec<ProductGalleryImage>>,
     global_affiliate_percentage: Option<f64>,
     global_affiliate_status: Option<ProductGlobalAffiliateStatus>,
     headline: Option<String>,
     id: Option<String>,
+    industry_type: Option<String>,
     labels: Option<Vec<String>>,
     logo_url: Option<String>,
     marketplace_status: Option<ProductMarketplaceStatus>,
@@ -151,6 +165,7 @@ pub struct ProductBuilder {
     member_count: Option<f64>,
     metadata: Option<HashMap<String, serde_json::Value>>,
     owner_user: Option<HashMap<String, serde_json::Value>>,
+    product_page_config: Option<ProductPageConfig>,
     product_tax_code: Option<HashMap<String, serde_json::Value>>,
     published_reviews_count: Option<f64>,
     route: Option<String>,
@@ -173,6 +188,11 @@ impl ProductBuilder {
 
     pub fn average_review_rating(mut self, value: f64) -> Self {
         self.average_review_rating = Some(value);
+        self
+    }
+
+    pub fn business_type(mut self, value: impl Into<String>) -> Self {
+        self.business_type = Some(value.into());
         self
     }
 
@@ -226,6 +246,11 @@ impl ProductBuilder {
         self
     }
 
+    pub fn faq(mut self, value: Vec<ProductFaq>) -> Self {
+        self.faq = Some(value);
+        self
+    }
+
     pub fn gallery_images(mut self, value: Vec<ProductGalleryImage>) -> Self {
         self.gallery_images = Some(value);
         self
@@ -248,6 +273,11 @@ impl ProductBuilder {
 
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
+        self
+    }
+
+    pub fn industry_type(mut self, value: impl Into<String>) -> Self {
+        self.industry_type = Some(value.into());
         self
     }
 
@@ -288,6 +318,11 @@ impl ProductBuilder {
 
     pub fn owner_user(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.owner_user = Some(value);
+        self
+    }
+
+    pub fn product_page_config(mut self, value: ProductPageConfig) -> Self {
+        self.product_page_config = Some(value);
         self
     }
 
@@ -357,11 +392,13 @@ impl ProductBuilder {
     /// - [`collect_shipping_address`](ProductBuilder::collect_shipping_address)
     /// - [`created_at`](ProductBuilder::created_at)
     /// - [`experiences`](ProductBuilder::experiences)
+    /// - [`faq`](ProductBuilder::faq)
     /// - [`gallery_images`](ProductBuilder::gallery_images)
     /// - [`id`](ProductBuilder::id)
     /// - [`labels`](ProductBuilder::labels)
     /// - [`marketplace_status`](ProductBuilder::marketplace_status)
     /// - [`member_count`](ProductBuilder::member_count)
+    /// - [`product_page_config`](ProductBuilder::product_page_config)
     /// - [`published_reviews_count`](ProductBuilder::published_reviews_count)
     /// - [`route`](ProductBuilder::route)
     /// - [`title`](ProductBuilder::title)
@@ -373,6 +410,7 @@ impl ProductBuilder {
             average_review_rating: self
                 .average_review_rating
                 .ok_or_else(|| BuildError::missing_field("average_review_rating"))?,
+            business_type: self.business_type,
             collect_shipping_address: self
                 .collect_shipping_address
                 .ok_or_else(|| BuildError::missing_field("collect_shipping_address"))?,
@@ -389,6 +427,7 @@ impl ProductBuilder {
                 .experiences
                 .ok_or_else(|| BuildError::missing_field("experiences"))?,
             external_identifier: self.external_identifier,
+            faq: self.faq.ok_or_else(|| BuildError::missing_field("faq"))?,
             gallery_images: self
                 .gallery_images
                 .ok_or_else(|| BuildError::missing_field("gallery_images"))?,
@@ -396,6 +435,7 @@ impl ProductBuilder {
             global_affiliate_status: self.global_affiliate_status,
             headline: self.headline,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            industry_type: self.industry_type,
             labels: self
                 .labels
                 .ok_or_else(|| BuildError::missing_field("labels"))?,
@@ -410,6 +450,9 @@ impl ProductBuilder {
                 .ok_or_else(|| BuildError::missing_field("member_count"))?,
             metadata: self.metadata,
             owner_user: self.owner_user,
+            product_page_config: self
+                .product_page_config
+                .ok_or_else(|| BuildError::missing_field("product_page_config"))?,
             product_tax_code: self.product_tax_code,
             published_reviews_count: self
                 .published_reviews_count

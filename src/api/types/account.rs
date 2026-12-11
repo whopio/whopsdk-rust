@@ -7,6 +7,10 @@ pub struct Account {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub ads_spend_usd: Option<f64>,
+    /// Average star rating across this account's published reviews, from `1.0` to `5.0`. Returns `0.0` when the account has no published reviews.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub average_review_rating: f64,
     #[serde(default)]
     pub balances: Vec<AccountBalanceToken>,
     /// Account banner image URL.
@@ -146,6 +150,9 @@ pub struct Account {
     /// Default tax code for the account's products. `null` when the account has no default tax code.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub product_tax_code: Option<HashMap<String, serde_json::Value>>,
+    /// Published customer reviews across this account's products.
+    #[serde(default)]
+    pub published_reviews_count: i64,
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recommended_actions: Option<Vec<AccountRecommendedAction>>,
@@ -265,6 +272,7 @@ impl Account {
 #[non_exhaustive]
 pub struct AccountBuilder {
     ads_spend_usd: Option<f64>,
+    average_review_rating: Option<f64>,
     balances: Option<Vec<AccountBalanceToken>>,
     banner_image_url: Option<String>,
     business_address: Option<HashMap<String, serde_json::Value>>,
@@ -312,6 +320,7 @@ pub struct AccountBuilder {
     platform_credits: Option<Vec<Money>>,
     privacy_policy: Option<File>,
     product_tax_code: Option<HashMap<String, serde_json::Value>>,
+    published_reviews_count: Option<i64>,
     recommended_actions: Option<Vec<AccountRecommendedAction>>,
     reports: Option<TeamReports>,
     require2fa: Option<bool>,
@@ -352,6 +361,11 @@ pub struct AccountBuilder {
 impl AccountBuilder {
     pub fn ads_spend_usd(mut self, value: f64) -> Self {
         self.ads_spend_usd = Some(value);
+        self
+    }
+
+    pub fn average_review_rating(mut self, value: f64) -> Self {
+        self.average_review_rating = Some(value);
         self
     }
 
@@ -593,6 +607,11 @@ impl AccountBuilder {
         self
     }
 
+    pub fn published_reviews_count(mut self, value: i64) -> Self {
+        self.published_reviews_count = Some(value);
+        self
+    }
+
     pub fn recommended_actions(mut self, value: Vec<AccountRecommendedAction>) -> Self {
         self.recommended_actions = Some(value);
         self
@@ -770,6 +789,7 @@ impl AccountBuilder {
 
     /// Consumes the builder and constructs a [`Account`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`average_review_rating`](AccountBuilder::average_review_rating)
     /// - [`balances`](AccountBuilder::balances)
     /// - [`can_transfer_pending_balance_to_children`](AccountBuilder::can_transfer_pending_balance_to_children)
     /// - [`collect_vat_id`](AccountBuilder::collect_vat_id)
@@ -783,6 +803,7 @@ impl AccountBuilder {
     /// - [`orchestration_enabled`](AccountBuilder::orchestration_enabled)
     /// - [`owner`](AccountBuilder::owner)
     /// - [`platform_credits`](AccountBuilder::platform_credits)
+    /// - [`published_reviews_count`](AccountBuilder::published_reviews_count)
     /// - [`require2fa`](AccountBuilder::require2fa)
     /// - [`route`](AccountBuilder::route)
     /// - [`send_customer_emails`](AccountBuilder::send_customer_emails)
@@ -799,6 +820,9 @@ impl AccountBuilder {
     pub fn build(self) -> Result<Account, BuildError> {
         Ok(Account {
             ads_spend_usd: self.ads_spend_usd,
+            average_review_rating: self
+                .average_review_rating
+                .ok_or_else(|| BuildError::missing_field("average_review_rating"))?,
             balances: self
                 .balances
                 .ok_or_else(|| BuildError::missing_field("balances"))?,
@@ -872,6 +896,9 @@ impl AccountBuilder {
                 .ok_or_else(|| BuildError::missing_field("platform_credits"))?,
             privacy_policy: self.privacy_policy,
             product_tax_code: self.product_tax_code,
+            published_reviews_count: self
+                .published_reviews_count
+                .ok_or_else(|| BuildError::missing_field("published_reviews_count"))?,
             recommended_actions: self.recommended_actions,
             reports: self.reports,
             require2fa: self

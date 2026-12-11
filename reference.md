@@ -45198,7 +45198,7 @@ async fn main() {
 </details>
 
 ## Reviews
-<details><summary><code>client.reviews.<a href="/src/api/resources/reviews/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, product_id: Option&lt;Option&lt;String&gt;&gt;, min_stars: Option&lt;Option&lt;i64&gt;&gt;, max_stars: Option&lt;Option&lt;i64&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListReviewsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListReviewsRequestDirection&gt;&gt;, written_first: Option&lt;Option&lt;bool&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListReviewsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.reviews.<a href="/src/api/resources/reviews/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, product_id: Option&lt;Option&lt;String&gt;&gt;, min_stars: Option&lt;Option&lt;i64&gt;&gt;, pinned: Option&lt;Option&lt;bool&gt;&gt;, max_stars: Option&lt;Option&lt;i64&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListReviewsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListReviewsRequestDirection&gt;&gt;, written_first: Option&lt;Option&lt;bool&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListReviewsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -45277,6 +45277,14 @@ async fn main() {
 <dd>
 
 **min_stars:** `Option<i64>` — The minimum star rating to include in results, from 1 to 5 inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pinned:** `Option<bool>` — Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
     
 </dd>
 </dl>

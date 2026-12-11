@@ -19,6 +19,9 @@ pub struct ReviewListItem {
     /// Whether the reviewer paid for the product. Null if the payment status is unknown.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub paid_for_product: Option<bool>,
+    /// Whether the account pinned this review to its store page.
+    #[serde(default)]
+    pub pinned: bool,
     /// When the review was published, as an ISO 8601 timestamp. Null if unknown.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub published_at: Option<String>,
@@ -53,6 +56,7 @@ pub struct ReviewListItemBuilder {
     id: Option<String>,
     joined_at: Option<String>,
     paid_for_product: Option<bool>,
+    pinned: Option<bool>,
     published_at: Option<String>,
     stars: Option<i64>,
     status: Option<ReviewListItemStatus>,
@@ -92,6 +96,11 @@ impl ReviewListItemBuilder {
         self
     }
 
+    pub fn pinned(mut self, value: bool) -> Self {
+        self.pinned = Some(value);
+        self
+    }
+
     pub fn published_at(mut self, value: impl Into<String>) -> Self {
         self.published_at = Some(value.into());
         self
@@ -127,6 +136,7 @@ impl ReviewListItemBuilder {
     /// - [`attachments`](ReviewListItemBuilder::attachments)
     /// - [`created_at`](ReviewListItemBuilder::created_at)
     /// - [`id`](ReviewListItemBuilder::id)
+    /// - [`pinned`](ReviewListItemBuilder::pinned)
     /// - [`stars`](ReviewListItemBuilder::stars)
     /// - [`status`](ReviewListItemBuilder::status)
     /// - [`updated_at`](ReviewListItemBuilder::updated_at)
@@ -143,6 +153,9 @@ impl ReviewListItemBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             joined_at: self.joined_at,
             paid_for_product: self.paid_for_product,
+            pinned: self
+                .pinned
+                .ok_or_else(|| BuildError::missing_field("pinned"))?,
             published_at: self.published_at,
             stars: self
                 .stars

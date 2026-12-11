@@ -12,6 +12,9 @@ pub struct ReviewsListQueryRequest {
     /// The minimum star rating to include in results, from 1 to 5 inclusive.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub min_stars: Option<i64>,
+    /// Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pinned: Option<bool>,
     /// The maximum star rating to include in results, from 1 to 5 inclusive.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_stars: Option<i64>,
@@ -63,6 +66,7 @@ pub struct ReviewsListQueryRequestBuilder {
     account_id: Option<String>,
     product_id: Option<String>,
     min_stars: Option<i64>,
+    pinned: Option<bool>,
     max_stars: Option<i64>,
     created_before: Option<DateTime<FixedOffset>>,
     created_after: Option<DateTime<FixedOffset>>,
@@ -89,6 +93,11 @@ impl ReviewsListQueryRequestBuilder {
 
     pub fn min_stars(mut self, value: i64) -> Self {
         self.min_stars = Some(value);
+        self
+    }
+
+    pub fn pinned(mut self, value: bool) -> Self {
+        self.pinned = Some(value);
         self
     }
 
@@ -153,6 +162,7 @@ impl ReviewsListQueryRequestBuilder {
             account_id: self.account_id,
             product_id: self.product_id,
             min_stars: self.min_stars,
+            pinned: self.pinned,
             max_stars: self.max_stars,
             created_before: self.created_before,
             created_after: self.created_after,

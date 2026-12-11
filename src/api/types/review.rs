@@ -22,6 +22,9 @@ pub struct Review {
     /// Whether the reviewer paid for the product. Null if the payment status is unknown.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub paid_for_product: Option<bool>,
+    /// Whether the account pinned this review to its store page.
+    #[serde(default)]
+    pub pinned: bool,
     /// The product that this review was written for.
     #[serde(default)]
     pub product: ReviewProduct,
@@ -60,6 +63,7 @@ pub struct ReviewBuilder {
     id: Option<String>,
     joined_at: Option<String>,
     paid_for_product: Option<bool>,
+    pinned: Option<bool>,
     product: Option<ReviewProduct>,
     published_at: Option<String>,
     stars: Option<i64>,
@@ -105,6 +109,11 @@ impl ReviewBuilder {
         self
     }
 
+    pub fn pinned(mut self, value: bool) -> Self {
+        self.pinned = Some(value);
+        self
+    }
+
     pub fn product(mut self, value: ReviewProduct) -> Self {
         self.product = Some(value);
         self
@@ -146,6 +155,7 @@ impl ReviewBuilder {
     /// - [`attachments`](ReviewBuilder::attachments)
     /// - [`created_at`](ReviewBuilder::created_at)
     /// - [`id`](ReviewBuilder::id)
+    /// - [`pinned`](ReviewBuilder::pinned)
     /// - [`product`](ReviewBuilder::product)
     /// - [`stars`](ReviewBuilder::stars)
     /// - [`status`](ReviewBuilder::status)
@@ -166,6 +176,9 @@ impl ReviewBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             joined_at: self.joined_at,
             paid_for_product: self.paid_for_product,
+            pinned: self
+                .pinned
+                .ok_or_else(|| BuildError::missing_field("pinned"))?,
             product: self
                 .product
                 .ok_or_else(|| BuildError::missing_field("product"))?,

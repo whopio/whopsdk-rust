@@ -3468,6 +3468,7 @@ src/api/types/product_dimensions.rs
 src/api/types/product_dimensions_unit.rs
 src/api/types/product_experience.rs
 src/api/types/product_experience_app.rs
+src/api/types/product_faq.rs
 src/api/types/product_gallery_image.rs
 src/api/types/product_global_affiliate_status.rs
 src/api/types/product_legacy.rs
@@ -3478,6 +3479,8 @@ src/api/types/product_legacy_product_tax_code.rs
 src/api/types/product_list_item.rs
 src/api/types/product_marketplace_status.rs
 src/api/types/product_member_affiliate_status.rs
+src/api/types/product_page_config.rs
+src/api/types/product_page_config_accent_color.rs
 src/api/types/product_public_variant.rs
 src/api/types/product_public_variant_billing_type.rs
 src/api/types/product_public_variant_visibility.rs

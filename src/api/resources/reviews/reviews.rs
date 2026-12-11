@@ -21,6 +21,7 @@ impl ReviewsClient {
     /// * `account_id` - The unique identifier of the account to list reviews for.
     /// * `product_id` - The unique identifier of the product to list reviews for.
     /// * `min_stars` - The minimum star rating to include in results, from 1 to 5 inclusive.
+    /// * `pinned` - Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
     /// * `max_stars` - The maximum star rating to include in results, from 1 to 5 inclusive.
     /// * `created_before` - Only return reviews created before this timestamp.
     /// * `created_after` - Only return reviews created after this timestamp.
@@ -89,6 +90,7 @@ impl ReviewsClient {
                     .string("account_id", request.account_id.clone())
                     .string("product_id", request.product_id.clone())
                     .int("min_stars", request.min_stars.clone())
+                    .bool("pinned", request.pinned.clone())
                     .int("max_stars", request.max_stars.clone())
                     .datetime("created_before", request.created_before.clone())
                     .datetime("created_after", request.created_after.clone())
@@ -116,6 +118,7 @@ impl ReviewsClient {
             .string("account_id", request.account_id.clone())
             .string("product_id", request.product_id.clone())
             .int("min_stars", request.min_stars.clone())
+            .bool("pinned", request.pinned.clone())
             .int("max_stars", request.max_stars.clone())
             .datetime("created_before", request.created_before.clone())
             .datetime("created_after", request.created_after.clone())
