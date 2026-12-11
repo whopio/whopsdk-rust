@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PinLivestreamsRequest {
-    /// ID of the livestreams experience that `position` counts in, prefixed `exp_`. Required with `position` when the livestream is in more than one experience.
+    /// ID of the livestream's experience, prefixed `exp_`. When given with `position`, it must match the livestream's experience.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub experience_id: Option<String>,
     /// Zero-based index in the experience's pinned livestreams after the change. Omit it to put a new pin first or keep an existing pin in place.
