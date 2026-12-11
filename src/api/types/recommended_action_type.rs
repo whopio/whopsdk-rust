@@ -6,6 +6,8 @@ pub use crate::prelude::*;
 pub enum RecommendedActionType {
     CreateMessageAutomation,
     CreateEmailAutomation,
+    OptimizeMessageAutomation,
+    OptimizeEmailAutomation,
     ImproveLandingPage,
     FixBrokenWebsite,
     ImproveSeo,
@@ -27,6 +29,10 @@ impl Serialize for RecommendedActionType {
         match self {
             Self::CreateMessageAutomation => serializer.serialize_str("create_message_automation"),
             Self::CreateEmailAutomation => serializer.serialize_str("create_email_automation"),
+            Self::OptimizeMessageAutomation => {
+                serializer.serialize_str("optimize_message_automation")
+            }
+            Self::OptimizeEmailAutomation => serializer.serialize_str("optimize_email_automation"),
             Self::ImproveLandingPage => serializer.serialize_str("improve_landing_page"),
             Self::FixBrokenWebsite => serializer.serialize_str("fix_broken_website"),
             Self::ImproveSeo => serializer.serialize_str("improve_seo"),
@@ -51,6 +57,8 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
         match value.as_str() {
             "create_message_automation" => Ok(Self::CreateMessageAutomation),
             "create_email_automation" => Ok(Self::CreateEmailAutomation),
+            "optimize_message_automation" => Ok(Self::OptimizeMessageAutomation),
+            "optimize_email_automation" => Ok(Self::OptimizeEmailAutomation),
             "improve_landing_page" => Ok(Self::ImproveLandingPage),
             "fix_broken_website" => Ok(Self::FixBrokenWebsite),
             "improve_seo" => Ok(Self::ImproveSeo),
@@ -72,6 +80,8 @@ impl fmt::Display for RecommendedActionType {
         match self {
             Self::CreateMessageAutomation => write!(f, "create_message_automation"),
             Self::CreateEmailAutomation => write!(f, "create_email_automation"),
+            Self::OptimizeMessageAutomation => write!(f, "optimize_message_automation"),
+            Self::OptimizeEmailAutomation => write!(f, "optimize_email_automation"),
             Self::ImproveLandingPage => write!(f, "improve_landing_page"),
             Self::FixBrokenWebsite => write!(f, "fix_broken_website"),
             Self::ImproveSeo => write!(f, "improve_seo"),
