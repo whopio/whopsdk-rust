@@ -937,6 +937,7 @@ src/api/types/app_domain_status.rs
 src/api/types/app_elements_used_item.rs
 src/api/types/app_icon.rs
 src/api/types/app_installation.rs
+src/api/types/app_installation_website_script.rs
 src/api/types/app_installations_list_app_installations_request_direction.rs
 src/api/types/app_installations_list_app_installations_request_order.rs
 src/api/types/app_installations_list_app_installations_request_view_type.rs
@@ -949,6 +950,7 @@ src/api/types/app_installations_post_app_installation_created_payload_type.rs
 src/api/types/app_installations_post_app_installation_deleted_payload.rs
 src/api/types/app_installations_post_app_installation_deleted_payload_api_version.rs
 src/api/types/app_installations_post_app_installation_deleted_payload_type.rs
+src/api/types/app_installations_update_app_installations_request_website_script.rs
 src/api/types/app_list_item.rs
 src/api/types/app_list_item_app_type.rs
 src/api/types/app_list_item_status.rs

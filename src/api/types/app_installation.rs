@@ -26,6 +26,9 @@ pub struct AppInstallation {
     /// When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
+    /// The websites of the account this app adds its script to. `null` when the app adds no script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub website_script: Option<AppInstallationWebsiteScript>,
 }
 
 impl AppInstallation {
@@ -45,6 +48,7 @@ pub struct AppInstallationBuilder {
     metadata: Option<HashMap<String, Option<String>>>,
     requesting_reauthorization: Option<bool>,
     updated_at: Option<String>,
+    website_script: Option<AppInstallationWebsiteScript>,
 }
 
 impl AppInstallationBuilder {
@@ -88,6 +92,11 @@ impl AppInstallationBuilder {
         self
     }
 
+    pub fn website_script(mut self, value: AppInstallationWebsiteScript) -> Self {
+        self.website_script = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`AppInstallation`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account`](AppInstallationBuilder::account)
@@ -114,6 +123,7 @@ impl AppInstallationBuilder {
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            website_script: self.website_script,
         })
     }
 }

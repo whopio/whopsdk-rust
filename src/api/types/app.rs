@@ -152,6 +152,9 @@ pub struct App {
     /// Whether the app has been verified by Whop and is eligible for the featured apps section.
     #[serde(default)]
     pub verified: bool,
+    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub website_script_url: Option<String>,
 }
 
 impl App {
@@ -215,6 +218,7 @@ pub struct AppBuilder {
     skills_path: Option<String>,
     status: Option<AppStatus>,
     verified: Option<bool>,
+    website_script_url: Option<String>,
 }
 
 impl AppBuilder {
@@ -478,6 +482,11 @@ impl AppBuilder {
         self
     }
 
+    pub fn website_script_url(mut self, value: impl Into<String>) -> Self {
+        self.website_script_url = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`App`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account`](AppBuilder::account)
@@ -597,6 +606,7 @@ impl AppBuilder {
             verified: self
                 .verified
                 .ok_or_else(|| BuildError::missing_field("verified"))?,
+            website_script_url: self.website_script_url,
         })
     }
 }

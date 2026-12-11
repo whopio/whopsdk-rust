@@ -74,6 +74,9 @@ pub struct UpdateAppsRequest {
     /// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<UpdateAppsRequestStatus>,
+    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub website_script_url: Option<String>,
 }
 
 impl UpdateAppsRequest {
@@ -109,6 +112,7 @@ pub struct UpdateAppsRequestBuilder {
     secrets: Option<HashMap<String, serde_json::Value>>,
     skills_path: Option<String>,
     status: Option<UpdateAppsRequestStatus>,
+    website_script_url: Option<String>,
 }
 
 impl UpdateAppsRequestBuilder {
@@ -232,6 +236,11 @@ impl UpdateAppsRequestBuilder {
         self
     }
 
+    pub fn website_script_url(mut self, value: impl Into<String>) -> Self {
+        self.website_script_url = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`UpdateAppsRequest`].
     pub fn build(self) -> Result<UpdateAppsRequest, BuildError> {
         Ok(UpdateAppsRequest {
@@ -259,6 +268,7 @@ impl UpdateAppsRequestBuilder {
             secrets: self.secrets,
             skills_path: self.skills_path,
             status: self.status,
+            website_script_url: self.website_script_url,
         })
     }
 }
