@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct CreatePartnersResponse {
-    /// The caller's referral link — businesses that sign up through it are attributed to the caller.
+    /// The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.
     #[serde(default)]
     pub referral_link: String,
     /// When the caller became a Whop partner.
