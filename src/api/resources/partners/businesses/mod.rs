@@ -22,7 +22,7 @@ impl BusinessesClient {
     ///
     /// # Arguments
     ///
-    /// * `referring_account_id` - List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart.
+    /// * `referring_account_id` - List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart.
     /// * `advance_status` - Filter the authenticated partner's CPA offers by status, or with referring_account_id, the CPA terms of the reps the caller manages. Use offered for every state after qualification.
     /// * `status` - Filter by referral status.
     /// * `has_earnings` - When true, only businesses with pending or completed earnings paid to the caller.
