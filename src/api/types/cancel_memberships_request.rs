@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct CancelMembershipsRequest {
-    /// `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+    /// Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancel_at_period_end: Option<bool>,
     /// The ID of the feedback option the customer picked as their reason for canceling, from the account's `feedback_options` preference. The membership records the option's label as the customer saw it and its category as `cancel_option`.
