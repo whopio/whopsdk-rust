@@ -3311,6 +3311,8 @@ pub mod recommended_action_ad_video_preview;
 pub mod recommended_action_ad_video_preview_call_to_action;
 pub mod recommended_action_automation_preview;
 pub mod recommended_action_automation_preview_trigger_event;
+pub mod recommended_action_blast_audience;
+pub mod recommended_action_blast_preview;
 pub mod recommended_action_changed_resource;
 pub mod recommended_action_changed_resource_resource_type;
 pub mod recommended_action_checkout_change_preview;
@@ -7856,6 +7858,8 @@ pub use recommended_action_ad_video_preview_call_to_action::{RecommendedActionAd
 pub use recommended_action_ad_video_preview::{RecommendedActionAdVideoPreview};
 pub use recommended_action_automation_preview_trigger_event::{RecommendedActionAutomationPreviewTriggerEvent};
 pub use recommended_action_automation_preview::{RecommendedActionAutomationPreview};
+pub use recommended_action_blast_audience::{RecommendedActionBlastAudience};
+pub use recommended_action_blast_preview::{RecommendedActionBlastPreview};
 pub use recommended_action_changed_resource_resource_type::{RecommendedActionChangedResourceResourceType};
 pub use recommended_action_changed_resource::{RecommendedActionChangedResource};
 pub use recommended_action_checkout_change_preview::{RecommendedActionCheckoutChangePreview};

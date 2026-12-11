@@ -3576,6 +3576,8 @@ src/api/types/recommended_action_ad_video_preview.rs
 src/api/types/recommended_action_ad_video_preview_call_to_action.rs
 src/api/types/recommended_action_automation_preview.rs
 src/api/types/recommended_action_automation_preview_trigger_event.rs
+src/api/types/recommended_action_blast_audience.rs
+src/api/types/recommended_action_blast_preview.rs
 src/api/types/recommended_action_changed_resource.rs
 src/api/types/recommended_action_changed_resource_resource_type.rs
 src/api/types/recommended_action_checkout_change_preview.rs

@@ -9,6 +9,8 @@ pub enum RecommendedActionPreview {
 
     RecommendedActionEmailPreview(RecommendedActionEmailPreview),
 
+    RecommendedActionBlastPreview(RecommendedActionBlastPreview),
+
     RecommendedActionAdVideoPreview(RecommendedActionAdVideoPreview),
 
     RecommendedActionAutomationPreview(RecommendedActionAutomationPreview),
@@ -25,6 +27,10 @@ impl RecommendedActionPreview {
 
     pub fn is_recommended_action_email_preview(&self) -> bool {
         matches!(self, Self::RecommendedActionEmailPreview(_))
+    }
+
+    pub fn is_recommended_action_blast_preview(&self) -> bool {
+        matches!(self, Self::RecommendedActionBlastPreview(_))
     }
 
     pub fn is_recommended_action_ad_video_preview(&self) -> bool {
@@ -85,6 +91,20 @@ impl RecommendedActionPreview {
         }
     }
 
+    pub fn as_recommended_action_blast_preview(&self) -> Option<&RecommendedActionBlastPreview> {
+        match self {
+            Self::RecommendedActionBlastPreview(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_recommended_action_blast_preview(self) -> Option<RecommendedActionBlastPreview> {
+        match self {
+            Self::RecommendedActionBlastPreview(value) => Some(value),
+            _ => None,
+        }
+    }
+
     pub fn as_recommended_action_ad_video_preview(
         &self,
     ) -> Option<&RecommendedActionAdVideoPreview> {
@@ -136,6 +156,11 @@ impl fmt::Display for RecommendedActionPreview {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::RecommendedActionEmailPreview(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::RecommendedActionBlastPreview(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
