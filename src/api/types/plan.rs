@@ -137,7 +137,7 @@ pub struct Plan {
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub three_ds_level: Option<PlanThreeDsLevel>,
-    /// Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.
+    /// Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     /// Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant.

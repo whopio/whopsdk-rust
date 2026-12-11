@@ -50,7 +50,7 @@ pub struct UpdateInvoicesRequestItemsItemVariant {
     /// How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub split_pay_required_payments: Option<i64>,
-    /// Variant title.
+    /// Variant title. Maximum 80 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     /// Free trial days before renewal.

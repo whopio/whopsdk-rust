@@ -51344,7 +51344,7 @@ async fn main() {
 <dl>
 <dd>
 
-**title:** `Option<Option<String>>` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `Option<Option<String>>` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>
@@ -51829,7 +51829,7 @@ async fn main() {
 <dl>
 <dd>
 
-**title:** `Option<Option<String>>` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `Option<Option<String>>` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>
