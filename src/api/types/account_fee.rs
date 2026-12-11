@@ -27,7 +27,7 @@ pub struct AccountFee {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub percentage: Option<f64>,
-    /// The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region.
+    /// The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub region: Option<AccountFeeRegion>,
     /// The rate, source, default, reset rate, and editable limits in every other region this fee varies by, keyed by region. Empty for a fee that does not vary by region.
