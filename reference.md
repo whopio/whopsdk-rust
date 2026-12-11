@@ -47441,7 +47441,7 @@ async fn main() {
 <dl>
 <dd>
 
-**time_zone:** `Option<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**time_zone:** `Option<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>
@@ -59517,7 +59517,7 @@ async fn main() {
 <dl>
 <dd>
 
-**time_zone:** `Option<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**time_zone:** `Option<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>
