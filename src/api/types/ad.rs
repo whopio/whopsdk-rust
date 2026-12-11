@@ -121,6 +121,12 @@ pub struct Ad {
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     #[serde(default)]
     pub custom_event_values: HashMap<String, serde_json::Value>,
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decline_note: Option<String>,
+    /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decline_reason: Option<AdDeclineReason>,
     /// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     pub delivery_status: AdDeliveryStatus,
     #[serde(default)]
@@ -197,7 +203,7 @@ pub struct Ad {
     /// The ISO 4217 currency code of all monetary metrics.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub spend_currency: Option<String>,
-    /// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     pub status: AdStatus,
     /// USD value attributed to submit-application events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     #[serde(default)]
@@ -277,6 +283,8 @@ pub struct AdBuilder {
     custom_conversions: Option<f64>,
     custom_event_counts: Option<HashMap<String, serde_json::Value>>,
     custom_event_values: Option<HashMap<String, serde_json::Value>>,
+    decline_note: Option<String>,
+    decline_reason: Option<AdDeclineReason>,
     delivery_status: Option<AdDeliveryStatus>,
     descriptions: Option<Vec<AdText>>,
     frequency: Option<f64>,
@@ -460,6 +468,16 @@ impl AdBuilder {
 
     pub fn custom_event_values(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.custom_event_values = Some(value);
+        self
+    }
+
+    pub fn decline_note(mut self, value: impl Into<String>) -> Self {
+        self.decline_note = Some(value.into());
+        self
+    }
+
+    pub fn decline_reason(mut self, value: AdDeclineReason) -> Self {
+        self.decline_reason = Some(value);
         self
     }
 
@@ -741,6 +759,8 @@ impl AdBuilder {
             custom_event_values: self
                 .custom_event_values
                 .ok_or_else(|| BuildError::missing_field("custom_event_values"))?,
+            decline_note: self.decline_note,
+            decline_reason: self.decline_reason,
             delivery_status: self
                 .delivery_status
                 .ok_or_else(|| BuildError::missing_field("delivery_status"))?,

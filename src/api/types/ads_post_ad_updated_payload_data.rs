@@ -21,6 +21,12 @@ pub struct PostAdUpdatedPayloadData {
     pub created_at: String,
     #[serde(default)]
     pub creatives: Vec<AdCreative>,
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decline_note: Option<String>,
+    /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decline_reason: Option<PostAdUpdatedPayloadDataDeclineReason>,
     /// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     pub delivery_status: PostAdUpdatedPayloadDataDeliveryStatus,
     #[serde(default)]
@@ -34,7 +40,7 @@ pub struct PostAdUpdatedPayloadData {
     pub issues: Vec<AdPlatformIssue>,
     #[serde(default)]
     pub primary_texts: Vec<AdText>,
-    /// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     pub status: PostAdUpdatedPayloadDataStatus,
     /// Display title of the ad.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -66,6 +72,8 @@ pub struct PostAdUpdatedPayloadDataBuilder {
     content_review: Option<AdContentReview>,
     created_at: Option<String>,
     creatives: Option<Vec<AdCreative>>,
+    decline_note: Option<String>,
+    decline_reason: Option<PostAdUpdatedPayloadDataDeclineReason>,
     delivery_status: Option<PostAdUpdatedPayloadDataDeliveryStatus>,
     descriptions: Option<Vec<AdText>>,
     headlines: Option<Vec<AdText>>,
@@ -112,6 +120,16 @@ impl PostAdUpdatedPayloadDataBuilder {
 
     pub fn creatives(mut self, value: Vec<AdCreative>) -> Self {
         self.creatives = Some(value);
+        self
+    }
+
+    pub fn decline_note(mut self, value: impl Into<String>) -> Self {
+        self.decline_note = Some(value.into());
+        self
+    }
+
+    pub fn decline_reason(mut self, value: PostAdUpdatedPayloadDataDeclineReason) -> Self {
+        self.decline_reason = Some(value);
         self
     }
 
@@ -205,6 +223,8 @@ impl PostAdUpdatedPayloadDataBuilder {
             creatives: self
                 .creatives
                 .ok_or_else(|| BuildError::missing_field("creatives"))?,
+            decline_note: self.decline_note,
+            decline_reason: self.decline_reason,
             delivery_status: self
                 .delivery_status
                 .ok_or_else(|| BuildError::missing_field("delivery_status"))?,

@@ -7,6 +7,8 @@ pub enum ListAdsRequestStatus {
     Paused,
     InReview,
     Rejected,
+    PendingApproval,
+    Declined,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -19,6 +21,8 @@ impl Serialize for ListAdsRequestStatus {
             Self::Paused => serializer.serialize_str("paused"),
             Self::InReview => serializer.serialize_str("in_review"),
             Self::Rejected => serializer.serialize_str("rejected"),
+            Self::PendingApproval => serializer.serialize_str("pending_approval"),
+            Self::Declined => serializer.serialize_str("declined"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -32,6 +36,8 @@ impl<'de> Deserialize<'de> for ListAdsRequestStatus {
             "paused" => Ok(Self::Paused),
             "in_review" => Ok(Self::InReview),
             "rejected" => Ok(Self::Rejected),
+            "pending_approval" => Ok(Self::PendingApproval),
+            "declined" => Ok(Self::Declined),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -44,6 +50,8 @@ impl fmt::Display for ListAdsRequestStatus {
             Self::Paused => write!(f, "paused"),
             Self::InReview => write!(f, "in_review"),
             Self::Rejected => write!(f, "rejected"),
+            Self::PendingApproval => write!(f, "pending_approval"),
+            Self::Declined => write!(f, "declined"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

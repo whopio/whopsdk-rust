@@ -7,7 +7,7 @@ pub struct PostAdCampaignPaymentFailedPayloadData {
     pub account: Option<StorefrontAccount>,
     #[serde(default)]
     pub account_ads_certifications: Vec<AdsCertification>,
-    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    /// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     #[serde(default)]
     pub allows_optimizations: bool,
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.

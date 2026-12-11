@@ -16,6 +16,8 @@ pub enum PostAdUpdatedPayloadDataDeliveryStatus {
     OffSchedule,
     Learning,
     Active,
+    PendingApproval,
+    Declined,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -36,6 +38,8 @@ impl Serialize for PostAdUpdatedPayloadDataDeliveryStatus {
             Self::OffSchedule => serializer.serialize_str("off_schedule"),
             Self::Learning => serializer.serialize_str("learning"),
             Self::Active => serializer.serialize_str("active"),
+            Self::PendingApproval => serializer.serialize_str("pending_approval"),
+            Self::Declined => serializer.serialize_str("declined"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -57,6 +61,8 @@ impl<'de> Deserialize<'de> for PostAdUpdatedPayloadDataDeliveryStatus {
             "off_schedule" => Ok(Self::OffSchedule),
             "learning" => Ok(Self::Learning),
             "active" => Ok(Self::Active),
+            "pending_approval" => Ok(Self::PendingApproval),
+            "declined" => Ok(Self::Declined),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -77,6 +83,8 @@ impl fmt::Display for PostAdUpdatedPayloadDataDeliveryStatus {
             Self::OffSchedule => write!(f, "off_schedule"),
             Self::Learning => write!(f, "learning"),
             Self::Active => write!(f, "active"),
+            Self::PendingApproval => write!(f, "pending_approval"),
+            Self::Declined => write!(f, "declined"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -685,6 +685,7 @@ src/api/types/ad_content_review_tag_locations_item.rs
 src/api/types/ad_creative.rs
 src/api/types/ad_creative_crop.rs
 src/api/types/ad_creative_format.rs
+src/api/types/ad_decline_reason.rs
 src/api/types/ad_delivery_status.rs
 src/api/types/ad_entity_reference.rs
 src/api/types/ad_group.rs
@@ -809,6 +810,7 @@ src/api/types/ads_create_ads_request_creatives_item_format.rs
 src/api/types/ads_create_ads_request_descriptions_item.rs
 src/api/types/ads_create_ads_request_headlines_item.rs
 src/api/types/ads_create_ads_request_primary_texts_item.rs
+src/api/types/ads_decline_ads_request_reason.rs
 src/api/types/ads_delete_ads_response.rs
 src/api/types/ads_duplicate_ads_response.rs
 src/api/types/ads_list_ads_request_attribution_model.rs
@@ -822,6 +824,7 @@ src/api/types/ads_post_ad_updated_payload.rs
 src/api/types/ads_post_ad_updated_payload_api_version.rs
 src/api/types/ads_post_ad_updated_payload_data.rs
 src/api/types/ads_post_ad_updated_payload_data_call_to_action.rs
+src/api/types/ads_post_ad_updated_payload_data_decline_reason.rs
 src/api/types/ads_post_ad_updated_payload_data_delivery_status.rs
 src/api/types/ads_post_ad_updated_payload_data_status.rs
 src/api/types/ads_post_ad_updated_payload_type.rs
@@ -1605,6 +1608,7 @@ src/api/types/currencies.rs
 src/api/types/custom_ctas.rs
 src/api/types/custom_field_types.rs
 src/api/types/customer_tracking_preferences.rs
+src/api/types/decline_ads_request.rs
 src/api/types/delete_passkeys_request.rs
 src/api/types/delete_payment_method_query_request.rs
 src/api/types/deny_resolution_center_cases_request.rs

@@ -2174,7 +2174,7 @@ async fn main() {
 <dl>
 <dd>
 
-**allows_optimizations:** `Option<bool>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+**allows_optimizations:** `Option<bool>` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -2520,7 +2520,7 @@ async fn main() {
 <dl>
 <dd>
 
-**allows_optimizations:** `Option<bool>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+**allows_optimizations:** `Option<bool>` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -4937,6 +4937,160 @@ async fn main() {
 <dd>
 
 **type_:** `AppealAdsRequestType` — How to review the ad again. `website` reviews it against its website as it is now.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ads.<a href="/src/api/resources/ads/client.rs">approve</a>(id: String) -> Result&lt;Ad, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.ads.approve(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ad ID.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ads.<a href="/src/api/resources/ads/client.rs">decline</a>(id: String, request: DeclineAdsRequest) -> Result&lt;Ad, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .ads
+        .decline(
+            &"id".to_string(),
+            &DeclineAdsRequest {
+                reason: DeclineAdsRequestReason::OffBrand,
+                note: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ad ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**note:** `Option<String>` — More detail on why you decline the ad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `DeclineAdsRequestReason` — Why you decline the ad.
     
 </dd>
 </dl>

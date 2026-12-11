@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateAdCampaignsRequest {
-    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+    /// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub allows_optimizations: Option<bool>,
     /// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
