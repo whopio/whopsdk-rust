@@ -28,6 +28,7 @@ pub enum AccountFeeRegion {
     Ec,
     Py,
     Bo,
+    Za,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -60,6 +61,7 @@ impl Serialize for AccountFeeRegion {
             Self::Ec => serializer.serialize_str("ec"),
             Self::Py => serializer.serialize_str("py"),
             Self::Bo => serializer.serialize_str("bo"),
+            Self::Za => serializer.serialize_str("za"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -93,6 +95,7 @@ impl<'de> Deserialize<'de> for AccountFeeRegion {
             "ec" => Ok(Self::Ec),
             "py" => Ok(Self::Py),
             "bo" => Ok(Self::Bo),
+            "za" => Ok(Self::Za),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -125,6 +128,7 @@ impl fmt::Display for AccountFeeRegion {
             Self::Ec => write!(f, "ec"),
             Self::Py => write!(f, "py"),
             Self::Bo => write!(f, "bo"),
+            Self::Za => write!(f, "za"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
