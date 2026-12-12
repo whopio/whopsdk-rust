@@ -44,6 +44,8 @@ src/api/resources/app_installations/mod.rs
 src/api/resources/apps/categories/apps_categories.rs
 src/api/resources/apps/categories/mod.rs
 src/api/resources/apps/mod.rs
+src/api/resources/articles/articles.rs
+src/api/resources/articles/mod.rs
 src/api/resources/audiences/audiences.rs
 src/api/resources/audiences/mod.rs
 src/api/resources/authorized_users/authorized_users.rs
@@ -1006,6 +1008,17 @@ src/api/types/apps_update_apps_request_icon.rs
 src/api/types/apps_update_apps_request_oauth_client_type.rs
 src/api/types/apps_update_apps_request_status.rs
 src/api/types/apps_update_permissions_apps_request_requested_permissions_item.rs
+src/api/types/article.rs
+src/api/types/articles_create_articles_request_attachments_item.rs
+src/api/types/articles_create_articles_request_thumbnail.rs
+src/api/types/articles_delete_articles_response.rs
+src/api/types/articles_list_articles_request_direction.rs
+src/api/types/articles_list_articles_request_order.rs
+src/api/types/articles_list_articles_response.rs
+src/api/types/articles_list_articles_response_page_info.rs
+src/api/types/articles_list_query_request.rs
+src/api/types/articles_update_articles_request_attachments_item.rs
+src/api/types/articles_update_articles_request_thumbnail.rs
 src/api/types/assign_affiliate_memberships_request.rs
 src/api/types/attach_buyer_payments_request.rs
 src/api/types/attach_experiences_request.rs
@@ -1542,6 +1555,7 @@ src/api/types/create_aimerce_external_account.rs
 src/api/types/create_api_keys_request.rs
 src/api/types/create_app_builds_request.rs
 src/api/types/create_apps_request.rs
+src/api/types/create_articles_request.rs
 src/api/types/create_audiences_request.rs
 src/api/types/create_authorized_users_request.rs
 src/api/types/create_automation_steps_request.rs
@@ -4160,6 +4174,7 @@ src/api/types/update_ai_chats_request.rs
 src/api/types/update_api_keys_request.rs
 src/api/types/update_app_installations_request.rs
 src/api/types/update_apps_request.rs
+src/api/types/update_articles_request.rs
 src/api/types/update_audiences_request.rs
 src/api/types/update_automation_steps_request.rs
 src/api/types/update_automations_request.rs

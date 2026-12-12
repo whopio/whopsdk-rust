@@ -9255,6 +9255,594 @@ async fn main() {
 </dl>
 </details>
 
+## Articles
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client.rs">list</a>(experience_id: Option&lt;Option&lt;String&gt;&gt;, category: Option&lt;Option&lt;String&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, external_id: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListArticlesRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListArticlesRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListArticlesResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists articles, newest first. Without `experience_id`, an API key lists the articles of its account. A user lists the articles of the accounts they manage and of the experiences they are a member of.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .articles
+        .list(
+            &ArticlesListQueryRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**experience_id:** `Option<String>` — Only articles in this experience, prefixed `exp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**category:** `Option<String>` — Only articles in the category with this name, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `Option<String>` — Only articles whose title contains this text.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<String>` — Only the article with this `external_id`, matched exactly and case-sensitively.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<ListArticlesRequestOrder>` — Field to sort articles by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<ListArticlesRequestDirection>` — Sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Option<i64>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client.rs">create</a>(request: CreateArticlesRequest) -> Result&lt;Article, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an article in an experience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .articles
+        .create(
+            &CreateArticlesRequest {
+                experience_id: "exp_xxxxxxxxxxxxxx".to_string(),
+                title: "Wheel cleaning".to_string(),
+                attachments: None,
+                body: None,
+                categories: None,
+                color: None,
+                description: None,
+                external_id: None,
+                icon: None,
+                links: None,
+                thumbnail: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**attachments:** `Option<Option<Vec<CreateArticlesRequestAttachmentsItem>>>` — Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `Option<Option<String>>` — Content of the article, in Markdown. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**categories:** `Option<Option<Vec<String>>>` — Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `Option<Option<String>>` — Name of the color for the article, for example `blue`. At most 32 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `Option<Option<String>>` — Short summary of the article, at most 1000 characters. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**experience_id:** `String` — ID of the experience to add the article to, prefixed `exp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<Option<String>>` — Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `Option<Option<String>>` — Name of the icon for the article, for example `book20`. At most 64 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**links:** `Option<Option<Vec<String>>>` — HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thumbnail:** `Option<Option<CreateArticlesRequestThumbnail>>` — Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `String` — Title of the article, at most 255 characters.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client.rs">retrieve</a>(id: String) -> Result&lt;Article, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves an article. Members of the experience can retrieve its articles.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.articles.retrieve(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client.rs">delete</a>(id: String) -> Result&lt;DeleteArticlesResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an article.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.articles.delete(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client.rs">update</a>(id: String, request: UpdateArticlesRequest) -> Result&lt;Article, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an article. You cannot change its experience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .articles
+        .update(
+            &"id".to_string(),
+            &UpdateArticlesRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachments:** `Option<Option<Vec<UpdateArticlesRequestAttachmentsItem>>>` — Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `Option<Option<String>>` — Content of the article, in Markdown. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**categories:** `Option<Option<Vec<String>>>` — Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `Option<Option<String>>` — Name of the color for the article, for example `blue`. At most 32 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `Option<Option<String>>` — Short summary of the article, at most 1000 characters. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `Option<Option<String>>` — Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `Option<Option<String>>` — Name of the icon for the article, for example `book20`. At most 64 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**links:** `Option<Option<Vec<String>>>` — HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thumbnail:** `Option<Option<UpdateArticlesRequestThumbnail>>` — Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `Option<String>` — Title of the article, at most 255 characters.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Audiences
 <details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client.rs">list</a>(account_id: Option&lt;String&gt;, audience_id: Option&lt;Option&lt;String&gt;&gt;, audience_type: Option&lt;Option&lt;ListAudiencesRequestAudienceType&gt;&gt;, source_type: Option&lt;Option&lt;ListAudiencesRequestSourceType&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListAudiencesResponse, ApiError&gt;</code></summary>
 <dl>
