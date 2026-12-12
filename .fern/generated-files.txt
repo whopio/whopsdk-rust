@@ -111,8 +111,9 @@ src/api/resources/experiments/experiments.rs
 src/api/resources/experiments/mod.rs
 src/api/resources/exports/exports.rs
 src/api/resources/exports/mod.rs
-src/api/resources/external_accounts/external_accounts.rs
 src/api/resources/external_accounts/mod.rs
+src/api/resources/external_accounts/resources/external_accounts_resources.rs
+src/api/resources/external_accounts/resources/mod.rs
 src/api/resources/fee_markups/fee_markups.rs
 src/api/resources/fee_markups/mod.rs
 src/api/resources/feedback_submissions/feedback_submissions.rs
@@ -2031,6 +2032,8 @@ src/api/types/external_account_connection_status.rs
 src/api/types/external_account_parent.rs
 src/api/types/external_account_parent_platform.rs
 src/api/types/external_account_platform.rs
+src/api/types/external_account_resource.rs
+src/api/types/external_account_resource_type.rs
 src/api/types/external_accounts_connect_external_accounts_request_platform.rs
 src/api/types/external_accounts_connect_external_accounts_response.rs
 src/api/types/external_accounts_create_external_accounts_request_body.rs
@@ -2044,6 +2047,9 @@ src/api/types/external_accounts_list_external_accounts_request_trust_level.rs
 src/api/types/external_accounts_list_external_accounts_response.rs
 src/api/types/external_accounts_list_external_accounts_response_page_info.rs
 src/api/types/external_accounts_list_query_request.rs
+src/api/types/external_accounts_resources_list_query_request.rs
+src/api/types/external_accounts_resources_list_resources_request_type.rs
+src/api/types/external_accounts_resources_list_resources_response.rs
 src/api/types/external_message.rs
 src/api/types/external_message_email.rs
 src/api/types/external_message_email_object.rs
@@ -2410,6 +2416,8 @@ src/api/types/media_generate_media_request_resolution.rs
 src/api/types/media_generate_media_request_type.rs
 src/api/types/member.rs
 src/api/types/member_access_level.rs
+src/api/types/member_external_resource.rs
+src/api/types/member_external_resource_type.rs
 src/api/types/member_last_activity.rs
 src/api/types/member_last_activity_event_event_name.rs
 src/api/types/member_legacy.rs
@@ -2450,6 +2458,8 @@ src/api/types/members_post_member_updated_payload.rs
 src/api/types/members_post_member_updated_payload_api_version.rs
 src/api/types/members_post_member_updated_payload_type.rs
 src/api/types/members_sortable_columns.rs
+src/api/types/members_update_members_request_external_resources_item.rs
+src/api/types/members_update_members_request_external_resources_item_type.rs
 src/api/types/members_update_members_request_metadata_value.rs
 src/api/types/members_update_members_request_unsubscribe_status.rs
 src/api/types/membership.rs

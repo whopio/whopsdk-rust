@@ -22,6 +22,8 @@ pub struct Member {
     /// The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub external_resources: Option<Vec<MemberExternalResource>>,
     /// Member ID, prefixed `mber_`.
     #[serde(default)]
     pub id: String,
@@ -85,6 +87,7 @@ pub struct MemberBuilder {
     display_name: Option<String>,
     earnings_usd: Option<UserEarningsAmount>,
     email: Option<String>,
+    external_resources: Option<Vec<MemberExternalResource>>,
     id: Option<String>,
     joined_at: Option<String>,
     last_accessed_at: Option<String>,
@@ -135,6 +138,11 @@ impl MemberBuilder {
 
     pub fn email(mut self, value: impl Into<String>) -> Self {
         self.email = Some(value.into());
+        self
+    }
+
+    pub fn external_resources(mut self, value: Vec<MemberExternalResource>) -> Self {
+        self.external_resources = Some(value);
         self
     }
 
@@ -241,6 +249,7 @@ impl MemberBuilder {
                 .ok_or_else(|| BuildError::missing_field("display_name"))?,
             earnings_usd: self.earnings_usd,
             email: self.email,
+            external_resources: self.external_resources,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             joined_at: self
                 .joined_at
