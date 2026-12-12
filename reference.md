@@ -274,7 +274,7 @@ async fn main() {
 <dl>
 <dd>
 
-**use_case:** `AccountLinkUseCases` — The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+**use_case:** `AccountLinkUseCases` — The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
     
 </dd>
 </dl>

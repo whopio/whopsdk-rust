@@ -11,7 +11,7 @@ pub struct CreateAccountLinksRequest {
     /// The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'.
     #[serde(default)]
     pub return_url: String,
-    /// The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+    /// The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
     pub use_case: AccountLinkUseCases,
 }
 
