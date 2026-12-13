@@ -5,6 +5,9 @@ pub struct PaymentMethodTypeSessionCardPresentReader {
     /// The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
     #[serde(default)]
     pub location_id: String,
+    /// The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is `Whop Tap to Pay` when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.
+    #[serde(default)]
+    pub merchant_name: String,
     /// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub on_behalf_of_account: Option<String>,
@@ -25,6 +28,7 @@ impl PaymentMethodTypeSessionCardPresentReader {
 #[non_exhaustive]
 pub struct PaymentMethodTypeSessionCardPresentReaderBuilder {
     location_id: Option<String>,
+    merchant_name: Option<String>,
     on_behalf_of_account: Option<String>,
     platform: Option<PaymentMethodTypeSessionCardPresentReaderPlatform>,
     secret: Option<String>,
@@ -33,6 +37,11 @@ pub struct PaymentMethodTypeSessionCardPresentReaderBuilder {
 impl PaymentMethodTypeSessionCardPresentReaderBuilder {
     pub fn location_id(mut self, value: impl Into<String>) -> Self {
         self.location_id = Some(value.into());
+        self
+    }
+
+    pub fn merchant_name(mut self, value: impl Into<String>) -> Self {
+        self.merchant_name = Some(value.into());
         self
     }
 
@@ -54,6 +63,7 @@ impl PaymentMethodTypeSessionCardPresentReaderBuilder {
     /// Consumes the builder and constructs a [`PaymentMethodTypeSessionCardPresentReader`].
     /// This method will fail if any of the following fields are not set:
     /// - [`location_id`](PaymentMethodTypeSessionCardPresentReaderBuilder::location_id)
+    /// - [`merchant_name`](PaymentMethodTypeSessionCardPresentReaderBuilder::merchant_name)
     /// - [`platform`](PaymentMethodTypeSessionCardPresentReaderBuilder::platform)
     /// - [`secret`](PaymentMethodTypeSessionCardPresentReaderBuilder::secret)
     pub fn build(self) -> Result<PaymentMethodTypeSessionCardPresentReader, BuildError> {
@@ -61,6 +71,9 @@ impl PaymentMethodTypeSessionCardPresentReaderBuilder {
             location_id: self
                 .location_id
                 .ok_or_else(|| BuildError::missing_field("location_id"))?,
+            merchant_name: self
+                .merchant_name
+                .ok_or_else(|| BuildError::missing_field("merchant_name"))?,
             on_behalf_of_account: self.on_behalf_of_account,
             platform: self
                 .platform
