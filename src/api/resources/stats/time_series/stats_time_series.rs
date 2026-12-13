@@ -17,7 +17,7 @@ impl TimeSeriesClient {
     ///
     /// # Arguments
     ///
-    /// * `metric` - The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
+    /// * `metric` - The metric key, for example `net_revenue`. See the Stats glossary for units, filters, and breakdowns. Use `GET /stats/{metric}/time_series` for keys from `GET /stats`.
     /// * `account_id` - Account this query concerns, prefixed `biz_`, or `platform` for all of Whop.
     /// * `user_id` - The user this query concerns, for example user_AbC123. Available on metrics that support user subjects, such as account_balance.
     /// * `from` - Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.
@@ -35,9 +35,9 @@ impl TimeSeriesClient {
     /// * `page` - Filter traffic metrics to one page — a hostname plus normalized path, for example shop.example.com/pricing. Pair with breakdown_by=page to split by page.
     /// * `device_type` - Filter traffic metrics to one device type: desktop, mobile, tablet, or unknown. Pair with breakdown_by=device_type to split by device.
     /// * `country_code` - Filter traffic metrics to one visitor country (uppercase ISO 3166-1 alpha-2, for example US). Pair with breakdown_by=country_code to split by country.
-    /// * `event_name` - Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
-    /// * `event_type` - Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
-    /// * `custom_name` - Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+    /// * `event_name` - Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.
+    /// * `event_type` - Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.
+    /// * `custom_name` - Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.
     /// * `segment` - Filter to a single wallet-balance segment, for example available. Pair with breakdown_by=segment to split the balance. Available on metrics that list segment.
     /// * `category` - Filter to a single balance-activity category, for example payments. Pair with breakdown_by=category to split the activity. Available on metrics that list category.
     /// * `merchant` - Filter to a single cashback merchant bucket, for example whop-ads. Pair with breakdown_by=merchant to split cashback by merchant. Available on metrics that list merchant.
