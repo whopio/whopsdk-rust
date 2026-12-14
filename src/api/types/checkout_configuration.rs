@@ -11,7 +11,7 @@ pub struct CheckoutConfiguration {
     /// When the checkout configuration was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
-    /// Currency used for setup-mode payment method availability; defaults to `usd` when omitted.
+    /// Currency used for setup-mode payment method availability. Defaults to `usd` when omitted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub currency: Option<CheckoutConfigurationCurrency>,
     /// The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) — the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override.
@@ -33,7 +33,7 @@ pub struct CheckoutConfiguration {
     /// URL customers are sent to after checkout, or `null` when no redirect is configured.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub redirect_url: Option<String>,
-    /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+    /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub three_ds_level: Option<CheckoutConfigurationThreeDsLevel>,
     /// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.

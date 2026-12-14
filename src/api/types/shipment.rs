@@ -5,9 +5,6 @@ pub struct Shipment {
     /// The account that owns this shipment, prefixed `biz_`.
     #[serde(default)]
     pub account_id: String,
-    /// The shipping carrier detected for this shipment. Null until a tracking update identifies it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub carrier: Option<String>,
     #[serde(default)]
     pub checkpoints: Vec<ShipmentCheckpoint>,
     /// The datetime the shipment was created (ISO 8601).
@@ -16,11 +13,17 @@ pub struct Shipment {
     /// Shipment ID, prefixed `ship_`.
     #[serde(default)]
     pub id: String,
+    /// The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. `null` for a shipment with no label.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub label: Option<ShipmentLabel>,
     #[serde(default)]
     pub line_items: Vec<ShipmentLineItem>,
     /// The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub membership_id: Option<String>,
+    /// The parcel the shipment was packed in. `null` for a shipment with no Whop label.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parcel: Option<ShipmentLabelParcel>,
     #[serde(default)]
     pub payment_ids: Vec<String>,
     /// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
@@ -28,12 +31,6 @@ pub struct Shipment {
     pub product: Option<ShipmentProduct>,
     /// The current delivery status of this shipment.
     pub status: ShipmentStatus,
-    /// The carrier-assigned tracking number used to look up shipment progress.
-    #[serde(default)]
-    pub tracking_number: String,
-    /// A customer-facing URL to track this shipment's progress.
-    #[serde(default)]
-    pub tracking_url: String,
     /// The datetime the shipment was last updated (ISO 8601).
     #[serde(default)]
     pub updated_at: String,
@@ -49,28 +46,22 @@ impl Shipment {
 #[non_exhaustive]
 pub struct ShipmentBuilder {
     account_id: Option<String>,
-    carrier: Option<String>,
     checkpoints: Option<Vec<ShipmentCheckpoint>>,
     created_at: Option<String>,
     id: Option<String>,
+    label: Option<ShipmentLabel>,
     line_items: Option<Vec<ShipmentLineItem>>,
     membership_id: Option<String>,
+    parcel: Option<ShipmentLabelParcel>,
     payment_ids: Option<Vec<String>>,
     product: Option<ShipmentProduct>,
     status: Option<ShipmentStatus>,
-    tracking_number: Option<String>,
-    tracking_url: Option<String>,
     updated_at: Option<String>,
 }
 
 impl ShipmentBuilder {
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
-        self
-    }
-
-    pub fn carrier(mut self, value: impl Into<String>) -> Self {
-        self.carrier = Some(value.into());
         self
     }
 
@@ -89,6 +80,11 @@ impl ShipmentBuilder {
         self
     }
 
+    pub fn label(mut self, value: ShipmentLabel) -> Self {
+        self.label = Some(value);
+        self
+    }
+
     pub fn line_items(mut self, value: Vec<ShipmentLineItem>) -> Self {
         self.line_items = Some(value);
         self
@@ -96,6 +92,11 @@ impl ShipmentBuilder {
 
     pub fn membership_id(mut self, value: impl Into<String>) -> Self {
         self.membership_id = Some(value.into());
+        self
+    }
+
+    pub fn parcel(mut self, value: ShipmentLabelParcel) -> Self {
+        self.parcel = Some(value);
         self
     }
 
@@ -114,16 +115,6 @@ impl ShipmentBuilder {
         self
     }
 
-    pub fn tracking_number(mut self, value: impl Into<String>) -> Self {
-        self.tracking_number = Some(value.into());
-        self
-    }
-
-    pub fn tracking_url(mut self, value: impl Into<String>) -> Self {
-        self.tracking_url = Some(value.into());
-        self
-    }
-
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -138,15 +129,12 @@ impl ShipmentBuilder {
     /// - [`line_items`](ShipmentBuilder::line_items)
     /// - [`payment_ids`](ShipmentBuilder::payment_ids)
     /// - [`status`](ShipmentBuilder::status)
-    /// - [`tracking_number`](ShipmentBuilder::tracking_number)
-    /// - [`tracking_url`](ShipmentBuilder::tracking_url)
     /// - [`updated_at`](ShipmentBuilder::updated_at)
     pub fn build(self) -> Result<Shipment, BuildError> {
         Ok(Shipment {
             account_id: self
                 .account_id
                 .ok_or_else(|| BuildError::missing_field("account_id"))?,
-            carrier: self.carrier,
             checkpoints: self
                 .checkpoints
                 .ok_or_else(|| BuildError::missing_field("checkpoints"))?,
@@ -154,10 +142,12 @@ impl ShipmentBuilder {
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            label: self.label,
             line_items: self
                 .line_items
                 .ok_or_else(|| BuildError::missing_field("line_items"))?,
             membership_id: self.membership_id,
+            parcel: self.parcel,
             payment_ids: self
                 .payment_ids
                 .ok_or_else(|| BuildError::missing_field("payment_ids"))?,
@@ -165,12 +155,6 @@ impl ShipmentBuilder {
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
-            tracking_number: self
-                .tracking_number
-                .ok_or_else(|| BuildError::missing_field("tracking_number"))?,
-            tracking_url: self
-                .tracking_url
-                .ok_or_else(|| BuildError::missing_field("tracking_url"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

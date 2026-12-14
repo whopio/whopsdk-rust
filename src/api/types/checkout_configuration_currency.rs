@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Currency used for setup-mode payment method availability; defaults to `usd` when omitted.
+/// Currency used for setup-mode payment method availability. Defaults to `usd` when omitted.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CheckoutConfigurationCurrency {

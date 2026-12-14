@@ -81,7 +81,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-13".to_string());
+                .or_insert_with(|| "2026-12-13-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -189,7 +189,7 @@ impl ShipmentsClient {
         )
     }
 
-    /// Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+    /// Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass `label.rate_id` and the same lines you quoted. Use `label.variant_id` and `label.seller_account_id` for the payment element. Create the checkout session with `label.checkout_configuration_id` to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
     ///
     /// # Arguments
     ///
@@ -215,11 +215,13 @@ impl ShipmentsClient {
     ///         .shipments
     ///         .create(
     ///             &CreateShipmentsRequest {
+    ///                 label: CreateShipmentsRequestLabel {
+    ///                     ..Default::default()
+    ///                 },
     ///                 line_items: vec![CreateShipmentsRequestLineItemsItem {
     ///                     line_item_id: "li_xxxxxxxxxxxxxx".to_string(),
     ///                     ..Default::default()
     ///                 }],
-    ///                 tracking_number: "1Z999AA10123456784".to_string(),
     ///                 account_id: None,
     ///             },
     ///             None,
@@ -236,7 +238,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-13".to_string());
+                .or_insert_with(|| "2026-12-13-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -300,7 +302,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-13".to_string());
+                .or_insert_with(|| "2026-12-13-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -312,6 +314,87 @@ impl ShipmentsClient {
                 base_url,
                 Method::POST,
                 "shipments/lookup",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Quotes rates to the shipping address without reserving items or charging for a label. Pass either `line_items` or `shipment_id`. Pass the selected `id` as `label.rate_id` to create or update the shipment within 30 minutes.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .shipments
+    ///         .create_quote(
+    ///             &CreateQuoteShipmentsRequest {
+    ///                 parcel: CreateQuoteShipmentsRequestParcel {
+    ///                     dimension_unit: CreateQuoteShipmentsRequestParcelDimensionUnit::In,
+    ///                     height: 4.0,
+    ///                     length: 6.0,
+    ///                     weight: 16.0,
+    ///                     weight_unit: CreateQuoteShipmentsRequestParcelWeightUnit::Oz,
+    ///                     width: 6.0,
+    ///                 },
+    ///                 ship_from: CreateQuoteShipmentsRequestShipFrom {
+    ///                     city: "San Francisco".to_string(),
+    ///                     country: CreateQuoteShipmentsRequestShipFromCountry::Us,
+    ///                     line1: "1 Market St".to_string(),
+    ///                     line2: None,
+    ///                     name: "Shop".to_string(),
+    ///                     phone: None,
+    ///                     postal_code: "94105".to_string(),
+    ///                     state: "CA".to_string(),
+    ///                 },
+    ///                 account_id: None,
+    ///                 line_items: None,
+    ///                 shipment_id: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create_quote(
+        &self,
+        request: &CreateQuoteShipmentsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<CreateQuoteShipmentsResponse, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-13-1".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                "shipments/quotes",
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
@@ -354,7 +437,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-13".to_string());
+                .or_insert_with(|| "2026-12-13-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -373,7 +456,7 @@ impl ShipmentsClient {
             .await
     }
 
-    /// Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+    /// Updates a shipment's label or contents. Pass `label.rate_id` from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
     ///
     /// # Arguments
     ///
@@ -418,7 +501,7 @@ impl ShipmentsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-13".to_string());
+                .or_insert_with(|| "2026-12-13-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -431,6 +514,60 @@ impl ShipmentsClient {
                 Method::PATCH,
                 &format!("shipments/{}", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - The shipment id (`ship_`).
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client.shipments.void_label(&"id".to_string(), None).await;
+    /// }
+    /// ```
+    pub async fn void_label(
+        &self,
+        id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<Shipment, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-13-1".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("shipments/{}/void_label", id),
+                None,
                 None,
                 options,
             )
