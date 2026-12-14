@@ -11585,8 +11585,7 @@ async fn main() {
         .preview(
             &"id".to_string(),
             &PreviewAutomationStepsRequest {
-                member_id: "mber_xxxxxxxxxxxxxx".to_string(),
-                trigger_resource_id: None,
+                ..Default::default()
             },
             None,
         )
@@ -11614,7 +11613,7 @@ async fn main() {
 <dl>
 <dd>
 
-**member_id:** `String` — The member to preview the step for, prefixed `mber_`.
+**account_id:** `Option<String>` — The account to preview for, prefixed `biz_`. Required without `member_id`.
     
 </dd>
 </dl>
@@ -11622,7 +11621,15 @@ async fn main() {
 <dl>
 <dd>
 
-**trigger_resource_id:** `Option<Option<String>>` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+**member_id:** `Option<String>` — The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_resource_id:** `Option<Option<String>>` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
     
 </dd>
 </dl>

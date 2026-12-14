@@ -437,8 +437,7 @@ impl AutomationStepsClient {
     ///         .preview(
     ///             &"id".to_string(),
     ///             &PreviewAutomationStepsRequest {
-    ///                 member_id: "mber_xxxxxxxxxxxxxx".to_string(),
-    ///                 trigger_resource_id: None,
+    ///                 ..Default::default()
     ///             },
     ///             None,
     ///         )

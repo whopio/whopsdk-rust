@@ -2,10 +2,13 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PreviewAutomationStepsRequest {
-    /// The member to preview the step for, prefixed `mber_`.
-    #[serde(default)]
-    pub member_id: String,
-    /// ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+    /// The account to preview for, prefixed `biz_`. Required without `member_id`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    /// The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub member_id: Option<String>,
+    /// ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub trigger_resource_id: Option<String>,
 }
@@ -19,11 +22,17 @@ impl PreviewAutomationStepsRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct PreviewAutomationStepsRequestBuilder {
+    account_id: Option<String>,
     member_id: Option<String>,
     trigger_resource_id: Option<String>,
 }
 
 impl PreviewAutomationStepsRequestBuilder {
+    pub fn account_id(mut self, value: impl Into<String>) -> Self {
+        self.account_id = Some(value.into());
+        self
+    }
+
     pub fn member_id(mut self, value: impl Into<String>) -> Self {
         self.member_id = Some(value.into());
         self
@@ -35,13 +44,10 @@ impl PreviewAutomationStepsRequestBuilder {
     }
 
     /// Consumes the builder and constructs a [`PreviewAutomationStepsRequest`].
-    /// This method will fail if any of the following fields are not set:
-    /// - [`member_id`](PreviewAutomationStepsRequestBuilder::member_id)
     pub fn build(self) -> Result<PreviewAutomationStepsRequest, BuildError> {
         Ok(PreviewAutomationStepsRequest {
-            member_id: self
-                .member_id
-                .ok_or_else(|| BuildError::missing_field("member_id"))?,
+            account_id: self.account_id,
+            member_id: self.member_id,
             trigger_resource_id: self.trigger_resource_id,
         })
     }
