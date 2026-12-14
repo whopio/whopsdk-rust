@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AccountReserveControl {
     /// Number of days reserved funds are held before release.
     #[serde(default)]
@@ -10,6 +10,8 @@ pub struct AccountReserveControl {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub percentage: Option<f64>,
+    /// Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve.
+    pub set_by: AccountReserveControlSetBy,
 }
 
 impl AccountReserveControl {
@@ -23,6 +25,7 @@ impl AccountReserveControl {
 pub struct AccountReserveControlBuilder {
     hold_period_days: Option<i64>,
     percentage: Option<f64>,
+    set_by: Option<AccountReserveControlSetBy>,
 }
 
 impl AccountReserveControlBuilder {
@@ -36,15 +39,24 @@ impl AccountReserveControlBuilder {
         self
     }
 
+    pub fn set_by(mut self, value: AccountReserveControlSetBy) -> Self {
+        self.set_by = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`AccountReserveControl`].
     /// This method will fail if any of the following fields are not set:
     /// - [`hold_period_days`](AccountReserveControlBuilder::hold_period_days)
+    /// - [`set_by`](AccountReserveControlBuilder::set_by)
     pub fn build(self) -> Result<AccountReserveControl, BuildError> {
         Ok(AccountReserveControl {
             hold_period_days: self
                 .hold_period_days
                 .ok_or_else(|| BuildError::missing_field("hold_period_days"))?,
             percentage: self.percentage,
+            set_by: self
+                .set_by
+                .ok_or_else(|| BuildError::missing_field("set_by"))?,
         })
     }
 }

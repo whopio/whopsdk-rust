@@ -37,7 +37,6 @@ pub struct AccountPaymentControls {
     #[serde(default)]
     pub pending_balance_delay_days: i64,
     /// Reserve currently applied to incoming payment volume.
-    #[serde(default)]
     pub reserve: AccountReserveControl,
     /// Settings for automatic refunds of Resolution Center cases. You can change them with `PATCH /accounts/{id}`.
     #[serde(default)]

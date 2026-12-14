@@ -71,7 +71,7 @@ pub struct UpdateAccountsRequest {
     /// The description of the industry type when industry_type is other.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub other_industry_description: Option<String>,
-    /// Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+    /// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_controls: Option<UpdateAccountsRequestPaymentControls>,
     /// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.

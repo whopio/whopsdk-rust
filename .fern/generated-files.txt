@@ -361,6 +361,7 @@ src/api/types/account_required_action_action.rs
 src/api/types/account_required_action_status.rs
 src/api/types/account_reserve.rs
 src/api/types/account_reserve_control.rs
+src/api/types/account_reserve_control_set_by.rs
 src/api/types/account_reserve_type.rs
 src/api/types/account_reserve_type_type.rs
 src/api/types/account_reserve_unlock.rs
@@ -594,6 +595,8 @@ src/api/types/accounts_update_accounts_request_onboarding_type.rs
 src/api/types/accounts_update_accounts_request_opengraph_image.rs
 src/api/types/accounts_update_accounts_request_opengraph_image_variant.rs
 src/api/types/accounts_update_accounts_request_payment_controls.rs
+src/api/types/accounts_update_accounts_request_payment_controls_reserve.rs
+src/api/types/accounts_update_accounts_request_payment_controls_reserve_set_by.rs
 src/api/types/accounts_update_accounts_request_payment_controls_resolution_center_auto_refund.rs
 src/api/types/accounts_update_accounts_request_privacy_policy.rs
 src/api/types/accounts_update_accounts_request_return_policy.rs
