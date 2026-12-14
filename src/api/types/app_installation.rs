@@ -8,6 +8,9 @@ pub struct AppInstallation {
     /// App that is installed.
     #[serde(default)]
     pub app: AppSummary,
+    /// The account's website apps this app's script is allowed to load on. `null` when the app adds no script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub app_script: Option<AppInstallationAppScript>,
     /// When the app was first installed on the account, as an ISO 8601 timestamp. Installing the app again later keeps the original time.
     #[serde(default)]
     pub created_at: String,
@@ -26,9 +29,6 @@ pub struct AppInstallation {
     /// When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
-    /// The websites of the account this app adds its script to. `null` when the app adds no script.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub website_script: Option<AppInstallationWebsiteScript>,
 }
 
 impl AppInstallation {
@@ -42,13 +42,13 @@ impl AppInstallation {
 pub struct AppInstallationBuilder {
     account: Option<AccountSummary>,
     app: Option<AppSummary>,
+    app_script: Option<AppInstallationAppScript>,
     created_at: Option<String>,
     external_id: Option<String>,
     id: Option<String>,
     metadata: Option<HashMap<String, Option<String>>>,
     requesting_reauthorization: Option<bool>,
     updated_at: Option<String>,
-    website_script: Option<AppInstallationWebsiteScript>,
 }
 
 impl AppInstallationBuilder {
@@ -59,6 +59,11 @@ impl AppInstallationBuilder {
 
     pub fn app(mut self, value: AppSummary) -> Self {
         self.app = Some(value);
+        self
+    }
+
+    pub fn app_script(mut self, value: AppInstallationAppScript) -> Self {
+        self.app_script = Some(value);
         self
     }
 
@@ -92,11 +97,6 @@ impl AppInstallationBuilder {
         self
     }
 
-    pub fn website_script(mut self, value: AppInstallationWebsiteScript) -> Self {
-        self.website_script = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`AppInstallation`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account`](AppInstallationBuilder::account)
@@ -111,6 +111,7 @@ impl AppInstallationBuilder {
                 .account
                 .ok_or_else(|| BuildError::missing_field("account"))?,
             app: self.app.ok_or_else(|| BuildError::missing_field("app"))?,
+            app_script: self.app_script,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
@@ -123,7 +124,6 @@ impl AppInstallationBuilder {
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            website_script: self.website_script,
         })
     }
 }

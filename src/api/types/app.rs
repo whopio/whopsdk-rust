@@ -8,6 +8,9 @@ pub struct App {
     /// Legacy app API key used to authenticate requests on the app's behalf. `null` when no key exists or the caller lacks the `developer:manage_api_key` permission.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_key: Option<AppApiKey>,
+    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub app_script_url: Option<String>,
     /// Detailed description shown on the app store's in-depth app page, or `null` when none has been set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub app_store_description: Option<String>,
@@ -152,9 +155,6 @@ pub struct App {
     /// Whether the app has been verified by Whop and is eligible for the featured apps section.
     #[serde(default)]
     pub verified: bool,
-    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub website_script_url: Option<String>,
 }
 
 impl App {
@@ -168,6 +168,7 @@ impl App {
 pub struct AppBuilder {
     account: Option<AccountParent>,
     api_key: Option<AppApiKey>,
+    app_script_url: Option<String>,
     app_store_description: Option<String>,
     app_type: Option<AppAppType>,
     average_review_rating: Option<f64>,
@@ -218,7 +219,6 @@ pub struct AppBuilder {
     skills_path: Option<String>,
     status: Option<AppStatus>,
     verified: Option<bool>,
-    website_script_url: Option<String>,
 }
 
 impl AppBuilder {
@@ -229,6 +229,11 @@ impl AppBuilder {
 
     pub fn api_key(mut self, value: AppApiKey) -> Self {
         self.api_key = Some(value);
+        self
+    }
+
+    pub fn app_script_url(mut self, value: impl Into<String>) -> Self {
+        self.app_script_url = Some(value.into());
         self
     }
 
@@ -482,11 +487,6 @@ impl AppBuilder {
         self
     }
 
-    pub fn website_script_url(mut self, value: impl Into<String>) -> Self {
-        self.website_script_url = Some(value.into());
-        self
-    }
-
     /// Consumes the builder and constructs a [`App`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account`](AppBuilder::account)
@@ -518,6 +518,7 @@ impl AppBuilder {
                 .account
                 .ok_or_else(|| BuildError::missing_field("account"))?,
             api_key: self.api_key,
+            app_script_url: self.app_script_url,
             app_store_description: self.app_store_description,
             app_type: self
                 .app_type
@@ -606,7 +607,6 @@ impl AppBuilder {
             verified: self
                 .verified
                 .ok_or_else(|| BuildError::missing_field("verified"))?,
-            website_script_url: self.website_script_url,
         })
     }
 }

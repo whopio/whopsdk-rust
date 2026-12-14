@@ -114,6 +114,7 @@ pub enum PermissionAction {
     CustomEmojiUpdate,
     DeveloperAppInstallationRead,
     DeveloperAppInstallationUpdate,
+    DeveloperAppScriptCreate,
     DeveloperBasicRead,
     DeveloperCreateApp,
     DeveloperLogsRead,
@@ -124,7 +125,6 @@ pub enum PermissionAction {
     DeveloperManageWebhook,
     DeveloperUpdateApp,
     DeveloperUpdateAppAuthorization,
-    DeveloperWebsiteScriptCreate,
     DmsChannelManage,
     DmsMessageManage,
     DmsRead,
@@ -470,6 +470,9 @@ impl Serialize for PermissionAction {
             Self::DeveloperAppInstallationUpdate => {
                 serializer.serialize_str("developer:app_installation:update")
             }
+            Self::DeveloperAppScriptCreate => {
+                serializer.serialize_str("developer:app_script:create")
+            }
             Self::DeveloperBasicRead => serializer.serialize_str("developer:basic:read"),
             Self::DeveloperCreateApp => serializer.serialize_str("developer:create_app"),
             Self::DeveloperLogsRead => serializer.serialize_str("developer:logs:read"),
@@ -483,9 +486,6 @@ impl Serialize for PermissionAction {
             Self::DeveloperUpdateApp => serializer.serialize_str("developer:update_app"),
             Self::DeveloperUpdateAppAuthorization => {
                 serializer.serialize_str("developer:update_app_authorization")
-            }
-            Self::DeveloperWebsiteScriptCreate => {
-                serializer.serialize_str("developer:website_script:create")
             }
             Self::DmsChannelManage => serializer.serialize_str("dms:channel:manage"),
             Self::DmsMessageManage => serializer.serialize_str("dms:message:manage"),
@@ -871,6 +871,7 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "custom_emoji:update" => Ok(Self::CustomEmojiUpdate),
             "developer:app_installation:read" => Ok(Self::DeveloperAppInstallationRead),
             "developer:app_installation:update" => Ok(Self::DeveloperAppInstallationUpdate),
+            "developer:app_script:create" => Ok(Self::DeveloperAppScriptCreate),
             "developer:basic:read" => Ok(Self::DeveloperBasicRead),
             "developer:create_app" => Ok(Self::DeveloperCreateApp),
             "developer:logs:read" => Ok(Self::DeveloperLogsRead),
@@ -881,7 +882,6 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "developer:manage_webhook" => Ok(Self::DeveloperManageWebhook),
             "developer:update_app" => Ok(Self::DeveloperUpdateApp),
             "developer:update_app_authorization" => Ok(Self::DeveloperUpdateAppAuthorization),
-            "developer:website_script:create" => Ok(Self::DeveloperWebsiteScriptCreate),
             "dms:channel:manage" => Ok(Self::DmsChannelManage),
             "dms:message:manage" => Ok(Self::DmsMessageManage),
             "dms:read" => Ok(Self::DmsRead),
@@ -1195,6 +1195,7 @@ impl fmt::Display for PermissionAction {
             Self::CustomEmojiUpdate => write!(f, "custom_emoji:update"),
             Self::DeveloperAppInstallationRead => write!(f, "developer:app_installation:read"),
             Self::DeveloperAppInstallationUpdate => write!(f, "developer:app_installation:update"),
+            Self::DeveloperAppScriptCreate => write!(f, "developer:app_script:create"),
             Self::DeveloperBasicRead => write!(f, "developer:basic:read"),
             Self::DeveloperCreateApp => write!(f, "developer:create_app"),
             Self::DeveloperLogsRead => write!(f, "developer:logs:read"),
@@ -1207,7 +1208,6 @@ impl fmt::Display for PermissionAction {
             Self::DeveloperUpdateAppAuthorization => {
                 write!(f, "developer:update_app_authorization")
             }
-            Self::DeveloperWebsiteScriptCreate => write!(f, "developer:website_script:create"),
             Self::DmsChannelManage => write!(f, "dms:channel:manage"),
             Self::DmsMessageManage => write!(f, "dms:message:manage"),
             Self::DmsRead => write!(f, "dms:read"),

@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateAppsRequest {
+    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub app_script_url: Option<String>,
     /// The detailed description shown on the app store's in-depth app view page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub app_store_description: Option<String>,
@@ -74,9 +77,6 @@ pub struct UpdateAppsRequest {
     /// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<UpdateAppsRequestStatus>,
-    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub website_script_url: Option<String>,
 }
 
 impl UpdateAppsRequest {
@@ -88,6 +88,7 @@ impl UpdateAppsRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UpdateAppsRequestBuilder {
+    app_script_url: Option<String>,
     app_store_description: Option<String>,
     app_type: Option<UpdateAppsRequestAppType>,
     base_url: Option<String>,
@@ -112,10 +113,14 @@ pub struct UpdateAppsRequestBuilder {
     secrets: Option<HashMap<String, serde_json::Value>>,
     skills_path: Option<String>,
     status: Option<UpdateAppsRequestStatus>,
-    website_script_url: Option<String>,
 }
 
 impl UpdateAppsRequestBuilder {
+    pub fn app_script_url(mut self, value: impl Into<String>) -> Self {
+        self.app_script_url = Some(value.into());
+        self
+    }
+
     pub fn app_store_description(mut self, value: impl Into<String>) -> Self {
         self.app_store_description = Some(value.into());
         self
@@ -236,14 +241,10 @@ impl UpdateAppsRequestBuilder {
         self
     }
 
-    pub fn website_script_url(mut self, value: impl Into<String>) -> Self {
-        self.website_script_url = Some(value.into());
-        self
-    }
-
     /// Consumes the builder and constructs a [`UpdateAppsRequest`].
     pub fn build(self) -> Result<UpdateAppsRequest, BuildError> {
         Ok(UpdateAppsRequest {
+            app_script_url: self.app_script_url,
             app_store_description: self.app_store_description,
             app_type: self.app_type,
             base_url: self.base_url,
@@ -268,7 +269,6 @@ impl UpdateAppsRequestBuilder {
             secrets: self.secrets,
             skills_path: self.skills_path,
             status: self.status,
-            website_script_url: self.website_script_url,
         })
     }
 }
