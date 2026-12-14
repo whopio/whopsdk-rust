@@ -39,6 +39,8 @@ pub struct CreateCheckoutConfigurationsResponse {
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub three_ds_level: Option<CreateCheckoutConfigurationsResponseThreeDsLevel>,
+    /// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+    pub trial_eligibility: CreateCheckoutConfigurationsResponseTrialEligibility,
     /// When the checkout configuration was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -70,6 +72,7 @@ pub struct CreateCheckoutConfigurationsResponseBuilder {
     purchase_url: Option<String>,
     redirect_url: Option<String>,
     three_ds_level: Option<CreateCheckoutConfigurationsResponseThreeDsLevel>,
+    trial_eligibility: Option<CreateCheckoutConfigurationsResponseTrialEligibility>,
     updated_at: Option<String>,
     variant: Option<CreateCheckoutConfigurationsResponseVariant>,
 }
@@ -144,6 +147,14 @@ impl CreateCheckoutConfigurationsResponseBuilder {
         self
     }
 
+    pub fn trial_eligibility(
+        mut self,
+        value: CreateCheckoutConfigurationsResponseTrialEligibility,
+    ) -> Self {
+        self.trial_eligibility = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -160,6 +171,7 @@ impl CreateCheckoutConfigurationsResponseBuilder {
     /// - [`created_at`](CreateCheckoutConfigurationsResponseBuilder::created_at)
     /// - [`id`](CreateCheckoutConfigurationsResponseBuilder::id)
     /// - [`mode`](CreateCheckoutConfigurationsResponseBuilder::mode)
+    /// - [`trial_eligibility`](CreateCheckoutConfigurationsResponseBuilder::trial_eligibility)
     /// - [`updated_at`](CreateCheckoutConfigurationsResponseBuilder::updated_at)
     pub fn build(self) -> Result<CreateCheckoutConfigurationsResponse, BuildError> {
         Ok(CreateCheckoutConfigurationsResponse {
@@ -179,6 +191,9 @@ impl CreateCheckoutConfigurationsResponseBuilder {
             purchase_url: self.purchase_url,
             redirect_url: self.redirect_url,
             three_ds_level: self.three_ds_level,
+            trial_eligibility: self
+                .trial_eligibility
+                .ok_or_else(|| BuildError::missing_field("trial_eligibility"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

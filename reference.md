@@ -16545,6 +16545,14 @@ async fn main() {
 <dl>
 <dd>
 
+**trial_eligibility:** `Option<CreateCheckoutConfigurationsRequestTrialEligibility>` — `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **variant:** `Option<Option<CreateCheckoutConfigurationsRequestVariant>>` — Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
     
 </dd>
