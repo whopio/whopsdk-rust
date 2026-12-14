@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
+/// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. Use `paypal` to let Whop read the history of the account’s PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ConnectSocialAccountsRequestPlatform {
@@ -11,6 +11,7 @@ pub enum ConnectSocialAccountsRequestPlatform {
     Quickbooks,
     Stripe,
     Square,
+    Paypal,
     Slack,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -27,6 +28,7 @@ impl Serialize for ConnectSocialAccountsRequestPlatform {
             Self::Quickbooks => serializer.serialize_str("quickbooks"),
             Self::Stripe => serializer.serialize_str("stripe"),
             Self::Square => serializer.serialize_str("square"),
+            Self::Paypal => serializer.serialize_str("paypal"),
             Self::Slack => serializer.serialize_str("slack"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -44,6 +46,7 @@ impl<'de> Deserialize<'de> for ConnectSocialAccountsRequestPlatform {
             "quickbooks" => Ok(Self::Quickbooks),
             "stripe" => Ok(Self::Stripe),
             "square" => Ok(Self::Square),
+            "paypal" => Ok(Self::Paypal),
             "slack" => Ok(Self::Slack),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -60,6 +63,7 @@ impl fmt::Display for ConnectSocialAccountsRequestPlatform {
             Self::Quickbooks => write!(f, "quickbooks"),
             Self::Stripe => write!(f, "stripe"),
             Self::Square => write!(f, "square"),
+            Self::Paypal => write!(f, "paypal"),
             Self::Slack => write!(f, "slack"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

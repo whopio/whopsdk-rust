@@ -19,6 +19,7 @@ pub enum SocialAccountParentPlatform {
     Stripe,
     Shopify,
     Square,
+    Paypal,
     Slack,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -43,6 +44,7 @@ impl Serialize for SocialAccountParentPlatform {
             Self::Stripe => serializer.serialize_str("stripe"),
             Self::Shopify => serializer.serialize_str("shopify"),
             Self::Square => serializer.serialize_str("square"),
+            Self::Paypal => serializer.serialize_str("paypal"),
             Self::Slack => serializer.serialize_str("slack"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -68,6 +70,7 @@ impl<'de> Deserialize<'de> for SocialAccountParentPlatform {
             "stripe" => Ok(Self::Stripe),
             "shopify" => Ok(Self::Shopify),
             "square" => Ok(Self::Square),
+            "paypal" => Ok(Self::Paypal),
             "slack" => Ok(Self::Slack),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -92,6 +95,7 @@ impl fmt::Display for SocialAccountParentPlatform {
             Self::Stripe => write!(f, "stripe"),
             Self::Shopify => write!(f, "shopify"),
             Self::Square => write!(f, "square"),
+            Self::Paypal => write!(f, "paypal"),
             Self::Slack => write!(f, "slack"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
