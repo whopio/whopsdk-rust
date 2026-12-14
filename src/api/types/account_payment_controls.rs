@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AccountPaymentControls {
+    /// Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub checkout_limit: Option<Money>,
     /// Automatic refund settings for pre-chargeback dispute alerts.
     #[serde(default)]
     pub dispute_alert_auto_refund: AccountDisputeAlertAutoRefundControl,
@@ -57,6 +60,7 @@ impl AccountPaymentControls {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct AccountPaymentControlsBuilder {
+    checkout_limit: Option<Money>,
     dispute_alert_auto_refund: Option<AccountDisputeAlertAutoRefundControl>,
     dispute_alert_fee_usd: Option<f64>,
     dispute_insurance: Option<AccountDisputeInsurance>,
@@ -74,6 +78,11 @@ pub struct AccountPaymentControlsBuilder {
 }
 
 impl AccountPaymentControlsBuilder {
+    pub fn checkout_limit(mut self, value: Money) -> Self {
+        self.checkout_limit = Some(value);
+        self
+    }
+
     pub fn dispute_alert_auto_refund(
         mut self,
         value: AccountDisputeAlertAutoRefundControl,
@@ -174,6 +183,7 @@ impl AccountPaymentControlsBuilder {
     /// - [`withdrawal_schedule`](AccountPaymentControlsBuilder::withdrawal_schedule)
     pub fn build(self) -> Result<AccountPaymentControls, BuildError> {
         Ok(AccountPaymentControls {
+            checkout_limit: self.checkout_limit,
             dispute_alert_auto_refund: self
                 .dispute_alert_auto_refund
                 .ok_or_else(|| BuildError::missing_field("dispute_alert_auto_refund"))?,

@@ -39,9 +39,6 @@ pub struct Account {
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards: Option<AccountCards>,
-    /// The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.
-    #[serde(default)]
-    pub checkout_limit_usd: i64,
     /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
     #[serde(default)]
     pub collect_vat_id: bool,
@@ -286,7 +283,6 @@ pub struct AccountBuilder {
     capabilities: Option<AccountCapabilities>,
     card_present_readiness: Option<Vec<AccountCardPresentReadiness>>,
     cards: Option<AccountCards>,
-    checkout_limit_usd: Option<i64>,
     collect_vat_id: Option<bool>,
     company_formation: Option<AccountCompanyFormation>,
     country: Option<String>,
@@ -420,11 +416,6 @@ impl AccountBuilder {
 
     pub fn cards(mut self, value: AccountCards) -> Self {
         self.cards = Some(value);
-        self
-    }
-
-    pub fn checkout_limit_usd(mut self, value: i64) -> Self {
-        self.checkout_limit_usd = Some(value);
         self
     }
 
@@ -801,7 +792,6 @@ impl AccountBuilder {
     /// - [`average_review_rating`](AccountBuilder::average_review_rating)
     /// - [`balances`](AccountBuilder::balances)
     /// - [`can_transfer_pending_balance_to_children`](AccountBuilder::can_transfer_pending_balance_to_children)
-    /// - [`checkout_limit_usd`](AccountBuilder::checkout_limit_usd)
     /// - [`collect_vat_id`](AccountBuilder::collect_vat_id)
     /// - [`company_formation`](AccountBuilder::company_formation)
     /// - [`created_at`](AccountBuilder::created_at)
@@ -849,9 +839,6 @@ impl AccountBuilder {
             capabilities: self.capabilities,
             card_present_readiness: self.card_present_readiness,
             cards: self.cards,
-            checkout_limit_usd: self
-                .checkout_limit_usd
-                .ok_or_else(|| BuildError::missing_field("checkout_limit_usd"))?,
             collect_vat_id: self
                 .collect_vat_id
                 .ok_or_else(|| BuildError::missing_field("collect_vat_id"))?,
