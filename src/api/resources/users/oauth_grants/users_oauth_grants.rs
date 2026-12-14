@@ -231,4 +231,62 @@ impl OauthGrantsClient {
             )
             .await
     }
+
+    /// Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - The ID of the grant to revoke, prefixed `oag_`.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .users
+    ///         .oauth_grants
+    ///         .revoke(&"id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn revoke(
+        &self,
+        id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<OauthGrant, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-09-3".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("users/me/oauth_grants/{}/revoke", id),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
 }
