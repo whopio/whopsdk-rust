@@ -24,10 +24,15 @@ pub enum RecommendedActionType {
     AddOrderBump,
     AddLeadCapture,
     AddCompetitorComparison,
+    AddAnnualPlan,
+    AddPaymentPlan,
+    AddFreeTrial,
+    AddSocialProof,
     OptimizeCheckout,
     AddPaymentMethod,
     MakeCheckoutOnbrand,
     CreateAndLaunchAdCampaign,
+    RefreshAdCreative,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -60,12 +65,17 @@ impl Serialize for RecommendedActionType {
             Self::AddOrderBump => serializer.serialize_str("add_order_bump"),
             Self::AddLeadCapture => serializer.serialize_str("add_lead_capture"),
             Self::AddCompetitorComparison => serializer.serialize_str("add_competitor_comparison"),
+            Self::AddAnnualPlan => serializer.serialize_str("add_annual_plan"),
+            Self::AddPaymentPlan => serializer.serialize_str("add_payment_plan"),
+            Self::AddFreeTrial => serializer.serialize_str("add_free_trial"),
+            Self::AddSocialProof => serializer.serialize_str("add_social_proof"),
             Self::OptimizeCheckout => serializer.serialize_str("optimize_checkout"),
             Self::AddPaymentMethod => serializer.serialize_str("add_payment_method"),
             Self::MakeCheckoutOnbrand => serializer.serialize_str("make_checkout_onbrand"),
             Self::CreateAndLaunchAdCampaign => {
                 serializer.serialize_str("create_and_launch_ad_campaign")
             }
+            Self::RefreshAdCreative => serializer.serialize_str("refresh_ad_creative"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -95,10 +105,15 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "add_order_bump" => Ok(Self::AddOrderBump),
             "add_lead_capture" => Ok(Self::AddLeadCapture),
             "add_competitor_comparison" => Ok(Self::AddCompetitorComparison),
+            "add_annual_plan" => Ok(Self::AddAnnualPlan),
+            "add_payment_plan" => Ok(Self::AddPaymentPlan),
+            "add_free_trial" => Ok(Self::AddFreeTrial),
+            "add_social_proof" => Ok(Self::AddSocialProof),
             "optimize_checkout" => Ok(Self::OptimizeCheckout),
             "add_payment_method" => Ok(Self::AddPaymentMethod),
             "make_checkout_onbrand" => Ok(Self::MakeCheckoutOnbrand),
             "create_and_launch_ad_campaign" => Ok(Self::CreateAndLaunchAdCampaign),
+            "refresh_ad_creative" => Ok(Self::RefreshAdCreative),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -127,10 +142,15 @@ impl fmt::Display for RecommendedActionType {
             Self::AddOrderBump => write!(f, "add_order_bump"),
             Self::AddLeadCapture => write!(f, "add_lead_capture"),
             Self::AddCompetitorComparison => write!(f, "add_competitor_comparison"),
+            Self::AddAnnualPlan => write!(f, "add_annual_plan"),
+            Self::AddPaymentPlan => write!(f, "add_payment_plan"),
+            Self::AddFreeTrial => write!(f, "add_free_trial"),
+            Self::AddSocialProof => write!(f, "add_social_proof"),
             Self::OptimizeCheckout => write!(f, "optimize_checkout"),
             Self::AddPaymentMethod => write!(f, "add_payment_method"),
             Self::MakeCheckoutOnbrand => write!(f, "make_checkout_onbrand"),
             Self::CreateAndLaunchAdCampaign => write!(f, "create_and_launch_ad_campaign"),
+            Self::RefreshAdCreative => write!(f, "refresh_ad_creative"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
