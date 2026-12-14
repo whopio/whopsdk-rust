@@ -9,6 +9,7 @@ pub struct CreateCheckoutConfigurationsRequestCheckoutStyling {
     pub border_style: Option<CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub button_color: Option<String>,
+    /// One of `system`, `roboto`, `open_sans`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub font_family: Option<String>,
 }

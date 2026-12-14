@@ -17,7 +17,7 @@ pub struct CreatePaymentsRequestLineItemsItemVariant {
     pub billing_type: Option<CreatePaymentsRequestLineItemsItemVariantBillingType>,
     /// Currency code for the variant prices.
     pub currency: CreatePaymentsRequestLineItemsItemVariantCurrency,
-    /// Variant description.
+    /// Variant description. Maximum 1000 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// Days until access expires.

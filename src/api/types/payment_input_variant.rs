@@ -17,7 +17,7 @@ pub struct PaymentInputVariant {
     pub billing_type: Option<PaymentInputVariantBillingType>,
     /// Currency code for the variant prices.
     pub currency: PaymentInputVariantCurrency,
-    /// Variant description.
+    /// Variant description. Maximum 1000 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// Days until access expires.

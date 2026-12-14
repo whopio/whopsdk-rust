@@ -18,7 +18,7 @@ pub struct CreateCheckoutConfigurationsRequestVariant {
     /// Three-letter ISO currency code for the variant's prices.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    /// Customer-visible variant description.
+    /// Customer-visible variant description. Maximum 1000 characters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// Access duration in days for expiration-based variants.
@@ -27,7 +27,7 @@ pub struct CreateCheckoutConfigurationsRequestVariant {
     /// Whether to create a new variant instead of reusing a matching one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub force_create_new_plan: Option<bool>,
-    /// Initial purchase price in the variant currency.
+    /// Initial purchase price in the variant currency. Omit it for 0.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub initial_price: Option<f64>,
     /// Custom key-value metadata stored on the variant.
@@ -46,10 +46,10 @@ pub struct CreateCheckoutConfigurationsRequestVariant {
     /// Sales method for the variant.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub release_method: Option<CreateCheckoutConfigurationsRequestVariantReleaseMethod>,
-    /// Recurring price charged each billing period.
+    /// Recurring price charged each billing period. Omit it for 0.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub renewal_price: Option<f64>,
-    /// Units available for purchase.
+    /// Units available for purchase. Omit it for unlimited stock.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stock: Option<i64>,
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default.

@@ -8,7 +8,7 @@ pub struct UpdateVariantsRequestCustomFieldsItem {
     /// The ID of the custom field (if being updated).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// The name of the custom field.
+    /// The question shown at checkout. Required for a new field.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// The order of the field.
