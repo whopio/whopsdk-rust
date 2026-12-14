@@ -42,6 +42,9 @@ impl FeedbackSubmissionsClient {
     ///                 content: "The docs omit the required permission".to_string(),
     ///                 source: CreateFeedbackSubmissionsRequestSource::McpReportFeedback,
     ///                 account_id: None,
+    ///                 app_version: None,
+    ///                 device: None,
+    ///                 os_version: None,
     ///             },
     ///             None,
     ///         )
