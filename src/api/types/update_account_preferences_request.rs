@@ -66,6 +66,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub feedback_options: Option<Vec<UpdatePreferencesRequestFeedbackOptionsItem>>,
+    /// Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub invoice_reminder_emails: Option<bool>,
     /// Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merchant_of_record: Option<UpdatePreferencesRequestMerchantOfRecord>,
@@ -126,6 +129,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
         Option<UpdatePreferencesRequestEconomicIntelligenceDurationKey>,
     failed_payment_emails: Option<bool>,
     feedback_options: Option<Vec<UpdatePreferencesRequestFeedbackOptionsItem>>,
+    invoice_reminder_emails: Option<bool>,
     merchant_of_record: Option<UpdatePreferencesRequestMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
     pos_receipt: Option<UpdatePreferencesRequestPosReceipt>,
@@ -255,6 +259,11 @@ impl UpdateAccountPreferencesRequestBuilder {
         self
     }
 
+    pub fn invoice_reminder_emails(mut self, value: bool) -> Self {
+        self.invoice_reminder_emails = Some(value);
+        self
+    }
+
     pub fn merchant_of_record(mut self, value: UpdatePreferencesRequestMerchantOfRecord) -> Self {
         self.merchant_of_record = Some(value);
         self
@@ -330,6 +339,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             economic_intelligence_duration_key: self.economic_intelligence_duration_key,
             failed_payment_emails: self.failed_payment_emails,
             feedback_options: self.feedback_options,
+            invoice_reminder_emails: self.invoice_reminder_emails,
             merchant_of_record: self.merchant_of_record,
             off_session_payment_rules: self.off_session_payment_rules,
             pos_receipt: self.pos_receipt,

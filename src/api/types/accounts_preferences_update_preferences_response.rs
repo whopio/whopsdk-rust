@@ -83,12 +83,15 @@ pub struct UpdatePreferencesResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub economic_intelligence_previous_period:
         Option<UpdatePreferencesResponseEconomicIntelligencePreviousPeriod>,
-    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
     #[serde(default)]
     pub failed_payment_emails: bool,
     /// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
     #[serde(default)]
     pub feedback_options: Vec<UpdatePreferencesResponseFeedbackOptionsItem>,
+    /// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+    #[serde(default)]
+    pub invoice_reminder_emails: bool,
     /// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merchant_of_record: Option<UpdatePreferencesResponseMerchantOfRecord>,
@@ -160,6 +163,7 @@ pub struct UpdatePreferencesResponseBuilder {
         Option<UpdatePreferencesResponseEconomicIntelligencePreviousPeriod>,
     failed_payment_emails: Option<bool>,
     feedback_options: Option<Vec<UpdatePreferencesResponseFeedbackOptionsItem>>,
+    invoice_reminder_emails: Option<bool>,
     merchant_of_record: Option<UpdatePreferencesResponseMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
     pos_receipt: Option<PosReceiptPreferences>,
@@ -336,6 +340,11 @@ impl UpdatePreferencesResponseBuilder {
         self
     }
 
+    pub fn invoice_reminder_emails(mut self, value: bool) -> Self {
+        self.invoice_reminder_emails = Some(value);
+        self
+    }
+
     pub fn merchant_of_record(mut self, value: UpdatePreferencesResponseMerchantOfRecord) -> Self {
         self.merchant_of_record = Some(value);
         self
@@ -415,6 +424,7 @@ impl UpdatePreferencesResponseBuilder {
     /// - [`economic_intelligence_offers`](UpdatePreferencesResponseBuilder::economic_intelligence_offers)
     /// - [`failed_payment_emails`](UpdatePreferencesResponseBuilder::failed_payment_emails)
     /// - [`feedback_options`](UpdatePreferencesResponseBuilder::feedback_options)
+    /// - [`invoice_reminder_emails`](UpdatePreferencesResponseBuilder::invoice_reminder_emails)
     /// - [`off_session_payment_rules`](UpdatePreferencesResponseBuilder::off_session_payment_rules)
     /// - [`pos_receipt`](UpdatePreferencesResponseBuilder::pos_receipt)
     /// - [`renewal_reminder_emails`](UpdatePreferencesResponseBuilder::renewal_reminder_emails)
@@ -497,6 +507,9 @@ impl UpdatePreferencesResponseBuilder {
             feedback_options: self
                 .feedback_options
                 .ok_or_else(|| BuildError::missing_field("feedback_options"))?,
+            invoice_reminder_emails: self
+                .invoice_reminder_emails
+                .ok_or_else(|| BuildError::missing_field("invoice_reminder_emails"))?,
             merchant_of_record: self.merchant_of_record,
             off_session_payment_rules: self
                 .off_session_payment_rules

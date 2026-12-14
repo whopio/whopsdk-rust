@@ -82,11 +82,14 @@ pub struct AccountPreferences {
     /// The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub economic_intelligence_previous_period: Option<AccountEconomicIntelligencePreviousPeriod>,
-    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
     #[serde(default)]
     pub failed_payment_emails: bool,
     #[serde(default)]
     pub feedback_options: Vec<FeedbackOption>,
+    /// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+    #[serde(default)]
+    pub invoice_reminder_emails: bool,
     /// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merchant_of_record: Option<AccountPreferencesMerchantOfRecord>,
@@ -156,6 +159,7 @@ pub struct AccountPreferencesBuilder {
     economic_intelligence_previous_period: Option<AccountEconomicIntelligencePreviousPeriod>,
     failed_payment_emails: Option<bool>,
     feedback_options: Option<Vec<FeedbackOption>>,
+    invoice_reminder_emails: Option<bool>,
     merchant_of_record: Option<AccountPreferencesMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
     pos_receipt: Option<PosReceiptPreferences>,
@@ -323,6 +327,11 @@ impl AccountPreferencesBuilder {
         self
     }
 
+    pub fn invoice_reminder_emails(mut self, value: bool) -> Self {
+        self.invoice_reminder_emails = Some(value);
+        self
+    }
+
     pub fn merchant_of_record(mut self, value: AccountPreferencesMerchantOfRecord) -> Self {
         self.merchant_of_record = Some(value);
         self
@@ -402,6 +411,7 @@ impl AccountPreferencesBuilder {
     /// - [`economic_intelligence_offers`](AccountPreferencesBuilder::economic_intelligence_offers)
     /// - [`failed_payment_emails`](AccountPreferencesBuilder::failed_payment_emails)
     /// - [`feedback_options`](AccountPreferencesBuilder::feedback_options)
+    /// - [`invoice_reminder_emails`](AccountPreferencesBuilder::invoice_reminder_emails)
     /// - [`off_session_payment_rules`](AccountPreferencesBuilder::off_session_payment_rules)
     /// - [`pos_receipt`](AccountPreferencesBuilder::pos_receipt)
     /// - [`renewal_reminder_emails`](AccountPreferencesBuilder::renewal_reminder_emails)
@@ -484,6 +494,9 @@ impl AccountPreferencesBuilder {
             feedback_options: self
                 .feedback_options
                 .ok_or_else(|| BuildError::missing_field("feedback_options"))?,
+            invoice_reminder_emails: self
+                .invoice_reminder_emails
+                .ok_or_else(|| BuildError::missing_field("invoice_reminder_emails"))?,
             merchant_of_record: self.merchant_of_record,
             off_session_payment_rules: self
                 .off_session_payment_rules
