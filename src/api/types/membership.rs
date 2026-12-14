@@ -105,6 +105,9 @@ pub struct Membership {
     pub split_pay_required_payments: Option<i64>,
     /// Billing state of the membership. `active` and `trialing` memberships grant access. `past_due` is the grace period after a failed payment. `completed` one-time purchases keep access. `scheduled` memberships wait for their variant's start date, when the first charge runs and access starts. `canceled` and `expired` memberships do not grant access.
     pub status: MembershipStatus,
+    /// Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set `top_up_membership` to this membership. Only memberships on an expiring one-time variant are eligible.
+    #[serde(default)]
+    pub top_up_eligible: bool,
     /// When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills.
     #[serde(default)]
     pub updated_at: String,
@@ -160,6 +163,7 @@ pub struct MembershipBuilder {
     split_pay_current_payments: Option<i64>,
     split_pay_required_payments: Option<i64>,
     status: Option<MembershipStatus>,
+    top_up_eligible: Option<bool>,
     updated_at: Option<String>,
     user_id: Option<String>,
     variant_id: Option<String>,
@@ -341,6 +345,11 @@ impl MembershipBuilder {
         self
     }
 
+    pub fn top_up_eligible(mut self, value: bool) -> Self {
+        self.top_up_eligible = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -367,6 +376,7 @@ impl MembershipBuilder {
     /// - [`product`](MembershipBuilder::product)
     /// - [`product_id`](MembershipBuilder::product_id)
     /// - [`status`](MembershipBuilder::status)
+    /// - [`top_up_eligible`](MembershipBuilder::top_up_eligible)
     /// - [`updated_at`](MembershipBuilder::updated_at)
     /// - [`variant_id`](MembershipBuilder::variant_id)
     pub fn build(self) -> Result<Membership, BuildError> {
@@ -422,6 +432,9 @@ impl MembershipBuilder {
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
+            top_up_eligible: self
+                .top_up_eligible
+                .ok_or_else(|| BuildError::missing_field("top_up_eligible"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,
