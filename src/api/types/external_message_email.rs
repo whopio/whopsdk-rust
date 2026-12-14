@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ExternalMessageEmail {
+    /// When the recipient first clicked a link in the email, as an ISO 8601 timestamp. `null` when no click was reported.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clicked_at: Option<String>,
     /// The address the email was sent from.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub from_address: Option<String>,
@@ -10,6 +13,9 @@ pub struct ExternalMessageEmail {
     pub id: String,
     /// Always `email_message`.
     pub object: ExternalMessageEmailObject,
+    /// When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opened_at: Option<String>,
     /// The delivery status for this email.
     pub status: ExternalMessageEmailStatus,
     /// The email's subject.
@@ -29,15 +35,22 @@ impl ExternalMessageEmail {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ExternalMessageEmailBuilder {
+    clicked_at: Option<String>,
     from_address: Option<String>,
     id: Option<String>,
     object: Option<ExternalMessageEmailObject>,
+    opened_at: Option<String>,
     status: Option<ExternalMessageEmailStatus>,
     subject: Option<String>,
     to_address: Option<String>,
 }
 
 impl ExternalMessageEmailBuilder {
+    pub fn clicked_at(mut self, value: impl Into<String>) -> Self {
+        self.clicked_at = Some(value.into());
+        self
+    }
+
     pub fn from_address(mut self, value: impl Into<String>) -> Self {
         self.from_address = Some(value.into());
         self
@@ -50,6 +63,11 @@ impl ExternalMessageEmailBuilder {
 
     pub fn object(mut self, value: ExternalMessageEmailObject) -> Self {
         self.object = Some(value);
+        self
+    }
+
+    pub fn opened_at(mut self, value: impl Into<String>) -> Self {
+        self.opened_at = Some(value.into());
         self
     }
 
@@ -75,11 +93,13 @@ impl ExternalMessageEmailBuilder {
     /// - [`status`](ExternalMessageEmailBuilder::status)
     pub fn build(self) -> Result<ExternalMessageEmail, BuildError> {
         Ok(ExternalMessageEmail {
+            clicked_at: self.clicked_at,
             from_address: self.from_address,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             object: self
                 .object
                 .ok_or_else(|| BuildError::missing_field("object"))?,
+            opened_at: self.opened_at,
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
