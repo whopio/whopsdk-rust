@@ -21,6 +21,7 @@ pub enum AccountRequiredActionAction {
     AcceptPayoutTerms,
     EnableTwoFactorAuthentication,
     RespondToAbuseReport,
+    UpdateExternalAccount,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -54,6 +55,7 @@ impl Serialize for AccountRequiredActionAction {
                 serializer.serialize_str("enable_two_factor_authentication")
             }
             Self::RespondToAbuseReport => serializer.serialize_str("respond_to_abuse_report"),
+            Self::UpdateExternalAccount => serializer.serialize_str("update_external_account"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -80,6 +82,7 @@ impl<'de> Deserialize<'de> for AccountRequiredActionAction {
             "accept_payout_terms" => Ok(Self::AcceptPayoutTerms),
             "enable_two_factor_authentication" => Ok(Self::EnableTwoFactorAuthentication),
             "respond_to_abuse_report" => Ok(Self::RespondToAbuseReport),
+            "update_external_account" => Ok(Self::UpdateExternalAccount),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -107,6 +110,7 @@ impl fmt::Display for AccountRequiredActionAction {
             Self::AcceptPayoutTerms => write!(f, "accept_payout_terms"),
             Self::EnableTwoFactorAuthentication => write!(f, "enable_two_factor_authentication"),
             Self::RespondToAbuseReport => write!(f, "respond_to_abuse_report"),
+            Self::UpdateExternalAccount => write!(f, "update_external_account"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
