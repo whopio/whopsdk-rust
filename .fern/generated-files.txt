@@ -3160,6 +3160,7 @@ src/api/types/payments_summary_query_request.rs
 src/api/types/payments_update_payments_request_line_items_item.rs
 src/api/types/payments_update_payments_request_line_items_item_variant.rs
 src/api/types/payments_update_payments_request_line_items_item_variant_product.rs
+src/api/types/payments_update_payments_request_metadata_value.rs
 src/api/types/payments_update_payments_request_shipping_address.rs
 src/api/types/payout_account.rs
 src/api/types/payout_account_address.rs

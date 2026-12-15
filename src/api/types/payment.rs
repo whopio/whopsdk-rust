@@ -94,7 +94,7 @@ pub struct Payment {
     /// The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub membership_id: Option<String>,
-    /// Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.
+    /// Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, serde_json::Value>>,
     /// True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission.
