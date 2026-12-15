@@ -23,6 +23,9 @@ pub struct CreateAccountsRequest {
     /// Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, serde_json::Value>>,
+    /// Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub negative_balance_liability: Option<CreateAccountsRequestNegativeBalanceLiability>,
     /// Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub orchestration_enabled: Option<bool>,
@@ -59,6 +62,7 @@ pub struct CreateAccountsRequestBuilder {
     email: Option<String>,
     external_id: Option<String>,
     metadata: Option<HashMap<String, serde_json::Value>>,
+    negative_balance_liability: Option<CreateAccountsRequestNegativeBalanceLiability>,
     orchestration_enabled: Option<bool>,
     reassign_external_id: Option<bool>,
     send_customer_emails: Option<bool>,
@@ -103,6 +107,14 @@ impl CreateAccountsRequestBuilder {
         self
     }
 
+    pub fn negative_balance_liability(
+        mut self,
+        value: CreateAccountsRequestNegativeBalanceLiability,
+    ) -> Self {
+        self.negative_balance_liability = Some(value);
+        self
+    }
+
     pub fn orchestration_enabled(mut self, value: bool) -> Self {
         self.orchestration_enabled = Some(value);
         self
@@ -143,6 +155,7 @@ impl CreateAccountsRequestBuilder {
             email: self.email,
             external_id: self.external_id,
             metadata: self.metadata,
+            negative_balance_liability: self.negative_balance_liability,
             orchestration_enabled: self.orchestration_enabled,
             reassign_external_id: self.reassign_external_id,
             send_customer_emails: self.send_customer_emails,

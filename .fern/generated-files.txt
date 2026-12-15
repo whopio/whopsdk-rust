@@ -337,6 +337,7 @@ src/api/types/account_level.rs
 src/api/types/account_link.rs
 src/api/types/account_link_use_cases.rs
 src/api/types/account_merchant_of_record.rs
+src/api/types/account_negative_balance_liability.rs
 src/api/types/account_onboarding_type.rs
 src/api/types/account_opengraph_image_variant.rs
 src/api/types/account_parent.rs
@@ -392,6 +393,7 @@ src/api/types/account_wallet.rs
 src/api/types/account_wallet_network.rs
 src/api/types/account_withdrawal_schedule_control.rs
 src/api/types/account_withdrawal_schedule_control_frequency.rs
+src/api/types/accounts_create_accounts_request_negative_balance_liability.rs
 src/api/types/accounts_delete_accounts_response.rs
 src/api/types/accounts_fees_update_fees_request_ach_dispute.rs
 src/api/types/accounts_fees_update_fees_request_ach_dispute_regions_value.rs

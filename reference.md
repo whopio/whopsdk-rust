@@ -587,6 +587,14 @@ async fn main() {
 <dl>
 <dd>
 
+**negative_balance_liability:** `Option<CreateAccountsRequestNegativeBalanceLiability>` — Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **orchestration_enabled:** `Option<bool>` — Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
     
 </dd>

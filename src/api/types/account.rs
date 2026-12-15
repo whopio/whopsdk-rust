@@ -109,6 +109,9 @@ pub struct Account {
     /// Arbitrary key/value metadata supplied at account creation.
     #[serde(default)]
     pub metadata: HashMap<String, serde_json::Value>,
+    /// Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub negative_balance_liability: Option<AccountNegativeBalanceLiability>,
     /// Type of onboarding the account has completed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub onboarding_type: Option<AccountOnboardingType>,
@@ -306,6 +309,7 @@ pub struct AccountBuilder {
     logo_url: Option<String>,
     merchant_of_record: Option<AccountMerchantOfRecord>,
     metadata: Option<HashMap<String, serde_json::Value>>,
+    negative_balance_liability: Option<AccountNegativeBalanceLiability>,
     onboarding_type: Option<AccountOnboardingType>,
     opengraph_image_url: Option<String>,
     opengraph_image_variant: Option<AccountOpengraphImageVariant>,
@@ -531,6 +535,11 @@ impl AccountBuilder {
 
     pub fn metadata(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.metadata = Some(value);
+        self
+    }
+
+    pub fn negative_balance_liability(mut self, value: AccountNegativeBalanceLiability) -> Self {
+        self.negative_balance_liability = Some(value);
         self
     }
 
@@ -876,6 +885,7 @@ impl AccountBuilder {
             metadata: self
                 .metadata
                 .ok_or_else(|| BuildError::missing_field("metadata"))?,
+            negative_balance_liability: self.negative_balance_liability,
             onboarding_type: self.onboarding_type,
             opengraph_image_url: self.opengraph_image_url,
             opengraph_image_variant: self.opengraph_image_variant,
