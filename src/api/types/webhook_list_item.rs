@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct WebhookListItem {
     /// The API version used to format payloads sent to this webhook endpoint.
     pub api_version: WebhookListItemApiVersion,
-    /// The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.
+    /// The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_version_date: Option<String>,
     /// Whether events are sent for child resources. For example, if the webhook is on an account, enabling this sends events only from its subaccounts.

@@ -113,22 +113,6 @@ pub enum WebhookTestableEventsItem {
     RefundUpdated,
     DisputeAlertCreated,
     MembershipCancelAtPeriodEndChanged,
-    MembershipWentValid,
-    MembershipWentInvalid,
-    MembershipMetadataUpdated,
-    ResolutionCreated,
-    ResolutionUpdated,
-    ResolutionDecided,
-    PaymentAffiliateRewardCreated,
-    MembershipExperienceClaimed,
-    AppMembershipWentValid,
-    AppMembershipWentInvalid,
-    AppPaymentCreated,
-    AppPaymentSucceeded,
-    AppPaymentFailed,
-    AppPaymentPending,
-    AppPaymentRequiresAction,
-    AppMembershipCancelAtPeriodEndChanged,
     ShippingAddressChanged,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -279,34 +263,6 @@ impl Serialize for WebhookTestableEventsItem {
             Self::MembershipCancelAtPeriodEndChanged => {
                 serializer.serialize_str("membership.cancel_at_period_end_changed")
             }
-            Self::MembershipWentValid => serializer.serialize_str("membership.went_valid"),
-            Self::MembershipWentInvalid => serializer.serialize_str("membership.went_invalid"),
-            Self::MembershipMetadataUpdated => {
-                serializer.serialize_str("membership.metadata_updated")
-            }
-            Self::ResolutionCreated => serializer.serialize_str("resolution.created"),
-            Self::ResolutionUpdated => serializer.serialize_str("resolution.updated"),
-            Self::ResolutionDecided => serializer.serialize_str("resolution.decided"),
-            Self::PaymentAffiliateRewardCreated => {
-                serializer.serialize_str("payment.affiliate_reward_created")
-            }
-            Self::MembershipExperienceClaimed => {
-                serializer.serialize_str("membership.experience_claimed")
-            }
-            Self::AppMembershipWentValid => serializer.serialize_str("app_membership.went_valid"),
-            Self::AppMembershipWentInvalid => {
-                serializer.serialize_str("app_membership.went_invalid")
-            }
-            Self::AppPaymentCreated => serializer.serialize_str("app_payment.created"),
-            Self::AppPaymentSucceeded => serializer.serialize_str("app_payment.succeeded"),
-            Self::AppPaymentFailed => serializer.serialize_str("app_payment.failed"),
-            Self::AppPaymentPending => serializer.serialize_str("app_payment.pending"),
-            Self::AppPaymentRequiresAction => {
-                serializer.serialize_str("app_payment.requires_action")
-            }
-            Self::AppMembershipCancelAtPeriodEndChanged => {
-                serializer.serialize_str("app_membership.cancel_at_period_end_changed")
-            }
             Self::ShippingAddressChanged => serializer.serialize_str("shipping_address.changed"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -427,24 +383,6 @@ impl<'de> Deserialize<'de> for WebhookTestableEventsItem {
             "dispute_alert.created" => Ok(Self::DisputeAlertCreated),
             "membership.cancel_at_period_end_changed" => {
                 Ok(Self::MembershipCancelAtPeriodEndChanged)
-            }
-            "membership.went_valid" => Ok(Self::MembershipWentValid),
-            "membership.went_invalid" => Ok(Self::MembershipWentInvalid),
-            "membership.metadata_updated" => Ok(Self::MembershipMetadataUpdated),
-            "resolution.created" => Ok(Self::ResolutionCreated),
-            "resolution.updated" => Ok(Self::ResolutionUpdated),
-            "resolution.decided" => Ok(Self::ResolutionDecided),
-            "payment.affiliate_reward_created" => Ok(Self::PaymentAffiliateRewardCreated),
-            "membership.experience_claimed" => Ok(Self::MembershipExperienceClaimed),
-            "app_membership.went_valid" => Ok(Self::AppMembershipWentValid),
-            "app_membership.went_invalid" => Ok(Self::AppMembershipWentInvalid),
-            "app_payment.created" => Ok(Self::AppPaymentCreated),
-            "app_payment.succeeded" => Ok(Self::AppPaymentSucceeded),
-            "app_payment.failed" => Ok(Self::AppPaymentFailed),
-            "app_payment.pending" => Ok(Self::AppPaymentPending),
-            "app_payment.requires_action" => Ok(Self::AppPaymentRequiresAction),
-            "app_membership.cancel_at_period_end_changed" => {
-                Ok(Self::AppMembershipCancelAtPeriodEndChanged)
             }
             "shipping_address.changed" => Ok(Self::ShippingAddressChanged),
             _ => Ok(Self::__Unknown(value)),
@@ -569,24 +507,6 @@ impl fmt::Display for WebhookTestableEventsItem {
             Self::DisputeAlertCreated => write!(f, "dispute_alert.created"),
             Self::MembershipCancelAtPeriodEndChanged => {
                 write!(f, "membership.cancel_at_period_end_changed")
-            }
-            Self::MembershipWentValid => write!(f, "membership.went_valid"),
-            Self::MembershipWentInvalid => write!(f, "membership.went_invalid"),
-            Self::MembershipMetadataUpdated => write!(f, "membership.metadata_updated"),
-            Self::ResolutionCreated => write!(f, "resolution.created"),
-            Self::ResolutionUpdated => write!(f, "resolution.updated"),
-            Self::ResolutionDecided => write!(f, "resolution.decided"),
-            Self::PaymentAffiliateRewardCreated => write!(f, "payment.affiliate_reward_created"),
-            Self::MembershipExperienceClaimed => write!(f, "membership.experience_claimed"),
-            Self::AppMembershipWentValid => write!(f, "app_membership.went_valid"),
-            Self::AppMembershipWentInvalid => write!(f, "app_membership.went_invalid"),
-            Self::AppPaymentCreated => write!(f, "app_payment.created"),
-            Self::AppPaymentSucceeded => write!(f, "app_payment.succeeded"),
-            Self::AppPaymentFailed => write!(f, "app_payment.failed"),
-            Self::AppPaymentPending => write!(f, "app_payment.pending"),
-            Self::AppPaymentRequiresAction => write!(f, "app_payment.requires_action"),
-            Self::AppMembershipCancelAtPeriodEndChanged => {
-                write!(f, "app_membership.cancel_at_period_end_changed")
             }
             Self::ShippingAddressChanged => write!(f, "shipping_address.changed"),
             Self::__Unknown(val) => write!(f, "{}", val),
