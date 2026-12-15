@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AccountReserveControl {
+    /// The total the platform asked this subaccount to hold in reserve, in USD. `null` unless `set_by` is `platform` and the platform set an amount. The amount held now is on `GET /accounts/{id}/reserves`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amount: Option<Money>,
     /// Number of days reserved funds are held before release.
     #[serde(default)]
     pub hold_period_days: i64,
@@ -23,12 +26,18 @@ impl AccountReserveControl {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct AccountReserveControlBuilder {
+    amount: Option<Money>,
     hold_period_days: Option<i64>,
     percentage: Option<f64>,
     set_by: Option<AccountReserveControlSetBy>,
 }
 
 impl AccountReserveControlBuilder {
+    pub fn amount(mut self, value: Money) -> Self {
+        self.amount = Some(value);
+        self
+    }
+
     pub fn hold_period_days(mut self, value: i64) -> Self {
         self.hold_period_days = Some(value);
         self
@@ -50,6 +59,7 @@ impl AccountReserveControlBuilder {
     /// - [`set_by`](AccountReserveControlBuilder::set_by)
     pub fn build(self) -> Result<AccountReserveControl, BuildError> {
         Ok(AccountReserveControl {
+            amount: self.amount,
             hold_period_days: self
                 .hold_period_days
                 .ok_or_else(|| BuildError::missing_field("hold_period_days"))?,
