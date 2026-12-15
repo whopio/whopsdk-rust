@@ -32,6 +32,9 @@ pub struct Payment {
     /// The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub checkout_origin: Option<String>,
+    /// The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub checkout_session_id: Option<String>,
     /// The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub checkout_surface: Option<PaymentCheckoutSurface>,
@@ -242,6 +245,7 @@ pub struct PaymentBuilder {
     capture_expires_at: Option<String>,
     checkout_configuration_id: Option<String>,
     checkout_origin: Option<String>,
+    checkout_session_id: Option<String>,
     checkout_surface: Option<PaymentCheckoutSurface>,
     client_secret: Option<String>,
     created_at: Option<String>,
@@ -355,6 +359,11 @@ impl PaymentBuilder {
 
     pub fn checkout_origin(mut self, value: impl Into<String>) -> Self {
         self.checkout_origin = Some(value.into());
+        self
+    }
+
+    pub fn checkout_session_id(mut self, value: impl Into<String>) -> Self {
+        self.checkout_session_id = Some(value.into());
         self
     }
 
@@ -711,6 +720,7 @@ impl PaymentBuilder {
             capture_expires_at: self.capture_expires_at,
             checkout_configuration_id: self.checkout_configuration_id,
             checkout_origin: self.checkout_origin,
+            checkout_session_id: self.checkout_session_id,
             checkout_surface: self.checkout_surface,
             client_secret: self.client_secret,
             created_at: self
