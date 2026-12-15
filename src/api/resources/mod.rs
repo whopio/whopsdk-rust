@@ -71,7 +71,7 @@
 //! - **Partners**
 //! - **Payment Method Domains**
 //! - **PaymentMethodTypes**
-//! - **PaymentMethods**
+//! - **Payment Methods**
 //! - **Payment Quotes**
 //! - **Payment Rules**
 //! - **Payments**

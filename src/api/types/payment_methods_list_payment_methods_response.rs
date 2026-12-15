@@ -1,14 +1,11 @@
 pub use crate::prelude::*;
 
-/// The connection type for PaymentMethodInterface.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct ListPaymentMethodsResponse {
-    /// A list of nodes.
     #[serde(default)]
     pub data: Vec<PaymentMethodListItem>,
-    /// Information to aid in pagination.
     #[serde(default)]
-    pub page_info: PageInfo,
+    pub page_info: ListPaymentMethodsResponsePageInfo,
 }
 
 impl ListPaymentMethodsResponse {
@@ -21,7 +18,7 @@ impl ListPaymentMethodsResponse {
 #[non_exhaustive]
 pub struct ListPaymentMethodsResponseBuilder {
     data: Option<Vec<PaymentMethodListItem>>,
-    page_info: Option<PageInfo>,
+    page_info: Option<ListPaymentMethodsResponsePageInfo>,
 }
 
 impl ListPaymentMethodsResponseBuilder {
@@ -30,7 +27,7 @@ impl ListPaymentMethodsResponseBuilder {
         self
     }
 
-    pub fn page_info(mut self, value: PageInfo) -> Self {
+    pub fn page_info(mut self, value: ListPaymentMethodsResponsePageInfo) -> Self {
         self.page_info = Some(value);
         self
     }

@@ -3,56 +3,61 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PaymentMethodsListQueryRequest {
-    /// Returns the elements in the list that come after the specified cursor.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub after: Option<String>,
-    /// Returns the elements in the list that come before the specified cursor.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub before: Option<String>,
-    /// Returns the first _n_ elements from the list.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub first: Option<i64>,
-    /// Returns the last _n_ elements from the list.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub last: Option<i64>,
-    /// The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+    /// The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
+    /// The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub direction: Option<Direction>,
-    /// Only return payment methods created before this timestamp.
+    pub account_id: Option<String>,
+    /// Only payment methods saved before this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub created_before: Option<DateTime<FixedOffset>>,
-    /// Only return payment methods created after this timestamp.
+    /// Only payment methods saved after this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub created_after: Option<DateTime<FixedOffset>>,
+    /// Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub future_usage: Option<FutureUsageTypes>,
-    /// Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+    pub future_usage: Option<ListPaymentMethodsRequestFutureUsage>,
+    /// Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     #[serde(default)]
     pub payment_method_types: Vec<Option<PaymentMethodTypes>>,
-    /// Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+    /// Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     #[serde(default)]
     pub card_brands: Vec<Option<CardBrands>>,
-    /// Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+    /// Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     #[serde(default)]
     pub card_funding_types: Vec<Option<CardFundingTypes>>,
-    /// Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+    /// Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub has_payer_document: Option<bool>,
-    /// Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+    /// Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expired: Option<bool>,
-    /// Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+    /// Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub broken: Option<bool>,
-    /// The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+    /// The field to sort by.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub account_id: Option<String>,
+    pub order: Option<ListPaymentMethodsRequestOrder>,
+    /// The sort direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub direction: Option<ListPaymentMethodsRequestDirection>,
+    /// Number of results to return from the start of the range.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first: Option<i64>,
+    /// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub after: Option<String>,
+    /// Number of results to return from the end of the range.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last: Option<i64>,
+    /// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub before: Option<String>,
 }
 
 impl PaymentMethodsListQueryRequest {
@@ -64,52 +69,33 @@ impl PaymentMethodsListQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct PaymentMethodsListQueryRequestBuilder {
-    after: Option<String>,
-    before: Option<String>,
-    first: Option<i64>,
-    last: Option<i64>,
     member_id: Option<String>,
-    direction: Option<Direction>,
+    account_id: Option<String>,
     created_before: Option<DateTime<FixedOffset>>,
     created_after: Option<DateTime<FixedOffset>>,
-    future_usage: Option<FutureUsageTypes>,
+    future_usage: Option<ListPaymentMethodsRequestFutureUsage>,
     payment_method_types: Option<Vec<Option<PaymentMethodTypes>>>,
     card_brands: Option<Vec<Option<CardBrands>>>,
     card_funding_types: Option<Vec<Option<CardFundingTypes>>>,
     has_payer_document: Option<bool>,
     expired: Option<bool>,
     broken: Option<bool>,
-    account_id: Option<String>,
+    order: Option<ListPaymentMethodsRequestOrder>,
+    direction: Option<ListPaymentMethodsRequestDirection>,
+    first: Option<i64>,
+    after: Option<String>,
+    last: Option<i64>,
+    before: Option<String>,
 }
 
 impl PaymentMethodsListQueryRequestBuilder {
-    pub fn after(mut self, value: impl Into<String>) -> Self {
-        self.after = Some(value.into());
-        self
-    }
-
-    pub fn before(mut self, value: impl Into<String>) -> Self {
-        self.before = Some(value.into());
-        self
-    }
-
-    pub fn first(mut self, value: i64) -> Self {
-        self.first = Some(value);
-        self
-    }
-
-    pub fn last(mut self, value: i64) -> Self {
-        self.last = Some(value);
-        self
-    }
-
     pub fn member_id(mut self, value: impl Into<String>) -> Self {
         self.member_id = Some(value.into());
         self
     }
 
-    pub fn direction(mut self, value: Direction) -> Self {
-        self.direction = Some(value);
+    pub fn account_id(mut self, value: impl Into<String>) -> Self {
+        self.account_id = Some(value.into());
         self
     }
 
@@ -123,7 +109,7 @@ impl PaymentMethodsListQueryRequestBuilder {
         self
     }
 
-    pub fn future_usage(mut self, value: FutureUsageTypes) -> Self {
+    pub fn future_usage(mut self, value: ListPaymentMethodsRequestFutureUsage) -> Self {
         self.future_usage = Some(value);
         self
     }
@@ -158,8 +144,33 @@ impl PaymentMethodsListQueryRequestBuilder {
         self
     }
 
-    pub fn account_id(mut self, value: impl Into<String>) -> Self {
-        self.account_id = Some(value.into());
+    pub fn order(mut self, value: ListPaymentMethodsRequestOrder) -> Self {
+        self.order = Some(value);
+        self
+    }
+
+    pub fn direction(mut self, value: ListPaymentMethodsRequestDirection) -> Self {
+        self.direction = Some(value);
+        self
+    }
+
+    pub fn first(mut self, value: i64) -> Self {
+        self.first = Some(value);
+        self
+    }
+
+    pub fn after(mut self, value: impl Into<String>) -> Self {
+        self.after = Some(value.into());
+        self
+    }
+
+    pub fn last(mut self, value: i64) -> Self {
+        self.last = Some(value);
+        self
+    }
+
+    pub fn before(mut self, value: impl Into<String>) -> Self {
+        self.before = Some(value.into());
         self
     }
 
@@ -170,12 +181,8 @@ impl PaymentMethodsListQueryRequestBuilder {
     /// - [`card_funding_types`](PaymentMethodsListQueryRequestBuilder::card_funding_types)
     pub fn build(self) -> Result<PaymentMethodsListQueryRequest, BuildError> {
         Ok(PaymentMethodsListQueryRequest {
-            after: self.after,
-            before: self.before,
-            first: self.first,
-            last: self.last,
             member_id: self.member_id,
-            direction: self.direction,
+            account_id: self.account_id,
             created_before: self.created_before,
             created_after: self.created_after,
             future_usage: self.future_usage,
@@ -191,7 +198,12 @@ impl PaymentMethodsListQueryRequestBuilder {
             has_payer_document: self.has_payer_document,
             expired: self.expired,
             broken: self.broken,
-            account_id: self.account_id,
+            order: self.order,
+            direction: self.direction,
+            first: self.first,
+            after: self.after,
+            last: self.last,
+            before: self.before,
         })
     }
 }

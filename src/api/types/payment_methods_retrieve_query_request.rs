@@ -3,10 +3,10 @@ pub use crate::prelude::*;
 /// Query parameters for retrieve
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PaymentMethodsRetrieveQueryRequest {
-    /// The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+    /// The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
-    /// The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+    /// The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
 }

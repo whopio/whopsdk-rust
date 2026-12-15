@@ -6,86 +6,38 @@ pub use crate::prelude::*;
 pub enum PaymentMethodListItem {
     #[non_exhaustive]
     BasePaymentMethod {
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        icons: PaymentMethodListItemBasePaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        payment_method_type: PaymentMethodTypes,
+        #[serde(flatten)]
+        data: BasePaymentMethod,
     },
 
     #[non_exhaustive]
     CardPaymentMethod {
-        #[serde(default)]
-        card: PaymentMethodListItemCardPaymentMethodCard,
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        has_payer_document: bool,
-        #[serde(default)]
-        icons: PaymentMethodListItemCardPaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-    },
-
-    #[non_exhaustive]
-    UsBankAccountPaymentMethod {
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        icons: PaymentMethodListItemUsBankAccountPaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-        #[serde(default)]
-        us_bank_account: PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount,
+        #[serde(flatten)]
+        data: CardPaymentMethod,
     },
 
     #[non_exhaustive]
     CashappPaymentMethod {
-        #[serde(default)]
-        cashapp: PaymentMethodListItemCashappPaymentMethodCashapp,
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        icons: PaymentMethodListItemCashappPaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        payment_method_type: PaymentMethodTypes,
+        #[serde(flatten)]
+        data: CashappPaymentMethod,
     },
 
     #[non_exhaustive]
     IdealPaymentMethod {
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        icons: PaymentMethodListItemIdealPaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        #[serde(default)]
-        ideal: PaymentMethodListItemIdealPaymentMethodIdeal,
-        payment_method_type: PaymentMethodTypes,
+        #[serde(flatten)]
+        data: IdealPaymentMethod,
     },
 
     #[non_exhaustive]
     SepaDebitPaymentMethod {
-        #[serde(default)]
-        #[serde(with = "crate::core::flexible_datetime::offset")]
-        created_at: DateTime<FixedOffset>,
-        #[serde(default)]
-        icons: PaymentMethodListItemSepaDebitPaymentMethodIcons,
-        #[serde(default)]
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-        #[serde(default)]
-        sepa_debit: PaymentMethodListItemSepaDebitPaymentMethodSepaDebit,
+        #[serde(flatten)]
+        data: SepaDebitPaymentMethod,
+    },
+
+    #[non_exhaustive]
+    UsBankAccountPaymentMethod {
+        #[serde(flatten)]
+        data: UsBankAccountPaymentMethod,
     },
 
     /// Catch-all variant for unrecognized discriminant values.
@@ -96,100 +48,28 @@ pub enum PaymentMethodListItem {
 }
 
 impl PaymentMethodListItem {
-    pub fn base_payment_method(
-        created_at: DateTime<FixedOffset>,
-        icons: PaymentMethodListItemBasePaymentMethodIcons,
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-    ) -> Self {
-        Self::BasePaymentMethod {
-            created_at,
-            icons,
-            id,
-            payment_method_type,
-        }
+    pub fn base_payment_method(data: BasePaymentMethod) -> Self {
+        Self::BasePaymentMethod { data }
     }
 
-    pub fn card_payment_method(
-        card: PaymentMethodListItemCardPaymentMethodCard,
-        created_at: DateTime<FixedOffset>,
-        has_payer_document: bool,
-        icons: PaymentMethodListItemCardPaymentMethodIcons,
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-    ) -> Self {
-        Self::CardPaymentMethod {
-            card,
-            created_at,
-            has_payer_document,
-            icons,
-            id,
-            payment_method_type,
-        }
+    pub fn card_payment_method(data: CardPaymentMethod) -> Self {
+        Self::CardPaymentMethod { data }
     }
 
-    pub fn us_bank_account_payment_method(
-        created_at: DateTime<FixedOffset>,
-        icons: PaymentMethodListItemUsBankAccountPaymentMethodIcons,
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-        us_bank_account: PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount,
-    ) -> Self {
-        Self::UsBankAccountPaymentMethod {
-            created_at,
-            icons,
-            id,
-            payment_method_type,
-            us_bank_account,
-        }
+    pub fn cashapp_payment_method(data: CashappPaymentMethod) -> Self {
+        Self::CashappPaymentMethod { data }
     }
 
-    pub fn cashapp_payment_method(
-        cashapp: PaymentMethodListItemCashappPaymentMethodCashapp,
-        created_at: DateTime<FixedOffset>,
-        icons: PaymentMethodListItemCashappPaymentMethodIcons,
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-    ) -> Self {
-        Self::CashappPaymentMethod {
-            cashapp,
-            created_at,
-            icons,
-            id,
-            payment_method_type,
-        }
+    pub fn ideal_payment_method(data: IdealPaymentMethod) -> Self {
+        Self::IdealPaymentMethod { data }
     }
 
-    pub fn ideal_payment_method(
-        created_at: DateTime<FixedOffset>,
-        icons: PaymentMethodListItemIdealPaymentMethodIcons,
-        id: String,
-        ideal: PaymentMethodListItemIdealPaymentMethodIdeal,
-        payment_method_type: PaymentMethodTypes,
-    ) -> Self {
-        Self::IdealPaymentMethod {
-            created_at,
-            icons,
-            id,
-            ideal,
-            payment_method_type,
-        }
+    pub fn sepa_debit_payment_method(data: SepaDebitPaymentMethod) -> Self {
+        Self::SepaDebitPaymentMethod { data }
     }
 
-    pub fn sepa_debit_payment_method(
-        created_at: DateTime<FixedOffset>,
-        icons: PaymentMethodListItemSepaDebitPaymentMethodIcons,
-        id: String,
-        payment_method_type: PaymentMethodTypes,
-        sepa_debit: PaymentMethodListItemSepaDebitPaymentMethodSepaDebit,
-    ) -> Self {
-        Self::SepaDebitPaymentMethod {
-            created_at,
-            icons,
-            id,
-            payment_method_type,
-            sepa_debit,
-        }
+    pub fn us_bank_account_payment_method(data: UsBankAccountPaymentMethod) -> Self {
+        Self::UsBankAccountPaymentMethod { data }
     }
 
     pub fn unknown(value: serde_json::Value) -> Self {

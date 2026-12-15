@@ -35786,8 +35786,8 @@ async fn main() {
 </dl>
 </details>
 
-## PaymentMethods
-<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">list</a>(after: Option&lt;Option&lt;String&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, member_id: Option&lt;Option&lt;String&gt;&gt;, direction: Option&lt;Option&lt;Direction&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, future_usage: Option&lt;Option&lt;FutureUsageTypes&gt;&gt;, has_payer_document: Option&lt;Option&lt;bool&gt;&gt;, expired: Option&lt;Option&lt;bool&gt;&gt;, broken: Option&lt;Option&lt;bool&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPaymentMethodsResponse, ApiError&gt;</code></summary>
+## Payment Methods
+<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">list</a>(member_id: Option&lt;Option&lt;String&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, future_usage: Option&lt;Option&lt;ListPaymentMethodsRequestFutureUsage&gt;&gt;, has_payer_document: Option&lt;Option&lt;bool&gt;&gt;, expired: Option&lt;Option&lt;bool&gt;&gt;, broken: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPaymentMethodsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPaymentMethodsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPaymentMethodsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -35799,10 +35799,7 @@ async fn main() {
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -35830,15 +35827,10 @@ async fn main() {
         .payment_methods
         .list(
             &PaymentMethodsListQueryRequest {
-                first: Some(42),
-                last: Some(42),
-                member_id: Some("mber_xxxxxxxxxxxxx".to_string()),
-                created_before: Some(DateTime::parse_from_rfc3339("2023-12-01T05:00:00Z").unwrap()),
-                created_after: Some(DateTime::parse_from_rfc3339("2023-12-01T05:00:00Z").unwrap()),
-                account_id: Some("biz_xxxxxxxxxxxxxx".to_string()),
-                after: None,
-                before: None,
-                direction: None,
+                member_id: None,
+                account_id: None,
+                created_before: None,
+                created_after: None,
                 future_usage: None,
                 payment_method_types: vec![],
                 card_brands: vec![],
@@ -35846,6 +35838,12 @@ async fn main() {
                 has_payer_document: None,
                 expired: None,
                 broken: None,
+                order: None,
+                direction: None,
+                first: None,
+                after: None,
+                last: None,
+                before: None,
             },
             None,
         )
@@ -35865,7 +35863,7 @@ async fn main() {
 <dl>
 <dd>
 
-**after:** `Option<String>` — Returns the elements in the list that come after the specified cursor.
+**member_id:** `Option<String>` — The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -35873,7 +35871,7 @@ async fn main() {
 <dl>
 <dd>
 
-**before:** `Option<String>` — Returns the elements in the list that come before the specified cursor.
+**account_id:** `Option<String>` — The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -35881,7 +35879,7 @@ async fn main() {
 <dl>
 <dd>
 
-**first:** `Option<i64>` — Returns the first _n_ elements from the list.
+**created_before:** `Option<String>` — Only payment methods saved before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -35889,7 +35887,7 @@ async fn main() {
 <dl>
 <dd>
 
-**last:** `Option<i64>` — Returns the last _n_ elements from the list.
+**created_after:** `Option<String>` — Only payment methods saved after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -35897,7 +35895,7 @@ async fn main() {
 <dl>
 <dd>
 
-**member_id:** `Option<String>` — The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+**future_usage:** `Option<ListPaymentMethodsRequestFutureUsage>` — Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     
 </dd>
 </dl>
@@ -35905,7 +35903,7 @@ async fn main() {
 <dl>
 <dd>
 
-**direction:** `Option<Direction>` 
+**payment_method_types:** `Option<PaymentMethodTypes>` — Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     
 </dd>
 </dl>
@@ -35913,7 +35911,7 @@ async fn main() {
 <dl>
 <dd>
 
-**created_before:** `Option<String>` — Only return payment methods created before this timestamp.
+**card_brands:** `Option<CardBrands>` — Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -35921,7 +35919,7 @@ async fn main() {
 <dl>
 <dd>
 
-**created_after:** `Option<String>` — Only return payment methods created after this timestamp.
+**card_funding_types:** `Option<CardFundingTypes>` — Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -35929,7 +35927,7 @@ async fn main() {
 <dl>
 <dd>
 
-**future_usage:** `Option<FutureUsageTypes>` 
+**has_payer_document:** `Option<bool>` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -35937,7 +35935,7 @@ async fn main() {
 <dl>
 <dd>
 
-**payment_method_types:** `Option<PaymentMethodTypes>` — Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+**expired:** `Option<bool>` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
 </dl>
@@ -35945,7 +35943,7 @@ async fn main() {
 <dl>
 <dd>
 
-**card_brands:** `Option<CardBrands>` — Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+**broken:** `Option<bool>` — Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     
 </dd>
 </dl>
@@ -35953,7 +35951,7 @@ async fn main() {
 <dl>
 <dd>
 
-**card_funding_types:** `Option<CardFundingTypes>` — Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+**order:** `Option<ListPaymentMethodsRequestOrder>` — The field to sort by.
     
 </dd>
 </dl>
@@ -35961,7 +35959,7 @@ async fn main() {
 <dl>
 <dd>
 
-**has_payer_document:** `Option<bool>` — Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+**direction:** `Option<ListPaymentMethodsRequestDirection>` — The sort direction.
     
 </dd>
 </dl>
@@ -35969,7 +35967,7 @@ async fn main() {
 <dl>
 <dd>
 
-**expired:** `Option<bool>` — Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+**first:** `Option<i64>` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -35977,7 +35975,7 @@ async fn main() {
 <dl>
 <dd>
 
-**broken:** `Option<bool>` — Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -35985,7 +35983,15 @@ async fn main() {
 <dl>
 <dd>
 
-**account_id:** `Option<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**last:** `Option<i64>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -36009,10 +36015,7 @@ async fn main() {
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -36039,10 +36042,8 @@ async fn main() {
     client
         .payment_methods
         .retrieve(
-            &"payt_xxxxxxxxxxxxx".to_string(),
+            &"id".to_string(),
             &PaymentMethodsRetrieveQueryRequest {
-                member_id: Some("mber_xxxxxxxxxxxxx".to_string()),
-                account_id: Some("biz_xxxxxxxxxxxxxx".to_string()),
                 ..Default::default()
             },
             None,
@@ -36063,7 +36064,7 @@ async fn main() {
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -36071,7 +36072,7 @@ async fn main() {
 <dl>
 <dd>
 
-**member_id:** `Option<String>` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+**member_id:** `Option<String>` — The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -36079,7 +36080,7 @@ async fn main() {
 <dl>
 <dd>
 
-**account_id:** `Option<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**account_id:** `Option<String>` — The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -36091,7 +36092,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">delete_payment_method</a>(id: String, member_id: Option&lt;Option&lt;String&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;bool, ApiError&gt;</code></summary>
+<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">delete_payment_method</a>(id: String, member_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;DeletePaymentMethodResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -36103,10 +36104,7 @@ async fn main() {
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -36133,10 +36131,8 @@ async fn main() {
     client
         .payment_methods
         .delete_payment_method(
-            &"payt_xxxxxxxxxxxxx".to_string(),
+            &"id".to_string(),
             &DeletePaymentMethodQueryRequest {
-                member_id: Some("mber_xxxxxxxxxxxxx".to_string()),
-                account_id: Some("biz_xxxxxxxxxxxxxx".to_string()),
                 ..Default::default()
             },
             None,
@@ -36157,7 +36153,7 @@ async fn main() {
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method to delete.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -36165,15 +36161,7 @@ async fn main() {
 <dl>
 <dd>
 
-**member_id:** `Option<String>` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**account_id:** `Option<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**member_id:** `Option<String>` — The member whose wallet to remove the payment method from, prefixed `mber_`.
     
 </dd>
 </dl>
