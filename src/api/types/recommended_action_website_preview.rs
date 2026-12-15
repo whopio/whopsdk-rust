@@ -5,6 +5,9 @@ pub struct RecommendedActionWebsitePreview {
     /// App ID of the website, prefixed `app_`.
     #[serde(default)]
     pub app_id: String,
+    /// Name of the arm the drafted build shows its change under. `null` when the change shows to every visitor.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub arm: Option<String>,
     /// App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_build_id: Option<String>,
@@ -13,6 +16,9 @@ pub struct RecommendedActionWebsitePreview {
     /// App build ID of the drafted build, prefixed `apbu_`.
     #[serde(default)]
     pub draft_build_id: String,
+    /// Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flag_key: Option<String>,
     #[serde(default)]
     pub page_paths: Vec<String>,
     /// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
@@ -30,9 +36,11 @@ impl RecommendedActionWebsitePreview {
 #[non_exhaustive]
 pub struct RecommendedActionWebsitePreviewBuilder {
     app_id: Option<String>,
+    arm: Option<String>,
     base_build_id: Option<String>,
     changed_resources: Option<Vec<RecommendedActionChangedResource>>,
     draft_build_id: Option<String>,
+    flag_key: Option<String>,
     page_paths: Option<Vec<String>>,
     traffic_percent: Option<i64>,
 }
@@ -40,6 +48,11 @@ pub struct RecommendedActionWebsitePreviewBuilder {
 impl RecommendedActionWebsitePreviewBuilder {
     pub fn app_id(mut self, value: impl Into<String>) -> Self {
         self.app_id = Some(value.into());
+        self
+    }
+
+    pub fn arm(mut self, value: impl Into<String>) -> Self {
+        self.arm = Some(value.into());
         self
     }
 
@@ -55,6 +68,11 @@ impl RecommendedActionWebsitePreviewBuilder {
 
     pub fn draft_build_id(mut self, value: impl Into<String>) -> Self {
         self.draft_build_id = Some(value.into());
+        self
+    }
+
+    pub fn flag_key(mut self, value: impl Into<String>) -> Self {
+        self.flag_key = Some(value.into());
         self
     }
 
@@ -79,6 +97,7 @@ impl RecommendedActionWebsitePreviewBuilder {
             app_id: self
                 .app_id
                 .ok_or_else(|| BuildError::missing_field("app_id"))?,
+            arm: self.arm,
             base_build_id: self.base_build_id,
             changed_resources: self
                 .changed_resources
@@ -86,6 +105,7 @@ impl RecommendedActionWebsitePreviewBuilder {
             draft_build_id: self
                 .draft_build_id
                 .ok_or_else(|| BuildError::missing_field("draft_build_id"))?,
+            flag_key: self.flag_key,
             page_paths: self
                 .page_paths
                 .ok_or_else(|| BuildError::missing_field("page_paths"))?,
