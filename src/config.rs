@@ -44,7 +44,7 @@ impl Default for ClientConfig {
             max_retries: 3,
             custom_headers: HashMap::from([
                 ("X-Fern-Language".to_string(), "Rust".to_string()),
-                ("Api-Version-Date".to_string(), "2026-12-15".to_string()),
+                ("Api-Version-Date".to_string(), "2026-12-16-1".to_string()),
                 ("X-Fern-SDK-Name".to_string(), "whop_sdk".to_string()),
                 ("X-Fern-SDK-Version".to_string(), "2.9.0".to_string()),
             ]),
