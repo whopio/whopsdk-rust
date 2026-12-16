@@ -2,10 +2,10 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct AccountFeeRegionalRate {
-    /// The platform rate for this region before custom or inherited pricing is applied.
+    /// The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`.
     #[serde(default)]
     pub default: AccountFeeRate,
-    /// The amount charged per event in effect. `null` when the fee has no fixed component.
+    /// The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fixed: Option<Money>,
     /// The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped.
@@ -14,12 +14,12 @@ pub struct AccountFeeRegionalRate {
     /// The lowest regional rate the caller may set, present only when the fee is adjustable.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub minimum: Option<AccountFeeRate>,
-    /// The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component.
+    /// The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub percentage: Option<f64>,
-    /// The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.
+    /// The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`.
     #[serde(default)]
     pub reset: AccountFeeRate,
     /// Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to.
