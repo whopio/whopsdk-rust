@@ -4209,6 +4209,7 @@ src/api/types/user_recommended_action_status.rs
 src/api/types/user_social_link.rs
 src/api/types/user_social_link_website.rs
 src/api/types/user_summary.rs
+src/api/types/user_suspension_code.rs
 src/api/types/users_check_access_users_response.rs
 src/api/types/users_check_access_users_response_access_level.rs
 src/api/types/users_list_query_request.rs

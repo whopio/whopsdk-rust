@@ -3941,6 +3941,7 @@ pub mod user_recommended_action_status;
 pub mod user_social_link;
 pub mod user_social_link_website;
 pub mod user_summary;
+pub mod user_suspension_code;
 pub mod users_check_access_users_response;
 pub mod users_check_access_users_response_access_level;
 pub mod users_list_query_request;
@@ -8016,6 +8017,7 @@ pub use trading_websocket_subscription_channel::{TradingWebsocketSubscriptionCha
 pub use trading_websocket_subscription::{TradingWebsocketSubscription};
 pub use upload_statuses::{UploadStatuses};
 pub use us_bank_account_payment_method::{UsBankAccountPaymentMethod};
+pub use user_suspension_code::{UserSuspensionCode};
 pub use user::{User};
 pub use user_badge_type::{UserBadgeType};
 pub use user_badge::{UserBadge};

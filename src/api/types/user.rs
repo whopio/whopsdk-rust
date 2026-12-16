@@ -59,6 +59,12 @@ pub struct User {
     /// The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
+    /// Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suspended: Option<bool>,
+    /// Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suspension_code: Option<UserSuspensionCode>,
     /// Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub total_usd: Option<String>,
@@ -114,6 +120,8 @@ pub struct UserBuilder {
     profile_picture: Option<UserProfilePicture>,
     social_links: Option<Vec<UserSocialLink>>,
     state: Option<String>,
+    suspended: Option<bool>,
+    suspension_code: Option<UserSuspensionCode>,
     total_usd: Option<String>,
     trading: Option<TradingAccount>,
     username: Option<String>,
@@ -225,6 +233,16 @@ impl UserBuilder {
         self
     }
 
+    pub fn suspended(mut self, value: bool) -> Self {
+        self.suspended = Some(value);
+        self
+    }
+
+    pub fn suspension_code(mut self, value: UserSuspensionCode) -> Self {
+        self.suspension_code = Some(value);
+        self
+    }
+
     pub fn total_usd(mut self, value: impl Into<String>) -> Self {
         self.total_usd = Some(value.into());
         self
@@ -310,6 +328,8 @@ impl UserBuilder {
                 .social_links
                 .ok_or_else(|| BuildError::missing_field("social_links"))?,
             state: self.state,
+            suspended: self.suspended,
+            suspension_code: self.suspension_code,
             total_usd: self.total_usd,
             trading: self.trading,
             username: self
