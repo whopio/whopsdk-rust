@@ -20,7 +20,7 @@ pub struct ExperimentArmResults {
     /// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sample_size: Option<i64>,
-    /// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
+    /// Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, `lift_confidence_interval` must exclude zero. `false` for insufficient data. `null` on the control.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub statistically_significant: Option<bool>,
     /// The measure on this arm, in the reading's unit. `null` when unknown.
