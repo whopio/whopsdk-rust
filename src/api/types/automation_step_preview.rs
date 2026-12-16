@@ -1,9 +1,11 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AutomationStepPreview {
     /// The step's action type: `email`, `message` or `logic_branch`.
     pub action_type: AutomationStepPreviewActionType,
+    #[serde(default)]
+    pub attachments: Vec<File>,
     /// The branch the member takes. `null` unless a `logic_branch` step branched.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub branch: Option<String>,
@@ -36,6 +38,7 @@ impl AutomationStepPreview {
 #[non_exhaustive]
 pub struct AutomationStepPreviewBuilder {
     action_type: Option<AutomationStepPreviewActionType>,
+    attachments: Option<Vec<File>>,
     branch: Option<String>,
     html: Option<String>,
     outcome: Option<AutomationStepPreviewOutcome>,
@@ -48,6 +51,11 @@ pub struct AutomationStepPreviewBuilder {
 impl AutomationStepPreviewBuilder {
     pub fn action_type(mut self, value: AutomationStepPreviewActionType) -> Self {
         self.action_type = Some(value);
+        self
+    }
+
+    pub fn attachments(mut self, value: Vec<File>) -> Self {
+        self.attachments = Some(value);
         self
     }
 
@@ -89,12 +97,16 @@ impl AutomationStepPreviewBuilder {
     /// Consumes the builder and constructs a [`AutomationStepPreview`].
     /// This method will fail if any of the following fields are not set:
     /// - [`action_type`](AutomationStepPreviewBuilder::action_type)
+    /// - [`attachments`](AutomationStepPreviewBuilder::attachments)
     /// - [`outcome`](AutomationStepPreviewBuilder::outcome)
     pub fn build(self) -> Result<AutomationStepPreview, BuildError> {
         Ok(AutomationStepPreview {
             action_type: self
                 .action_type
                 .ok_or_else(|| BuildError::missing_field("action_type"))?,
+            attachments: self
+                .attachments
+                .ok_or_else(|| BuildError::missing_field("attachments"))?,
             branch: self.branch,
             html: self.html,
             outcome: self
