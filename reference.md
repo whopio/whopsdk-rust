@@ -35787,7 +35787,7 @@ async fn main() {
 </details>
 
 ## Payment Methods
-<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">list</a>(member_id: Option&lt;Option&lt;String&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, future_usage: Option&lt;Option&lt;ListPaymentMethodsRequestFutureUsage&gt;&gt;, has_payer_document: Option&lt;Option&lt;bool&gt;&gt;, expired: Option&lt;Option&lt;bool&gt;&gt;, broken: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPaymentMethodsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPaymentMethodsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPaymentMethodsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.payment_methods.<a href="/src/api/resources/payment_methods/client.rs">list</a>(member_id: Option&lt;Option&lt;String&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, future_usage: Option&lt;Option&lt;ListPaymentMethodsRequestFutureUsage&gt;&gt;, has_payer_document: Option&lt;Option&lt;bool&gt;&gt;, billing_address_level: Option&lt;Option&lt;ListPaymentMethodsRequestBillingAddressLevel&gt;&gt;, expired: Option&lt;Option&lt;bool&gt;&gt;, broken: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPaymentMethodsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPaymentMethodsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPaymentMethodsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -35836,6 +35836,7 @@ async fn main() {
                 card_brands: vec![],
                 card_funding_types: vec![],
                 has_payer_document: None,
+                billing_address_level: None,
                 expired: None,
                 broken: None,
                 order: None,
@@ -35928,6 +35929,14 @@ async fn main() {
 <dd>
 
 **has_payer_document:** `Option<bool>` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_address_level:** `Option<ListPaymentMethodsRequestBillingAddressLevel>` — Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>

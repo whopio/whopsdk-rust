@@ -34,6 +34,9 @@ pub struct PaymentMethodsListQueryRequest {
     /// Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub has_payer_document: Option<bool>,
+    /// Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub billing_address_level: Option<ListPaymentMethodsRequestBillingAddressLevel>,
     /// Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expired: Option<bool>,
@@ -78,6 +81,7 @@ pub struct PaymentMethodsListQueryRequestBuilder {
     card_brands: Option<Vec<Option<CardBrands>>>,
     card_funding_types: Option<Vec<Option<CardFundingTypes>>>,
     has_payer_document: Option<bool>,
+    billing_address_level: Option<ListPaymentMethodsRequestBillingAddressLevel>,
     expired: Option<bool>,
     broken: Option<bool>,
     order: Option<ListPaymentMethodsRequestOrder>,
@@ -131,6 +135,14 @@ impl PaymentMethodsListQueryRequestBuilder {
 
     pub fn has_payer_document(mut self, value: bool) -> Self {
         self.has_payer_document = Some(value);
+        self
+    }
+
+    pub fn billing_address_level(
+        mut self,
+        value: ListPaymentMethodsRequestBillingAddressLevel,
+    ) -> Self {
+        self.billing_address_level = Some(value);
         self
     }
 
@@ -196,6 +208,7 @@ impl PaymentMethodsListQueryRequestBuilder {
                 .card_funding_types
                 .ok_or_else(|| BuildError::missing_field("card_funding_types"))?,
             has_payer_document: self.has_payer_document,
+            billing_address_level: self.billing_address_level,
             expired: self.expired,
             broken: self.broken,
             order: self.order,

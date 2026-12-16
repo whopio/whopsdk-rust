@@ -27,6 +27,7 @@ impl PaymentMethodsClient {
     /// * `card_brands` - Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     /// * `card_funding_types` - Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     /// * `has_payer_document` - Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+    /// * `billing_address_level` - Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
     /// * `expired` - Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     /// * `broken` - Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     /// * `order` - The field to sort by.
@@ -66,6 +67,7 @@ impl PaymentMethodsClient {
     ///                 card_brands: vec![],
     ///                 card_funding_types: vec![],
     ///                 has_payer_document: None,
+    ///                 billing_address_level: None,
     ///                 expired: None,
     ///                 broken: None,
     ///                 order: None,
@@ -112,6 +114,10 @@ impl PaymentMethodsClient {
                     .serialize_array("card_brands", request.card_brands.clone())
                     .serialize_array("card_funding_types", request.card_funding_types.clone())
                     .bool("has_payer_document", request.has_payer_document.clone())
+                    .serialize(
+                        "billing_address_level",
+                        request.billing_address_level.clone(),
+                    )
                     .bool("expired", request.expired.clone())
                     .bool("broken", request.broken.clone())
                     .serialize("order", request.order.clone())
@@ -142,6 +148,10 @@ impl PaymentMethodsClient {
             .serialize_array("card_brands", request.card_brands.clone())
             .serialize_array("card_funding_types", request.card_funding_types.clone())
             .bool("has_payer_document", request.has_payer_document.clone())
+            .serialize(
+                "billing_address_level",
+                request.billing_address_level.clone(),
+            )
             .bool("expired", request.expired.clone())
             .bool("broken", request.broken.clone())
             .serialize("order", request.order.clone())
