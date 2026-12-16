@@ -112,6 +112,9 @@ pub struct RetrievePreferencesResponse {
     /// Whether Whop emails members the day before their membership renews or their free trial converts. `true` by default. Set it to `false` to stop that reminder. Members still get the reminders card networks require. They go out 7 days before a trial over 7 days converts, and 30 days before a 6-month or longer plan renews. All stop while `send_customer_emails` is `false`.
     #[serde(default)]
     pub renewal_reminder_emails: bool,
+    /// Whether a name match is required when connecting a payout method with PayPal login. The default is `false`. Subaccounts inherit this preference from their platform.
+    #[serde(default)]
+    pub require_paypal_payout_name_match: bool,
     /// Whether Whop emails customers after a purchase asking them to leave a review. `true` by default. Set it to `false` to stop these emails, including ones already scheduled. They also stop while the account's `send_customer_emails` is `false`.
     #[serde(default)]
     pub review_request_emails: bool,
@@ -172,6 +175,7 @@ pub struct RetrievePreferencesResponseBuilder {
     preferred_settlement_currency: Option<RetrievePreferencesResponsePreferredSettlementCurrency>,
     preferred_settlement_currency_changeable_at: Option<String>,
     renewal_reminder_emails: Option<bool>,
+    require_paypal_payout_name_match: Option<bool>,
     review_request_emails: Option<bool>,
     subaccount_notifications: Option<bool>,
     subaccount_team_view_only: Option<bool>,
@@ -386,6 +390,11 @@ impl RetrievePreferencesResponseBuilder {
         self
     }
 
+    pub fn require_paypal_payout_name_match(mut self, value: bool) -> Self {
+        self.require_paypal_payout_name_match = Some(value);
+        self
+    }
+
     pub fn review_request_emails(mut self, value: bool) -> Self {
         self.review_request_emails = Some(value);
         self
@@ -436,6 +445,7 @@ impl RetrievePreferencesResponseBuilder {
     /// - [`off_session_payment_rules`](RetrievePreferencesResponseBuilder::off_session_payment_rules)
     /// - [`pos_receipt`](RetrievePreferencesResponseBuilder::pos_receipt)
     /// - [`renewal_reminder_emails`](RetrievePreferencesResponseBuilder::renewal_reminder_emails)
+    /// - [`require_paypal_payout_name_match`](RetrievePreferencesResponseBuilder::require_paypal_payout_name_match)
     /// - [`review_request_emails`](RetrievePreferencesResponseBuilder::review_request_emails)
     /// - [`subscription_failure_behavior`](RetrievePreferencesResponseBuilder::subscription_failure_behavior)
     pub fn build(self) -> Result<RetrievePreferencesResponse, BuildError> {
@@ -531,6 +541,9 @@ impl RetrievePreferencesResponseBuilder {
             renewal_reminder_emails: self
                 .renewal_reminder_emails
                 .ok_or_else(|| BuildError::missing_field("renewal_reminder_emails"))?,
+            require_paypal_payout_name_match: self
+                .require_paypal_payout_name_match
+                .ok_or_else(|| BuildError::missing_field("require_paypal_payout_name_match"))?,
             review_request_emails: self
                 .review_request_emails
                 .ok_or_else(|| BuildError::missing_field("review_request_emails"))?,

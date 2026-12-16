@@ -84,6 +84,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub renewal_reminder_emails: Option<bool>,
+    /// Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the `payout:account:update` scope.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub require_paypal_payout_name_match: Option<bool>,
     /// Whether Whop emails customers after a purchase asking them to leave a review. Set it to `false` to stop these emails, including ones already scheduled. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub review_request_emails: Option<bool>,
@@ -135,6 +138,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     pos_receipt: Option<UpdatePreferencesRequestPosReceipt>,
     preferred_settlement_currency: Option<UpdatePreferencesRequestPreferredSettlementCurrency>,
     renewal_reminder_emails: Option<bool>,
+    require_paypal_payout_name_match: Option<bool>,
     review_request_emails: Option<bool>,
     subaccount_notifications: Option<bool>,
     subaccount_team_view_only: Option<bool>,
@@ -292,6 +296,11 @@ impl UpdateAccountPreferencesRequestBuilder {
         self
     }
 
+    pub fn require_paypal_payout_name_match(mut self, value: bool) -> Self {
+        self.require_paypal_payout_name_match = Some(value);
+        self
+    }
+
     pub fn review_request_emails(mut self, value: bool) -> Self {
         self.review_request_emails = Some(value);
         self
@@ -345,6 +354,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             pos_receipt: self.pos_receipt,
             preferred_settlement_currency: self.preferred_settlement_currency,
             renewal_reminder_emails: self.renewal_reminder_emails,
+            require_paypal_payout_name_match: self.require_paypal_payout_name_match,
             review_request_emails: self.review_request_emails,
             subaccount_notifications: self.subaccount_notifications,
             subaccount_team_view_only: self.subaccount_team_view_only,
