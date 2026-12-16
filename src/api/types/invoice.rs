@@ -83,7 +83,10 @@ pub struct Invoice {
     pub scheduled_collection_method: Option<InvoiceScheduledCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scheduled_send_at: Option<String>,
-    /// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
+    /// Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scheduled_send_error: Option<InvoiceScheduledSendError>,
+    /// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` after a scheduled send fails, until you send the draft or schedule it again. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
     #[serde(default)]
     pub sends_on_due_date: bool,
     pub status: InvoiceStatus,
@@ -149,6 +152,7 @@ pub struct InvoiceBuilder {
     scheduled_charge_at: Option<String>,
     scheduled_collection_method: Option<InvoiceScheduledCollectionMethod>,
     scheduled_send_at: Option<String>,
+    scheduled_send_error: Option<InvoiceScheduledSendError>,
     sends_on_due_date: Option<bool>,
     status: Option<InvoiceStatus>,
     subscription_starts_at: Option<String>,
@@ -334,6 +338,11 @@ impl InvoiceBuilder {
         self
     }
 
+    pub fn scheduled_send_error(mut self, value: InvoiceScheduledSendError) -> Self {
+        self.scheduled_send_error = Some(value);
+        self
+    }
+
     pub fn sends_on_due_date(mut self, value: bool) -> Self {
         self.sends_on_due_date = Some(value);
         self
@@ -467,6 +476,7 @@ impl InvoiceBuilder {
             scheduled_charge_at: self.scheduled_charge_at,
             scheduled_collection_method: self.scheduled_collection_method,
             scheduled_send_at: self.scheduled_send_at,
+            scheduled_send_error: self.scheduled_send_error,
             sends_on_due_date: self
                 .sends_on_due_date
                 .ok_or_else(|| BuildError::missing_field("sends_on_due_date"))?,

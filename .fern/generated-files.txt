@@ -2260,6 +2260,7 @@ src/api/types/invoice_object.rs
 src/api/types/invoice_pdf.rs
 src/api/types/invoice_quote.rs
 src/api/types/invoice_scheduled_collection_method.rs
+src/api/types/invoice_scheduled_send_error.rs
 src/api/types/invoice_send.rs
 src/api/types/invoice_send_kind.rs
 src/api/types/invoice_status.rs
