@@ -7,7 +7,7 @@ pub struct CreateDepositsRequest {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub amount: Option<f64>,
-    /// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+    /// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub currency: Option<CreateDepositsRequestCurrency>,
     /// Account ID to fund, `biz_` or `user_`. Any business resolves without authentication; a user account resolves only for that same authenticated user.
