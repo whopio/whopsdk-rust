@@ -26,6 +26,12 @@ pub struct RetrievePreferencesResponse {
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     #[serde(default)]
     pub cancellation_emails: bool,
+    /// ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_application_image_account_id: Option<String>,
+    /// URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_application_image_url: Option<String>,
     /// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
     #[serde(default)]
     pub card_present_enabled: bool,
@@ -143,6 +149,8 @@ pub struct RetrievePreferencesResponseBuilder {
     affiliate_program: Option<AccountAffiliateProgram>,
     apple_iap_fee_payer: Option<RetrievePreferencesResponseAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
+    card_application_image_account_id: Option<String>,
+    card_application_image_url: Option<String>,
     card_present_enabled: Option<bool>,
     card_surcharge: Option<CardSurchargePreferences>,
     cards_auto_top_up: Option<bool>,
@@ -233,6 +241,16 @@ impl RetrievePreferencesResponseBuilder {
 
     pub fn cancellation_emails(mut self, value: bool) -> Self {
         self.cancellation_emails = Some(value);
+        self
+    }
+
+    pub fn card_application_image_account_id(mut self, value: impl Into<String>) -> Self {
+        self.card_application_image_account_id = Some(value.into());
+        self
+    }
+
+    pub fn card_application_image_url(mut self, value: impl Into<String>) -> Self {
+        self.card_application_image_url = Some(value.into());
         self
     }
 
@@ -465,6 +483,8 @@ impl RetrievePreferencesResponseBuilder {
             cancellation_emails: self
                 .cancellation_emails
                 .ok_or_else(|| BuildError::missing_field("cancellation_emails"))?,
+            card_application_image_account_id: self.card_application_image_account_id,
+            card_application_image_url: self.card_application_image_url,
             card_present_enabled: self
                 .card_present_enabled
                 .ok_or_else(|| BuildError::missing_field("card_present_enabled"))?,

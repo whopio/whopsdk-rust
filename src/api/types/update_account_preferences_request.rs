@@ -26,6 +26,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cancellation_emails: Option<bool>,
+    /// The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_application_image: Option<UpdatePreferencesRequestCardApplicationImage>,
     /// Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub card_present_enabled: Option<bool>,
@@ -115,6 +118,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     affiliate_program: Option<UpdatePreferencesRequestAffiliateProgram>,
     apple_iap_fee_payer: Option<UpdatePreferencesRequestAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
+    card_application_image: Option<UpdatePreferencesRequestCardApplicationImage>,
     card_present_enabled: Option<bool>,
     card_surcharge: Option<UpdatePreferencesRequestCardSurcharge>,
     cards_auto_top_up: Option<bool>,
@@ -185,6 +189,14 @@ impl UpdateAccountPreferencesRequestBuilder {
 
     pub fn cancellation_emails(mut self, value: bool) -> Self {
         self.cancellation_emails = Some(value);
+        self
+    }
+
+    pub fn card_application_image(
+        mut self,
+        value: UpdatePreferencesRequestCardApplicationImage,
+    ) -> Self {
+        self.card_application_image = Some(value);
         self
     }
 
@@ -326,6 +338,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             affiliate_program: self.affiliate_program,
             apple_iap_fee_payer: self.apple_iap_fee_payer,
             cancellation_emails: self.cancellation_emails,
+            card_application_image: self.card_application_image,
             card_present_enabled: self.card_present_enabled,
             card_surcharge: self.card_surcharge,
             cards_auto_top_up: self.cards_auto_top_up,
