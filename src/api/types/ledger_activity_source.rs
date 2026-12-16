@@ -45,6 +45,9 @@ pub struct LedgerActivitySource {
     /// Lowercase currency code converted from (swap sources only).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub from_currency: Option<String>,
+    /// Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub has_more_payment_ids: Option<bool>,
     #[serde(default)]
     pub id: String,
     /// Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read).
@@ -58,6 +61,9 @@ pub struct LedgerActivitySource {
     /// Total charged by the payment source.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_amount: Option<Money>,
+    /// IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payment_ids: Option<Vec<String>>,
     /// Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_type: Option<String>,
@@ -128,11 +134,13 @@ pub struct LedgerActivitySourceBuilder {
     fee_type: Option<LedgerActivitySourceFeeType>,
     from_amount: Option<String>,
     from_currency: Option<String>,
+    has_more_payment_ids: Option<bool>,
     id: Option<String>,
     notes: Option<String>,
     object: Option<String>,
     payer_name: Option<String>,
     payment_amount: Option<Money>,
+    payment_ids: Option<Vec<String>>,
     payment_method_type: Option<String>,
     payment_processor: Option<String>,
     payout_amount: Option<Money>,
@@ -220,6 +228,11 @@ impl LedgerActivitySourceBuilder {
         self
     }
 
+    pub fn has_more_payment_ids(mut self, value: bool) -> Self {
+        self.has_more_payment_ids = Some(value);
+        self
+    }
+
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
         self
@@ -242,6 +255,11 @@ impl LedgerActivitySourceBuilder {
 
     pub fn payment_amount(mut self, value: Money) -> Self {
         self.payment_amount = Some(value);
+        self
+    }
+
+    pub fn payment_ids(mut self, value: Vec<String>) -> Self {
+        self.payment_ids = Some(value);
         self
     }
 
@@ -335,6 +353,7 @@ impl LedgerActivitySourceBuilder {
             fee_type: self.fee_type,
             from_amount: self.from_amount,
             from_currency: self.from_currency,
+            has_more_payment_ids: self.has_more_payment_ids,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             notes: self.notes,
             object: self
@@ -342,6 +361,7 @@ impl LedgerActivitySourceBuilder {
                 .ok_or_else(|| BuildError::missing_field("object"))?,
             payer_name: self.payer_name,
             payment_amount: self.payment_amount,
+            payment_ids: self.payment_ids,
             payment_method_type: self.payment_method_type,
             payment_processor: self.payment_processor,
             payout_amount: self.payout_amount,
