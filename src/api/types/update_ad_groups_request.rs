@@ -18,7 +18,7 @@ pub struct UpdateAdGroupsRequest {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub budget_amount_local: Option<f64>,
-    /// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+    /// Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_type: Option<UpdateAdGroupsRequestBudgetType>,
     #[serde(skip_serializing_if = "Option::is_none")]

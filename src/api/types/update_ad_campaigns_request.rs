@@ -18,7 +18,7 @@ pub struct UpdateAdCampaignsRequest {
     /// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_optimization: Option<UpdateAdCampaignsRequestBudgetOptimization>,
-    /// Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+    /// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_type: Option<UpdateAdCampaignsRequestBudgetType>,
     /// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
