@@ -13,7 +13,7 @@ impl PaypalLinkSessionsClient {
         })
     }
 
-    /// Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. A name match is required for personal balances and accounts with `require_paypal_payout_name_match` on.
+    /// Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. Personal balances always require a name match. For business accounts, set `name_match` to require a match for the session. Omitting `name_match` skips the name check.
     ///
     /// # Arguments
     ///
@@ -44,6 +44,7 @@ impl PaypalLinkSessionsClient {
     ///                 supported_payout_method_id: "podst_xxxxxxxxxxxxxx".to_string(),
     ///                 account_id: None,
     ///                 destination_currency: None,
+    ///                 name_match: None,
     ///                 user_id: None,
     ///             },
     ///             None,
@@ -60,7 +61,7 @@ impl PaypalLinkSessionsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-16-1".to_string());
+                .or_insert_with(|| "2026-12-16-2".to_string());
             Some(o)
         };
         let base_url = self
