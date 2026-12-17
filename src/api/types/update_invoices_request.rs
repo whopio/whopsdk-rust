@@ -13,6 +13,9 @@ pub struct UpdateInvoicesRequest {
     /// When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub charge_at_subscription_start: Option<bool>,
+    /// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub discount_amount: Option<f64>,
     /// When payment is due, as an ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub due_at: Option<DateTime<FixedOffset>>,
@@ -63,6 +66,7 @@ pub struct UpdateInvoicesRequestBuilder {
     billing_address: Option<UpdateInvoicesRequestBillingAddress>,
     buyer_fee_percentage: Option<f64>,
     charge_at_subscription_start: Option<bool>,
+    discount_amount: Option<f64>,
     due_at: Option<DateTime<FixedOffset>>,
     items: Option<Vec<UpdateInvoicesRequestItemsItem>>,
     mailing_address_id: Option<String>,
@@ -90,6 +94,11 @@ impl UpdateInvoicesRequestBuilder {
 
     pub fn charge_at_subscription_start(mut self, value: bool) -> Self {
         self.charge_at_subscription_start = Some(value);
+        self
+    }
+
+    pub fn discount_amount(mut self, value: f64) -> Self {
+        self.discount_amount = Some(value);
         self
     }
 
@@ -162,6 +171,7 @@ impl UpdateInvoicesRequestBuilder {
             billing_address: self.billing_address,
             buyer_fee_percentage: self.buyer_fee_percentage,
             charge_at_subscription_start: self.charge_at_subscription_start,
+            discount_amount: self.discount_amount,
             due_at: self.due_at,
             items: self.items,
             mailing_address_id: self.mailing_address_id,

@@ -239,6 +239,7 @@ impl InvoicesClient {
     ///                 buyer_fee_percentage: None,
     ///                 charge_at_subscription_start: None,
     ///                 customer_name: None,
+    ///                 discount_amount: None,
     ///                 due_at: None,
     ///                 email_address: None,
     ///                 mailing_address_id: None,

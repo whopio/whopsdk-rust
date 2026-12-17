@@ -29,6 +29,9 @@ pub struct Invoice {
     /// True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.
     #[serde(default)]
     pub deletable: bool,
+    /// The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none.
+    #[serde(default)]
+    pub discount_amount: Money,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub due_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -132,6 +135,7 @@ pub struct InvoiceBuilder {
     created_at: Option<String>,
     customer_name: Option<String>,
     deletable: Option<bool>,
+    discount_amount: Option<Money>,
     due_at: Option<String>,
     email_address: Option<String>,
     id: Option<String>,
@@ -221,6 +225,11 @@ impl InvoiceBuilder {
 
     pub fn deletable(mut self, value: bool) -> Self {
         self.deletable = Some(value);
+        self
+    }
+
+    pub fn discount_amount(mut self, value: Money) -> Self {
+        self.discount_amount = Some(value);
         self
     }
 
@@ -407,6 +416,7 @@ impl InvoiceBuilder {
     /// - [`charge_at_subscription_start`](InvoiceBuilder::charge_at_subscription_start)
     /// - [`created_at`](InvoiceBuilder::created_at)
     /// - [`deletable`](InvoiceBuilder::deletable)
+    /// - [`discount_amount`](InvoiceBuilder::discount_amount)
     /// - [`id`](InvoiceBuilder::id)
     /// - [`line_items`](InvoiceBuilder::line_items)
     /// - [`metadata`](InvoiceBuilder::metadata)
@@ -451,6 +461,9 @@ impl InvoiceBuilder {
             deletable: self
                 .deletable
                 .ok_or_else(|| BuildError::missing_field("deletable"))?,
+            discount_amount: self
+                .discount_amount
+                .ok_or_else(|| BuildError::missing_field("discount_amount"))?,
             due_at: self.due_at,
             email_address: self.email_address,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,

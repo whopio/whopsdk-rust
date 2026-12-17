@@ -5,7 +5,7 @@ pub struct InvoiceLineItem {
     /// Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.
+    /// Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub discount_amount: Option<Money>,
     /// Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
@@ -14,6 +14,9 @@ pub struct InvoiceLineItem {
     /// The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub initial_price: Option<Money>,
+    /// The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none.
+    #[serde(default)]
+    pub item_discount_amount: Money,
     /// The item's name as shown at checkout (the product title, else the variant title).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -54,6 +57,7 @@ pub struct InvoiceLineItemBuilder {
     discount_amount: Option<Money>,
     id: Option<String>,
     initial_price: Option<Money>,
+    item_discount_amount: Option<Money>,
     label: Option<String>,
     product_id: Option<String>,
     quantity: Option<f64>,
@@ -82,6 +86,11 @@ impl InvoiceLineItemBuilder {
 
     pub fn initial_price(mut self, value: Money) -> Self {
         self.initial_price = Some(value);
+        self
+    }
+
+    pub fn item_discount_amount(mut self, value: Money) -> Self {
+        self.item_discount_amount = Some(value);
         self
     }
 
@@ -127,6 +136,7 @@ impl InvoiceLineItemBuilder {
 
     /// Consumes the builder and constructs a [`InvoiceLineItem`].
     /// This method will fail if any of the following fields are not set:
+    /// - [`item_discount_amount`](InvoiceLineItemBuilder::item_discount_amount)
     /// - [`quantity`](InvoiceLineItemBuilder::quantity)
     pub fn build(self) -> Result<InvoiceLineItem, BuildError> {
         Ok(InvoiceLineItem {
@@ -134,6 +144,9 @@ impl InvoiceLineItemBuilder {
             discount_amount: self.discount_amount,
             id: self.id,
             initial_price: self.initial_price,
+            item_discount_amount: self
+                .item_discount_amount
+                .ok_or_else(|| BuildError::missing_field("item_discount_amount"))?,
             label: self.label,
             product_id: self.product_id,
             quantity: self

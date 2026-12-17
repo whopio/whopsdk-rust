@@ -19,6 +19,9 @@ pub struct CreateInvoicesRequest {
     /// The contact name when creating an email-only member.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub customer_name: Option<String>,
+    /// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub discount_amount: Option<f64>,
     /// When payment is due, as an ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub due_at: Option<DateTime<FixedOffset>>,
@@ -74,6 +77,7 @@ pub struct CreateInvoicesRequestBuilder {
     buyer_fee_percentage: Option<f64>,
     charge_at_subscription_start: Option<bool>,
     customer_name: Option<String>,
+    discount_amount: Option<f64>,
     due_at: Option<DateTime<FixedOffset>>,
     email_address: Option<String>,
     items: Option<Vec<CreateInvoicesRequestItemsItem>>,
@@ -112,6 +116,11 @@ impl CreateInvoicesRequestBuilder {
 
     pub fn customer_name(mut self, value: impl Into<String>) -> Self {
         self.customer_name = Some(value.into());
+        self
+    }
+
+    pub fn discount_amount(mut self, value: f64) -> Self {
+        self.discount_amount = Some(value);
         self
     }
 
@@ -196,6 +205,7 @@ impl CreateInvoicesRequestBuilder {
             buyer_fee_percentage: self.buyer_fee_percentage,
             charge_at_subscription_start: self.charge_at_subscription_start,
             customer_name: self.customer_name,
+            discount_amount: self.discount_amount,
             due_at: self.due_at,
             email_address: self.email_address,
             items: self
