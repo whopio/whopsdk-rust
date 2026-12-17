@@ -28694,6 +28694,7 @@ async fn main() {
                 payment_method_configuration: None,
                 payment_method_id: None,
                 recipient_emails: None,
+                reminders_enabled: None,
                 subscription_starts_at: None,
                 time_zone: None,
             },
@@ -28828,6 +28829,14 @@ async fn main() {
 <dd>
 
 **recipient_emails:** `Option<Vec<String>>` — Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reminders_enabled:** `Option<bool>` — Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
     
 </dd>
 </dl>
@@ -28995,7 +29004,7 @@ async fn main() {
 <dl>
 <dd>
 
-Updates draft invoice items and billing fields. Updates of only `recipient_emails` and `memo` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`; every other update, and setting `payment_method_id`, needs `payment:charge`.
+Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 </dd>
 </dl>
 </dd>
@@ -29141,6 +29150,14 @@ async fn main() {
 <dd>
 
 **recipient_emails:** `Option<Vec<String>>` — Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reminders_enabled:** `Option<bool>` — Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
     
 </dd>
 </dl>

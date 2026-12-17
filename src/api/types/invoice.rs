@@ -75,6 +75,9 @@ pub struct Invoice {
     pub quote: Option<InvoiceQuote>,
     #[serde(default)]
     pub recipient_emails: Vec<String>,
+    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+    #[serde(default)]
+    pub reminders_enabled: bool,
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scheduled_charge_at: Option<String>,
@@ -149,6 +152,7 @@ pub struct InvoiceBuilder {
     pdf_download_url: Option<String>,
     quote: Option<InvoiceQuote>,
     recipient_emails: Option<Vec<String>>,
+    reminders_enabled: Option<bool>,
     scheduled_charge_at: Option<String>,
     scheduled_collection_method: Option<InvoiceScheduledCollectionMethod>,
     scheduled_send_at: Option<String>,
@@ -323,6 +327,11 @@ impl InvoiceBuilder {
         self
     }
 
+    pub fn reminders_enabled(mut self, value: bool) -> Self {
+        self.reminders_enabled = Some(value);
+        self
+    }
+
     pub fn scheduled_charge_at(mut self, value: impl Into<String>) -> Self {
         self.scheduled_charge_at = Some(value.into());
         self
@@ -405,6 +414,7 @@ impl InvoiceBuilder {
     /// - [`object`](InvoiceBuilder::object)
     /// - [`overdue`](InvoiceBuilder::overdue)
     /// - [`recipient_emails`](InvoiceBuilder::recipient_emails)
+    /// - [`reminders_enabled`](InvoiceBuilder::reminders_enabled)
     /// - [`sends_on_due_date`](InvoiceBuilder::sends_on_due_date)
     /// - [`status`](InvoiceBuilder::status)
     /// - [`subtotal`](InvoiceBuilder::subtotal)
@@ -473,6 +483,9 @@ impl InvoiceBuilder {
             recipient_emails: self
                 .recipient_emails
                 .ok_or_else(|| BuildError::missing_field("recipient_emails"))?,
+            reminders_enabled: self
+                .reminders_enabled
+                .ok_or_else(|| BuildError::missing_field("reminders_enabled"))?,
             scheduled_charge_at: self.scheduled_charge_at,
             scheduled_collection_method: self.scheduled_collection_method,
             scheduled_send_at: self.scheduled_send_at,

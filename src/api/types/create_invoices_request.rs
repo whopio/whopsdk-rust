@@ -49,6 +49,9 @@ pub struct CreateInvoicesRequest {
     /// Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recipient_emails: Option<Vec<String>>,
+    /// Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reminders_enabled: Option<bool>,
     /// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub subscription_starts_at: Option<DateTime<FixedOffset>>,
@@ -81,6 +84,7 @@ pub struct CreateInvoicesRequestBuilder {
     payment_method_configuration: Option<CreateInvoicesRequestPaymentMethodConfiguration>,
     payment_method_id: Option<String>,
     recipient_emails: Option<Vec<String>>,
+    reminders_enabled: Option<bool>,
     subscription_starts_at: Option<DateTime<FixedOffset>>,
     time_zone: Option<String>,
 }
@@ -164,6 +168,11 @@ impl CreateInvoicesRequestBuilder {
         self
     }
 
+    pub fn reminders_enabled(mut self, value: bool) -> Self {
+        self.reminders_enabled = Some(value);
+        self
+    }
+
     pub fn subscription_starts_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.subscription_starts_at = Some(value);
         self
@@ -199,6 +208,7 @@ impl CreateInvoicesRequestBuilder {
             payment_method_configuration: self.payment_method_configuration,
             payment_method_id: self.payment_method_id,
             recipient_emails: self.recipient_emails,
+            reminders_enabled: self.reminders_enabled,
             subscription_starts_at: self.subscription_starts_at,
             time_zone: self.time_zone,
         })
