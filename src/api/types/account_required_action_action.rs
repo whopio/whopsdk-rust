@@ -23,6 +23,7 @@ pub enum AccountRequiredActionAction {
     RespondToAbuseReport,
     UpdateExternalAccount,
     NegativeBalanceRepayment,
+    ReviewSalesTaxThresholds,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -60,6 +61,9 @@ impl Serialize for AccountRequiredActionAction {
             Self::NegativeBalanceRepayment => {
                 serializer.serialize_str("negative_balance_repayment")
             }
+            Self::ReviewSalesTaxThresholds => {
+                serializer.serialize_str("review_sales_tax_thresholds")
+            }
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -88,6 +92,7 @@ impl<'de> Deserialize<'de> for AccountRequiredActionAction {
             "respond_to_abuse_report" => Ok(Self::RespondToAbuseReport),
             "update_external_account" => Ok(Self::UpdateExternalAccount),
             "negative_balance_repayment" => Ok(Self::NegativeBalanceRepayment),
+            "review_sales_tax_thresholds" => Ok(Self::ReviewSalesTaxThresholds),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -117,6 +122,7 @@ impl fmt::Display for AccountRequiredActionAction {
             Self::RespondToAbuseReport => write!(f, "respond_to_abuse_report"),
             Self::UpdateExternalAccount => write!(f, "update_external_account"),
             Self::NegativeBalanceRepayment => write!(f, "negative_balance_repayment"),
+            Self::ReviewSalesTaxThresholds => write!(f, "review_sales_tax_thresholds"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }
