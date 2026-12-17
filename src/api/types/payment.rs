@@ -112,6 +112,9 @@ pub struct Payment {
     /// The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_instrument: Option<PaymentInstrument>,
+    /// Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payment_method_details: Option<PaymentPaymentMethodDetails>,
     /// The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_id: Option<String>,
@@ -160,6 +163,9 @@ pub struct Payment {
     /// True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.
     #[serde(default)]
     pub retryable: bool,
+    /// This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub risk_analysis: Option<PaymentRiskAnalysis>,
     /// Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -272,6 +278,7 @@ pub struct PaymentBuilder {
     next_payment_attempt_at: Option<String>,
     paid_at: Option<String>,
     payment_instrument: Option<PaymentInstrument>,
+    payment_method_details: Option<PaymentPaymentMethodDetails>,
     payment_method_id: Option<String>,
     payment_method_type: Option<PaymentMethodTypes>,
     payment_rule_matches: Option<Vec<PaymentRuleMatch>>,
@@ -288,6 +295,7 @@ pub struct PaymentBuilder {
     resolution_center_ineligible_reason: Option<PaymentResolutionCenterIneligibleReason>,
     response_due_at: Option<String>,
     retryable: Option<bool>,
+    risk_analysis: Option<PaymentRiskAnalysis>,
     risk_score: Option<f64>,
     risk_signals: Option<HashMap<String, serde_json::Value>>,
     settlement_time_at: Option<String>,
@@ -497,6 +505,11 @@ impl PaymentBuilder {
         self
     }
 
+    pub fn payment_method_details(mut self, value: PaymentPaymentMethodDetails) -> Self {
+        self.payment_method_details = Some(value);
+        self
+    }
+
     pub fn payment_method_id(mut self, value: impl Into<String>) -> Self {
         self.payment_method_id = Some(value.into());
         self
@@ -577,6 +590,11 @@ impl PaymentBuilder {
 
     pub fn retryable(mut self, value: bool) -> Self {
         self.retryable = Some(value);
+        self
+    }
+
+    pub fn risk_analysis(mut self, value: PaymentRiskAnalysis) -> Self {
+        self.risk_analysis = Some(value);
         self
     }
 
@@ -755,6 +773,7 @@ impl PaymentBuilder {
             next_payment_attempt_at: self.next_payment_attempt_at,
             paid_at: self.paid_at,
             payment_instrument: self.payment_instrument,
+            payment_method_details: self.payment_method_details,
             payment_method_id: self.payment_method_id,
             payment_method_type: self.payment_method_type,
             payment_rule_matches: self
@@ -779,6 +798,7 @@ impl PaymentBuilder {
             retryable: self
                 .retryable
                 .ok_or_else(|| BuildError::missing_field("retryable"))?,
+            risk_analysis: self.risk_analysis,
             risk_score: self.risk_score,
             risk_signals: self.risk_signals,
             settlement_time_at: self.settlement_time_at,

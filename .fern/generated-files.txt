@@ -2928,6 +2928,7 @@ src/api/types/payment_next_action_collect_card_present_data.rs
 src/api/types/payment_next_action_display_instructions_render_item.rs
 src/api/types/payment_next_action_redirect_data.rs
 src/api/types/payment_next_action_redirect_render_item.rs
+src/api/types/payment_payment_method_details.rs
 src/api/types/payment_pdf.rs
 src/api/types/payment_processing_details.rs
 src/api/types/payment_providers.rs
@@ -2951,6 +2952,7 @@ src/api/types/payment_required_error_body.rs
 src/api/types/payment_required_error_body_error.rs
 src/api/types/payment_required_error_body_error_type.rs
 src/api/types/payment_resolution_center_ineligible_reason.rs
+src/api/types/payment_risk_analysis.rs
 src/api/types/payment_rule.rs
 src/api/types/payment_rule_action.rs
 src/api/types/payment_rule_condition.rs
