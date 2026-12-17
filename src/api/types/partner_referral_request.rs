@@ -29,6 +29,9 @@ pub struct PartnerReferralRequest {
     /// The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
+    /// Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
     /// Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -75,6 +78,7 @@ pub struct PartnerReferralRequestBuilder {
     lead: Option<PartnerReferralRequestLead>,
     max_redemptions: Option<i64>,
     member_id: Option<String>,
+    message: Option<String>,
     name: Option<String>,
     partner: Option<UserSummary>,
     referring_account: Option<AccountSummary>,
@@ -129,6 +133,11 @@ impl PartnerReferralRequestBuilder {
 
     pub fn member_id(mut self, value: impl Into<String>) -> Self {
         self.member_id = Some(value.into());
+        self
+    }
+
+    pub fn message(mut self, value: impl Into<String>) -> Self {
+        self.message = Some(value.into());
         self
     }
 
@@ -198,6 +207,7 @@ impl PartnerReferralRequestBuilder {
             lead: self.lead,
             max_redemptions: self.max_redemptions,
             member_id: self.member_id,
+            message: self.message,
             name: self.name,
             partner: self
                 .partner

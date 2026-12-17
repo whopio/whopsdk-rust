@@ -11,6 +11,9 @@ pub struct CreatePartnerReferralRequestsRequestBodyAccountUrl {
     /// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub member_id: Option<String>,
+    /// Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
 }
 
 impl CreatePartnerReferralRequestsRequestBodyAccountUrl {
@@ -25,6 +28,7 @@ pub struct CreatePartnerReferralRequestsRequestBodyAccountUrlBuilder {
     account_url: Option<String>,
     authorized_user_id: Option<String>,
     member_id: Option<String>,
+    message: Option<String>,
 }
 
 impl CreatePartnerReferralRequestsRequestBodyAccountUrlBuilder {
@@ -43,6 +47,11 @@ impl CreatePartnerReferralRequestsRequestBodyAccountUrlBuilder {
         self
     }
 
+    pub fn message(mut self, value: impl Into<String>) -> Self {
+        self.message = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`CreatePartnerReferralRequestsRequestBodyAccountUrl`].
     /// This method will fail if any of the following fields are not set:
     /// - [`account_url`](CreatePartnerReferralRequestsRequestBodyAccountUrlBuilder::account_url)
@@ -53,6 +62,7 @@ impl CreatePartnerReferralRequestsRequestBodyAccountUrlBuilder {
                 .ok_or_else(|| BuildError::missing_field("account_url"))?,
             authorized_user_id: self.authorized_user_id,
             member_id: self.member_id,
+            message: self.message,
         })
     }
 }
