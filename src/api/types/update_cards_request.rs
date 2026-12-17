@@ -23,6 +23,9 @@ pub struct UpdateCardsRequest {
     /// New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pin: Option<String>,
+    /// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pin_token: Option<String>,
     /// Pass `true` to remove the spending limit (make the card unlimited).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remove_limit: Option<bool>,
@@ -60,6 +63,7 @@ pub struct UpdateCardsRequestBuilder {
     frozen: Option<bool>,
     name: Option<String>,
     pin: Option<String>,
+    pin_token: Option<String>,
     remove_limit: Option<bool>,
     spend_limit: Option<f64>,
     spend_limit_frequency: Option<UpdateCardsRequestSpendLimitFrequency>,
@@ -103,6 +107,11 @@ impl UpdateCardsRequestBuilder {
         self
     }
 
+    pub fn pin_token(mut self, value: impl Into<String>) -> Self {
+        self.pin_token = Some(value.into());
+        self
+    }
+
     pub fn remove_limit(mut self, value: bool) -> Self {
         self.remove_limit = Some(value);
         self
@@ -138,6 +147,7 @@ impl UpdateCardsRequestBuilder {
             frozen: self.frozen,
             name: self.name,
             pin: self.pin,
+            pin_token: self.pin_token,
             remove_limit: self.remove_limit,
             spend_limit: self.spend_limit,
             spend_limit_frequency: self.spend_limit_frequency,
