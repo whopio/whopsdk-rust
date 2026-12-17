@@ -117,7 +117,7 @@ pub struct UpdateAccountsRequest {
     /// The target audience for this account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub target_audience: Option<String>,
-    /// US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`.
+    /// US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tax_collection_enabled_states:
         Option<Vec<UpdateAccountsRequestTaxCollectionEnabledStatesItem>>,
