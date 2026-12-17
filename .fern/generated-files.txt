@@ -1106,6 +1106,7 @@ src/api/types/automations_update_automations_request_trigger_event.rs
 src/api/types/automations_update_automations_request_trigger_filter_value.rs
 src/api/types/automations_update_automations_request_trigger_filter_value_three_item.rs
 src/api/types/badges_query_request.rs
+src/api/types/ban_members_request.rs
 src/api/types/base_payment_method.rs
 src/api/types/billing_reasons.rs
 src/api/types/bounties_create_bounties_request_business_goal_type.rs
@@ -2436,6 +2437,7 @@ src/api/types/media_generate_media_request_resolution.rs
 src/api/types/media_generate_media_request_type.rs
 src/api/types/member.rs
 src/api/types/member_access_level.rs
+src/api/types/member_ban_reason.rs
 src/api/types/member_external_resource.rs
 src/api/types/member_external_resource_type.rs
 src/api/types/member_last_activity.rs
@@ -2452,6 +2454,7 @@ src/api/types/member_status.rs
 src/api/types/member_statuses.rs
 src/api/types/member_unsubscribe_status.rs
 src/api/types/member_user.rs
+src/api/types/members_ban_members_request_reason.rs
 src/api/types/members_list_members_request_access_level.rs
 src/api/types/members_list_members_request_direction.rs
 src/api/types/members_list_members_request_membership_status.rs
@@ -4126,6 +4129,7 @@ src/api/types/transfers_retrieve_transfers_response_origin.rs
 src/api/types/transfers_retrieve_transfers_response_origin_object.rs
 src/api/types/transfers_retrieve_transfers_response_status.rs
 src/api/types/trigger_automations_request.rs
+src/api/types/unban_members_request.rs
 src/api/types/unlink_identity_profile_query_request.rs
 src/api/types/unreact_messages_request.rs
 src/api/types/unsubscribe_query_request.rs

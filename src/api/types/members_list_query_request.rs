@@ -42,6 +42,9 @@ pub struct MembersListQueryRequest {
     /// Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub support_status: Option<ListMembersRequestSupportStatus>,
+    /// `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub banned: Option<bool>,
     /// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
@@ -96,6 +99,7 @@ pub struct MembersListQueryRequestBuilder {
     buyer_account_ids: Option<Vec<Option<String>>>,
     metadata: Option<String>,
     support_status: Option<ListMembersRequestSupportStatus>,
+    banned: Option<bool>,
     query: Option<String>,
     created_after: Option<String>,
     created_before: Option<String>,
@@ -174,6 +178,11 @@ impl MembersListQueryRequestBuilder {
 
     pub fn support_status(mut self, value: ListMembersRequestSupportStatus) -> Self {
         self.support_status = Some(value);
+        self
+    }
+
+    pub fn banned(mut self, value: bool) -> Self {
+        self.banned = Some(value);
         self
     }
 
@@ -262,6 +271,7 @@ impl MembersListQueryRequestBuilder {
                 .ok_or_else(|| BuildError::missing_field("buyer_account_ids"))?,
             metadata: self.metadata,
             support_status: self.support_status,
+            banned: self.banned,
             query: self.query,
             created_after: self.created_after,
             created_before: self.created_before,

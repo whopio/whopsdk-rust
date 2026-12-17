@@ -7,6 +7,14 @@ pub struct Member {
     /// The account this member belongs to, prefixed `biz_`.
     #[serde(default)]
     pub account_id: String,
+    /// Why the account banned this member. `null` when `banned_at` is `null`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ban_reason: Option<MemberBanReason>,
+    /// When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub banned_at: Option<String>,
+    #[serde(default)]
+    pub banned_product_ids: Vec<String>,
     /// The business that bought, prefixed `biz_`. `null` when the buyer is a person.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub buyer_account_id: Option<String>,
@@ -82,6 +90,9 @@ impl Member {
 pub struct MemberBuilder {
     access_level: Option<MemberAccessLevel>,
     account_id: Option<String>,
+    ban_reason: Option<MemberBanReason>,
+    banned_at: Option<String>,
+    banned_product_ids: Option<Vec<String>>,
     buyer_account_id: Option<String>,
     created_at: Option<String>,
     display_name: Option<String>,
@@ -113,6 +124,21 @@ impl MemberBuilder {
 
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
+        self
+    }
+
+    pub fn ban_reason(mut self, value: MemberBanReason) -> Self {
+        self.ban_reason = Some(value);
+        self
+    }
+
+    pub fn banned_at(mut self, value: impl Into<String>) -> Self {
+        self.banned_at = Some(value.into());
+        self
+    }
+
+    pub fn banned_product_ids(mut self, value: Vec<String>) -> Self {
+        self.banned_product_ids = Some(value);
         self
     }
 
@@ -225,6 +251,7 @@ impl MemberBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`access_level`](MemberBuilder::access_level)
     /// - [`account_id`](MemberBuilder::account_id)
+    /// - [`banned_product_ids`](MemberBuilder::banned_product_ids)
     /// - [`created_at`](MemberBuilder::created_at)
     /// - [`display_name`](MemberBuilder::display_name)
     /// - [`id`](MemberBuilder::id)
@@ -240,6 +267,11 @@ impl MemberBuilder {
             account_id: self
                 .account_id
                 .ok_or_else(|| BuildError::missing_field("account_id"))?,
+            ban_reason: self.ban_reason,
+            banned_at: self.banned_at,
+            banned_product_ids: self
+                .banned_product_ids
+                .ok_or_else(|| BuildError::missing_field("banned_product_ids"))?,
             buyer_account_id: self.buyer_account_id,
             created_at: self
                 .created_at

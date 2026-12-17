@@ -39,6 +39,7 @@ impl MembersClient {
     /// * `buyer_account_ids` - Only return members bought by these accounts, prefixed `biz_`. Unknown IDs match nothing.
     /// * `metadata` - JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
     /// * `support_status` - Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+    /// * `banned` - `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
     /// * `query` - Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     /// * `created_after` - Only members who joined after this ISO 8601 timestamp.
     /// * `created_before` - Only members who joined before this ISO 8601 timestamp.
@@ -84,6 +85,7 @@ impl MembersClient {
     ///                 membership_status: None,
     ///                 metadata: None,
     ///                 support_status: None,
+    ///                 banned: None,
     ///                 query: None,
     ///                 created_after: None,
     ///                 created_before: None,
@@ -136,6 +138,7 @@ impl MembersClient {
                     .string_array("buyer_account_ids", request.buyer_account_ids.clone())
                     .string("metadata", request.metadata.clone())
                     .serialize("support_status", request.support_status.clone())
+                    .bool("banned", request.banned.clone())
                     .structured_query("query", request.query.clone())
                     .string("created_after", request.created_after.clone())
                     .string("created_before", request.created_before.clone())
@@ -172,6 +175,7 @@ impl MembersClient {
             .string_array("buyer_account_ids", request.buyer_account_ids.clone())
             .string("metadata", request.metadata.clone())
             .serialize("support_status", request.support_status.clone())
+            .bool("banned", request.banned.clone())
             .structured_query("query", request.query.clone())
             .string("created_after", request.created_after.clone())
             .string("created_before", request.created_before.clone())
@@ -411,6 +415,136 @@ impl MembersClient {
                 base_url,
                 Method::PATCH,
                 &format!("members/{}", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - Member ID, prefixed `mber_`.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .members
+    ///         .ban(
+    ///             &"id".to_string(),
+    ///             &BanMembersRequest {
+    ///                 custom_reason: Some("Posted the same link in every channel.".to_string()),
+    ///                 reason: Some(BanMembersRequestReason::Spamming),
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn ban(
+        &self,
+        id: &str,
+        request: &BanMembersRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<Member, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-16-2".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("members/{}/ban", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - Member ID, prefixed `mber_`.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .members
+    ///         .unban(
+    ///             &"id".to_string(),
+    ///             &UnbanMembersRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn unban(
+        &self,
+        id: &str,
+        request: &UnbanMembersRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<Member, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-16-2".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("members/{}/unban", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,

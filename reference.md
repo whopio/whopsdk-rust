@@ -30606,7 +30606,7 @@ async fn main() {
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, support_status: Option&lt;Option&lt;ListMembersRequestSupportStatus&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, support_status: Option&lt;Option&lt;ListMembersRequestSupportStatus&gt;&gt;, banned: Option&lt;Option&lt;bool&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -30659,6 +30659,7 @@ async fn main() {
                 membership_status: None,
                 metadata: None,
                 support_status: None,
+                banned: None,
                 query: None,
                 created_after: None,
                 created_before: None,
@@ -30785,6 +30786,14 @@ async fn main() {
 <dd>
 
 **support_status:** `Option<ListMembersRequestSupportStatus>` — Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**banned:** `Option<bool>` — `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
     
 </dd>
 </dl>
@@ -31124,6 +31133,194 @@ async fn main() {
 <dd>
 
 **unsubscribe_status:** `Option<Option<UpdateMembersRequestUnsubscribeStatus>>` — `unsubscribed` to opt out of the account's marketing, `null` to opt back in. Only the member can set it, with `user:notifications:update`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">ban</a>(id: String, request: BanMembersRequest) -> Result&lt;Member, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .members
+        .ban(
+            &"id".to_string(),
+            &BanMembersRequest {
+                custom_reason: Some("Posted the same link in every channel.".to_string()),
+                reason: Some(BanMembersRequestReason::Spamming),
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**custom_reason:** `Option<String>` — A note about the ban, in your own words.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**delete_posts:** `Option<bool>` — Whether to delete the member's posts on the account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**product_id:** `Option<String>` — Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `Option<BanMembersRequestReason>` — Why the member is banned.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">unban</a>(id: String, request: UnbanMembersRequest) -> Result&lt;Member, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .members
+        .unban(
+            &"id".to_string(),
+            &UnbanMembersRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**product_id:** `Option<String>` — Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
     
 </dd>
 </dl>
