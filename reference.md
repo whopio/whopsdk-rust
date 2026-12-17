@@ -31426,6 +31426,87 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.memberships.<a href="/src/api/resources/memberships/client.rs">create</a>(request: CreateMembershipsRequest) -> Result&lt;Membership, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .memberships
+        .create(
+            &CreateMembershipsRequest {
+                user_id: "user_xxxxxxxxxxxxxx".to_string(),
+                variant_id: "plan_xxxxxxxxxxxxxx".to_string(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `String` — The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variant_id:** `String` — The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.<a href="/src/api/resources/memberships/client.rs">invite</a>(request: InviteMembershipsRequest) -> Result&lt;InviteMembershipsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
@@ -32002,6 +32083,14 @@ async fn main() {
 <dd>
 
 **reason:** `Option<String>` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**send_email:** `Option<bool>` — Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
     
 </dd>
 </dl>

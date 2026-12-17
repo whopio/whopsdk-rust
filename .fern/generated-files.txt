@@ -1606,6 +1606,7 @@ src/api/types/create_imports_request.rs
 src/api/types/create_invoices_request.rs
 src/api/types/create_klaviyo_external_account.rs
 src/api/types/create_members_request.rs
+src/api/types/create_memberships_request.rs
 src/api/types/create_messages_request.rs
 src/api/types/create_methods_request.rs
 src/api/types/create_notes_request.rs
