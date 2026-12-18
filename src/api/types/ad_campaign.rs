@@ -18,6 +18,9 @@ pub struct AdCampaign {
     /// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     #[serde(default)]
     pub allows_optimizations: bool,
+    /// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bid_type: Option<AdCampaignBidType>,
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
@@ -139,7 +142,7 @@ pub struct AdCampaign {
     pub delivery_schedule: Option<AdGroupDeliverySchedule>,
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     pub delivery_status: AdCampaignDeliveryStatus,
-    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub desired_cost_per_result: Option<f64>,
     /// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
@@ -281,6 +284,7 @@ pub struct AdCampaignBuilder {
     added_to_cart_value: Option<f64>,
     added_to_carts: Option<f64>,
     allows_optimizations: Option<bool>,
+    bid_type: Option<AdCampaignBidType>,
     budget_amount: Option<f64>,
     budget_amount_local: Option<f64>,
     budget_currency: Option<String>,
@@ -371,6 +375,11 @@ impl AdCampaignBuilder {
 
     pub fn allows_optimizations(mut self, value: bool) -> Self {
         self.allows_optimizations = Some(value);
+        self
+    }
+
+    pub fn bid_type(mut self, value: AdCampaignBidType) -> Self {
+        self.bid_type = Some(value);
         self
     }
 
@@ -757,6 +766,7 @@ impl AdCampaignBuilder {
             allows_optimizations: self
                 .allows_optimizations
                 .ok_or_else(|| BuildError::missing_field("allows_optimizations"))?,
+            bid_type: self.bid_type,
             budget_amount: self.budget_amount,
             budget_amount_local: self.budget_amount_local,
             budget_currency: self

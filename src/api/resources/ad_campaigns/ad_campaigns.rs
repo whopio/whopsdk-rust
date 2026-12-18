@@ -216,6 +216,7 @@ impl AdCampaignsClient {
     ///                 title: "Now hiring mobile detailers — Austin".to_string(),
     ///                 account_id: None,
     ///                 allows_optimizations: None,
+    ///                 bid_type: None,
     ///                 budget_amount: None,
     ///                 budget_amount_local: None,
     ///                 budget_optimization: None,

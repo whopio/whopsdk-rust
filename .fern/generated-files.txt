@@ -621,6 +621,7 @@ src/api/types/activate_experiments_request.rs
 src/api/types/ad.rs
 src/api/types/ad_call_to_action.rs
 src/api/types/ad_campaign.rs
+src/api/types/ad_campaign_bid_type.rs
 src/api/types/ad_campaign_budget_optimization.rs
 src/api/types/ad_campaign_budget_type.rs
 src/api/types/ad_campaign_campaign_type.rs
@@ -629,6 +630,7 @@ src/api/types/ad_campaign_objective.rs
 src/api/types/ad_campaign_result_event.rs
 src/api/types/ad_campaign_special_ad_categories_item.rs
 src/api/types/ad_campaign_status.rs
+src/api/types/ad_campaigns_create_ad_campaigns_request_bid_type.rs
 src/api/types/ad_campaigns_create_ad_campaigns_request_budget_optimization.rs
 src/api/types/ad_campaigns_create_ad_campaigns_request_budget_type.rs
 src/api/types/ad_campaigns_create_ad_campaigns_request_campaign_type.rs
@@ -655,6 +657,7 @@ src/api/types/ad_campaigns_list_query_request.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_api_version.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_data.rs
+src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_data_bid_type.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_data_budget_optimization.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_data_budget_type.rs
 src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_data_campaign_type.rs
@@ -666,6 +669,7 @@ src/api/types/ad_campaigns_post_ad_campaign_payment_failed_payload_type.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_api_version.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data.rs
+src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data_bid_type.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data_budget_optimization.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data_budget_type.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data_campaign_type.rs
@@ -676,6 +680,7 @@ src/api/types/ad_campaigns_post_ad_campaign_updated_payload_data_status.rs
 src/api/types/ad_campaigns_post_ad_campaign_updated_payload_type.rs
 src/api/types/ad_campaigns_retrieve_ad_campaigns_request_attribution_model.rs
 src/api/types/ad_campaigns_retrieve_query_request.rs
+src/api/types/ad_campaigns_update_ad_campaigns_request_bid_type.rs
 src/api/types/ad_campaigns_update_ad_campaigns_request_budget_optimization.rs
 src/api/types/ad_campaigns_update_ad_campaigns_request_budget_type.rs
 src/api/types/ad_campaigns_update_ad_campaigns_request_campaign_type.rs
@@ -844,10 +849,12 @@ src/api/types/ads_report_issues_ads_request_issues_item.rs
 src/api/types/ads_report_issues_ads_request_issues_item_policy.rs
 src/api/types/ads_report_issues_ads_request_issues_item_reason.rs
 src/api/types/ads_report_issues_ads_response.rs
+src/api/types/ads_report_stats_ads_request_bid_cap.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_dimension.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_impressions.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_spend.rs
+src/api/types/ads_report_stats_ads_request_cost_cap.rs
 src/api/types/ads_report_stats_ads_request_impressions.rs
 src/api/types/ads_report_stats_ads_request_spend.rs
 src/api/types/ads_retrieve_ads_request_attribution_model.rs
