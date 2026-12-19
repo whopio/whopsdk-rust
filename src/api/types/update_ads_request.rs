@@ -17,7 +17,7 @@ pub struct UpdateAdsRequest {
     /// The primary text shown in the ad body. Several entries make text variations.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub primary_texts: Option<Vec<UpdateAdsRequestPrimaryTextsItem>>,
-    /// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+    /// Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reference_files: Option<Vec<UpdateAdsRequestReferenceFilesItem>>,
     /// The display name of the ad.
