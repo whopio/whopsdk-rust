@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Price answer, such as `max_product_price`. `null` clears the price.
+/// Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct UpdateFinancingApplicationsRequestAnswersItemMoney {
     /// Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision.

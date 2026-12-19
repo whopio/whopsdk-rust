@@ -5,6 +5,8 @@ pub struct FinancingApplication {
     /// The ID of the merchant account applying for payment financing, starting with biz_.
     #[serde(default)]
     pub account_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub also_applied_for: Option<Vec<FinancingApplicationAlsoAppliedForItem>>,
     /// When the application was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub created_at: String,
@@ -36,6 +38,7 @@ impl FinancingApplication {
 #[non_exhaustive]
 pub struct FinancingApplicationBuilder {
     account_id: Option<String>,
+    also_applied_for: Option<Vec<FinancingApplicationAlsoAppliedForItem>>,
     created_at: Option<String>,
     feedback: Option<String>,
     id: Option<String>,
@@ -48,6 +51,11 @@ pub struct FinancingApplicationBuilder {
 impl FinancingApplicationBuilder {
     pub fn account_id(mut self, value: impl Into<String>) -> Self {
         self.account_id = Some(value.into());
+        self
+    }
+
+    pub fn also_applied_for(mut self, value: Vec<FinancingApplicationAlsoAppliedForItem>) -> Self {
+        self.also_applied_for = Some(value);
         self
     }
 
@@ -98,6 +106,7 @@ impl FinancingApplicationBuilder {
             account_id: self
                 .account_id
                 .ok_or_else(|| BuildError::missing_field("account_id"))?,
+            also_applied_for: self.also_applied_for,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,

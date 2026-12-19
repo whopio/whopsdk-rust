@@ -5,7 +5,7 @@ pub struct UpdateFinancingApplicationsRequestAnswersItem {
     /// Complete replacement set of file IDs for this requirement, prefixed `file_`. Upload documents through the Files API first: new files must belong to the caller, be ready and private, and satisfy the requirement's formats and 20 MB limit. An empty array removes all files.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub file_ids: Option<Vec<String>>,
-    /// Price answer, such as `max_product_price`. `null` clears the price.
+    /// Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub money: Option<UpdateFinancingApplicationsRequestAnswersItemMoney>,
     /// ID of a merchant requirement returned on this application.

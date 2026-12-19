@@ -2143,6 +2143,7 @@ src/api/types/financing_access_change_object.rs
 src/api/types/financing_access_change_provider.rs
 src/api/types/financing_access_change_reason.rs
 src/api/types/financing_application.rs
+src/api/types/financing_application_also_applied_for_item.rs
 src/api/types/financing_application_status.rs
 src/api/types/financing_applications_list_financing_applications_request_direction.rs
 src/api/types/financing_applications_list_financing_applications_request_order.rs
