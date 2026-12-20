@@ -271,6 +271,7 @@ impl ProductsClient {
     ///                 route: None,
     ///                 send_welcome_message: None,
     ///                 tax_category: None,
+    ///                 transferable: None,
     ///                 visibility: None,
     ///             },
     ///             None,

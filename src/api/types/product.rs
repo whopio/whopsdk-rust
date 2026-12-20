@@ -109,6 +109,9 @@ pub struct Product {
     /// Product display name shown to customers.
     #[serde(default)]
     pub title: String,
+    /// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+    #[serde(default)]
+    pub transferable: bool,
     /// When the product was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -172,6 +175,7 @@ pub struct ProductBuilder {
     tax_category: Option<ProductTaxCategory>,
     tax_category_set_by: Option<ProductTaxCategorySetBy>,
     title: Option<String>,
+    transferable: Option<bool>,
     updated_at: Option<String>,
     variant_attributes: Option<HashMap<String, serde_json::Value>>,
     variants: Option<Vec<VariantListItem>>,
@@ -356,6 +360,11 @@ impl ProductBuilder {
         self
     }
 
+    pub fn transferable(mut self, value: bool) -> Self {
+        self.transferable = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -402,6 +411,7 @@ impl ProductBuilder {
     /// - [`published_reviews_count`](ProductBuilder::published_reviews_count)
     /// - [`route`](ProductBuilder::route)
     /// - [`title`](ProductBuilder::title)
+    /// - [`transferable`](ProductBuilder::transferable)
     /// - [`updated_at`](ProductBuilder::updated_at)
     /// - [`verified`](ProductBuilder::verified)
     pub fn build(self) -> Result<Product, BuildError> {
@@ -465,6 +475,9 @@ impl ProductBuilder {
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,
+            transferable: self
+                .transferable
+                .ok_or_else(|| BuildError::missing_field("transferable"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

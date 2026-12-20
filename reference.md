@@ -42464,6 +42464,7 @@ async fn main() {
                 route: None,
                 send_welcome_message: None,
                 tax_category: None,
+                transferable: None,
                 visibility: None,
             },
             None,
@@ -42645,6 +42646,14 @@ async fn main() {
 <dd>
 
 **title:** `String` — The display name of the product. Maximum 80 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**transferable:** `Option<bool>` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
     
 </dd>
 </dl>
@@ -42954,6 +42963,14 @@ async fn main() {
 <dd>
 
 **title:** `Option<String>` — The display name of the product. Maximum 80 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**transferable:** `Option<bool>` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
     
 </dd>
 </dl>

@@ -59,6 +59,9 @@ pub struct ProductListItem {
     /// Product display name shown to customers.
     #[serde(default)]
     pub title: String,
+    /// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+    #[serde(default)]
+    pub transferable: bool,
     /// When the product was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
@@ -104,6 +107,7 @@ pub struct ProductListItemBuilder {
     published_reviews_count: Option<f64>,
     route: Option<String>,
     title: Option<String>,
+    transferable: Option<bool>,
     updated_at: Option<String>,
     variant_attributes: Option<HashMap<String, serde_json::Value>>,
     verified: Option<bool>,
@@ -207,6 +211,11 @@ impl ProductListItemBuilder {
         self
     }
 
+    pub fn transferable(mut self, value: bool) -> Self {
+        self.transferable = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: impl Into<String>) -> Self {
         self.updated_at = Some(value.into());
         self
@@ -245,6 +254,7 @@ impl ProductListItemBuilder {
     /// - [`published_reviews_count`](ProductListItemBuilder::published_reviews_count)
     /// - [`route`](ProductListItemBuilder::route)
     /// - [`title`](ProductListItemBuilder::title)
+    /// - [`transferable`](ProductListItemBuilder::transferable)
     /// - [`updated_at`](ProductListItemBuilder::updated_at)
     /// - [`verified`](ProductListItemBuilder::verified)
     pub fn build(self) -> Result<ProductListItem, BuildError> {
@@ -288,6 +298,9 @@ impl ProductListItemBuilder {
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,
+            transferable: self
+                .transferable
+                .ok_or_else(|| BuildError::missing_field("transferable"))?,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

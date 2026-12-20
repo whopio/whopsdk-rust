@@ -65,6 +65,9 @@ pub struct CreateProductsRequest {
     /// The display name of the product. Maximum 80 characters.
     #[serde(default)]
     pub title: String,
+    /// Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transferable: Option<bool>,
     /// Whether the product is visible to customers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub visibility: Option<String>,
@@ -103,6 +106,7 @@ pub struct CreateProductsRequestBuilder {
     send_welcome_message: Option<bool>,
     tax_category: Option<CreateProductsRequestTaxCategory>,
     title: Option<String>,
+    transferable: Option<bool>,
     visibility: Option<String>,
     weight: Option<CreateProductsRequestWeight>,
 }
@@ -219,6 +223,11 @@ impl CreateProductsRequestBuilder {
         self
     }
 
+    pub fn transferable(mut self, value: bool) -> Self {
+        self.transferable = Some(value);
+        self
+    }
+
     pub fn visibility(mut self, value: impl Into<String>) -> Self {
         self.visibility = Some(value.into());
         self
@@ -257,6 +266,7 @@ impl CreateProductsRequestBuilder {
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,
+            transferable: self.transferable,
             visibility: self.visibility,
             weight: self.weight,
         })
