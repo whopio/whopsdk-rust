@@ -14,6 +14,8 @@ pub enum RecommendedActionPreview {
     RecommendedActionAdVideoPreview(RecommendedActionAdVideoPreview),
 
     RecommendedActionAutomationPreview(RecommendedActionAutomationPreview),
+
+    RecommendedActionAdConversionEventPreview(RecommendedActionAdConversionEventPreview),
 }
 
 impl RecommendedActionPreview {
@@ -39,6 +41,10 @@ impl RecommendedActionPreview {
 
     pub fn is_recommended_action_automation_preview(&self) -> bool {
         matches!(self, Self::RecommendedActionAutomationPreview(_))
+    }
+
+    pub fn is_recommended_action_ad_conversion_event_preview(&self) -> bool {
+        matches!(self, Self::RecommendedActionAdConversionEventPreview(_))
     }
 
     pub fn as_recommended_action_website_preview(
@@ -140,6 +146,24 @@ impl RecommendedActionPreview {
             _ => None,
         }
     }
+
+    pub fn as_recommended_action_ad_conversion_event_preview(
+        &self,
+    ) -> Option<&RecommendedActionAdConversionEventPreview> {
+        match self {
+            Self::RecommendedActionAdConversionEventPreview(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_recommended_action_ad_conversion_event_preview(
+        self,
+    ) -> Option<RecommendedActionAdConversionEventPreview> {
+        match self {
+            Self::RecommendedActionAdConversionEventPreview(value) => Some(value),
+            _ => None,
+        }
+    }
 }
 
 impl fmt::Display for RecommendedActionPreview {
@@ -171,6 +195,11 @@ impl fmt::Display for RecommendedActionPreview {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::RecommendedActionAutomationPreview(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::RecommendedActionAdConversionEventPreview(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

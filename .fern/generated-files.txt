@@ -3549,6 +3549,8 @@ src/api/types/receipt_status.rs
 src/api/types/receipt_tax_behaviors.rs
 src/api/types/receipt_v_2_order.rs
 src/api/types/recommended_action.rs
+src/api/types/recommended_action_ad_conversion_event_funnel_step.rs
+src/api/types/recommended_action_ad_conversion_event_preview.rs
 src/api/types/recommended_action_ad_video_preview.rs
 src/api/types/recommended_action_ad_video_preview_call_to_action.rs
 src/api/types/recommended_action_automation_preview.rs
