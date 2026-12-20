@@ -39,9 +39,6 @@ pub struct Account {
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards: Option<AccountCards>,
-    /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
-    #[serde(default)]
-    pub collect_vat_id: bool,
     /// Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
     #[serde(default)]
     pub company_formation: AccountCompanyFormation,
@@ -150,9 +147,6 @@ pub struct Account {
     /// The account's privacy policy document, or `null` if they have not published one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub privacy_policy: Option<File>,
-    /// Default tax code for the account's products. `null` when the account has no default tax code.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub product_tax_code: Option<HashMap<String, serde_json::Value>>,
     /// Published customer reviews across this account's products.
     #[serde(default)]
     pub published_reviews_count: i64,
@@ -208,16 +202,9 @@ pub struct Account {
     /// Target audience for this account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub target_audience: Option<String>,
+    /// Tax settings and registrations for this account.
     #[serde(default)]
-    pub tax_collection_enabled_states: Vec<String>,
-    #[serde(default)]
-    pub tax_identifiers: Vec<AccountTaxIdentifier>,
-    /// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_remitted_by: Option<AccountTaxRemittedBy>,
-    /// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_type: Option<AccountTaxType>,
+    pub tax: AccountTax,
     /// The account's terms of service document, or `null` if they have not published one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub terms_of_service: Option<File>,
@@ -286,7 +273,6 @@ pub struct AccountBuilder {
     capabilities: Option<AccountCapabilities>,
     card_present_readiness: Option<Vec<AccountCardPresentReadiness>>,
     cards: Option<AccountCards>,
-    collect_vat_id: Option<bool>,
     company_formation: Option<AccountCompanyFormation>,
     country: Option<String>,
     created_at: Option<String>,
@@ -323,7 +309,6 @@ pub struct AccountBuilder {
     payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
     platform_credits: Option<Vec<Money>>,
     privacy_policy: Option<File>,
-    product_tax_code: Option<HashMap<String, serde_json::Value>>,
     published_reviews_count: Option<i64>,
     recommended_actions: Option<Vec<AccountRecommendedAction>>,
     reports: Option<TeamReports>,
@@ -343,10 +328,7 @@ pub struct AccountBuilder {
     status_reason: Option<String>,
     store_page_config: Option<AccountStorePageConfig>,
     target_audience: Option<String>,
-    tax_collection_enabled_states: Option<Vec<String>>,
-    tax_identifiers: Option<Vec<AccountTaxIdentifier>>,
-    tax_remitted_by: Option<AccountTaxRemittedBy>,
-    tax_type: Option<AccountTaxType>,
+    tax: Option<AccountTax>,
     terms_of_service: Option<File>,
     three_ds_level: Option<AccountThreeDsLevel>,
     title: Option<String>,
@@ -420,11 +402,6 @@ impl AccountBuilder {
 
     pub fn cards(mut self, value: AccountCards) -> Self {
         self.cards = Some(value);
-        self
-    }
-
-    pub fn collect_vat_id(mut self, value: bool) -> Self {
-        self.collect_vat_id = Some(value);
         self
     }
 
@@ -611,11 +588,6 @@ impl AccountBuilder {
         self
     }
 
-    pub fn product_tax_code(mut self, value: HashMap<String, serde_json::Value>) -> Self {
-        self.product_tax_code = Some(value);
-        self
-    }
-
     pub fn published_reviews_count(mut self, value: i64) -> Self {
         self.published_reviews_count = Some(value);
         self
@@ -711,23 +683,8 @@ impl AccountBuilder {
         self
     }
 
-    pub fn tax_collection_enabled_states(mut self, value: Vec<String>) -> Self {
-        self.tax_collection_enabled_states = Some(value);
-        self
-    }
-
-    pub fn tax_identifiers(mut self, value: Vec<AccountTaxIdentifier>) -> Self {
-        self.tax_identifiers = Some(value);
-        self
-    }
-
-    pub fn tax_remitted_by(mut self, value: AccountTaxRemittedBy) -> Self {
-        self.tax_remitted_by = Some(value);
-        self
-    }
-
-    pub fn tax_type(mut self, value: AccountTaxType) -> Self {
-        self.tax_type = Some(value);
+    pub fn tax(mut self, value: AccountTax) -> Self {
+        self.tax = Some(value);
         self
     }
 
@@ -801,7 +758,6 @@ impl AccountBuilder {
     /// - [`average_review_rating`](AccountBuilder::average_review_rating)
     /// - [`balances`](AccountBuilder::balances)
     /// - [`can_transfer_pending_balance_to_children`](AccountBuilder::can_transfer_pending_balance_to_children)
-    /// - [`collect_vat_id`](AccountBuilder::collect_vat_id)
     /// - [`company_formation`](AccountBuilder::company_formation)
     /// - [`created_at`](AccountBuilder::created_at)
     /// - [`dispute_fighter_enabled`](AccountBuilder::dispute_fighter_enabled)
@@ -821,8 +777,7 @@ impl AccountBuilder {
     /// - [`show_user_directory`](AccountBuilder::show_user_directory)
     /// - [`social_links`](AccountBuilder::social_links)
     /// - [`store_page_config`](AccountBuilder::store_page_config)
-    /// - [`tax_collection_enabled_states`](AccountBuilder::tax_collection_enabled_states)
-    /// - [`tax_identifiers`](AccountBuilder::tax_identifiers)
+    /// - [`tax`](AccountBuilder::tax)
     /// - [`title`](AccountBuilder::title)
     /// - [`use_logo_as_opengraph_image_fallback`](AccountBuilder::use_logo_as_opengraph_image_fallback)
     /// - [`verification`](AccountBuilder::verification)
@@ -848,9 +803,6 @@ impl AccountBuilder {
             capabilities: self.capabilities,
             card_present_readiness: self.card_present_readiness,
             cards: self.cards,
-            collect_vat_id: self
-                .collect_vat_id
-                .ok_or_else(|| BuildError::missing_field("collect_vat_id"))?,
             company_formation: self
                 .company_formation
                 .ok_or_else(|| BuildError::missing_field("company_formation"))?,
@@ -905,7 +857,6 @@ impl AccountBuilder {
                 .platform_credits
                 .ok_or_else(|| BuildError::missing_field("platform_credits"))?,
             privacy_policy: self.privacy_policy,
-            product_tax_code: self.product_tax_code,
             published_reviews_count: self
                 .published_reviews_count
                 .ok_or_else(|| BuildError::missing_field("published_reviews_count"))?,
@@ -943,14 +894,7 @@ impl AccountBuilder {
                 .store_page_config
                 .ok_or_else(|| BuildError::missing_field("store_page_config"))?,
             target_audience: self.target_audience,
-            tax_collection_enabled_states: self
-                .tax_collection_enabled_states
-                .ok_or_else(|| BuildError::missing_field("tax_collection_enabled_states"))?,
-            tax_identifiers: self
-                .tax_identifiers
-                .ok_or_else(|| BuildError::missing_field("tax_identifiers"))?,
-            tax_remitted_by: self.tax_remitted_by,
-            tax_type: self.tax_type,
+            tax: self.tax.ok_or_else(|| BuildError::missing_field("tax"))?,
             terms_of_service: self.terms_of_service,
             three_ds_level: self.three_ds_level,
             title: self

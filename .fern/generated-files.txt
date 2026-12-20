@@ -310,6 +310,8 @@ src/api/types/account_company_formation_status.rs
 src/api/types/account_covered_payout_fees.rs
 src/api/types/account_customer_tracking.rs
 src/api/types/account_customer_tracking_button_text_color.rs
+src/api/types/account_default_product_tax_code.rs
+src/api/types/account_default_product_tax_code_product_type.rs
 src/api/types/account_dispute_alert_auto_refund_control.rs
 src/api/types/account_dispute_insurance.rs
 src/api/types/account_dispute_insurance_status.rs
@@ -381,13 +383,15 @@ src/api/types/account_subaccount_fee_mode_available_modes_item.rs
 src/api/types/account_subaccount_fee_mode_mode.rs
 src/api/types/account_subaccount_fee_mode_unadjustable_reason.rs
 src/api/types/account_summary.rs
-src/api/types/account_tax_identifier.rs
-src/api/types/account_tax_identifier_tax_id_type.rs
+src/api/types/account_tax.rs
+src/api/types/account_tax_price_behavior.rs
+src/api/types/account_tax_registration.rs
+src/api/types/account_tax_registration_type.rs
 src/api/types/account_tax_remitted_by.rs
-src/api/types/account_tax_type.rs
 src/api/types/account_tax_validation.rs
 src/api/types/account_tax_validation_reason.rs
 src/api/types/account_tax_validation_status.rs
+src/api/types/account_tax_vat_registration_status.rs
 src/api/types/account_three_ds_level.rs
 src/api/types/account_wallet.rs
 src/api/types/account_wallet_network.rs

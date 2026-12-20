@@ -1,9 +1,9 @@
 pub use crate::prelude::*;
 
-/// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
+/// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum AccountTaxType {
+pub enum AccountTaxPriceBehavior {
     Inclusive,
     Exclusive,
     /// This variant is used for forward compatibility.
@@ -11,7 +11,7 @@ pub enum AccountTaxType {
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for AccountTaxType {
+impl Serialize for AccountTaxPriceBehavior {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::Inclusive => serializer.serialize_str("inclusive"),
@@ -21,7 +21,7 @@ impl Serialize for AccountTaxType {
     }
 }
 
-impl<'de> Deserialize<'de> for AccountTaxType {
+impl<'de> Deserialize<'de> for AccountTaxPriceBehavior {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -32,7 +32,7 @@ impl<'de> Deserialize<'de> for AccountTaxType {
     }
 }
 
-impl fmt::Display for AccountTaxType {
+impl fmt::Display for AccountTaxPriceBehavior {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Inclusive => write!(f, "inclusive"),

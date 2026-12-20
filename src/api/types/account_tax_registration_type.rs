@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Tax ID type.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum AccountTaxIdentifierTaxIdType {
+pub enum AccountTaxRegistrationType {
     AdNrt,
     AoTin,
     ArCuit,
@@ -122,7 +122,7 @@ pub enum AccountTaxIdentifierTaxIdType {
     /// it will be captured here with the raw string value.
     __Unknown(String),
 }
-impl Serialize for AccountTaxIdentifierTaxIdType {
+impl Serialize for AccountTaxRegistrationType {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::AdNrt => serializer.serialize_str("ad_nrt"),
@@ -243,7 +243,7 @@ impl Serialize for AccountTaxIdentifierTaxIdType {
     }
 }
 
-impl<'de> Deserialize<'de> for AccountTaxIdentifierTaxIdType {
+impl<'de> Deserialize<'de> for AccountTaxRegistrationType {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
@@ -365,7 +365,7 @@ impl<'de> Deserialize<'de> for AccountTaxIdentifierTaxIdType {
     }
 }
 
-impl fmt::Display for AccountTaxIdentifierTaxIdType {
+impl fmt::Display for AccountTaxRegistrationType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::AdNrt => write!(f, "ad_nrt"),
