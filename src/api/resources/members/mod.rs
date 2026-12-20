@@ -22,7 +22,7 @@ impl MembersClient {
         })
     }
 
-    /// Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+    /// Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
     ///
     /// # Arguments
     ///
@@ -30,6 +30,14 @@ impl MembersClient {
     /// * `access_level` - Filter by what the member can reach on the account.
     /// * `status` - Filter by whether the member is still part of the account.
     /// * `user_ids` - Only return members whose users match these `user_` identifiers.
+    /// * `countries` - Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    /// * `states` - Match any of these state or region codes. Use `countries` to narrow the match.
+    /// * `cities` - Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    /// * `time_zone` - Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    /// * `locale` - Match the user's saved Whop language code, such as `es` for Spanish.
+    /// * `usd_total_spent` - Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    /// * `usd_total_spent_min` - Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    /// * `usd_total_spent_max` - Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     /// * `most_recent_actions` - Only return members whose `most_recent_action` is one of these values.
     /// * `membership_status` - `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     /// * `product_ids` - Only return members holding a membership to one of these products, prefixed `prod_`. Unknown IDs match nothing.
@@ -73,6 +81,14 @@ impl MembersClient {
     ///         .list(
     ///             &MembersListQueryRequest {
     ///                 user_ids: vec![Some("user_xxxxxxxxxxxxxx".to_string())],
+    ///                 countries: vec![Some("CR".to_string())],
+    ///                 states: vec![Some("TX".to_string())],
+    ///                 cities: vec![Some("San José".to_string())],
+    ///                 time_zone: Some("America/Costa_Rica".to_string()),
+    ///                 locale: Some("es".to_string()),
+    ///                 usd_total_spent: Some(0.0),
+    ///                 usd_total_spent_min: Some(10.5),
+    ///                 usd_total_spent_max: Some(100.0),
     ///                 product_ids: vec![Some("prod_xxxxxxxxxxxxx".to_string())],
     ///                 variant_ids: vec![Some("plan_xxxxxxxxxxxxx".to_string())],
     ///                 promo_code_ids: vec![Some("promo_xxxxxxxxxxxx".to_string())],
@@ -129,6 +145,14 @@ impl MembersClient {
                     .serialize("access_level", request.access_level.clone())
                     .serialize("status", request.status.clone())
                     .string_array("user_ids", request.user_ids.clone())
+                    .string_array("countries", request.countries.clone())
+                    .string_array("states", request.states.clone())
+                    .string_array("cities", request.cities.clone())
+                    .string("time_zone", request.time_zone.clone())
+                    .string("locale", request.locale.clone())
+                    .float("usd_total_spent", request.usd_total_spent.clone())
+                    .float("usd_total_spent_min", request.usd_total_spent_min.clone())
+                    .float("usd_total_spent_max", request.usd_total_spent_max.clone())
                     .serialize_array("most_recent_actions", request.most_recent_actions.clone())
                     .serialize("membership_status", request.membership_status.clone())
                     .string_array("product_ids", request.product_ids.clone())
@@ -166,6 +190,14 @@ impl MembersClient {
             .serialize("access_level", request.access_level.clone())
             .serialize("status", request.status.clone())
             .string_array("user_ids", request.user_ids.clone())
+            .string_array("countries", request.countries.clone())
+            .string_array("states", request.states.clone())
+            .string_array("cities", request.cities.clone())
+            .string("time_zone", request.time_zone.clone())
+            .string("locale", request.locale.clone())
+            .float("usd_total_spent", request.usd_total_spent.clone())
+            .float("usd_total_spent_min", request.usd_total_spent_min.clone())
+            .float("usd_total_spent_max", request.usd_total_spent_max.clone())
             .serialize_array("most_recent_actions", request.most_recent_actions.clone())
             .serialize("membership_status", request.membership_status.clone())
             .string_array("product_ids", request.product_ids.clone())

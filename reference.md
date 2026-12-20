@@ -24605,7 +24605,7 @@ async fn main() {
 <dl>
 <dd>
 
-**filters:** `Option<std::collections::HashMap<String, serde_json::Value>>` — Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
+**filters:** `Option<std::collections::HashMap<String, serde_json::Value>>` — Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `members`, profile and spending filters search only the account's newest 90,000 member records, including drafts, as of the export request. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
     
 </dd>
 </dl>
@@ -30649,7 +30649,7 @@ async fn main() {
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, support_status: Option&lt;Option&lt;ListMembersRequestSupportStatus&gt;&gt;, banned: Option&lt;Option&lt;bool&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.members.<a href="/src/api/resources/members/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, access_level: Option&lt;Option&lt;ListMembersRequestAccessLevel&gt;&gt;, status: Option&lt;Option&lt;ListMembersRequestStatus&gt;&gt;, time_zone: Option&lt;Option&lt;String&gt;&gt;, locale: Option&lt;Option&lt;String&gt;&gt;, usd_total_spent: Option&lt;Option&lt;f64&gt;&gt;, usd_total_spent_min: Option&lt;Option&lt;f64&gt;&gt;, usd_total_spent_max: Option&lt;Option&lt;f64&gt;&gt;, membership_status: Option&lt;Option&lt;ListMembersRequestMembershipStatus&gt;&gt;, affiliate_id: Option&lt;Option&lt;String&gt;&gt;, metadata: Option&lt;Option&lt;String&gt;&gt;, support_status: Option&lt;Option&lt;ListMembersRequestSupportStatus&gt;&gt;, banned: Option&lt;Option&lt;bool&gt;&gt;, query: Option&lt;Option&lt;String&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListMembersRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListMembersRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, include_total_count: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListMembersResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -30661,7 +30661,7 @@ async fn main() {
 <dl>
 <dd>
 
-Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 </dd>
 </dl>
 </dd>
@@ -30690,6 +30690,14 @@ async fn main() {
         .list(
             &MembersListQueryRequest {
                 user_ids: vec![Some("user_xxxxxxxxxxxxxx".to_string())],
+                countries: vec![Some("CR".to_string())],
+                states: vec![Some("TX".to_string())],
+                cities: vec![Some("San José".to_string())],
+                time_zone: Some("America/Costa_Rica".to_string()),
+                locale: Some("es".to_string()),
+                usd_total_spent: Some(0.0),
+                usd_total_spent_min: Some(10.5),
+                usd_total_spent_max: Some(100.0),
                 product_ids: vec![Some("prod_xxxxxxxxxxxxx".to_string())],
                 variant_ids: vec![Some("plan_xxxxxxxxxxxxx".to_string())],
                 promo_code_ids: vec![Some("promo_xxxxxxxxxxxx".to_string())],
@@ -30757,6 +30765,70 @@ async fn main() {
 <dd>
 
 **user_ids:** `Option<String>` — Only return members whose users match these `user_` identifiers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**countries:** `Option<String>` — Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**states:** `Option<String>` — Match any of these state or region codes. Use `countries` to narrow the match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cities:** `Option<String>` — Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**time_zone:** `Option<String>` — Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `Option<String>` — Match the user's saved Whop language code, such as `es` for Spanish.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usd_total_spent:** `Option<f64>` — Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usd_total_spent_min:** `Option<f64>` — Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usd_total_spent_max:** `Option<f64>` — Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     
 </dd>
 </dl>

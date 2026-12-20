@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// Query parameters for list
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct MembersListQueryRequest {
     /// The account to list members for (`biz_` tag). Defaults to the account the credential acts as.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -15,6 +15,36 @@ pub struct MembersListQueryRequest {
     /// Only return members whose users match these `user_` identifiers.
     #[serde(default)]
     pub user_ids: Vec<Option<String>>,
+    /// Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    #[serde(default)]
+    pub countries: Vec<Option<String>>,
+    /// Match any of these state or region codes. Use `countries` to narrow the match.
+    #[serde(default)]
+    pub states: Vec<Option<String>>,
+    /// Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    #[serde(default)]
+    pub cities: Vec<Option<String>>,
+    /// Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+    /// Match the user's saved Whop language code, such as `es` for Spanish.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    /// Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub usd_total_spent: Option<f64>,
+    /// Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub usd_total_spent_min: Option<f64>,
+    /// Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub usd_total_spent_max: Option<f64>,
     /// Only return members whose `most_recent_action` is one of these values.
     #[serde(default)]
     pub most_recent_actions: Vec<Option<ListMembersRequestMostRecentActionsItem>>,
@@ -90,6 +120,14 @@ pub struct MembersListQueryRequestBuilder {
     access_level: Option<ListMembersRequestAccessLevel>,
     status: Option<ListMembersRequestStatus>,
     user_ids: Option<Vec<Option<String>>>,
+    countries: Option<Vec<Option<String>>>,
+    states: Option<Vec<Option<String>>>,
+    cities: Option<Vec<Option<String>>>,
+    time_zone: Option<String>,
+    locale: Option<String>,
+    usd_total_spent: Option<f64>,
+    usd_total_spent_min: Option<f64>,
+    usd_total_spent_max: Option<f64>,
     most_recent_actions: Option<Vec<Option<ListMembersRequestMostRecentActionsItem>>>,
     membership_status: Option<ListMembersRequestMembershipStatus>,
     product_ids: Option<Vec<Option<String>>>,
@@ -130,6 +168,46 @@ impl MembersListQueryRequestBuilder {
 
     pub fn user_ids(mut self, value: Vec<Option<String>>) -> Self {
         self.user_ids = Some(value);
+        self
+    }
+
+    pub fn countries(mut self, value: Vec<Option<String>>) -> Self {
+        self.countries = Some(value);
+        self
+    }
+
+    pub fn states(mut self, value: Vec<Option<String>>) -> Self {
+        self.states = Some(value);
+        self
+    }
+
+    pub fn cities(mut self, value: Vec<Option<String>>) -> Self {
+        self.cities = Some(value);
+        self
+    }
+
+    pub fn time_zone(mut self, value: impl Into<String>) -> Self {
+        self.time_zone = Some(value.into());
+        self
+    }
+
+    pub fn locale(mut self, value: impl Into<String>) -> Self {
+        self.locale = Some(value.into());
+        self
+    }
+
+    pub fn usd_total_spent(mut self, value: f64) -> Self {
+        self.usd_total_spent = Some(value);
+        self
+    }
+
+    pub fn usd_total_spent_min(mut self, value: f64) -> Self {
+        self.usd_total_spent_min = Some(value);
+        self
+    }
+
+    pub fn usd_total_spent_max(mut self, value: f64) -> Self {
+        self.usd_total_spent_max = Some(value);
         self
     }
 
@@ -239,6 +317,9 @@ impl MembersListQueryRequestBuilder {
     /// Consumes the builder and constructs a [`MembersListQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`user_ids`](MembersListQueryRequestBuilder::user_ids)
+    /// - [`countries`](MembersListQueryRequestBuilder::countries)
+    /// - [`states`](MembersListQueryRequestBuilder::states)
+    /// - [`cities`](MembersListQueryRequestBuilder::cities)
     /// - [`most_recent_actions`](MembersListQueryRequestBuilder::most_recent_actions)
     /// - [`product_ids`](MembersListQueryRequestBuilder::product_ids)
     /// - [`variant_ids`](MembersListQueryRequestBuilder::variant_ids)
@@ -252,6 +333,20 @@ impl MembersListQueryRequestBuilder {
             user_ids: self
                 .user_ids
                 .ok_or_else(|| BuildError::missing_field("user_ids"))?,
+            countries: self
+                .countries
+                .ok_or_else(|| BuildError::missing_field("countries"))?,
+            states: self
+                .states
+                .ok_or_else(|| BuildError::missing_field("states"))?,
+            cities: self
+                .cities
+                .ok_or_else(|| BuildError::missing_field("cities"))?,
+            time_zone: self.time_zone,
+            locale: self.locale,
+            usd_total_spent: self.usd_total_spent,
+            usd_total_spent_min: self.usd_total_spent_min,
+            usd_total_spent_max: self.usd_total_spent_max,
             most_recent_actions: self
                 .most_recent_actions
                 .ok_or_else(|| BuildError::missing_field("most_recent_actions"))?,
