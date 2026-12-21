@@ -21,7 +21,7 @@ pub struct ReportStatsAdsRequest {
     /// The ad's impressions in the hour so far. Zero when left out.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub impressions: Option<ReportStatsAdsRequestImpressions>,
-    /// The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+    /// Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
     pub spend: ReportStatsAdsRequestSpend,
 }
 
