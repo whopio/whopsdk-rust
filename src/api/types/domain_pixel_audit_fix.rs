@@ -2,8 +2,14 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct DomainPixelAuditFix {
+    /// The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub action: Option<DomainPixelAuditFixAction>,
     #[serde(default)]
     pub campaign_ids: Vec<String>,
+    /// Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
+    #[serde(default)]
+    pub done: bool,
     /// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_spend_date: Option<String>,
@@ -38,7 +44,9 @@ impl DomainPixelAuditFix {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct DomainPixelAuditFixBuilder {
+    action: Option<DomainPixelAuditFixAction>,
     campaign_ids: Option<Vec<String>>,
+    done: Option<bool>,
     last_spend_date: Option<String>,
     recording_id: Option<String>,
     recording_seconds: Option<f64>,
@@ -49,8 +57,18 @@ pub struct DomainPixelAuditFixBuilder {
 }
 
 impl DomainPixelAuditFixBuilder {
+    pub fn action(mut self, value: DomainPixelAuditFixAction) -> Self {
+        self.action = Some(value);
+        self
+    }
+
     pub fn campaign_ids(mut self, value: Vec<String>) -> Self {
         self.campaign_ids = Some(value);
+        self
+    }
+
+    pub fn done(mut self, value: bool) -> Self {
+        self.done = Some(value);
         self
     }
 
@@ -92,13 +110,16 @@ impl DomainPixelAuditFixBuilder {
     /// Consumes the builder and constructs a [`DomainPixelAuditFix`].
     /// This method will fail if any of the following fields are not set:
     /// - [`campaign_ids`](DomainPixelAuditFixBuilder::campaign_ids)
+    /// - [`done`](DomainPixelAuditFixBuilder::done)
     /// - [`sentence`](DomainPixelAuditFixBuilder::sentence)
     /// - [`title`](DomainPixelAuditFixBuilder::title)
     pub fn build(self) -> Result<DomainPixelAuditFix, BuildError> {
         Ok(DomainPixelAuditFix {
+            action: self.action,
             campaign_ids: self
                 .campaign_ids
                 .ok_or_else(|| BuildError::missing_field("campaign_ids"))?,
+            done: self.done.ok_or_else(|| BuildError::missing_field("done"))?,
             last_spend_date: self.last_spend_date,
             recording_id: self.recording_id,
             recording_seconds: self.recording_seconds,
