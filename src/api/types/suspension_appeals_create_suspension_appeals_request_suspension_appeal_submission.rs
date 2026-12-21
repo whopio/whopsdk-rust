@@ -17,13 +17,13 @@ pub struct CreateSuspensionAppealsRequestSuspensionAppealSubmission {
     /// Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_remediation: Option<String>,
-    /// Private file IDs uploaded by the caller, at most 10 MB each.
+    /// Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub evidence_file_ids: Option<Vec<String>>,
     /// Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub evidence_links: Option<Vec<String>>,
-    /// Optional fulfillment proofs for receipts returned by the context. May be empty.
+    /// Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub proofs: Option<Vec<CreateSuspensionAppealsRequestSuspensionAppealSubmissionProofsItem>>,
     /// Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers.
