@@ -8,7 +8,7 @@ pub struct CreateMessagesRequest {
     /// Generate previews for URLs in content. Mutually exclusive with link_previews.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub auto_detect_links: Option<bool>,
-    /// Public channel ID, or an experience ID for experience chat.
+    /// Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
     #[serde(default)]
     pub channel_id: String,
     /// Markdown content. May be empty when the message contains media or a poll.

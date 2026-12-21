@@ -13,30 +13,33 @@ pub struct Channel {
     /// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub deleted_at: Option<String>,
+    /// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub experience_id: Option<String>,
     /// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub external_id: Option<String>,
-    /// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
+    /// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<File>,
     /// Existing public channel ID, preserved across REST and chat clients.
     #[serde(default)]
     pub id: String,
     pub kind: ChannelKind,
-    /// When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.
+    /// When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_message_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_message_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub membership: Option<ChannelMember>,
+    /// Moderation settings of a community or livestream channel. `null` for private and support channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub moderation: Option<ChannelModeration>,
+    /// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Whether app notifications are on. Webhooks fire either way.
+    /// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
     #[serde(default)]
     pub notifications_enabled: bool,
     #[serde(skip_serializing_if = "Option::is_none")]

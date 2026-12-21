@@ -6,7 +6,7 @@ pub struct ChatMessage {
     pub attachments: Vec<File>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author: Option<UserSummary>,
-    /// `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages.
+    /// `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels.
     #[serde(default)]
     pub author_is_team_member: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -67,7 +67,7 @@ pub struct ChatMessage {
     /// Last message change as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
-    /// Experience view count. `null` for DM-backed channels.
+    /// Experience view count. `null` for private, support, and livestream channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub view_count: Option<i64>,
 }

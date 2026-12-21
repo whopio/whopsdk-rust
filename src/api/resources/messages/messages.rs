@@ -18,7 +18,7 @@ impl MessagesClient {
     ///
     /// # Arguments
     ///
-    /// * `channel_id` - Filter by public channel ID. An experience ID is also accepted for experience chat.
+    /// * `channel_id` - Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     /// * `replying_to_message_id` - Return replies to this message.
     /// * `pinned` - Filter by message pin state.
     /// * `include_deleted` - Include redacted deletion entries for cache synchronization.

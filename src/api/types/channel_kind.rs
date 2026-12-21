@@ -6,6 +6,7 @@ pub enum ChannelKind {
     Private,
     Community,
     Support,
+    Livestream,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -17,6 +18,7 @@ impl Serialize for ChannelKind {
             Self::Private => serializer.serialize_str("private"),
             Self::Community => serializer.serialize_str("community"),
             Self::Support => serializer.serialize_str("support"),
+            Self::Livestream => serializer.serialize_str("livestream"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -29,6 +31,7 @@ impl<'de> Deserialize<'de> for ChannelKind {
             "private" => Ok(Self::Private),
             "community" => Ok(Self::Community),
             "support" => Ok(Self::Support),
+            "livestream" => Ok(Self::Livestream),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -40,6 +43,7 @@ impl fmt::Display for ChannelKind {
             Self::Private => write!(f, "private"),
             Self::Community => write!(f, "community"),
             Self::Support => write!(f, "support"),
+            Self::Livestream => write!(f, "livestream"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

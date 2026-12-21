@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct MessagesListQueryRequest {
-    /// Filter by public channel ID. An experience ID is also accepted for experience chat.
+    /// Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     #[serde(default)]
     pub channel_id: String,
     /// Return replies to this message.
