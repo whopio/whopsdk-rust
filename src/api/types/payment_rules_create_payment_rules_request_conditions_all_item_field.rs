@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The payment attribute this condition reads.
+/// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreatePaymentRulesRequestConditionsAllItemField {
@@ -13,8 +13,10 @@ pub enum CreatePaymentRulesRequestConditionsAllItemField {
     BillingCountry,
     BillingPostalCode,
     BillingCity,
+    BillingStreet,
     CustomerEmail,
     EmailDomain,
+    UserAgeHours,
     IpAddress,
     IpCountry,
     AvsCheck,
@@ -36,8 +38,10 @@ impl Serialize for CreatePaymentRulesRequestConditionsAllItemField {
             Self::BillingCountry => serializer.serialize_str("billing_country"),
             Self::BillingPostalCode => serializer.serialize_str("billing_postal_code"),
             Self::BillingCity => serializer.serialize_str("billing_city"),
+            Self::BillingStreet => serializer.serialize_str("billing_street"),
             Self::CustomerEmail => serializer.serialize_str("customer_email"),
             Self::EmailDomain => serializer.serialize_str("email_domain"),
+            Self::UserAgeHours => serializer.serialize_str("user_age_hours"),
             Self::IpAddress => serializer.serialize_str("ip_address"),
             Self::IpCountry => serializer.serialize_str("ip_country"),
             Self::AvsCheck => serializer.serialize_str("avs_check"),
@@ -60,8 +64,10 @@ impl<'de> Deserialize<'de> for CreatePaymentRulesRequestConditionsAllItemField {
             "billing_country" => Ok(Self::BillingCountry),
             "billing_postal_code" => Ok(Self::BillingPostalCode),
             "billing_city" => Ok(Self::BillingCity),
+            "billing_street" => Ok(Self::BillingStreet),
             "customer_email" => Ok(Self::CustomerEmail),
             "email_domain" => Ok(Self::EmailDomain),
+            "user_age_hours" => Ok(Self::UserAgeHours),
             "ip_address" => Ok(Self::IpAddress),
             "ip_country" => Ok(Self::IpCountry),
             "avs_check" => Ok(Self::AvsCheck),
@@ -83,8 +89,10 @@ impl fmt::Display for CreatePaymentRulesRequestConditionsAllItemField {
             Self::BillingCountry => write!(f, "billing_country"),
             Self::BillingPostalCode => write!(f, "billing_postal_code"),
             Self::BillingCity => write!(f, "billing_city"),
+            Self::BillingStreet => write!(f, "billing_street"),
             Self::CustomerEmail => write!(f, "customer_email"),
             Self::EmailDomain => write!(f, "email_domain"),
+            Self::UserAgeHours => write!(f, "user_age_hours"),
             Self::IpAddress => write!(f, "ip_address"),
             Self::IpCountry => write!(f, "ip_country"),
             Self::AvsCheck => write!(f, "avs_check"),

@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ReplacePaymentRulesRequestConditionsAllItem {
-    /// The payment attribute this condition reads.
+    /// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     pub field: ReplacePaymentRulesRequestConditionsAllItemField,
     /// How the payment attribute is compared to the value.
     pub operator: ReplacePaymentRulesRequestConditionsAllItemOperator,

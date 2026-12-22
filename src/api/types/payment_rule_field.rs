@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct PaymentRuleField {
     #[serde(default)]
     pub actions: Vec<PaymentRuleFieldActionsItem>,
-    /// The payment attribute this condition reads.
+    /// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     pub field: PaymentRuleFieldField,
     /// The largest value this field accepts, or `null` when the field is not numeric.
     #[serde(skip_serializing_if = "Option::is_none")]
