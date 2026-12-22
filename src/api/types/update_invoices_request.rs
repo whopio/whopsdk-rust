@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdateInvoicesRequest {
+    /// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bill_to_name: Option<String>,
     /// Create a billing address linked to this member.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub billing_address: Option<UpdateInvoicesRequestBillingAddress>,
@@ -63,6 +66,7 @@ impl UpdateInvoicesRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UpdateInvoicesRequestBuilder {
+    bill_to_name: Option<String>,
     billing_address: Option<UpdateInvoicesRequestBillingAddress>,
     buyer_fee_percentage: Option<f64>,
     charge_at_subscription_start: Option<bool>,
@@ -82,6 +86,11 @@ pub struct UpdateInvoicesRequestBuilder {
 }
 
 impl UpdateInvoicesRequestBuilder {
+    pub fn bill_to_name(mut self, value: impl Into<String>) -> Self {
+        self.bill_to_name = Some(value.into());
+        self
+    }
+
     pub fn billing_address(mut self, value: UpdateInvoicesRequestBillingAddress) -> Self {
         self.billing_address = Some(value);
         self
@@ -168,6 +177,7 @@ impl UpdateInvoicesRequestBuilder {
     /// Consumes the builder and constructs a [`UpdateInvoicesRequest`].
     pub fn build(self) -> Result<UpdateInvoicesRequest, BuildError> {
         Ok(UpdateInvoicesRequest {
+            bill_to_name: self.bill_to_name,
             billing_address: self.billing_address,
             buyer_fee_percentage: self.buyer_fee_percentage,
             charge_at_subscription_start: self.charge_at_subscription_start,

@@ -9,6 +9,9 @@ pub struct Invoice {
     pub account_id: String,
     #[serde(default)]
     pub amount_due: Money,
+    /// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bill_to_name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub billing_address: Option<PaymentAddress>,
     #[serde(default)]
@@ -127,6 +130,7 @@ pub struct InvoiceBuilder {
     account: Option<AccountSummary>,
     account_id: Option<String>,
     amount_due: Option<Money>,
+    bill_to_name: Option<String>,
     billing_address: Option<PaymentAddress>,
     buyer_fee_amount: Option<Money>,
     buyer_fee_percentage: Option<f64>,
@@ -185,6 +189,11 @@ impl InvoiceBuilder {
 
     pub fn amount_due(mut self, value: Money) -> Self {
         self.amount_due = Some(value);
+        self
+    }
+
+    pub fn bill_to_name(mut self, value: impl Into<String>) -> Self {
+        self.bill_to_name = Some(value.into());
         self
     }
 
@@ -443,6 +452,7 @@ impl InvoiceBuilder {
             amount_due: self
                 .amount_due
                 .ok_or_else(|| BuildError::missing_field("amount_due"))?,
+            bill_to_name: self.bill_to_name,
             billing_address: self.billing_address,
             buyer_fee_amount: self
                 .buyer_fee_amount

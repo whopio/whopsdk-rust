@@ -235,6 +235,7 @@ impl InvoicesClient {
     ///                 items: vec![CreateInvoicesRequestItemsItem {
     ///                     ..Default::default()
     ///                 }],
+    ///                 bill_to_name: None,
     ///                 billing_address: None,
     ///                 buyer_fee_percentage: None,
     ///                 charge_at_subscription_start: None,
@@ -394,7 +395,7 @@ impl InvoicesClient {
             .await
     }
 
-    /// Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
+    /// Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
     ///
     /// # Arguments
     ///
