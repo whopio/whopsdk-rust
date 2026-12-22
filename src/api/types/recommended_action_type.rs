@@ -46,6 +46,7 @@ pub enum RecommendedActionType {
     TestBrandedCheckout,
     CreateAndLaunchAdCampaign,
     RefreshAdCreative,
+    CreateAdVariation,
     ChangeAdConversionEvent,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -117,6 +118,7 @@ impl Serialize for RecommendedActionType {
                 serializer.serialize_str("create_and_launch_ad_campaign")
             }
             Self::RefreshAdCreative => serializer.serialize_str("refresh_ad_creative"),
+            Self::CreateAdVariation => serializer.serialize_str("create_ad_variation"),
             Self::ChangeAdConversionEvent => serializer.serialize_str("change_ad_conversion_event"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -171,6 +173,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "test_branded_checkout" => Ok(Self::TestBrandedCheckout),
             "create_and_launch_ad_campaign" => Ok(Self::CreateAndLaunchAdCampaign),
             "refresh_ad_creative" => Ok(Self::RefreshAdCreative),
+            "create_ad_variation" => Ok(Self::CreateAdVariation),
             "change_ad_conversion_event" => Ok(Self::ChangeAdConversionEvent),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -226,6 +229,7 @@ impl fmt::Display for RecommendedActionType {
             Self::TestBrandedCheckout => write!(f, "test_branded_checkout"),
             Self::CreateAndLaunchAdCampaign => write!(f, "create_and_launch_ad_campaign"),
             Self::RefreshAdCreative => write!(f, "refresh_ad_creative"),
+            Self::CreateAdVariation => write!(f, "create_ad_variation"),
             Self::ChangeAdConversionEvent => write!(f, "change_ad_conversion_event"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
