@@ -142,6 +142,9 @@ pub struct Account {
     /// The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
+    /// Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payouts_enabled: Option<bool>,
     #[serde(default)]
     pub platform_credits: Vec<Money>,
     /// The account's privacy policy document, or `null` if they have not published one.
@@ -307,6 +310,7 @@ pub struct AccountBuilder {
     partner: Option<AccountPartner>,
     payment_controls: Option<AccountPaymentControls>,
     payment_method_configuration: Option<CheckoutSessionPaymentMethodConfiguration>,
+    payouts_enabled: Option<bool>,
     platform_credits: Option<Vec<Money>>,
     privacy_policy: Option<File>,
     published_reviews_count: Option<i64>,
@@ -575,6 +579,11 @@ impl AccountBuilder {
         value: CheckoutSessionPaymentMethodConfiguration,
     ) -> Self {
         self.payment_method_configuration = Some(value);
+        self
+    }
+
+    pub fn payouts_enabled(mut self, value: bool) -> Self {
+        self.payouts_enabled = Some(value);
         self
     }
 
@@ -853,6 +862,7 @@ impl AccountBuilder {
             partner: self.partner,
             payment_controls: self.payment_controls,
             payment_method_configuration: self.payment_method_configuration,
+            payouts_enabled: self.payouts_enabled,
             platform_credits: self
                 .platform_credits
                 .ok_or_else(|| BuildError::missing_field("platform_credits"))?,
