@@ -2981,6 +2981,8 @@ src/api/types/payment_resolution_center_ineligible_reason.rs
 src/api/types/payment_risk_analysis.rs
 src/api/types/payment_rule.rs
 src/api/types/payment_rule_action.rs
+src/api/types/payment_rule_check_share.rs
+src/api/types/payment_rule_check_shares.rs
 src/api/types/payment_rule_condition.rs
 src/api/types/payment_rule_condition_field.rs
 src/api/types/payment_rule_condition_operator.rs
@@ -3719,6 +3721,7 @@ src/api/types/resolve_channels_request.rs
 src/api/types/results_query_request.rs
 src/api/types/resume_payments_request.rs
 src/api/types/retrieve_card_present_onboarding_query_request.rs
+src/api/types/retrieve_check_shares_query_request.rs
 src/api/types/retrieve_stats_request_steps.rs
 src/api/types/retrieve_time_series_request_steps.rs
 src/api/types/reverse_deposits_request.rs

@@ -37193,6 +37193,78 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.payment_rules.<a href="/src/api/resources/payment_rules/client.rs">retrieve_check_shares</a>(account_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;PaymentRuleCheckShares, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .payment_rules
+        .retrieve_check_shares(
+            &RetrieveCheckSharesQueryRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — The account to read. Defaults to the account the request is acting for.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.payment_rules.<a href="/src/api/resources/payment_rules/client.rs">list_fields</a>(account_id: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListFieldsPaymentRulesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>

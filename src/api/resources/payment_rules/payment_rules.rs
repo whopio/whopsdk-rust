@@ -237,6 +237,70 @@ impl PaymentRulesClient {
             .await
     }
 
+    /// Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+    ///
+    /// # Arguments
+    ///
+    /// * `account_id` - The account to read. Defaults to the account the request is acting for.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .payment_rules
+    ///         .retrieve_check_shares(
+    ///             &RetrieveCheckSharesQueryRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn retrieve_check_shares(
+        &self,
+        request: &RetrieveCheckSharesQueryRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<PaymentRuleCheckShares, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-19".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::GET,
+                "payment_rules/check_shares",
+                None,
+                QueryBuilder::new()
+                    .string("account_id", request.account_id.clone())
+                    .build(),
+                options,
+            )
+            .await
+    }
+
     /// Lists the payment attributes a rule condition can read, with the operators and values each one accepts. Small and returned in full on one page.
     ///
     /// # Arguments
