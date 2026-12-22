@@ -9887,7 +9887,7 @@ async fn main() {
 </details>
 
 ## Audiences
-<details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client.rs">list</a>(account_id: Option&lt;String&gt;, audience_id: Option&lt;Option&lt;String&gt;&gt;, audience_type: Option&lt;Option&lt;ListAudiencesRequestAudienceType&gt;&gt;, source_type: Option&lt;Option&lt;ListAudiencesRequestSourceType&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListAudiencesResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, audience_id: Option&lt;Option&lt;String&gt;&gt;, audience_type: Option&lt;Option&lt;ListAudiencesRequestAudienceType&gt;&gt;, source_type: Option&lt;Option&lt;ListAudiencesRequestSourceType&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListAudiencesResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -9927,10 +9927,11 @@ async fn main() {
         .audiences
         .list(
             &AudiencesListQueryRequest {
-                account_id: "account_id".to_string(),
+                account_id: None,
                 audience_id: None,
                 audience_type: None,
                 source_type: None,
+                ad_campaign_ids: vec![],
                 first: None,
                 after: None,
             },
@@ -9952,7 +9953,7 @@ async fn main() {
 <dl>
 <dd>
 
-**account_id:** `String` — Account ID, prefixed `biz_`.
+**account_id:** `Option<String>` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -9977,6 +9978,14 @@ async fn main() {
 <dd>
 
 **source_type:** `Option<ListAudiencesRequestSourceType>` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_ids:** `Option<String>` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -10389,6 +10398,87 @@ async fn main() {
 <dd>
 
 **file_id:** `String` — The new customer CSV — a file id (`file_...`) returned by `POST /files`. Its headers must match the audience's saved column mapping.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client.rs">download</a>(id: String, request: DownloadAudiencesRequest) -> Result&lt;AudienceHashedFileDownload, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .audiences
+        .download(
+            &"id".to_string(),
+            &DownloadAudiencesRequest {
+                ad_campaign_id: "adcamp_xxxxxxxxxxxxxx".to_string(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_id:** `String` — The claimed ad campaign ID, prefixed `adcamp_`.
     
 </dd>
 </dl>

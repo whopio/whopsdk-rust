@@ -1044,6 +1044,12 @@ src/api/types/attach_buyer_payments_request.rs
 src/api/types/attach_experiences_request.rs
 src/api/types/audience.rs
 src/api/types/audience_audience_type.rs
+src/api/types/audience_hashed_file.rs
+src/api/types/audience_hashed_file_download.rs
+src/api/types/audience_hashed_file_download_format.rs
+src/api/types/audience_hashed_file_download_purpose.rs
+src/api/types/audience_hashed_file_format.rs
+src/api/types/audience_hashed_file_purpose.rs
 src/api/types/audience_source_type.rs
 src/api/types/audience_status.rs
 src/api/types/audiences_create_audiences_request_audience_type.rs
@@ -1861,6 +1867,7 @@ src/api/types/domains_update_domains_request_transfer.rs
 src/api/types/domains_update_domains_request_transfer_destination.rs
 src/api/types/domains_update_domains_request_verification.rs
 src/api/types/domains_update_domains_request_website.rs
+src/api/types/download_audiences_request.rs
 src/api/types/duplicate_ad_campaigns_request.rs
 src/api/types/duplicate_ad_groups_request.rs
 src/api/types/duplicate_ads_request.rs

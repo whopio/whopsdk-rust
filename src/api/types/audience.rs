@@ -16,6 +16,9 @@ pub struct Audience {
     /// Saved Whop People filters that define membership, using the same keys as `GET /people`. `null` for uploaded lists, engagement audiences, and lookalikes.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filters: Option<HashMap<String, serde_json::Value>>,
+    /// Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hashed_file: Option<AudienceHashedFile>,
     /// Audience ID, prefixed `adaud_`.
     #[serde(default)]
     pub id: String,
@@ -77,6 +80,7 @@ pub struct AudienceBuilder {
     created_at: Option<String>,
     error_message: Option<String>,
     filters: Option<HashMap<String, serde_json::Value>>,
+    hashed_file: Option<AudienceHashedFile>,
     id: Option<String>,
     last_refreshed_at: Option<String>,
     lookalike_ratio: Option<f64>,
@@ -115,6 +119,11 @@ impl AudienceBuilder {
 
     pub fn filters(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.filters = Some(value);
+        self
+    }
+
+    pub fn hashed_file(mut self, value: AudienceHashedFile) -> Self {
+        self.hashed_file = Some(value);
         self
     }
 
@@ -210,6 +219,7 @@ impl AudienceBuilder {
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
             error_message: self.error_message,
             filters: self.filters,
+            hashed_file: self.hashed_file,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             last_refreshed_at: self.last_refreshed_at,
             lookalike_ratio: self.lookalike_ratio,

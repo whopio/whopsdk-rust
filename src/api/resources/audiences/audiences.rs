@@ -18,10 +18,11 @@ impl AudiencesClient {
     ///
     /// # Arguments
     ///
-    /// * `account_id` - Account ID, prefixed `biz_`.
+    /// * `account_id` - Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     /// * `audience_id` - Audience ID, prefixed `adaud_`, used to filter the response to one audience.
     /// * `audience_type` - Filter by custom or lookalike audiences.
     /// * `source_type` - Filter by uploaded customer lists, Whop People filters, or social engagement.
+    /// * `ad_campaign_ids` - Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     /// * `first` - Number of results to return from the start of the range.
     /// * `after` - Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -46,10 +47,11 @@ impl AudiencesClient {
     ///         .audiences
     ///         .list(
     ///             &AudiencesListQueryRequest {
-    ///                 account_id: "account_id".to_string(),
+    ///                 account_id: None,
     ///                 audience_id: None,
     ///                 audience_type: None,
     ///                 source_type: None,
+    ///                 ad_campaign_ids: vec![],
     ///                 first: None,
     ///                 after: None,
     ///             },
@@ -85,6 +87,7 @@ impl AudiencesClient {
                     .string("audience_id", request.audience_id.clone())
                     .serialize("audience_type", request.audience_type.clone())
                     .serialize("source_type", request.source_type.clone())
+                    .string_array("ad_campaign_ids", request.ad_campaign_ids.clone())
                     .int("first", request.first.clone())
                     .string("after", request.after.clone())
                     .build(),
@@ -104,6 +107,7 @@ impl AudiencesClient {
             .string("audience_id", request.audience_id.clone())
             .serialize("audience_type", request.audience_type.clone())
             .serialize("source_type", request.source_type.clone())
+            .string_array("ad_campaign_ids", request.ad_campaign_ids.clone())
             .int("first", request.first.clone())
             .build();
         let options_clone = options.clone();
@@ -406,6 +410,70 @@ impl AudiencesClient {
                 base_url,
                 Method::POST,
                 &format!("audiences/{}/add_people", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - Audience ID, prefixed `adaud_`.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .audiences
+    ///         .download(
+    ///             &"id".to_string(),
+    ///             &DownloadAudiencesRequest {
+    ///                 ad_campaign_id: "adcamp_xxxxxxxxxxxxxx".to_string(),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn download(
+        &self,
+        id: &str,
+        request: &DownloadAudiencesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<AudienceHashedFileDownload, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-19".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("audiences/{}/download", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
