@@ -1194,8 +1194,10 @@ src/api/types/card_payment_method.rs
 src/api/types/card_present_onboarding.rs
 src/api/types/card_present_onboarding_android_object.rs
 src/api/types/card_present_onboarding_android_status.rs
+src/api/types/card_present_onboarding_android_unsupported_reason.rs
 src/api/types/card_present_onboarding_ios_object.rs
 src/api/types/card_present_onboarding_ios_status.rs
+src/api/types/card_present_onboarding_ios_unsupported_reason.rs
 src/api/types/card_surcharge_preferences.rs
 src/api/types/card_transaction.rs
 src/api/types/card_transaction_legacy.rs
