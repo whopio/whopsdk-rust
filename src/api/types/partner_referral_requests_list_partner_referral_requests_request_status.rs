@@ -3,6 +3,7 @@ pub use crate::prelude::*;
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ListPartnerReferralRequestsRequestStatus {
+    NotStarted,
     Pending,
     Accepted,
     Denied,
@@ -15,6 +16,7 @@ pub enum ListPartnerReferralRequestsRequestStatus {
 impl Serialize for ListPartnerReferralRequestsRequestStatus {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
+            Self::NotStarted => serializer.serialize_str("not_started"),
             Self::Pending => serializer.serialize_str("pending"),
             Self::Accepted => serializer.serialize_str("accepted"),
             Self::Denied => serializer.serialize_str("denied"),
@@ -28,6 +30,7 @@ impl<'de> Deserialize<'de> for ListPartnerReferralRequestsRequestStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
+            "not_started" => Ok(Self::NotStarted),
             "pending" => Ok(Self::Pending),
             "accepted" => Ok(Self::Accepted),
             "denied" => Ok(Self::Denied),
@@ -40,6 +43,7 @@ impl<'de> Deserialize<'de> for ListPartnerReferralRequestsRequestStatus {
 impl fmt::Display for ListPartnerReferralRequestsRequestStatus {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::NotStarted => write!(f, "not_started"),
             Self::Pending => write!(f, "pending"),
             Self::Accepted => write!(f, "accepted"),
             Self::Denied => write!(f, "denied"),

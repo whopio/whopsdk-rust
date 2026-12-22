@@ -20,7 +20,7 @@ pub struct PartnerReferralRequest {
     /// Partner referral request ID, prefixed `prfr_`.
     #[serde(default)]
     pub id: String,
-    /// The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
+    /// The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lead: Option<PartnerReferralRequestLead>,
     /// Maximum permitted redemptions, when limited.
@@ -45,7 +45,7 @@ pub struct PartnerReferralRequest {
     pub request_type: PartnerReferralRequestRequestType,
     #[serde(default)]
     pub rewards: Vec<PartnerReferralReward>,
-    /// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+    /// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<PartnerReferralRequestStatus>,
     /// Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status.

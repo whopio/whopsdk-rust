@@ -26,6 +26,8 @@ pub struct PartnerReferralRequestLead {
     /// The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub revenue_band: Option<String>,
+    #[serde(default)]
+    pub setup_steps: Vec<PartnerReferralRequestLeadSetupStep>,
     /// When the business was created, as an ISO 8601 timestamp.
     #[serde(default)]
     pub signed_up_at: String,
@@ -51,6 +53,7 @@ pub struct PartnerReferralRequestLeadBuilder {
     owner_email: Option<String>,
     owner_phone: Option<String>,
     revenue_band: Option<String>,
+    setup_steps: Option<Vec<PartnerReferralRequestLeadSetupStep>>,
     signed_up_at: Option<String>,
     website: Option<String>,
 }
@@ -96,6 +99,11 @@ impl PartnerReferralRequestLeadBuilder {
         self
     }
 
+    pub fn setup_steps(mut self, value: Vec<PartnerReferralRequestLeadSetupStep>) -> Self {
+        self.setup_steps = Some(value);
+        self
+    }
+
     pub fn signed_up_at(mut self, value: impl Into<String>) -> Self {
         self.signed_up_at = Some(value.into());
         self
@@ -109,6 +117,7 @@ impl PartnerReferralRequestLeadBuilder {
     /// Consumes the builder and constructs a [`PartnerReferralRequestLead`].
     /// This method will fail if any of the following fields are not set:
     /// - [`owner`](PartnerReferralRequestLeadBuilder::owner)
+    /// - [`setup_steps`](PartnerReferralRequestLeadBuilder::setup_steps)
     /// - [`signed_up_at`](PartnerReferralRequestLeadBuilder::signed_up_at)
     pub fn build(self) -> Result<PartnerReferralRequestLead, BuildError> {
         Ok(PartnerReferralRequestLead {
@@ -122,6 +131,9 @@ impl PartnerReferralRequestLeadBuilder {
             owner_email: self.owner_email,
             owner_phone: self.owner_phone,
             revenue_band: self.revenue_band,
+            setup_steps: self
+                .setup_steps
+                .ok_or_else(|| BuildError::missing_field("setup_steps"))?,
             signed_up_at: self
                 .signed_up_at
                 .ok_or_else(|| BuildError::missing_field("signed_up_at"))?,

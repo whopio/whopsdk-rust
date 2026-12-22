@@ -2649,6 +2649,9 @@ src/api/types/partner_payout_tier.rs
 src/api/types/partner_payout_tier_tier.rs
 src/api/types/partner_referral_request.rs
 src/api/types/partner_referral_request_lead.rs
+src/api/types/partner_referral_request_lead_setup_step.rs
+src/api/types/partner_referral_request_lead_setup_step_action.rs
+src/api/types/partner_referral_request_lead_setup_step_status.rs
 src/api/types/partner_referral_request_request_type.rs
 src/api/types/partner_referral_request_status.rs
 src/api/types/partner_referral_request_status_reason.rs
