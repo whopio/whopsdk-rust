@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+/// Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct CreateChannelsRequestIcon {
     /// File ID, prefixed `file_`.

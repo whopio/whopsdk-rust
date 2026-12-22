@@ -14860,7 +14860,7 @@ async fn main() {
 <dl>
 <dd>
 
-Add a member to a direct or support channel.
+Add a member to a private, support, or standalone community channel.
 </dd>
 </dl>
 </dd>
@@ -14917,7 +14917,7 @@ async fn main() {
 <dl>
 <dd>
 
-**user_id:** `String` — The user to add.
+**user_id:** `String` — The user to add. A community channel accepts only members of the account that owns the channel.
     
 </dd>
 </dl>
@@ -15008,7 +15008,7 @@ async fn main() {
 <dl>
 <dd>
 
-Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 </dd>
 </dl>
 </dd>
@@ -15072,7 +15072,7 @@ async fn main() {
 <dl>
 <dd>
 
-Update your notification preference using your stored membership ID in a private or support channel.
+Update your notification preference using your stored membership ID.
 </dd>
 </dl>
 </dd>
@@ -15472,6 +15472,7 @@ async fn main() {
             &CreateChannelsRequest {
                 kind: CreateChannelsRequestKind::Private,
                 account_id: None,
+                create_experience: None,
                 customer_user_id: None,
                 external_id: None,
                 icon: None,
@@ -15507,6 +15508,14 @@ async fn main() {
 <dl>
 <dd>
 
+**create_experience:** `Option<bool>` — Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **customer_user_id:** `Option<String>` — Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
     
 </dd>
@@ -15523,7 +15532,7 @@ async fn main() {
 <dl>
 <dd>
 
-**icon:** `Option<CreateChannelsRequestIcon>` — Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+**icon:** `Option<CreateChannelsRequestIcon>` — Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
     
 </dd>
 </dl>
@@ -15531,7 +15540,7 @@ async fn main() {
 <dl>
 <dd>
 
-**kind:** `CreateChannelsRequestKind` — Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+**kind:** `CreateChannelsRequestKind` — Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
     
 </dd>
 </dl>
@@ -15539,7 +15548,7 @@ async fn main() {
 <dl>
 <dd>
 
-**name:** `Option<String>` — Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+**name:** `Option<String>` — Display name for a new channel and its Chat experience, if any.
     
 </dd>
 </dl>
@@ -15563,7 +15572,7 @@ async fn main() {
 <dl>
 <dd>
 
-**product_id:** `Option<String>` — Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.
+**product_id:** `Option<String>` — Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.
     
 </dd>
 </dl>
@@ -15659,7 +15668,7 @@ async fn main() {
 <dl>
 <dd>
 
-Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
 </dd>
 </dl>
 </dd>
@@ -15723,7 +15732,7 @@ async fn main() {
 <dl>
 <dd>
 
-Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only.
 </dd>
 </dl>
 </dd>
@@ -15788,7 +15797,7 @@ async fn main() {
 <dl>
 <dd>
 
-**icon:** `Option<Option<UpdateChannelsRequestIcon>>` — Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
+**icon:** `Option<Option<UpdateChannelsRequestIcon>>` — Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.
     
 </dd>
 </dl>
@@ -15804,7 +15813,7 @@ async fn main() {
 <dl>
 <dd>
 
-**name:** `Option<Option<String>>` — Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience.
+**name:** `Option<Option<String>>` — Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name.
     
 </dd>
 </dl>

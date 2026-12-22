@@ -5,7 +5,7 @@ pub struct CreateChannelMembersRequest {
     /// The channel to add the user to.
     #[serde(default)]
     pub channel_id: String,
-    /// The user to add.
+    /// The user to add. A community channel accepts only members of the account that owns the channel.
     #[serde(default)]
     pub user_id: String,
 }

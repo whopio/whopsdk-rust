@@ -13,13 +13,13 @@ pub struct Channel {
     /// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub deleted_at: Option<String>,
-    /// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
+    /// Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub experience_id: Option<String>,
     /// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub external_id: Option<String>,
-    /// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
+    /// The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<File>,
     /// Existing public channel ID, preserved across REST and chat clients.
@@ -36,7 +36,7 @@ pub struct Channel {
     /// Moderation settings of a community or livestream channel. `null` for private and support channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub moderation: Option<ChannelModeration>,
-    /// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+    /// Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
