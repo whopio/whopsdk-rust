@@ -18,7 +18,7 @@ impl WebhooksClient {
     ///
     /// # Arguments
     ///
-    /// * `account_id` - The unique identifier of the account to list webhooks for.
+    /// * `account_id` - The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     /// * `app_id` - Only return webhooks attached to this app. Omit to list the account's own webhooks.
     /// * `include_app_webhooks` - Also return webhooks attached to the account's apps, not just the account's own. Cannot be combined with `app_id`.
     /// * `has_failures` - Only return webhooks whose endpoint is currently failing — every delivery since the current failure streak began has been rejected. Clears as soon as a delivery succeeds.

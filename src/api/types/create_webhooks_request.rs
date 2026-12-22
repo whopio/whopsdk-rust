@@ -14,7 +14,7 @@ pub struct CreateWebhooksRequest {
     /// The events to send the webhook for, in dot form (for example `payment.succeeded`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<CreateWebhooksRequestEventsItem>>,
-    /// The account or app to create the webhook for. Defaults to the current account.
+    /// The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
     /// A label for the webhook, shown in the dashboard. Up to 255 characters.

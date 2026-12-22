@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct WebhooksListQueryRequest {
-    /// The unique identifier of the account to list webhooks for.
+    /// The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// Only return webhooks attached to this app. Omit to list the account's own webhooks.

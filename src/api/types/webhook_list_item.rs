@@ -36,9 +36,12 @@ pub struct WebhookListItem {
     /// When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_failure_at: Option<String>,
-    /// ID of the resource (account or app) this webhook is attached to.
+    /// ID of the resource (account, app or user) this webhook is attached to.
     #[serde(default)]
     pub resource_id: String,
+    /// When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub test_passed_at: Option<String>,
     /// A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -72,6 +75,7 @@ pub struct WebhookListItemBuilder {
     id: Option<String>,
     last_failure_at: Option<String>,
     resource_id: Option<String>,
+    test_passed_at: Option<String>,
     title: Option<String>,
     url: Option<String>,
     webhook_secret: Option<String>,
@@ -143,6 +147,11 @@ impl WebhookListItemBuilder {
         self
     }
 
+    pub fn test_passed_at(mut self, value: impl Into<String>) -> Self {
+        self.test_passed_at = Some(value.into());
+        self
+    }
+
     pub fn title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
@@ -198,6 +207,7 @@ impl WebhookListItemBuilder {
             resource_id: self
                 .resource_id
                 .ok_or_else(|| BuildError::missing_field("resource_id"))?,
+            test_passed_at: self.test_passed_at,
             title: self.title,
             url: self.url.ok_or_else(|| BuildError::missing_field("url"))?,
             webhook_secret: self.webhook_secret,
