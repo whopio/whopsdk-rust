@@ -26,6 +26,11 @@ pub struct TeamMember {
     /// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_name: Option<String>,
+    /// The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub partner_org_payout_percentage: Option<f64>,
     /// How many team members report to this member, directly and at every level. `null` for invites.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reports: Option<TeamReports>,
@@ -66,6 +71,7 @@ pub struct TeamMemberBuilder {
     is_agent: Option<bool>,
     is_partner: Option<bool>,
     legal_name: Option<String>,
+    partner_org_payout_percentage: Option<f64>,
     reports: Option<TeamReports>,
     reports_to_chain: Option<Vec<TeamMemberManager>>,
     reports_to_id: Option<String>,
@@ -114,6 +120,11 @@ impl TeamMemberBuilder {
 
     pub fn legal_name(mut self, value: impl Into<String>) -> Self {
         self.legal_name = Some(value.into());
+        self
+    }
+
+    pub fn partner_org_payout_percentage(mut self, value: f64) -> Self {
+        self.partner_org_payout_percentage = Some(value);
         self
     }
 
@@ -185,6 +196,7 @@ impl TeamMemberBuilder {
                 .is_partner
                 .ok_or_else(|| BuildError::missing_field("is_partner"))?,
             legal_name: self.legal_name,
+            partner_org_payout_percentage: self.partner_org_payout_percentage,
             reports: self.reports,
             reports_to_chain: self.reports_to_chain,
             reports_to_id: self.reports_to_id,

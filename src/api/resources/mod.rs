@@ -18,6 +18,7 @@
 //! - **Apps**
 //! - **Articles**
 //! - **Audiences**
+//! - **AuthorizedRoles**
 //! - **AuthorizedUsers**
 //! - **Automation Enrollments**
 //! - **Automation Steps**
@@ -126,6 +127,7 @@ pub mod app_installations;
 pub mod apps;
 pub mod articles;
 pub mod audiences;
+pub mod authorized_roles;
 pub mod authorized_users;
 pub mod automation_enrollments;
 pub mod automation_steps;
@@ -233,6 +235,7 @@ pub struct Whop {
     pub apps: AppsClient,
     pub articles: ArticlesClient,
     pub audiences: AudiencesClient,
+    pub authorized_roles: AuthorizedRolesClient,
     pub authorized_users: AuthorizedUsersClient,
     pub automation_enrollments: AutomationEnrollmentsClient,
     pub automation_steps: AutomationStepsClient,
@@ -437,6 +440,13 @@ impl Whop {
                     .service_url(|environment| environment.api_url())
                     .to_string();
                 AudiencesClient::new(cfg)?
+            },
+            authorized_roles: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                AuthorizedRolesClient::new(cfg)?
             },
             authorized_users: {
                 let mut cfg = config.clone();
@@ -1067,6 +1077,7 @@ pub use app_installations::AppInstallationsClient;
 pub use apps::AppsClient;
 pub use articles::ArticlesClient;
 pub use audiences::AudiencesClient;
+pub use authorized_roles::AuthorizedRolesClient;
 pub use authorized_users::AuthorizedUsersClient;
 pub use automation_enrollments::AutomationEnrollmentsClient;
 pub use automation_steps::AutomationStepsClient;

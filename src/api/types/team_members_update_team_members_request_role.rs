@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+/// The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UpdateTeamMembersRequestRole {
