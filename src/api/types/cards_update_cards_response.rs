@@ -40,9 +40,6 @@ pub struct UpdateCardsResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     pub object: UpdateCardsResponseObject,
-    /// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub secrets: Option<UpdateCardsResponseSecrets>,
     /// Total spend in the last 30 days, in cents.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub spent_last_month: Option<i64>,
@@ -78,7 +75,6 @@ pub struct UpdateCardsResponseBuilder {
     limit: Option<UpdateCardsResponseLimit>,
     name: Option<String>,
     object: Option<UpdateCardsResponseObject>,
-    secrets: Option<UpdateCardsResponseSecrets>,
     spent_last_month: Option<i64>,
     status: Option<UpdateCardsResponseStatus>,
     r#type: Option<UpdateCardsResponseType>,
@@ -146,11 +142,6 @@ impl UpdateCardsResponseBuilder {
         self
     }
 
-    pub fn secrets(mut self, value: UpdateCardsResponseSecrets) -> Self {
-        self.secrets = Some(value);
-        self
-    }
-
     pub fn spent_last_month(mut self, value: i64) -> Self {
         self.spent_last_month = Some(value);
         self
@@ -194,7 +185,6 @@ impl UpdateCardsResponseBuilder {
             object: self
                 .object
                 .ok_or_else(|| BuildError::missing_field("object"))?,
-            secrets: self.secrets,
             spent_last_month: self.spent_last_month,
             status: self.status,
             r#type: self.r#type,

@@ -57,7 +57,7 @@ impl CardsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22-1".to_string());
+                .or_insert_with(|| "2026-12-23".to_string());
             Some(o)
         };
         let base_url = self
@@ -121,7 +121,7 @@ impl CardsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22-1".to_string());
+                .or_insert_with(|| "2026-12-23".to_string());
             Some(o)
         };
         let base_url = self
@@ -140,7 +140,7 @@ impl CardsClient {
             .await
     }
 
-    /// Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+    /// Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
     ///
     /// # Arguments
     ///
@@ -187,7 +187,7 @@ impl CardsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22-1".to_string());
+                .or_insert_with(|| "2026-12-23".to_string());
             Some(o)
         };
         let base_url = self
@@ -254,7 +254,7 @@ impl CardsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22-1".to_string());
+                .or_insert_with(|| "2026-12-23".to_string());
             Some(o)
         };
         let base_url = self
@@ -266,6 +266,72 @@ impl CardsClient {
                 base_url,
                 Method::PATCH,
                 &format!("cards/{}", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - The ID of the card, prefixed `icrd_`.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .cards
+    ///         .create_session(
+    ///             &"id".to_string(),
+    ///             &CreateSessionCardsRequest {
+    ///                 nonce: "bt-session-nonce".to_string(),
+    ///                 account_id: None,
+    ///                 user_id: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create_session(
+        &self,
+        id: &str,
+        request: &CreateSessionCardsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<CreateSessionCardsResponse, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-23".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("cards/{}/session", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,

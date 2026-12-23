@@ -40,9 +40,6 @@ pub struct PostCardCanceledPayloadData {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     pub object: PostCardCanceledPayloadDataObject,
-    /// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub secrets: Option<PostCardCanceledPayloadDataSecrets>,
     /// Total spend in the last 30 days, in cents.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub spent_last_month: Option<i64>,
@@ -78,7 +75,6 @@ pub struct PostCardCanceledPayloadDataBuilder {
     limit: Option<PostCardCanceledPayloadDataLimit>,
     name: Option<String>,
     object: Option<PostCardCanceledPayloadDataObject>,
-    secrets: Option<PostCardCanceledPayloadDataSecrets>,
     spent_last_month: Option<i64>,
     status: Option<PostCardCanceledPayloadDataStatus>,
     r#type: Option<PostCardCanceledPayloadDataType>,
@@ -149,11 +145,6 @@ impl PostCardCanceledPayloadDataBuilder {
         self
     }
 
-    pub fn secrets(mut self, value: PostCardCanceledPayloadDataSecrets) -> Self {
-        self.secrets = Some(value);
-        self
-    }
-
     pub fn spent_last_month(mut self, value: i64) -> Self {
         self.spent_last_month = Some(value);
         self
@@ -197,7 +188,6 @@ impl PostCardCanceledPayloadDataBuilder {
             object: self
                 .object
                 .ok_or_else(|| BuildError::missing_field("object"))?,
-            secrets: self.secrets,
             spent_last_month: self.spent_last_month,
             status: self.status,
             r#type: self.r#type,

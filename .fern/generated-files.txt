@@ -1228,9 +1228,11 @@ src/api/types/cards_create_cards_response_digital_wallets_item.rs
 src/api/types/cards_create_cards_response_limit.rs
 src/api/types/cards_create_cards_response_limit_frequency.rs
 src/api/types/cards_create_cards_response_object.rs
-src/api/types/cards_create_cards_response_secrets.rs
 src/api/types/cards_create_cards_response_status.rs
 src/api/types/cards_create_cards_response_type.rs
+src/api/types/cards_create_session_cards_response.rs
+src/api/types/cards_create_session_cards_response_object.rs
+src/api/types/cards_create_session_cards_response_session.rs
 src/api/types/cards_list_cards_response.rs
 src/api/types/cards_list_cards_response_data_item.rs
 src/api/types/cards_list_cards_response_data_item_billing.rs
@@ -1238,7 +1240,6 @@ src/api/types/cards_list_cards_response_data_item_digital_wallets_item.rs
 src/api/types/cards_list_cards_response_data_item_limit.rs
 src/api/types/cards_list_cards_response_data_item_limit_frequency.rs
 src/api/types/cards_list_cards_response_data_item_object.rs
-src/api/types/cards_list_cards_response_data_item_secrets.rs
 src/api/types/cards_list_cards_response_data_item_status.rs
 src/api/types/cards_list_cards_response_data_item_type.rs
 src/api/types/cards_list_query_request.rs
@@ -1274,7 +1275,6 @@ src/api/types/cards_post_card_canceled_payload_data_digital_wallets_item.rs
 src/api/types/cards_post_card_canceled_payload_data_limit.rs
 src/api/types/cards_post_card_canceled_payload_data_limit_frequency.rs
 src/api/types/cards_post_card_canceled_payload_data_object.rs
-src/api/types/cards_post_card_canceled_payload_data_secrets.rs
 src/api/types/cards_post_card_canceled_payload_data_status.rs
 src/api/types/cards_post_card_canceled_payload_data_type.rs
 src/api/types/cards_post_card_canceled_payload_type.rs
@@ -1286,7 +1286,6 @@ src/api/types/cards_post_card_created_payload_data_digital_wallets_item.rs
 src/api/types/cards_post_card_created_payload_data_limit.rs
 src/api/types/cards_post_card_created_payload_data_limit_frequency.rs
 src/api/types/cards_post_card_created_payload_data_object.rs
-src/api/types/cards_post_card_created_payload_data_secrets.rs
 src/api/types/cards_post_card_created_payload_data_status.rs
 src/api/types/cards_post_card_created_payload_data_type.rs
 src/api/types/cards_post_card_created_payload_type.rs
@@ -1298,7 +1297,6 @@ src/api/types/cards_post_card_frozen_payload_data_digital_wallets_item.rs
 src/api/types/cards_post_card_frozen_payload_data_limit.rs
 src/api/types/cards_post_card_frozen_payload_data_limit_frequency.rs
 src/api/types/cards_post_card_frozen_payload_data_object.rs
-src/api/types/cards_post_card_frozen_payload_data_secrets.rs
 src/api/types/cards_post_card_frozen_payload_data_status.rs
 src/api/types/cards_post_card_frozen_payload_data_type.rs
 src/api/types/cards_post_card_frozen_payload_type.rs
@@ -1325,7 +1323,6 @@ src/api/types/cards_post_card_updated_payload_data_digital_wallets_item.rs
 src/api/types/cards_post_card_updated_payload_data_limit.rs
 src/api/types/cards_post_card_updated_payload_data_limit_frequency.rs
 src/api/types/cards_post_card_updated_payload_data_object.rs
-src/api/types/cards_post_card_updated_payload_data_secrets.rs
 src/api/types/cards_post_card_updated_payload_data_status.rs
 src/api/types/cards_post_card_updated_payload_data_type.rs
 src/api/types/cards_post_card_updated_payload_type.rs
@@ -1335,7 +1332,6 @@ src/api/types/cards_retrieve_cards_response_digital_wallets_item.rs
 src/api/types/cards_retrieve_cards_response_limit.rs
 src/api/types/cards_retrieve_cards_response_limit_frequency.rs
 src/api/types/cards_retrieve_cards_response_object.rs
-src/api/types/cards_retrieve_cards_response_secrets.rs
 src/api/types/cards_retrieve_cards_response_status.rs
 src/api/types/cards_retrieve_cards_response_type.rs
 src/api/types/cards_retrieve_query_request.rs
@@ -1348,7 +1344,6 @@ src/api/types/cards_update_cards_response_digital_wallets_item.rs
 src/api/types/cards_update_cards_response_limit.rs
 src/api/types/cards_update_cards_response_limit_frequency.rs
 src/api/types/cards_update_cards_response_object.rs
-src/api/types/cards_update_cards_response_secrets.rs
 src/api/types/cards_update_cards_response_status.rs
 src/api/types/cards_update_cards_response_type.rs
 src/api/types/cashapp_payment_method.rs
@@ -1649,6 +1644,7 @@ src/api/types/create_quote_swaps_request.rs
 src/api/types/create_reactions_request.rs
 src/api/types/create_request.rs
 src/api/types/create_resolution_center_cases_request.rs
+src/api/types/create_session_cards_request.rs
 src/api/types/create_setup_intents_request.rs
 src/api/types/create_shipments_request.rs
 src/api/types/create_shopify_external_account.rs
