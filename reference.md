@@ -34935,7 +34935,7 @@ async fn main() {
 </details>
 
 ## Partner Referral Requests
-<details><summary><code>client.partner_referral_requests.<a href="/src/api/resources/partner_referral_requests/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, target_user_id: Option&lt;Option&lt;String&gt;&gt;, partner_id: Option&lt;Option&lt;String&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListPartnerReferralRequestsRequestStatus&gt;&gt;, request_type: Option&lt;Option&lt;ListPartnerReferralRequestsRequestRequestType&gt;&gt;, authorized_user_id: Option&lt;Option&lt;String&gt;&gt;, member_id: Option&lt;Option&lt;String&gt;&gt;, personal: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPartnerReferralRequestsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPartnerReferralRequestsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPartnerReferralRequestsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.partner_referral_requests.<a href="/src/api/resources/partner_referral_requests/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, target_user_id: Option&lt;Option&lt;String&gt;&gt;, partner_id: Option&lt;Option&lt;String&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListPartnerReferralRequestsRequestStatus&gt;&gt;, request_type: Option&lt;Option&lt;ListPartnerReferralRequestsRequestRequestType&gt;&gt;, authorized_user_id: Option&lt;Option&lt;String&gt;&gt;, member_id: Option&lt;Option&lt;String&gt;&gt;, personal: Option&lt;Option&lt;bool&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPartnerReferralRequestsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPartnerReferralRequestsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPartnerReferralRequestsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -35060,6 +35060,14 @@ async fn main() {
 <dd>
 
 **personal:** `Option<bool>` — When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_last_message:** `Option<bool>` — Whether to include `last_message` in the `lead` of each lead offer.
     
 </dd>
 </dl>

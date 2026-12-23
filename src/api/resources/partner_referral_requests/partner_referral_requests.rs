@@ -27,6 +27,7 @@ impl PartnerReferralRequestsClient {
     /// * `authorized_user_id` - Only requests created for this team membership, prefixed `ausr_`.
     /// * `member_id` - Only requests that credit this member record, prefixed `mber_`. A request created for a team membership also credits its holder's member record.
     /// * `personal` - When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+    /// * `include_last_message` - Whether to include `last_message` in the `lead` of each lead offer.
     /// * `order` - Field used to sort requests.
     /// * `direction` - Sort direction.
     /// * `first` - Number of results to return from the start of the range.
@@ -94,6 +95,7 @@ impl PartnerReferralRequestsClient {
                     .string("authorized_user_id", request.authorized_user_id.clone())
                     .string("member_id", request.member_id.clone())
                     .bool("personal", request.personal.clone())
+                    .bool("include_last_message", request.include_last_message.clone())
                     .serialize("order", request.order.clone())
                     .serialize("direction", request.direction.clone())
                     .int("first", request.first.clone())
@@ -122,6 +124,7 @@ impl PartnerReferralRequestsClient {
             .string("authorized_user_id", request.authorized_user_id.clone())
             .string("member_id", request.member_id.clone())
             .bool("personal", request.personal.clone())
+            .bool("include_last_message", request.include_last_message.clone())
             .serialize("order", request.order.clone())
             .serialize("direction", request.direction.clone())
             .int("first", request.first.clone())

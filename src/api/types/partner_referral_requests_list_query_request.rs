@@ -30,6 +30,9 @@ pub struct PartnerReferralRequestsListQueryRequest {
     /// When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub personal: Option<bool>,
+    /// Whether to include `last_message` in the `lead` of each lead offer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include_last_message: Option<bool>,
     /// Field used to sort requests.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListPartnerReferralRequestsRequestOrder>,
@@ -68,6 +71,7 @@ pub struct PartnerReferralRequestsListQueryRequestBuilder {
     authorized_user_id: Option<String>,
     member_id: Option<String>,
     personal: Option<bool>,
+    include_last_message: Option<bool>,
     order: Option<ListPartnerReferralRequestsRequestOrder>,
     direction: Option<ListPartnerReferralRequestsRequestDirection>,
     first: Option<i64>,
@@ -122,6 +126,11 @@ impl PartnerReferralRequestsListQueryRequestBuilder {
         self
     }
 
+    pub fn include_last_message(mut self, value: bool) -> Self {
+        self.include_last_message = Some(value);
+        self
+    }
+
     pub fn order(mut self, value: ListPartnerReferralRequestsRequestOrder) -> Self {
         self.order = Some(value);
         self
@@ -164,6 +173,7 @@ impl PartnerReferralRequestsListQueryRequestBuilder {
             authorized_user_id: self.authorized_user_id,
             member_id: self.member_id,
             personal: self.personal,
+            include_last_message: self.include_last_message,
             order: self.order,
             direction: self.direction,
             first: self.first,

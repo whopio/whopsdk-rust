@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct PartnerReferralRequest {
     /// Business receiving the request, when one is assigned.
     #[serde(skip_serializing_if = "Option::is_none")]

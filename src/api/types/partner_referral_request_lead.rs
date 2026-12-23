@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PartnerReferralRequestLead {
     /// The business type Whop classified the business into, the same value as the account's `business_type`, such as `education`. `null` until the business is classified.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -11,6 +11,9 @@ pub struct PartnerReferralRequestLead {
     /// The industry type Whop classified the business into, the same one the account's `industry_type` names. `null` until the business is classified, or when no industry type fits.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub industry_type: Option<IndustryTypeReference>,
+    /// Newest message between the partner and the business owner since the partner received the lead. Present when `include_last_message` is `true`. `null` when neither has written since then, or when the caller cannot read the chat.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_message: Option<ChatMessage>,
     /// The platform the owner said they are moving from, such as `stripe`, or `none`. `null` when the form did not ask.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub migrating_from: Option<String>,
@@ -48,6 +51,7 @@ pub struct PartnerReferralRequestLeadBuilder {
     business_type: Option<String>,
     country: Option<String>,
     industry_type: Option<IndustryTypeReference>,
+    last_message: Option<ChatMessage>,
     migrating_from: Option<String>,
     owner: Option<UserSummary>,
     owner_email: Option<String>,
@@ -71,6 +75,11 @@ impl PartnerReferralRequestLeadBuilder {
 
     pub fn industry_type(mut self, value: IndustryTypeReference) -> Self {
         self.industry_type = Some(value);
+        self
+    }
+
+    pub fn last_message(mut self, value: ChatMessage) -> Self {
+        self.last_message = Some(value);
         self
     }
 
@@ -124,6 +133,7 @@ impl PartnerReferralRequestLeadBuilder {
             business_type: self.business_type,
             country: self.country,
             industry_type: self.industry_type,
+            last_message: self.last_message,
             migrating_from: self.migrating_from,
             owner: self
                 .owner
