@@ -10,6 +10,8 @@ pub struct DomainPixelAuditFix {
     /// Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
     #[serde(default)]
     pub done: bool,
+    #[serde(default)]
+    pub kinds: Vec<DomainPixelAuditFixKindsItem>,
     /// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_spend_date: Option<String>,
@@ -47,6 +49,7 @@ pub struct DomainPixelAuditFixBuilder {
     action: Option<DomainPixelAuditFixAction>,
     campaign_ids: Option<Vec<String>>,
     done: Option<bool>,
+    kinds: Option<Vec<DomainPixelAuditFixKindsItem>>,
     last_spend_date: Option<String>,
     recording_id: Option<String>,
     recording_seconds: Option<f64>,
@@ -69,6 +72,11 @@ impl DomainPixelAuditFixBuilder {
 
     pub fn done(mut self, value: bool) -> Self {
         self.done = Some(value);
+        self
+    }
+
+    pub fn kinds(mut self, value: Vec<DomainPixelAuditFixKindsItem>) -> Self {
+        self.kinds = Some(value);
         self
     }
 
@@ -111,6 +119,7 @@ impl DomainPixelAuditFixBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`campaign_ids`](DomainPixelAuditFixBuilder::campaign_ids)
     /// - [`done`](DomainPixelAuditFixBuilder::done)
+    /// - [`kinds`](DomainPixelAuditFixBuilder::kinds)
     /// - [`sentence`](DomainPixelAuditFixBuilder::sentence)
     /// - [`title`](DomainPixelAuditFixBuilder::title)
     pub fn build(self) -> Result<DomainPixelAuditFix, BuildError> {
@@ -120,6 +129,9 @@ impl DomainPixelAuditFixBuilder {
                 .campaign_ids
                 .ok_or_else(|| BuildError::missing_field("campaign_ids"))?,
             done: self.done.ok_or_else(|| BuildError::missing_field("done"))?,
+            kinds: self
+                .kinds
+                .ok_or_else(|| BuildError::missing_field("kinds"))?,
             last_spend_date: self.last_spend_date,
             recording_id: self.recording_id,
             recording_seconds: self.recording_seconds,
