@@ -1183,6 +1183,7 @@ src/api/types/business_goal_types.rs
 src/api/types/business_type_reference.rs
 src/api/types/calculate_tax_plans_request.rs
 src/api/types/calculate_tax_variants_request.rs
+src/api/types/cancel_invoices_request.rs
 src/api/types/cancel_memberships_request.rs
 src/api/types/cancel_options.rs
 src/api/types/cancel_query_request.rs
@@ -2291,6 +2292,7 @@ src/api/types/invoice_send_kind.rs
 src/api/types/invoice_status.rs
 src/api/types/invoice_statuses.rs
 src/api/types/invoice_totals_status.rs
+src/api/types/invoices_cancel_invoices_request_cancellation_mode.rs
 src/api/types/invoices_create_invoices_request_billing_address.rs
 src/api/types/invoices_create_invoices_request_items_item.rs
 src/api/types/invoices_create_invoices_request_items_item_variant.rs

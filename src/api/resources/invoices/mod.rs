@@ -87,7 +87,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -268,7 +268,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -322,7 +322,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -376,7 +376,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -440,7 +440,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -459,7 +459,71 @@ impl InvoicesClient {
             .await
     }
 
-    /// Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+    /// Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+    ///
+    /// # Arguments
+    ///
+    /// * `id` - The invoice's pay_ ID.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .invoices
+    ///         .cancel(
+    ///             &"id".to_string(),
+    ///             &CancelInvoicesRequest {
+    ///                 cancellation_mode: CancelInvoicesRequestCancellationMode::Void,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn cancel(
+        &self,
+        id: &str,
+        request: &CancelInvoicesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<Invoice, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-22-1".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                &format!("invoices/{}/cancel", id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
     ///
     /// # Arguments
     ///
@@ -504,7 +568,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -568,7 +632,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -632,7 +696,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -645,63 +709,6 @@ impl InvoicesClient {
                 Method::POST,
                 &format!("invoices/{}/issue", id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
-                None,
-                options,
-            )
-            .await
-    }
-
-    /// Marks an open invoice as uncollectible. Its checkout link stops working.
-    ///
-    /// # Arguments
-    ///
-    /// * `id` - The invoice's pay_ ID.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use whop_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         token: Some("<token>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client
-    ///         .invoices
-    ///         .mark_uncollectible(&"id".to_string(), None)
-    ///         .await;
-    /// }
-    /// ```
-    pub async fn mark_uncollectible(
-        &self,
-        id: &str,
-        options: Option<RequestOptions>,
-    ) -> Result<Invoice, ApiError> {
-        let options = {
-            let mut o = options.unwrap_or_default();
-            o.additional_headers
-                .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
-            Some(o)
-        };
-        let base_url = self
-            .http_client
-            .config()
-            .service_url(|environment| environment.api_url());
-        self.http_client
-            .execute_request_with_base_url(
-                base_url,
-                Method::POST,
-                &format!("invoices/{}/mark_uncollectible", id),
-                None,
                 None,
                 options,
             )
@@ -753,7 +760,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -807,7 +814,7 @@ impl InvoicesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
+                .or_insert_with(|| "2026-12-22-1".to_string());
             Some(o)
         };
         let base_url = self
@@ -819,60 +826,6 @@ impl InvoicesClient {
                 base_url,
                 Method::POST,
                 &format!("invoices/{}/unschedule", id),
-                None,
-                None,
-                options,
-            )
-            .await
-    }
-
-    /// Voids a draft or unpaid invoice.
-    ///
-    /// # Arguments
-    ///
-    /// * `id` - The invoice's pay_ ID.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use whop_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         token: Some("<token>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = Whop::new(config).expect("Failed to build client");
-    ///     client.invoices.void(&"id".to_string(), None).await;
-    /// }
-    /// ```
-    pub async fn void(
-        &self,
-        id: &str,
-        options: Option<RequestOptions>,
-    ) -> Result<Invoice, ApiError> {
-        let options = {
-            let mut o = options.unwrap_or_default();
-            o.additional_headers
-                .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-22".to_string());
-            Some(o)
-        };
-        let base_url = self
-            .http_client
-            .config()
-            .service_url(|environment| environment.api_url());
-        self.http_client
-            .execute_request_with_base_url(
-                base_url,
-                Method::POST,
-                &format!("invoices/{}/void", id),
                 None,
                 None,
                 options,

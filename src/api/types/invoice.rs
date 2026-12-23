@@ -25,6 +25,12 @@ pub struct Invoice {
     /// A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub checkout_link: Option<String>,
+    /// True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.
+    #[serde(default)]
+    pub closable: bool,
+    /// When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub closed_at: Option<String>,
     #[serde(default)]
     pub created_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -81,7 +87,7 @@ pub struct Invoice {
     pub quote: Option<InvoiceQuote>,
     #[serde(default)]
     pub recipient_emails: Vec<String>,
-    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent.
     #[serde(default)]
     pub reminders_enabled: bool,
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
@@ -136,6 +142,8 @@ pub struct InvoiceBuilder {
     buyer_fee_percentage: Option<f64>,
     charge_at_subscription_start: Option<bool>,
     checkout_link: Option<String>,
+    closable: Option<bool>,
+    closed_at: Option<String>,
     created_at: Option<String>,
     customer_name: Option<String>,
     deletable: Option<bool>,
@@ -219,6 +227,16 @@ impl InvoiceBuilder {
 
     pub fn checkout_link(mut self, value: impl Into<String>) -> Self {
         self.checkout_link = Some(value.into());
+        self
+    }
+
+    pub fn closable(mut self, value: bool) -> Self {
+        self.closable = Some(value);
+        self
+    }
+
+    pub fn closed_at(mut self, value: impl Into<String>) -> Self {
+        self.closed_at = Some(value.into());
         self
     }
 
@@ -423,6 +441,7 @@ impl InvoiceBuilder {
     /// - [`buyer_fee_amount`](InvoiceBuilder::buyer_fee_amount)
     /// - [`buyer_fee_percentage`](InvoiceBuilder::buyer_fee_percentage)
     /// - [`charge_at_subscription_start`](InvoiceBuilder::charge_at_subscription_start)
+    /// - [`closable`](InvoiceBuilder::closable)
     /// - [`created_at`](InvoiceBuilder::created_at)
     /// - [`deletable`](InvoiceBuilder::deletable)
     /// - [`discount_amount`](InvoiceBuilder::discount_amount)
@@ -464,6 +483,10 @@ impl InvoiceBuilder {
                 .charge_at_subscription_start
                 .ok_or_else(|| BuildError::missing_field("charge_at_subscription_start"))?,
             checkout_link: self.checkout_link,
+            closable: self
+                .closable
+                .ok_or_else(|| BuildError::missing_field("closable"))?,
+            closed_at: self.closed_at,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,
