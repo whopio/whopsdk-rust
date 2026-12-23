@@ -12,6 +12,8 @@ pub struct ShipmentLabelParcel {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub length: f64,
+    /// How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
+    pub package_type: ShipmentLabelParcelPackageType,
     /// The parcel's weight.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -36,6 +38,7 @@ pub struct ShipmentLabelParcelBuilder {
     dimension_unit: Option<ShipmentLabelParcelDimensionUnit>,
     height: Option<f64>,
     length: Option<f64>,
+    package_type: Option<ShipmentLabelParcelPackageType>,
     weight: Option<f64>,
     weight_unit: Option<ShipmentLabelParcelWeightUnit>,
     width: Option<f64>,
@@ -54,6 +57,11 @@ impl ShipmentLabelParcelBuilder {
 
     pub fn length(mut self, value: f64) -> Self {
         self.length = Some(value);
+        self
+    }
+
+    pub fn package_type(mut self, value: ShipmentLabelParcelPackageType) -> Self {
+        self.package_type = Some(value);
         self
     }
 
@@ -77,6 +85,7 @@ impl ShipmentLabelParcelBuilder {
     /// - [`dimension_unit`](ShipmentLabelParcelBuilder::dimension_unit)
     /// - [`height`](ShipmentLabelParcelBuilder::height)
     /// - [`length`](ShipmentLabelParcelBuilder::length)
+    /// - [`package_type`](ShipmentLabelParcelBuilder::package_type)
     /// - [`weight`](ShipmentLabelParcelBuilder::weight)
     /// - [`weight_unit`](ShipmentLabelParcelBuilder::weight_unit)
     /// - [`width`](ShipmentLabelParcelBuilder::width)
@@ -91,6 +100,9 @@ impl ShipmentLabelParcelBuilder {
             length: self
                 .length
                 .ok_or_else(|| BuildError::missing_field("length"))?,
+            package_type: self
+                .package_type
+                .ok_or_else(|| BuildError::missing_field("package_type"))?,
             weight: self
                 .weight
                 .ok_or_else(|| BuildError::missing_field("weight"))?,

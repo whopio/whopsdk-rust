@@ -3816,6 +3816,7 @@ src/api/types/shipment_label_address_country.rs
 src/api/types/shipment_label_label_format.rs
 src/api/types/shipment_label_parcel.rs
 src/api/types/shipment_label_parcel_dimension_unit.rs
+src/api/types/shipment_label_parcel_package_type.rs
 src/api/types/shipment_label_parcel_weight_unit.rs
 src/api/types/shipment_label_source.rs
 src/api/types/shipment_label_status.rs
@@ -3833,6 +3834,7 @@ src/api/types/shipment_substatuses.rs
 src/api/types/shipments_create_quote_shipments_request_line_items_item.rs
 src/api/types/shipments_create_quote_shipments_request_parcel.rs
 src/api/types/shipments_create_quote_shipments_request_parcel_dimension_unit.rs
+src/api/types/shipments_create_quote_shipments_request_parcel_package_type.rs
 src/api/types/shipments_create_quote_shipments_request_parcel_weight_unit.rs
 src/api/types/shipments_create_quote_shipments_request_ship_from.rs
 src/api/types/shipments_create_quote_shipments_request_ship_from_country.rs

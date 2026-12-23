@@ -3,12 +3,16 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct CreateQuoteShipmentsRequestParcel {
     pub dimension_unit: CreateQuoteShipmentsRequestParcelDimensionUnit,
+    #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
-    #[serde(with = "crate::core::number_serializers")]
-    pub height: f64,
+    #[serde(with = "crate::core::number_serializers::option")]
+    pub height: Option<f64>,
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub length: f64,
+    /// Defaults to `box`. A `poly_mailer` needs no `height`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub package_type: Option<CreateQuoteShipmentsRequestParcelPackageType>,
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub weight: f64,
@@ -30,6 +34,7 @@ pub struct CreateQuoteShipmentsRequestParcelBuilder {
     dimension_unit: Option<CreateQuoteShipmentsRequestParcelDimensionUnit>,
     height: Option<f64>,
     length: Option<f64>,
+    package_type: Option<CreateQuoteShipmentsRequestParcelPackageType>,
     weight: Option<f64>,
     weight_unit: Option<CreateQuoteShipmentsRequestParcelWeightUnit>,
     width: Option<f64>,
@@ -51,6 +56,11 @@ impl CreateQuoteShipmentsRequestParcelBuilder {
         self
     }
 
+    pub fn package_type(mut self, value: CreateQuoteShipmentsRequestParcelPackageType) -> Self {
+        self.package_type = Some(value);
+        self
+    }
+
     pub fn weight(mut self, value: f64) -> Self {
         self.weight = Some(value);
         self
@@ -69,7 +79,6 @@ impl CreateQuoteShipmentsRequestParcelBuilder {
     /// Consumes the builder and constructs a [`CreateQuoteShipmentsRequestParcel`].
     /// This method will fail if any of the following fields are not set:
     /// - [`dimension_unit`](CreateQuoteShipmentsRequestParcelBuilder::dimension_unit)
-    /// - [`height`](CreateQuoteShipmentsRequestParcelBuilder::height)
     /// - [`length`](CreateQuoteShipmentsRequestParcelBuilder::length)
     /// - [`weight`](CreateQuoteShipmentsRequestParcelBuilder::weight)
     /// - [`weight_unit`](CreateQuoteShipmentsRequestParcelBuilder::weight_unit)
@@ -79,12 +88,11 @@ impl CreateQuoteShipmentsRequestParcelBuilder {
             dimension_unit: self
                 .dimension_unit
                 .ok_or_else(|| BuildError::missing_field("dimension_unit"))?,
-            height: self
-                .height
-                .ok_or_else(|| BuildError::missing_field("height"))?,
+            height: self.height,
             length: self
                 .length
                 .ok_or_else(|| BuildError::missing_field("length"))?,
+            package_type: self.package_type,
             weight: self
                 .weight
                 .ok_or_else(|| BuildError::missing_field("weight"))?,

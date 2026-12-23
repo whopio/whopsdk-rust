@@ -47907,8 +47907,9 @@ async fn main() {
             &CreateQuoteShipmentsRequest {
                 parcel: CreateQuoteShipmentsRequestParcel {
                     dimension_unit: CreateQuoteShipmentsRequestParcelDimensionUnit::In,
-                    height: 4.0,
+                    height: None,
                     length: 6.0,
+                    package_type: None,
                     weight: 16.0,
                     weight_unit: CreateQuoteShipmentsRequestParcelWeightUnit::Oz,
                     width: 6.0,
