@@ -31,6 +31,8 @@ src/api/resources/ads/mod.rs
 src/api/resources/affiliates/mod.rs
 src/api/resources/affiliates/overrides/affiliates_overrides.rs
 src/api/resources/affiliates/overrides/mod.rs
+src/api/resources/ai_chat_messages/ai_chat_messages.rs
+src/api/resources/ai_chat_messages/mod.rs
 src/api/resources/ai_chats/ai_chats.rs
 src/api/resources/ai_chats/mod.rs
 src/api/resources/api_keys/api_keys.rs
@@ -898,7 +900,12 @@ src/api/types/ai_chat.rs
 src/api/types/ai_chat_agent_identifiers.rs
 src/api/types/ai_chat_list_item.rs
 src/api/types/ai_chat_list_item_user.rs
+src/api/types/ai_chat_message.rs
+src/api/types/ai_chat_message_role.rs
 src/api/types/ai_chat_message_source_types.rs
+src/api/types/ai_chat_messages_list_ai_chat_messages_response.rs
+src/api/types/ai_chat_messages_list_ai_chat_messages_response_page_info.rs
+src/api/types/ai_chat_messages_list_query_request.rs
 src/api/types/ai_chat_notification_preferences.rs
 src/api/types/ai_chat_user.rs
 src/api/types/ai_chats_create_ai_chats_request_message_attachments_item.rs
@@ -1598,6 +1605,7 @@ src/api/types/create_ad_groups_request.rs
 src/api/types/create_ad_pixels_request.rs
 src/api/types/create_ads_request.rs
 src/api/types/create_affiliates_request.rs
+src/api/types/create_ai_chat_messages_request.rs
 src/api/types/create_ai_chats_request.rs
 src/api/types/create_aimerce_external_account.rs
 src/api/types/create_api_keys_request.rs

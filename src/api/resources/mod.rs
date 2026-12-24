@@ -10,6 +10,7 @@
 //! - **Ads**
 //! - **Ad Pixels**
 //! - **Affiliates**
+//! - **AI Chat Messages**
 //! - **AiChats**
 //! - **API Keys**
 //! - **Api Logs**
@@ -119,6 +120,7 @@ pub mod ad_groups;
 pub mod ad_pixels;
 pub mod ads;
 pub mod affiliates;
+pub mod ai_chat_messages;
 pub mod ai_chats;
 pub mod api_keys;
 pub mod api_logs;
@@ -227,6 +229,7 @@ pub struct Whop {
     pub ads: AdsClient,
     pub ad_pixels: AdPixelsClient,
     pub affiliates: AffiliatesClient,
+    pub ai_chat_messages: AiChatMessagesClient,
     pub ai_chats: AiChatsClient,
     pub api_keys: ApiKeysClient,
     pub api_logs: ApiLogsClient,
@@ -384,6 +387,13 @@ impl Whop {
                     .service_url(|environment| environment.api_url())
                     .to_string();
                 AffiliatesClient::new(cfg)?
+            },
+            ai_chat_messages: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                AiChatMessagesClient::new(cfg)?
             },
             ai_chats: {
                 let mut cfg = config.clone();
@@ -1069,6 +1079,7 @@ pub use ad_groups::AdGroupsClient;
 pub use ad_pixels::AdPixelsClient;
 pub use ads::AdsClient;
 pub use affiliates::AffiliatesClient;
+pub use ai_chat_messages::AiChatMessagesClient;
 pub use ai_chats::AiChatsClient;
 pub use api_keys::ApiKeysClient;
 pub use api_logs::ApiLogsClient;

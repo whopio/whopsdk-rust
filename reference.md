@@ -6227,6 +6227,160 @@ async fn main() {
 </dl>
 </details>
 
+## AI Chat Messages
+<details><summary><code>client.ai_chat_messages.<a href="/src/api/resources/ai_chat_messages/client.rs">list</a>(ai_chat_id: Option&lt;String&gt;) -> Result&lt;ListAiChatMessagesResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every message of one Whop AI chat, oldest first, in one page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .ai_chat_messages
+        .list(
+            &AiChatMessagesListQueryRequest {
+                ai_chat_id: "ai_chat_id".to_string(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ai_chat_id:** `String` — The AI chat to list messages for, prefixed `aich_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ai_chat_messages.<a href="/src/api/resources/ai_chat_messages/client.rs">create</a>(request: CreateAiChatMessagesRequest) -> Result&lt;AiChatMessage, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .ai_chat_messages
+        .create(
+            &CreateAiChatMessagesRequest {
+                ai_chat_id: "aich_xxxxxxxxxxxxxx".to_string(),
+                text: "Can you check my payout status?".to_string(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ai_chat_id:** `String` — The AI chat to send a message to, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `String` — Text of the message to send to the AI agent.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AiChats
 <details><summary><code>client.ai_chats.<a href="/src/api/resources/ai_chats/client.rs">list</a>(first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, agent_identifier: Option&lt;Option&lt;AiChatAgentIdentifiers&gt;&gt;, account_id: Option&lt;Option&lt;String&gt;&gt;, only_active_crons: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;ListAiChatsResponse, ApiError&gt;</code></summary>
 <dl>
