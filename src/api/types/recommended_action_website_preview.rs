@@ -21,6 +21,8 @@ pub struct RecommendedActionWebsitePreview {
     pub flag_key: Option<String>,
     #[serde(default)]
     pub page_paths: Vec<String>,
+    #[serde(default)]
+    pub seo_changes: Vec<RecommendedActionSeoChange>,
     /// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub traffic_percent: Option<i64>,
@@ -42,6 +44,7 @@ pub struct RecommendedActionWebsitePreviewBuilder {
     draft_build_id: Option<String>,
     flag_key: Option<String>,
     page_paths: Option<Vec<String>>,
+    seo_changes: Option<Vec<RecommendedActionSeoChange>>,
     traffic_percent: Option<i64>,
 }
 
@@ -81,6 +84,11 @@ impl RecommendedActionWebsitePreviewBuilder {
         self
     }
 
+    pub fn seo_changes(mut self, value: Vec<RecommendedActionSeoChange>) -> Self {
+        self.seo_changes = Some(value);
+        self
+    }
+
     pub fn traffic_percent(mut self, value: i64) -> Self {
         self.traffic_percent = Some(value);
         self
@@ -92,6 +100,7 @@ impl RecommendedActionWebsitePreviewBuilder {
     /// - [`changed_resources`](RecommendedActionWebsitePreviewBuilder::changed_resources)
     /// - [`draft_build_id`](RecommendedActionWebsitePreviewBuilder::draft_build_id)
     /// - [`page_paths`](RecommendedActionWebsitePreviewBuilder::page_paths)
+    /// - [`seo_changes`](RecommendedActionWebsitePreviewBuilder::seo_changes)
     pub fn build(self) -> Result<RecommendedActionWebsitePreview, BuildError> {
         Ok(RecommendedActionWebsitePreview {
             app_id: self
@@ -109,6 +118,9 @@ impl RecommendedActionWebsitePreviewBuilder {
             page_paths: self
                 .page_paths
                 .ok_or_else(|| BuildError::missing_field("page_paths"))?,
+            seo_changes: self
+                .seo_changes
+                .ok_or_else(|| BuildError::missing_field("seo_changes"))?,
             traffic_percent: self.traffic_percent,
         })
     }

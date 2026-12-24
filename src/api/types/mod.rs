@@ -3332,6 +3332,8 @@ pub mod recommended_action_checkout_change_preview;
 pub mod recommended_action_checkout_preview_side;
 pub mod recommended_action_email_preview;
 pub mod recommended_action_preview;
+pub mod recommended_action_seo_change;
+pub mod recommended_action_seo_page;
 pub mod recommended_action_stat;
 pub mod recommended_action_stat_direction;
 pub mod recommended_action_status;
@@ -7919,6 +7921,8 @@ pub use recommended_action_checkout_change_preview::{RecommendedActionCheckoutCh
 pub use recommended_action_checkout_preview_side::{RecommendedActionCheckoutPreviewSide};
 pub use recommended_action_email_preview::{RecommendedActionEmailPreview};
 pub use recommended_action_preview::{RecommendedActionPreview};
+pub use recommended_action_seo_change::{RecommendedActionSeoChange};
+pub use recommended_action_seo_page::{RecommendedActionSeoPage};
 pub use recommended_action_stat_direction::{RecommendedActionStatDirection};
 pub use recommended_action_stat::{RecommendedActionStat};
 pub use recommended_action_website_preview::{RecommendedActionWebsitePreview};
