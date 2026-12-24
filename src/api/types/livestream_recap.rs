@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct LivestreamRecap {
-    /// Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started.
+    /// Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chat: Option<LivestreamRecapChat>,
     #[serde(default)]

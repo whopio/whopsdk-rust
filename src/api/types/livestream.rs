@@ -14,7 +14,7 @@ pub struct Livestream {
     /// When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pinned_at: Option<String>,
-    /// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+    /// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recap: Option<LivestreamRecap>,
     /// When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts.

@@ -14,6 +14,9 @@ pub struct LivestreamRecapMoment {
     /// Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded.
     #[serde(default)]
     pub offset_seconds: i64,
+    /// A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thumbnail_url: Option<String>,
     /// What happened on stream, in at most 60 characters.
     #[serde(default)]
     pub title: String,
@@ -32,6 +35,7 @@ pub struct LivestreamRecapMomentBuilder {
     end_offset_seconds: Option<i64>,
     message: Option<LivestreamRecapMessage>,
     offset_seconds: Option<i64>,
+    thumbnail_url: Option<String>,
     title: Option<String>,
 }
 
@@ -53,6 +57,11 @@ impl LivestreamRecapMomentBuilder {
 
     pub fn offset_seconds(mut self, value: i64) -> Self {
         self.offset_seconds = Some(value);
+        self
+    }
+
+    pub fn thumbnail_url(mut self, value: impl Into<String>) -> Self {
+        self.thumbnail_url = Some(value.into());
         self
     }
 
@@ -82,6 +91,7 @@ impl LivestreamRecapMomentBuilder {
             offset_seconds: self
                 .offset_seconds
                 .ok_or_else(|| BuildError::missing_field("offset_seconds"))?,
+            thumbnail_url: self.thumbnail_url,
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,
