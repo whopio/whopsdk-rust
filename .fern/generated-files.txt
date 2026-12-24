@@ -2020,6 +2020,7 @@ src/api/types/experiment_control.rs
 src/api/types/experiment_decision_mode.rs
 src/api/types/experiment_exposure.rs
 src/api/types/experiment_exposure_batch.rs
+src/api/types/experiment_exposure_batch_errors_value.rs
 src/api/types/experiment_kind.rs
 src/api/types/experiment_reading.rs
 src/api/types/experiment_reading_direction.rs
