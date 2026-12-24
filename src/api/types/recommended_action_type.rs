@@ -10,6 +10,7 @@ pub enum RecommendedActionType {
     SendEmailBlast,
     TestRevisedChatAutomation,
     TestRevisedEmailAutomation,
+    TestRevisedAutomation,
     RequestCardUpdateAfterFailedRenewal,
     SendTrialEndingReminder,
     AskWhySubscribersAreCancelling,
@@ -66,6 +67,7 @@ impl Serialize for RecommendedActionType {
             Self::TestRevisedEmailAutomation => {
                 serializer.serialize_str("test_revised_email_automation")
             }
+            Self::TestRevisedAutomation => serializer.serialize_str("test_revised_automation"),
             Self::RequestCardUpdateAfterFailedRenewal => {
                 serializer.serialize_str("request_card_update_after_failed_renewal")
             }
@@ -135,6 +137,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "send_email_blast" => Ok(Self::SendEmailBlast),
             "test_revised_chat_automation" => Ok(Self::TestRevisedChatAutomation),
             "test_revised_email_automation" => Ok(Self::TestRevisedEmailAutomation),
+            "test_revised_automation" => Ok(Self::TestRevisedAutomation),
             "request_card_update_after_failed_renewal" => {
                 Ok(Self::RequestCardUpdateAfterFailedRenewal)
             }
@@ -189,6 +192,7 @@ impl fmt::Display for RecommendedActionType {
             Self::SendEmailBlast => write!(f, "send_email_blast"),
             Self::TestRevisedChatAutomation => write!(f, "test_revised_chat_automation"),
             Self::TestRevisedEmailAutomation => write!(f, "test_revised_email_automation"),
+            Self::TestRevisedAutomation => write!(f, "test_revised_automation"),
             Self::RequestCardUpdateAfterFailedRenewal => {
                 write!(f, "request_card_update_after_failed_renewal")
             }
