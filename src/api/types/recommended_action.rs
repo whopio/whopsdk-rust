@@ -41,7 +41,7 @@ pub struct RecommendedAction {
     /// When the action was last updated, as an ISO 8601 timestamp.
     #[serde(default)]
     pub updated_at: String,
-    /// The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps.
+    /// The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workflow: Option<RecommendedActionWorkflow>,
 }
