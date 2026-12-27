@@ -168,20 +168,24 @@ answer.
 
 ## OIDC Federation
 
-A workload can trade its cloud provider's OIDC identity token for a short-lived Whop access token
-instead of holding an API key. The client takes its token when it is built:
+A workload can trade its cloud provider's OIDC identity token for short-lived Whop access tokens
+instead of holding an API key. The client exchanges the identity token with its own environment, and
+renews the access token before it expires:
 
 ```rust
-use whop_sdk::oidc::{self, IdentityToken};
+use whop_sdk::oidc::{IdentityToken, TokenProvider};
 use whop_sdk::ApiClientBuilder;
 
-let token = oidc::access_token("aurl_xxxxxxxxxxxxx", IdentityToken::github_actions()).await?;
-let client = ApiClientBuilder::default().token(token).build()?;
+let client = ApiClientBuilder::default()
+    .token_provider(TokenProvider::new("aurl_xxxxxxxxxxxxx", IdentityToken::github_actions()))
+    .build()?;
 ```
 
 `IdentityToken::github_actions()` asks GitHub for the job's token through the
 `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` variables that a job with
-`id-token: write` has.
+`id-token: write` has. `IdentityToken::google_cloud()` asks the Google Cloud metadata server, and
+`IdentityToken::from_fn` calls a function of yours. A request whose exchange failed returns
+`ApiError::Oidc`, whose `retry_at` is when the client exchanges again.
 
 ## Verify a Webhook
 

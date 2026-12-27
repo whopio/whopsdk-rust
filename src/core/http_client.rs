@@ -445,6 +445,9 @@ impl HttpClient {
                 // Try OAuth token provider if configured
                 if let Some(oauth_config) = &self.oauth_config {
                     Some(self.get_oauth_token(oauth_config).await?)
+                } else if let Some(provider) = &self.config.token_provider {
+                    let api_url = self.config.service_url(|environment| environment.api_url());
+                    Some(provider.access_token(api_url).await?)
                 } else {
                     // Fall back to static token from config
                     self.config.token.clone()

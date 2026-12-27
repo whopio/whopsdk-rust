@@ -48,6 +48,12 @@ impl ApiClientBuilder {
         self
     }
 
+    /// Authenticate with access tokens from `provider`, which it renews, in place of a token
+    pub fn token_provider(mut self, provider: crate::oidc::TokenProvider) -> Self {
+        self.config.token_provider = Some(provider);
+        self
+    }
+
     /// Set the username for basic authentication
     pub fn username(mut self, username: impl Into<String>) -> Self {
         self.config.username = Some(username.into());

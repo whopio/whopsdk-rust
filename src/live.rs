@@ -437,7 +437,7 @@ pub(crate) fn backoff(attempt: u32, max_backoff: Duration, jitter: f64) -> Durat
     base + base.mul_f64(0.25 * jitter)
 }
 
-fn jitter() -> f64 {
+pub(crate) fn jitter() -> f64 {
     let bits = RandomState::new().build_hasher().finish() >> 11;
     bits as f64 / (1u64 << 53) as f64
 }

@@ -63,6 +63,8 @@ pub enum ApiError {
     Serialization(serde_json::Error),
     #[error("Configuration error: {0}")]
     Configuration(String),
+    #[error(transparent)]
+    Oidc(#[from] crate::oidc::OidcError),
     #[error("Invalid header value")]
     InvalidHeader,
     #[error("Could not clone request for retry")]

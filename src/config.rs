@@ -9,6 +9,8 @@ pub struct ClientConfig {
     pub base_url: String,
     pub api_key: Option<String>,
     pub token: Option<String>,
+    /// Supplies the bearer token for each request, in place of `token`.
+    pub token_provider: Option<crate::oidc::TokenProvider>,
     pub username: Option<String>,
     pub password: Option<String>,
     pub client_id: Option<String>,
@@ -34,6 +36,7 @@ impl Default for ClientConfig {
             base_url: Environment::default().url().to_string(),
             api_key: None,
             token: None,
+            token_provider: None,
             username: None,
             password: None,
             client_id: None,
