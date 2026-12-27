@@ -292,8 +292,19 @@ struct Failure {
 struct Renewal {
     started: Instant,
     task: AbortHandle,
-    /// `None` when the task never finished, because its runtime shut down or a later one took over.
+    /// `None` when the task never finished, because its runtime shut down or a later one took over, or
+    /// when it began with a usable token and ended with an expired one. The deadline is too short for
+    /// that unless the process was frozen meanwhile, so its error or token is out of date, and callers
+    /// exchange again.
     outcome: Shared<BoxFuture<'static, Option<Result<String, OidcError>>>>,
+}
+
+impl State {
+    fn usable_token(&self, at: Instant) -> Option<&AccessToken> {
+        self.current
+            .as_ref()
+            .filter(|token| at < token.usable_until)
+    }
 }
 
 impl Renewal {
@@ -311,13 +322,10 @@ impl RenewingToken {
             let renewal = {
                 let mut state = lock(&self.state);
                 let now = Instant::now();
-                let current = state.current.as_ref();
-                if let Some(token) = current.filter(|token| now < token.renew_at) {
+                if let Some(token) = state.current.as_ref().filter(|token| now < token.renew_at) {
                     return Ok(token.value.clone());
                 }
-                let usable = current
-                    .filter(|token| now < token.usable_until)
-                    .map(|token| token.value.clone());
+                let usable = state.usable_token(now).map(|token| token.value.clone());
                 if let Some(failure) = state.failure.as_ref().filter(|last| now < last.retry_at) {
                     return usable.ok_or_else(|| failure.error.clone());
                 }
@@ -376,20 +384,20 @@ impl RenewingToken {
         state
             .renewal
             .take_if(|renewal| renewal.started == started)?;
-        Some(match outcome {
-            Ok(token) => {
-                let value = token.value.clone();
-                state.current = Some(token);
-                state.failure = None;
-                Ok(value)
-            }
-            Err(error) => {
-                let failure = Failure::after(state.failure.take(), error);
-                let error = failure.error.clone();
-                state.failure = Some(failure);
-                Err(error)
-            }
-        })
+        let began_usable = state.usable_token(started).is_some();
+        let outcome = outcome.map(|token| {
+            state.failure = None;
+            state.current.insert(token).value.clone()
+        });
+        let expired =
+            |token: &AccessToken| Instant::now() >= token.usable_until + UNUSABLE_BEFORE_EXPIRY;
+        if began_usable && state.current.as_ref().is_some_and(expired) {
+            return None;
+        }
+        Some(outcome.map_err(|error| {
+            let failure = Failure::after(state.failure.take(), error);
+            state.failure.insert(failure).error.clone()
+        }))
     }
 
     async fn exchange(&self) -> Result<AccessToken, OidcError> {
@@ -402,6 +410,7 @@ impl RenewingToken {
             .build()
             .map_err(OidcError::caused_by)?;
         let subject_token = self.identity_token.resolve(&http).await?;
+        let sent_at = Instant::now();
         let response = http
             .post(&self.url)
             .json(&serde_json::json!({
@@ -430,9 +439,11 @@ impl RenewingToken {
             });
         }
         match (payload.access_token, payload.expires_in) {
-            (Some(value), Some(seconds)) => {
-                Ok(AccessToken::new(value, Duration::from_secs(seconds)))
-            }
+            (Some(value), Some(seconds)) => Ok(AccessToken::new(
+                value,
+                sent_at,
+                Duration::from_secs(seconds),
+            )),
             _ => Err(OidcError::refused(
                 status,
                 "The token exchange returned no access token.",
@@ -442,14 +453,13 @@ impl RenewingToken {
 }
 
 impl AccessToken {
-    fn new(value: String, lifetime: Duration) -> Self {
+    fn new(value: String, sent_at: Instant, lifetime: Duration) -> Self {
         let spread = RENEW_BEFORE_EXPIRY_MAX - RENEW_BEFORE_EXPIRY_MIN;
         let renew_before = (RENEW_BEFORE_EXPIRY_MIN + spread.mul_f64(jitter())).min(lifetime / 2);
-        let now = Instant::now();
         Self {
             value,
-            renew_at: now + (lifetime - renew_before),
-            usable_until: now + lifetime.saturating_sub(UNUSABLE_BEFORE_EXPIRY),
+            renew_at: sent_at + (lifetime - renew_before),
+            usable_until: sent_at + lifetime.saturating_sub(UNUSABLE_BEFORE_EXPIRY),
         }
     }
 }
@@ -620,7 +630,11 @@ mod tests {
 
     #[test]
     fn renews_a_short_lived_token_no_earlier_than_halfway_through_its_life() {
-        let token = AccessToken::new("whop-token".to_string(), Duration::from_secs(100));
+        let token = AccessToken::new(
+            "whop-token".to_string(),
+            Instant::now(),
+            Duration::from_secs(100),
+        );
 
         let left = token.renew_at - Instant::now();
         assert!((49.0..=50.0).contains(&left.as_secs_f64()), "{left:?}");

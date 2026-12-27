@@ -342,6 +342,50 @@ async fn a_renewal_its_runtime_stopped_running_is_started_again() {
     assert_eq!(api.sent_token(&whop).await.unwrap(), "whop-token-2");
 }
 
+/// What a request gets just after a renewal that began 31 seconds before expiry and failed `elapsed`
+/// later.
+async fn after_a_renewal_that_failed(elapsed: Duration) -> Result<String, OidcError> {
+    let api = Api::serve(vec![granted("whop-token-1"), granted("whop-token-2")]).await;
+    let asked = Arc::new(AtomicUsize::new(0));
+    let fail = Arc::new(Semaphore::new(0));
+    let (counted, failing) = (asked.clone(), fail.clone());
+    let fails_once_told = IdentityToken::from_fn(move || {
+        let fails = counted.fetch_add(1, Ordering::SeqCst) == 1;
+        let failing = failing.clone();
+        async move {
+            if fails {
+                let _told = failing.acquire().await.unwrap();
+                return Err(std::io::Error::other("connection reset"));
+            }
+            Ok("id-token".to_string())
+        }
+    });
+    let whop = api.client(&TokenProvider::new(ROLE_ID, fails_once_told));
+
+    assert_eq!(api.sent_token(&whop).await.unwrap(), "whop-token-1");
+    pass(Duration::from_secs(3600 - 31)).await;
+    assert_eq!(api.sent_token(&whop).await.unwrap(), "whop-token-1");
+    until(|| asked.load(Ordering::SeqCst) == 2).await;
+    fail.add_permits(1);
+    pass(elapsed).await;
+    tokio::time::sleep(Duration::from_millis(20)).await;
+    api.sent_token(&whop).await
+}
+
+#[tokio::test]
+async fn a_renewal_the_process_was_frozen_in_fails_no_request() {
+    let sent = after_a_renewal_that_failed(Duration::from_secs(3 * 3600)).await;
+
+    assert_eq!(sent.unwrap(), "whop-token-2");
+}
+
+#[tokio::test]
+async fn a_renewal_that_fails_as_the_token_stops_being_usable_fails_requests() {
+    let sent = after_a_renewal_that_failed(Duration::from_secs(2)).await;
+
+    assert_eq!(sent.unwrap_err().to_string(), "connection reset");
+}
+
 #[test]
 fn a_renewal_lost_with_its_runtime_is_started_again() {
     let asked = Arc::new(AtomicUsize::new(0));
