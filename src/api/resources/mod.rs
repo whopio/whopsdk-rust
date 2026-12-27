@@ -64,6 +64,7 @@
 //! - **Invoices**
 //! - **LedgerAccounts**
 //! - **Livestreams**
+//! - **MailingAddresses**
 //! - **Media**
 //! - **Members**
 //! - **Memberships**
@@ -176,6 +177,7 @@ pub mod invoices;
 pub mod ledger_accounts;
 pub mod ledgers;
 pub mod livestreams;
+pub mod mailing_addresses;
 pub mod media;
 pub mod members;
 pub mod memberships;
@@ -283,6 +285,7 @@ pub struct Whop {
     pub invoices: InvoicesClient,
     pub ledger_accounts: LedgerAccountsClient,
     pub livestreams: LivestreamsClient,
+    pub mailing_addresses: MailingAddressesClient,
     pub media: MediaClient,
     pub members: MembersClient,
     pub memberships: MembershipsClient,
@@ -766,6 +769,13 @@ impl Whop {
                     .to_string();
                 LivestreamsClient::new(cfg)?
             },
+            mailing_addresses: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                MailingAddressesClient::new(cfg)?
+            },
             media: {
                 let mut cfg = config.clone();
                 cfg.base_url = cfg
@@ -1135,6 +1145,7 @@ pub use invoices::InvoicesClient;
 pub use ledger_accounts::LedgerAccountsClient;
 pub use ledgers::LedgersClient;
 pub use livestreams::LivestreamsClient;
+pub use mailing_addresses::MailingAddressesClient;
 pub use media::MediaClient;
 pub use members::MembersClient;
 pub use memberships::MembershipsClient;

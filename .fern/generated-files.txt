@@ -148,6 +148,8 @@ src/api/resources/ledgers/ledgers.rs
 src/api/resources/ledgers/mod.rs
 src/api/resources/livestreams/livestreams.rs
 src/api/resources/livestreams/mod.rs
+src/api/resources/mailing_addresses/mailing_addresses.rs
+src/api/resources/mailing_addresses/mod.rs
 src/api/resources/media/media.rs
 src/api/resources/media/mod.rs
 src/api/resources/members/logs/members_logs.rs
@@ -2465,6 +2467,10 @@ src/api/types/livestreams_list_livestreams_response_page_info.rs
 src/api/types/livestreams_list_query_request.rs
 src/api/types/logs_query_request.rs
 src/api/types/lookup_shipments_request.rs
+src/api/types/mailing_address.rs
+src/api/types/mailing_addresses_list_mailing_addresses_response.rs
+src/api/types/mailing_addresses_list_mailing_addresses_response_page_info.rs
+src/api/types/mailing_addresses_list_query_request.rs
 src/api/types/mark_read_channels_request.rs
 src/api/types/mark_read_notifications_request.rs
 src/api/types/mark_unread_channels_request.rs
