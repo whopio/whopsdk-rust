@@ -1647,6 +1647,7 @@ src/api/types/create_forum_posts_request.rs
 src/api/types/create_imports_request.rs
 src/api/types/create_invoices_request.rs
 src/api/types/create_klaviyo_external_account.rs
+src/api/types/create_livestreams_request.rs
 src/api/types/create_members_request.rs
 src/api/types/create_memberships_request.rs
 src/api/types/create_messages_request.rs
@@ -2460,8 +2461,14 @@ src/api/types/livestream_recap_message.rs
 src/api/types/livestream_recap_moment.rs
 src/api/types/livestream_recap_status.rs
 src/api/types/livestream_recording_status.rs
+src/api/types/livestream_status.rs
 src/api/types/livestream_viewers_point.rs
 src/api/types/livestream_viewership.rs
+src/api/types/livestreams_delete_livestreams_response.rs
+src/api/types/livestreams_list_livestreams_request_direction.rs
+src/api/types/livestreams_list_livestreams_request_order.rs
+src/api/types/livestreams_list_livestreams_request_recording_statuses_item.rs
+src/api/types/livestreams_list_livestreams_request_status.rs
 src/api/types/livestreams_list_livestreams_response.rs
 src/api/types/livestreams_list_livestreams_response_page_info.rs
 src/api/types/livestreams_list_query_request.rs
@@ -3914,6 +3921,7 @@ src/api/types/social_accounts_list_social_accounts_request_trust_level.rs
 src/api/types/social_accounts_list_social_accounts_response.rs
 src/api/types/social_accounts_list_social_accounts_response_page_info.rs
 src/api/types/specific_fee_origins.rs
+src/api/types/start_livestreams_request.rs
 src/api/types/stats_cohorts.rs
 src/api/types/stats_cohorts_build_cohorts_request_interval.rs
 src/api/types/stats_cohorts_build_cohorts_request_mode.rs
@@ -4238,6 +4246,7 @@ src/api/types/update_financing_applications_request.rs
 src/api/types/update_forum_posts_request.rs
 src/api/types/update_forums_request.rs
 src/api/types/update_invoices_request.rs
+src/api/types/update_livestreams_request.rs
 src/api/types/update_me_users_request.rs
 src/api/types/update_members_request.rs
 src/api/types/update_memberships_request.rs
