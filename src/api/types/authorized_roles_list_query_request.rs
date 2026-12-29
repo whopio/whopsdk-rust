@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for list
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct AuthorizedRolesListQueryRequest {
-    /// Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+    /// Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /// Number of results to return from the start of the range.

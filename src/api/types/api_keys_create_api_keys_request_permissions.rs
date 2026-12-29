@@ -6,7 +6,7 @@ pub struct CreateApiKeysRequestPermissions {
     /// Explicit permission statements. Required unless `system_role` is set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub statements: Option<Vec<CreateApiKeysRequestPermissionsStatementsItem>>,
-    /// A system role to inherit permissions from. Only Account API keys can use a system role.
+    /// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub system_role: Option<CreateApiKeysRequestPermissionsSystemRole>,
 }

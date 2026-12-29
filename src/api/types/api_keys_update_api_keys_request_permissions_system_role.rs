@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// A system role to inherit permissions from. Only Account API keys can use a system role.
+/// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UpdateApiKeysRequestPermissionsSystemRole {
