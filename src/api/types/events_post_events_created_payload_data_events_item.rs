@@ -27,6 +27,9 @@ pub struct PostEventsCreatedPayloadDataEventsItem {
     /// Records the event relates to. Left out when the event has none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub related: Option<PostEventsCreatedPayloadDataEventsItemRelated>,
+    /// On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub revision: Option<i64>,
     /// The page title.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -64,6 +67,7 @@ pub struct PostEventsCreatedPayloadDataEventsItemBuilder {
     product_id: Option<String>,
     referrer_url: Option<String>,
     related: Option<PostEventsCreatedPayloadDataEventsItemRelated>,
+    revision: Option<i64>,
     title: Option<String>,
     url: Option<String>,
     user: Option<PostEventsCreatedPayloadDataEventsItemUser>,
@@ -110,6 +114,11 @@ impl PostEventsCreatedPayloadDataEventsItemBuilder {
 
     pub fn related(mut self, value: PostEventsCreatedPayloadDataEventsItemRelated) -> Self {
         self.related = Some(value);
+        self
+    }
+
+    pub fn revision(mut self, value: i64) -> Self {
+        self.revision = Some(value);
         self
     }
 
@@ -166,6 +175,7 @@ impl PostEventsCreatedPayloadDataEventsItemBuilder {
             product_id: self.product_id,
             referrer_url: self.referrer_url,
             related: self.related,
+            revision: self.revision,
             title: self.title,
             url: self.url,
             user: self.user.ok_or_else(|| BuildError::missing_field("user"))?,
