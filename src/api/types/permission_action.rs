@@ -126,6 +126,9 @@ pub enum PermissionAction {
     DeveloperManageWebhook,
     DeveloperUpdateApp,
     DeveloperUpdateAppAuthorization,
+    DeviceBasicRead,
+    DeviceFulfill,
+    DeviceHeartbeat,
     DmsChannelManage,
     DmsMessageManage,
     DmsRead,
@@ -494,6 +497,9 @@ impl Serialize for PermissionAction {
             Self::DeveloperUpdateAppAuthorization => {
                 serializer.serialize_str("developer:update_app_authorization")
             }
+            Self::DeviceBasicRead => serializer.serialize_str("device:basic:read"),
+            Self::DeviceFulfill => serializer.serialize_str("device:fulfill"),
+            Self::DeviceHeartbeat => serializer.serialize_str("device:heartbeat"),
             Self::DmsChannelManage => serializer.serialize_str("dms:channel:manage"),
             Self::DmsMessageManage => serializer.serialize_str("dms:message:manage"),
             Self::DmsRead => serializer.serialize_str("dms:read"),
@@ -895,6 +901,9 @@ impl<'de> Deserialize<'de> for PermissionAction {
             "developer:manage_webhook" => Ok(Self::DeveloperManageWebhook),
             "developer:update_app" => Ok(Self::DeveloperUpdateApp),
             "developer:update_app_authorization" => Ok(Self::DeveloperUpdateAppAuthorization),
+            "device:basic:read" => Ok(Self::DeviceBasicRead),
+            "device:fulfill" => Ok(Self::DeviceFulfill),
+            "device:heartbeat" => Ok(Self::DeviceHeartbeat),
             "dms:channel:manage" => Ok(Self::DmsChannelManage),
             "dms:message:manage" => Ok(Self::DmsMessageManage),
             "dms:read" => Ok(Self::DmsRead),
@@ -1227,6 +1236,9 @@ impl fmt::Display for PermissionAction {
             Self::DeveloperUpdateAppAuthorization => {
                 write!(f, "developer:update_app_authorization")
             }
+            Self::DeviceBasicRead => write!(f, "device:basic:read"),
+            Self::DeviceFulfill => write!(f, "device:fulfill"),
+            Self::DeviceHeartbeat => write!(f, "device:heartbeat"),
             Self::DmsChannelManage => write!(f, "dms:channel:manage"),
             Self::DmsMessageManage => write!(f, "dms:message:manage"),
             Self::DmsRead => write!(f, "dms:read"),
