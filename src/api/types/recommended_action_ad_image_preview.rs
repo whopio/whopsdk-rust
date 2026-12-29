@@ -2,12 +2,14 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct RecommendedActionAdImagePreview {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ads: Option<Vec<RecommendedActionAdImagePreviewAd>>,
     /// Button on the ad.
     pub call_to_action: RecommendedActionAdImagePreviewCallToAction,
     /// Words shown under the image, such as `Meal plans that fit your week`.
     #[serde(default)]
     pub headline: String,
-    /// File ID of the ad's image, prefixed `file_`. Running the action adds an ad with this image to the ad group of the ad it was made from.
+    /// File ID of the ad's image, prefixed `file_`. Running the action creates an ad with this image.
     #[serde(default)]
     pub image_id: String,
     /// URL the ad's image loads from.
@@ -30,6 +32,7 @@ impl RecommendedActionAdImagePreview {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct RecommendedActionAdImagePreviewBuilder {
+    ads: Option<Vec<RecommendedActionAdImagePreviewAd>>,
     call_to_action: Option<RecommendedActionAdImagePreviewCallToAction>,
     headline: Option<String>,
     image_id: Option<String>,
@@ -39,6 +42,11 @@ pub struct RecommendedActionAdImagePreviewBuilder {
 }
 
 impl RecommendedActionAdImagePreviewBuilder {
+    pub fn ads(mut self, value: Vec<RecommendedActionAdImagePreviewAd>) -> Self {
+        self.ads = Some(value);
+        self
+    }
+
     pub fn call_to_action(mut self, value: RecommendedActionAdImagePreviewCallToAction) -> Self {
         self.call_to_action = Some(value);
         self
@@ -79,6 +87,7 @@ impl RecommendedActionAdImagePreviewBuilder {
     /// - [`url`](RecommendedActionAdImagePreviewBuilder::url)
     pub fn build(self) -> Result<RecommendedActionAdImagePreview, BuildError> {
         Ok(RecommendedActionAdImagePreview {
+            ads: self.ads,
             call_to_action: self
                 .call_to_action
                 .ok_or_else(|| BuildError::missing_field("call_to_action"))?,

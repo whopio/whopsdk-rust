@@ -47,6 +47,7 @@ pub enum RecommendedActionType {
     AddPaymentMethod,
     TestBrandedCheckout,
     CreateAndLaunchAdCampaign,
+    LaunchStaticAdCampaign,
     RefreshAdCreative,
     CreateAdVariation,
     ChangeAdConversionEvent,
@@ -123,6 +124,7 @@ impl Serialize for RecommendedActionType {
             Self::CreateAndLaunchAdCampaign => {
                 serializer.serialize_str("create_and_launch_ad_campaign")
             }
+            Self::LaunchStaticAdCampaign => serializer.serialize_str("launch_static_ad_campaign"),
             Self::RefreshAdCreative => serializer.serialize_str("refresh_ad_creative"),
             Self::CreateAdVariation => serializer.serialize_str("create_ad_variation"),
             Self::ChangeAdConversionEvent => serializer.serialize_str("change_ad_conversion_event"),
@@ -180,6 +182,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "add_payment_method" => Ok(Self::AddPaymentMethod),
             "test_branded_checkout" => Ok(Self::TestBrandedCheckout),
             "create_and_launch_ad_campaign" => Ok(Self::CreateAndLaunchAdCampaign),
+            "launch_static_ad_campaign" => Ok(Self::LaunchStaticAdCampaign),
             "refresh_ad_creative" => Ok(Self::RefreshAdCreative),
             "create_ad_variation" => Ok(Self::CreateAdVariation),
             "change_ad_conversion_event" => Ok(Self::ChangeAdConversionEvent),
@@ -238,6 +241,7 @@ impl fmt::Display for RecommendedActionType {
             Self::AddPaymentMethod => write!(f, "add_payment_method"),
             Self::TestBrandedCheckout => write!(f, "test_branded_checkout"),
             Self::CreateAndLaunchAdCampaign => write!(f, "create_and_launch_ad_campaign"),
+            Self::LaunchStaticAdCampaign => write!(f, "launch_static_ad_campaign"),
             Self::RefreshAdCreative => write!(f, "refresh_ad_creative"),
             Self::CreateAdVariation => write!(f, "create_ad_variation"),
             Self::ChangeAdConversionEvent => write!(f, "change_ad_conversion_event"),

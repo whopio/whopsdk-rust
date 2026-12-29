@@ -3336,6 +3336,7 @@ pub mod recommended_action;
 pub mod recommended_action_ad_conversion_event_funnel_step;
 pub mod recommended_action_ad_conversion_event_preview;
 pub mod recommended_action_ad_image_preview;
+pub mod recommended_action_ad_image_preview_ad;
 pub mod recommended_action_ad_image_preview_call_to_action;
 pub mod recommended_action_ad_video_preview;
 pub mod recommended_action_ad_video_preview_call_to_action;
@@ -7941,6 +7942,7 @@ pub use recommended_action_ad_conversion_event_funnel_step::{RecommendedActionAd
 pub use recommended_action_ad_conversion_event_preview::{RecommendedActionAdConversionEventPreview};
 pub use recommended_action_ad_image_preview_call_to_action::{RecommendedActionAdImagePreviewCallToAction};
 pub use recommended_action_ad_image_preview::{RecommendedActionAdImagePreview};
+pub use recommended_action_ad_image_preview_ad::{RecommendedActionAdImagePreviewAd};
 pub use recommended_action_ad_video_preview_call_to_action::{RecommendedActionAdVideoPreviewCallToAction};
 pub use recommended_action_ad_video_preview::{RecommendedActionAdVideoPreview};
 pub use recommended_action_automation_preview_trigger_event::{RecommendedActionAutomationPreviewTriggerEvent};
