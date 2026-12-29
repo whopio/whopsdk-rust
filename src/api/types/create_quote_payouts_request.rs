@@ -27,7 +27,7 @@ pub struct CreateQuotePayoutsRequest {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub recipient_amount: Option<f64>,
-    /// How fast the funds should arrive.
+    /// How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub speed: Option<CreateQuotePayoutsRequestSpeed>,
     /// Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Omit or pass `null` to use the default descriptor.

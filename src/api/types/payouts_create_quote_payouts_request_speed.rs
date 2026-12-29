@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// How fast the funds should arrive.
+/// How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum CreateQuotePayoutsRequestSpeed {

@@ -58,7 +58,7 @@ pub struct CancelPayoutsResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     pub object: CancelPayoutsResponseObject,
-    /// Name of the entity processing the payout.
+    /// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payer_name: Option<String>,
     /// The saved payout method used. Requires payout:destination:read; null without it.

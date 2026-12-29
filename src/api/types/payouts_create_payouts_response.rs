@@ -58,7 +58,7 @@ pub struct CreatePayoutsResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     pub object: CreatePayoutsResponseObject,
-    /// Name of the entity processing the payout. Null until the payout settles.
+    /// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payer_name: Option<String>,
     /// The saved payout method used. Requires payout:destination:read; null without it.

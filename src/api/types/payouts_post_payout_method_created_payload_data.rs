@@ -24,7 +24,7 @@ pub struct PostPayoutMethodCreatedPayloadData {
     /// Payout method ID.
     #[serde(default)]
     pub id: String,
-    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub instant_unavailable_reason:
         Option<PostPayoutMethodCreatedPayloadDataInstantUnavailableReason>,
