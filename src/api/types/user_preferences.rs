@@ -8,6 +8,9 @@ pub struct UserPreferences {
     /// Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance.
     #[serde(default)]
     pub cards_auto_top_up: bool,
+    /// First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partner_lead_message: Option<String>,
     /// Whether to show the whops the user joined on their profile.
     #[serde(default)]
     pub show_joined_whops: bool,
@@ -42,6 +45,7 @@ impl UserPreferences {
 pub struct UserPreferencesBuilder {
     bounty_worker_onboarding_dismissed: Option<bool>,
     cards_auto_top_up: Option<bool>,
+    partner_lead_message: Option<String>,
     show_joined_whops: Option<bool>,
     show_level: Option<bool>,
     show_location: Option<bool>,
@@ -59,6 +63,11 @@ impl UserPreferencesBuilder {
 
     pub fn cards_auto_top_up(mut self, value: bool) -> Self {
         self.cards_auto_top_up = Some(value);
+        self
+    }
+
+    pub fn partner_lead_message(mut self, value: impl Into<String>) -> Self {
+        self.partner_lead_message = Some(value.into());
         self
     }
 
@@ -115,6 +124,7 @@ impl UserPreferencesBuilder {
             cards_auto_top_up: self
                 .cards_auto_top_up
                 .ok_or_else(|| BuildError::missing_field("cards_auto_top_up"))?,
+            partner_lead_message: self.partner_lead_message,
             show_joined_whops: self
                 .show_joined_whops
                 .ok_or_else(|| BuildError::missing_field("show_joined_whops"))?,

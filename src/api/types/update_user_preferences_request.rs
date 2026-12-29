@@ -8,6 +8,9 @@ pub struct UpdateUserPreferencesRequest {
     /// Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards_auto_top_up: Option<bool>,
+    /// First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partner_lead_message: Option<String>,
     /// Whether to show the whops the user joined on their profile.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub show_joined_whops: Option<bool>,
@@ -39,6 +42,7 @@ impl UpdateUserPreferencesRequest {
 pub struct UpdateUserPreferencesRequestBuilder {
     bounty_worker_onboarding_dismissed: Option<bool>,
     cards_auto_top_up: Option<bool>,
+    partner_lead_message: Option<String>,
     show_joined_whops: Option<bool>,
     show_level: Option<bool>,
     show_location: Option<bool>,
@@ -55,6 +59,11 @@ impl UpdateUserPreferencesRequestBuilder {
 
     pub fn cards_auto_top_up(mut self, value: bool) -> Self {
         self.cards_auto_top_up = Some(value);
+        self
+    }
+
+    pub fn partner_lead_message(mut self, value: impl Into<String>) -> Self {
+        self.partner_lead_message = Some(value.into());
         self
     }
 
@@ -93,6 +102,7 @@ impl UpdateUserPreferencesRequestBuilder {
         Ok(UpdateUserPreferencesRequest {
             bounty_worker_onboarding_dismissed: self.bounty_worker_onboarding_dismissed,
             cards_auto_top_up: self.cards_auto_top_up,
+            partner_lead_message: self.partner_lead_message,
             show_joined_whops: self.show_joined_whops,
             show_level: self.show_level,
             show_location: self.show_location,

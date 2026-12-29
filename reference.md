@@ -64556,6 +64556,14 @@ async fn main() {
 <dl>
 <dd>
 
+**partner_lead_message:** `Option<Option<String>>` — First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **show_joined_whops:** `Option<bool>` — Whether to show the whops the user joined on their profile.
     
 </dd>
