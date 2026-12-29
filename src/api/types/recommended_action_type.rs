@@ -8,6 +8,7 @@ pub enum RecommendedActionType {
     CreateEmailAutomation,
     SendMessageBlast,
     SendEmailBlast,
+    BlastCustomersForFeedback,
     TestRevisedChatAutomation,
     TestRevisedEmailAutomation,
     TestRevisedAutomation,
@@ -61,6 +62,9 @@ impl Serialize for RecommendedActionType {
             Self::CreateEmailAutomation => serializer.serialize_str("create_email_automation"),
             Self::SendMessageBlast => serializer.serialize_str("send_message_blast"),
             Self::SendEmailBlast => serializer.serialize_str("send_email_blast"),
+            Self::BlastCustomersForFeedback => {
+                serializer.serialize_str("blast_customers_for_feedback")
+            }
             Self::TestRevisedChatAutomation => {
                 serializer.serialize_str("test_revised_chat_automation")
             }
@@ -135,6 +139,7 @@ impl<'de> Deserialize<'de> for RecommendedActionType {
             "create_email_automation" => Ok(Self::CreateEmailAutomation),
             "send_message_blast" => Ok(Self::SendMessageBlast),
             "send_email_blast" => Ok(Self::SendEmailBlast),
+            "blast_customers_for_feedback" => Ok(Self::BlastCustomersForFeedback),
             "test_revised_chat_automation" => Ok(Self::TestRevisedChatAutomation),
             "test_revised_email_automation" => Ok(Self::TestRevisedEmailAutomation),
             "test_revised_automation" => Ok(Self::TestRevisedAutomation),
@@ -190,6 +195,7 @@ impl fmt::Display for RecommendedActionType {
             Self::CreateEmailAutomation => write!(f, "create_email_automation"),
             Self::SendMessageBlast => write!(f, "send_message_blast"),
             Self::SendEmailBlast => write!(f, "send_email_blast"),
+            Self::BlastCustomersForFeedback => write!(f, "blast_customers_for_feedback"),
             Self::TestRevisedChatAutomation => write!(f, "test_revised_chat_automation"),
             Self::TestRevisedEmailAutomation => write!(f, "test_revised_email_automation"),
             Self::TestRevisedAutomation => write!(f, "test_revised_automation"),
