@@ -21,6 +21,9 @@ pub struct RetrievePreferencesResponse {
     /// The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication.
     #[serde(default)]
     pub affiliate_program: AccountAffiliateProgram,
+    /// Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.
+    #[serde(default)]
+    pub allow_disabled_card_brands_on_rebills: bool,
     /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.
     pub apple_iap_fee_payer: RetrievePreferencesResponseAppleIapFeePayer,
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
@@ -147,6 +150,7 @@ pub struct RetrievePreferencesResponseBuilder {
     ads_scheduling_timezone: Option<String>,
     ads_triple_whale_integration: Option<RetrievePreferencesResponseAdsTripleWhaleIntegration>,
     affiliate_program: Option<AccountAffiliateProgram>,
+    allow_disabled_card_brands_on_rebills: Option<bool>,
     apple_iap_fee_payer: Option<RetrievePreferencesResponseAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
     card_application_image_account_id: Option<String>,
@@ -228,6 +232,11 @@ impl RetrievePreferencesResponseBuilder {
 
     pub fn affiliate_program(mut self, value: AccountAffiliateProgram) -> Self {
         self.affiliate_program = Some(value);
+        self
+    }
+
+    pub fn allow_disabled_card_brands_on_rebills(mut self, value: bool) -> Self {
+        self.allow_disabled_card_brands_on_rebills = Some(value);
         self
     }
 
@@ -435,6 +444,7 @@ impl RetrievePreferencesResponseBuilder {
     /// - [`ads_scheduling_timezone`](RetrievePreferencesResponseBuilder::ads_scheduling_timezone)
     /// - [`ads_triple_whale_integration`](RetrievePreferencesResponseBuilder::ads_triple_whale_integration)
     /// - [`affiliate_program`](RetrievePreferencesResponseBuilder::affiliate_program)
+    /// - [`allow_disabled_card_brands_on_rebills`](RetrievePreferencesResponseBuilder::allow_disabled_card_brands_on_rebills)
     /// - [`apple_iap_fee_payer`](RetrievePreferencesResponseBuilder::apple_iap_fee_payer)
     /// - [`cancellation_emails`](RetrievePreferencesResponseBuilder::cancellation_emails)
     /// - [`card_present_enabled`](RetrievePreferencesResponseBuilder::card_present_enabled)
@@ -477,6 +487,11 @@ impl RetrievePreferencesResponseBuilder {
             affiliate_program: self
                 .affiliate_program
                 .ok_or_else(|| BuildError::missing_field("affiliate_program"))?,
+            allow_disabled_card_brands_on_rebills: self
+                .allow_disabled_card_brands_on_rebills
+                .ok_or_else(|| {
+                    BuildError::missing_field("allow_disabled_card_brands_on_rebills")
+                })?,
             apple_iap_fee_payer: self
                 .apple_iap_fee_payer
                 .ok_or_else(|| BuildError::missing_field("apple_iap_fee_payer"))?,

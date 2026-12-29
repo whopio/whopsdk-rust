@@ -20,6 +20,9 @@ pub struct UpdateAccountPreferencesRequest {
     /// The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub affiliate_program: Option<UpdatePreferencesRequestAffiliateProgram>,
+    /// Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allow_disabled_card_brands_on_rebills: Option<bool>,
     /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub apple_iap_fee_payer: Option<UpdatePreferencesRequestAppleIapFeePayer>,
@@ -116,6 +119,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
     ads_scheduling_timezone: Option<String>,
     ads_triple_whale_integration: Option<UpdatePreferencesRequestAdsTripleWhaleIntegration>,
     affiliate_program: Option<UpdatePreferencesRequestAffiliateProgram>,
+    allow_disabled_card_brands_on_rebills: Option<bool>,
     apple_iap_fee_payer: Option<UpdatePreferencesRequestAppleIapFeePayer>,
     cancellation_emails: Option<bool>,
     card_application_image: Option<UpdatePreferencesRequestCardApplicationImage>,
@@ -179,6 +183,11 @@ impl UpdateAccountPreferencesRequestBuilder {
 
     pub fn affiliate_program(mut self, value: UpdatePreferencesRequestAffiliateProgram) -> Self {
         self.affiliate_program = Some(value);
+        self
+    }
+
+    pub fn allow_disabled_card_brands_on_rebills(mut self, value: bool) -> Self {
+        self.allow_disabled_card_brands_on_rebills = Some(value);
         self
     }
 
@@ -336,6 +345,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             ads_scheduling_timezone: self.ads_scheduling_timezone,
             ads_triple_whale_integration: self.ads_triple_whale_integration,
             affiliate_program: self.affiliate_program,
+            allow_disabled_card_brands_on_rebills: self.allow_disabled_card_brands_on_rebills,
             apple_iap_fee_payer: self.apple_iap_fee_payer,
             cancellation_emails: self.cancellation_emails,
             card_application_image: self.card_application_image,
