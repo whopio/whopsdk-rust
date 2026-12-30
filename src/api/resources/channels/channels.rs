@@ -33,6 +33,8 @@ impl ChannelsClient {
     /// * `unread` - `true` returns channels with messages you have not read; `false` returns the rest. Requires authenticating as a user.
     /// * `pinned` - `true` returns private and support channels you have pinned; `false` returns those you have not. Requires authenticating as a user.
     /// * `viewed` - `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
+    /// * `experience_id` - Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+    /// * `joined` - `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
     /// * `requested` - `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
     /// * `has_messages` - `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
     /// * `order` - The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
@@ -40,7 +42,7 @@ impl ChannelsClient {
     /// * `include_last_message` - Include the most recent message you can see, with its author.
     /// * `direction` - The sort direction. Defaults to `desc`. Cannot be supplied with updated_after.
     /// * `include_deleted` - Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
-    /// * `updated_after` - Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+    /// * `updated_after` - Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
     /// * `created_before` - Return only channels created before this ISO 8601 timestamp.
     /// * `created_after` - Return only channels created after this ISO 8601 timestamp.
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -80,6 +82,8 @@ impl ChannelsClient {
     ///                 unread: None,
     ///                 pinned: None,
     ///                 viewed: None,
+    ///                 experience_id: None,
+    ///                 joined: None,
     ///                 requested: None,
     ///                 has_messages: None,
     ///                 order: None,
@@ -134,6 +138,8 @@ impl ChannelsClient {
                     .bool("unread", request.unread.clone())
                     .bool("pinned", request.pinned.clone())
                     .bool("viewed", request.viewed.clone())
+                    .string("experience_id", request.experience_id.clone())
+                    .bool("joined", request.joined.clone())
                     .bool("requested", request.requested.clone())
                     .bool("has_messages", request.has_messages.clone())
                     .serialize("order", request.order.clone())
@@ -171,6 +177,8 @@ impl ChannelsClient {
             .bool("unread", request.unread.clone())
             .bool("pinned", request.pinned.clone())
             .bool("viewed", request.viewed.clone())
+            .string("experience_id", request.experience_id.clone())
+            .bool("joined", request.joined.clone())
             .bool("requested", request.requested.clone())
             .bool("has_messages", request.has_messages.clone())
             .serialize("order", request.order.clone())

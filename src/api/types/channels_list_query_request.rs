@@ -48,6 +48,12 @@ pub struct ChannelsListQueryRequest {
     /// `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub viewed: Option<bool>,
+    /// Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub experience_id: Option<String>,
+    /// `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub joined: Option<bool>,
     /// `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requested: Option<bool>,
@@ -69,7 +75,7 @@ pub struct ChannelsListQueryRequest {
     /// Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub include_deleted: Option<bool>,
-    /// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+    /// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_after: Option<String>,
     /// Return only channels created before this ISO 8601 timestamp.
@@ -104,6 +110,8 @@ pub struct ChannelsListQueryRequestBuilder {
     unread: Option<bool>,
     pinned: Option<bool>,
     viewed: Option<bool>,
+    experience_id: Option<String>,
+    joined: Option<bool>,
     requested: Option<bool>,
     has_messages: Option<bool>,
     order: Option<ListChannelsRequestOrder>,
@@ -192,6 +200,16 @@ impl ChannelsListQueryRequestBuilder {
         self
     }
 
+    pub fn experience_id(mut self, value: impl Into<String>) -> Self {
+        self.experience_id = Some(value.into());
+        self
+    }
+
+    pub fn joined(mut self, value: bool) -> Self {
+        self.joined = Some(value);
+        self
+    }
+
     pub fn requested(mut self, value: bool) -> Self {
         self.requested = Some(value);
         self
@@ -262,6 +280,8 @@ impl ChannelsListQueryRequestBuilder {
             unread: self.unread,
             pinned: self.pinned,
             viewed: self.viewed,
+            experience_id: self.experience_id,
+            joined: self.joined,
             requested: self.requested,
             has_messages: self.has_messages,
             order: self.order,
