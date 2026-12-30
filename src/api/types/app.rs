@@ -37,6 +37,9 @@ pub struct App {
     /// The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub category: Option<AppCategory>,
+    /// When the app was created, as an ISO 8601 timestamp.
+    #[serde(default)]
+    pub created_at: String,
     /// The user who owns the publishing account.
     #[serde(default)]
     pub creator: AppCreator,
@@ -178,6 +181,7 @@ pub struct AppBuilder {
     businesses_created_logo_urls: Option<Vec<String>>,
     businesses_with_recent_sales_count: Option<i64>,
     category: Option<AppCategory>,
+    created_at: Option<String>,
     creator: Option<AppCreator>,
     dashboard_path: Option<String>,
     default_api_key: Option<AppDefaultApiKey>,
@@ -279,6 +283,11 @@ impl AppBuilder {
 
     pub fn category(mut self, value: AppCategory) -> Self {
         self.category = Some(value);
+        self
+    }
+
+    pub fn created_at(mut self, value: impl Into<String>) -> Self {
+        self.created_at = Some(value.into());
         self
     }
 
@@ -495,6 +504,7 @@ impl AppBuilder {
     /// - [`businesses_created_count`](AppBuilder::businesses_created_count)
     /// - [`businesses_created_logo_urls`](AppBuilder::businesses_created_logo_urls)
     /// - [`businesses_with_recent_sales_count`](AppBuilder::businesses_with_recent_sales_count)
+    /// - [`created_at`](AppBuilder::created_at)
     /// - [`creator`](AppBuilder::creator)
     /// - [`domain_id`](AppBuilder::domain_id)
     /// - [`domains`](AppBuilder::domains)
@@ -538,6 +548,9 @@ impl AppBuilder {
                 .businesses_with_recent_sales_count
                 .ok_or_else(|| BuildError::missing_field("businesses_with_recent_sales_count"))?,
             category: self.category,
+            created_at: self
+                .created_at
+                .ok_or_else(|| BuildError::missing_field("created_at"))?,
             creator: self
                 .creator
                 .ok_or_else(|| BuildError::missing_field("creator"))?,
