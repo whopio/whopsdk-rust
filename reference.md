@@ -29656,7 +29656,7 @@ async fn main() {
 <dl>
 <dd>
 
-**metadata:** `Option<std::collections::HashMap<String, String>>` — Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+**metadata:** `Option<std::collections::HashMap<String, String>>` — Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>
@@ -29993,7 +29993,7 @@ async fn main() {
 <dl>
 <dd>
 
-**metadata:** `Option<std::collections::HashMap<String, String>>` — Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+**metadata:** `Option<std::collections::HashMap<String, Option<String>>>` — An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>
@@ -33486,7 +33486,7 @@ async fn main() {
 <dl>
 <dd>
 
-**metadata:** `Option<std::collections::HashMap<String, serde_json::Value>>` — Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.
+**metadata:** `Option<std::collections::HashMap<String, serde_json::Value>>` — Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>

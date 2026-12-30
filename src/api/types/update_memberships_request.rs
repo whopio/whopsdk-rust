@@ -16,7 +16,7 @@ pub struct UpdateMembershipsRequest {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub current_period_end: Option<DateTime<FixedOffset>>,
-    /// Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.
+    /// Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<HashMap<String, serde_json::Value>>,
     /// The ID of a payment method the customer has saved with your account. Future renewals charge it, and an open past-due payment is retried on it right away. Requires the `member:payment_methods:manage` permission.

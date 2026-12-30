@@ -34,9 +34,9 @@ pub struct UpdateInvoicesRequest {
     /// A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub memo: Option<String>,
-    /// Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+    /// An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<HashMap<String, String>>,
+    pub metadata: Option<HashMap<String, Option<String>>>,
     /// The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payment_method_configuration: Option<UpdateInvoicesRequestPaymentMethodConfiguration>,
@@ -76,7 +76,7 @@ pub struct UpdateInvoicesRequestBuilder {
     mailing_address_id: Option<String>,
     member_id: Option<String>,
     memo: Option<String>,
-    metadata: Option<HashMap<String, String>>,
+    metadata: Option<HashMap<String, Option<String>>>,
     payment_method_configuration: Option<UpdateInvoicesRequestPaymentMethodConfiguration>,
     payment_method_id: Option<String>,
     recipient_emails: Option<Vec<String>>,
@@ -136,7 +136,7 @@ impl UpdateInvoicesRequestBuilder {
         self
     }
 
-    pub fn metadata(mut self, value: HashMap<String, String>) -> Self {
+    pub fn metadata(mut self, value: HashMap<String, Option<String>>) -> Self {
         self.metadata = Some(value);
         self
     }
