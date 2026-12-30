@@ -15,7 +15,7 @@ pub enum LedgerActivityResource {
 
     LedgerActivityResourceAccountReference(LedgerActivityResourceAccountReference),
 
-    LedgerActivityResourceAuthorizedAt(LedgerActivityResourceAuthorizedAt),
+    LedgerActivityResourceAuthorizationMethod(LedgerActivityResourceAuthorizationMethod),
 }
 
 impl LedgerActivityResource {
@@ -43,8 +43,8 @@ impl LedgerActivityResource {
         matches!(self, Self::LedgerActivityResourceAccountReference(_))
     }
 
-    pub fn is_ledger_activity_resource_authorized_at(&self) -> bool {
-        matches!(self, Self::LedgerActivityResourceAuthorizedAt(_))
+    pub fn is_ledger_activity_resource_authorization_method(&self) -> bool {
+        matches!(self, Self::LedgerActivityResourceAuthorizationMethod(_))
     }
 
     pub fn as_ledger_activity_resource_logo_url(&self) -> Option<&LedgerActivityResourceLogoUrl> {
@@ -135,20 +135,20 @@ impl LedgerActivityResource {
         }
     }
 
-    pub fn as_ledger_activity_resource_authorized_at(
+    pub fn as_ledger_activity_resource_authorization_method(
         &self,
-    ) -> Option<&LedgerActivityResourceAuthorizedAt> {
+    ) -> Option<&LedgerActivityResourceAuthorizationMethod> {
         match self {
-            Self::LedgerActivityResourceAuthorizedAt(value) => Some(value),
+            Self::LedgerActivityResourceAuthorizationMethod(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_ledger_activity_resource_authorized_at(
+    pub fn into_ledger_activity_resource_authorization_method(
         self,
-    ) -> Option<LedgerActivityResourceAuthorizedAt> {
+    ) -> Option<LedgerActivityResourceAuthorizationMethod> {
         match self {
-            Self::LedgerActivityResourceAuthorizedAt(value) => Some(value),
+            Self::LedgerActivityResourceAuthorizationMethod(value) => Some(value),
             _ => None,
         }
     }
@@ -187,7 +187,7 @@ impl fmt::Display for LedgerActivityResource {
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
-            Self::LedgerActivityResourceAuthorizedAt(value) => write!(
+            Self::LedgerActivityResourceAuthorizationMethod(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

@@ -26,6 +26,7 @@ impl CardTransactionsClient {
     /// * `status` - Return only transactions with this status.
     /// * `created_after` - Return only transactions authorized at or after this ISO 8601 timestamp.
     /// * `created_before` - Return only transactions authorized at or before this ISO 8601 timestamp.
+    /// * `merchant_external_id` - Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
     /// * `order` - The field to sort by. Defaults to `created_at`.
     /// * `direction` - The sort direction. Defaults to `desc`.
     /// * `first` - Number of results to return from the start of the range.
@@ -62,6 +63,7 @@ impl CardTransactionsClient {
     ///                 status: None,
     ///                 created_after: None,
     ///                 created_before: None,
+    ///                 merchant_external_id: None,
     ///                 order: None,
     ///                 direction: None,
     ///                 first: None,
@@ -105,6 +107,7 @@ impl CardTransactionsClient {
                     .serialize("status", request.status.clone())
                     .string("created_after", request.created_after.clone())
                     .string("created_before", request.created_before.clone())
+                    .string("merchant_external_id", request.merchant_external_id.clone())
                     .serialize("order", request.order.clone())
                     .serialize("direction", request.direction.clone())
                     .int("first", request.first.clone())
@@ -132,6 +135,7 @@ impl CardTransactionsClient {
             .serialize("status", request.status.clone())
             .string("created_after", request.created_after.clone())
             .string("created_before", request.created_before.clone())
+            .string("merchant_external_id", request.merchant_external_id.clone())
             .serialize("order", request.order.clone())
             .serialize("direction", request.direction.clone())
             .int("first", request.first.clone())

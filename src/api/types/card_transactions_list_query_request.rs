@@ -27,6 +27,9 @@ pub struct CardTransactionsListQueryRequest {
     /// Return only transactions authorized at or before this ISO 8601 timestamp.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created_before: Option<String>,
+    /// Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merchant_external_id: Option<String>,
     /// The field to sort by. Defaults to `created_at`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<ListCardTransactionsRequestOrder>,
@@ -64,6 +67,7 @@ pub struct CardTransactionsListQueryRequestBuilder {
     status: Option<ListCardTransactionsRequestStatus>,
     created_after: Option<String>,
     created_before: Option<String>,
+    merchant_external_id: Option<String>,
     order: Option<ListCardTransactionsRequestOrder>,
     direction: Option<ListCardTransactionsRequestDirection>,
     first: Option<i64>,
@@ -110,6 +114,11 @@ impl CardTransactionsListQueryRequestBuilder {
 
     pub fn created_before(mut self, value: impl Into<String>) -> Self {
         self.created_before = Some(value.into());
+        self
+    }
+
+    pub fn merchant_external_id(mut self, value: impl Into<String>) -> Self {
+        self.merchant_external_id = Some(value.into());
         self
     }
 
@@ -164,6 +173,7 @@ impl CardTransactionsListQueryRequestBuilder {
             status: self.status,
             created_after: self.created_after,
             created_before: self.created_before,
+            merchant_external_id: self.merchant_external_id,
             order: self.order,
             direction: self.direction,
             first: self.first,

@@ -10,7 +10,7 @@ pub struct PostCardTransactionCreatedPayload {
     /// The dated API version (Api-Version-Date) the payload is serialized to
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_version_date: Option<String>,
-    pub data: CardTransaction,
+    pub data: PostCardTransactionCreatedPayloadData,
     /// A unique ID for every single webhook request
     #[serde(default)]
     pub id: String,
@@ -37,7 +37,7 @@ pub struct PostCardTransactionCreatedPayloadBuilder {
     account_id: Option<String>,
     api_version: Option<PostCardTransactionCreatedPayloadApiVersion>,
     api_version_date: Option<String>,
-    data: Option<CardTransaction>,
+    data: Option<PostCardTransactionCreatedPayloadData>,
     id: Option<String>,
     previous_attributes: Option<HashMap<String, serde_json::Value>>,
     timestamp: Option<DateTime<FixedOffset>>,
@@ -60,7 +60,7 @@ impl PostCardTransactionCreatedPayloadBuilder {
         self
     }
 
-    pub fn data(mut self, value: CardTransaction) -> Self {
+    pub fn data(mut self, value: PostCardTransactionCreatedPayloadData) -> Self {
         self.data = Some(value);
         self
     }

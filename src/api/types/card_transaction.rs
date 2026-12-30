@@ -2,9 +2,21 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct CardTransaction {
+    /// How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub authorization_method: Option<CardTransactionAuthorizationMethod>,
+    /// Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub authorized_amount: Option<Money>,
     /// The card this transaction was charged to, prefixed `icrd_`.
     #[serde(default)]
     pub card_id: String,
+    /// Last four digits of the card this transaction was charged to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_last4: Option<String>,
+    /// Name of the card this transaction was charged to. Null when the card has no name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub card_name: Option<String>,
     /// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cardholder_id: Option<String>,
@@ -44,6 +56,15 @@ pub struct CardTransaction {
     /// Four-digit ISO 18245 merchant category code (MCC).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merchant_category_code: Option<String>,
+    /// City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merchant_city: Option<String>,
+    /// Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merchant_country: Option<String>,
+    /// The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merchant_external_id: Option<String>,
     /// URL of the enriched merchant logo. Null when no logo was matched.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merchant_icon_url: Option<String>,
@@ -53,6 +74,9 @@ pub struct CardTransaction {
     /// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub posted_at: Option<String>,
+    /// Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub statement_descriptor: Option<String>,
     /// Current status of the transaction.
     pub status: CardTransactionStatus,
     /// The kind of card transaction. Always `spend` today.
@@ -62,6 +86,9 @@ pub struct CardTransaction {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers::option")]
     pub usd_amount: Option<f64>,
+    /// Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wallet_name: Option<String>,
 }
 
 impl CardTransaction {
@@ -73,7 +100,11 @@ impl CardTransaction {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct CardTransactionBuilder {
+    authorization_method: Option<CardTransactionAuthorizationMethod>,
+    authorized_amount: Option<Money>,
     card_id: Option<String>,
+    card_last4: Option<String>,
+    card_name: Option<String>,
     cardholder_id: Option<String>,
     cashback_usd_amount: Option<f64>,
     created_at: Option<String>,
@@ -85,17 +116,42 @@ pub struct CardTransactionBuilder {
     local_amount: Option<f64>,
     merchant_category: Option<String>,
     merchant_category_code: Option<String>,
+    merchant_city: Option<String>,
+    merchant_country: Option<String>,
+    merchant_external_id: Option<String>,
     merchant_icon_url: Option<String>,
     merchant_name: Option<String>,
     posted_at: Option<String>,
+    statement_descriptor: Option<String>,
     status: Option<CardTransactionStatus>,
     transaction_type: Option<CardTransactionTransactionType>,
     usd_amount: Option<f64>,
+    wallet_name: Option<String>,
 }
 
 impl CardTransactionBuilder {
+    pub fn authorization_method(mut self, value: CardTransactionAuthorizationMethod) -> Self {
+        self.authorization_method = Some(value);
+        self
+    }
+
+    pub fn authorized_amount(mut self, value: Money) -> Self {
+        self.authorized_amount = Some(value);
+        self
+    }
+
     pub fn card_id(mut self, value: impl Into<String>) -> Self {
         self.card_id = Some(value.into());
+        self
+    }
+
+    pub fn card_last4(mut self, value: impl Into<String>) -> Self {
+        self.card_last4 = Some(value.into());
+        self
+    }
+
+    pub fn card_name(mut self, value: impl Into<String>) -> Self {
+        self.card_name = Some(value.into());
         self
     }
 
@@ -154,6 +210,21 @@ impl CardTransactionBuilder {
         self
     }
 
+    pub fn merchant_city(mut self, value: impl Into<String>) -> Self {
+        self.merchant_city = Some(value.into());
+        self
+    }
+
+    pub fn merchant_country(mut self, value: impl Into<String>) -> Self {
+        self.merchant_country = Some(value.into());
+        self
+    }
+
+    pub fn merchant_external_id(mut self, value: impl Into<String>) -> Self {
+        self.merchant_external_id = Some(value.into());
+        self
+    }
+
     pub fn merchant_icon_url(mut self, value: impl Into<String>) -> Self {
         self.merchant_icon_url = Some(value.into());
         self
@@ -166,6 +237,11 @@ impl CardTransactionBuilder {
 
     pub fn posted_at(mut self, value: impl Into<String>) -> Self {
         self.posted_at = Some(value.into());
+        self
+    }
+
+    pub fn statement_descriptor(mut self, value: impl Into<String>) -> Self {
+        self.statement_descriptor = Some(value.into());
         self
     }
 
@@ -184,6 +260,11 @@ impl CardTransactionBuilder {
         self
     }
 
+    pub fn wallet_name(mut self, value: impl Into<String>) -> Self {
+        self.wallet_name = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`CardTransaction`].
     /// This method will fail if any of the following fields are not set:
     /// - [`card_id`](CardTransactionBuilder::card_id)
@@ -194,9 +275,13 @@ impl CardTransactionBuilder {
     /// - [`transaction_type`](CardTransactionBuilder::transaction_type)
     pub fn build(self) -> Result<CardTransaction, BuildError> {
         Ok(CardTransaction {
+            authorization_method: self.authorization_method,
+            authorized_amount: self.authorized_amount,
             card_id: self
                 .card_id
                 .ok_or_else(|| BuildError::missing_field("card_id"))?,
+            card_last4: self.card_last4,
+            card_name: self.card_name,
             cardholder_id: self.cardholder_id,
             cashback_usd_amount: self.cashback_usd_amount,
             created_at: self
@@ -212,9 +297,13 @@ impl CardTransactionBuilder {
             local_amount: self.local_amount,
             merchant_category: self.merchant_category,
             merchant_category_code: self.merchant_category_code,
+            merchant_city: self.merchant_city,
+            merchant_country: self.merchant_country,
+            merchant_external_id: self.merchant_external_id,
             merchant_icon_url: self.merchant_icon_url,
             merchant_name: self.merchant_name,
             posted_at: self.posted_at,
+            statement_descriptor: self.statement_descriptor,
             status: self
                 .status
                 .ok_or_else(|| BuildError::missing_field("status"))?,
@@ -222,6 +311,7 @@ impl CardTransactionBuilder {
                 .transaction_type
                 .ok_or_else(|| BuildError::missing_field("transaction_type"))?,
             usd_amount: self.usd_amount,
+            wallet_name: self.wallet_name,
         })
     }
 }

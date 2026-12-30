@@ -14094,7 +14094,7 @@ async fn main() {
 </details>
 
 ## CardTransactions
-<details><summary><code>client.card_transactions.<a href="/src/api/resources/card_transactions/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListCardTransactionsRequestStatus&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListCardTransactionsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListCardTransactionsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListCardTransactionsResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.card_transactions.<a href="/src/api/resources/card_transactions/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, user_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListCardTransactionsRequestStatus&gt;&gt;, created_after: Option&lt;Option&lt;String&gt;&gt;, created_before: Option&lt;Option&lt;String&gt;&gt;, merchant_external_id: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListCardTransactionsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListCardTransactionsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListCardTransactionsResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -14142,6 +14142,7 @@ async fn main() {
                 status: None,
                 created_after: None,
                 created_before: None,
+                merchant_external_id: None,
                 order: None,
                 direction: None,
                 first: None,
@@ -14224,6 +14225,14 @@ async fn main() {
 <dd>
 
 **created_before:** `Option<String>` — Return only transactions authorized at or before this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merchant_external_id:** `Option<String>` — Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
     
 </dd>
 </dl>
