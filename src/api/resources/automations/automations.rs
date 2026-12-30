@@ -65,7 +65,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -210,7 +210,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -264,7 +264,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -318,7 +318,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -382,7 +382,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -401,7 +401,7 @@ impl AutomationsClient {
             .await
     }
 
-    /// Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
+    /// Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a `handwritten_card` step also requires `payment:manage`.
     ///
     /// # Arguments
     ///
@@ -436,7 +436,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -455,7 +455,7 @@ impl AutomationsClient {
             .await
     }
 
-    /// Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll.
+    /// Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll. An automation with a `handwritten_card` step also requires `payment:manage`.
     ///
     /// # Arguments
     ///
@@ -502,7 +502,7 @@ impl AutomationsClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self

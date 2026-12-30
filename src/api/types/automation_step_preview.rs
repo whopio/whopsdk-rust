@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AutomationStepPreview {
-    /// The step's action type: `email`, `message` or `logic_branch`.
+    /// The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`.
     pub action_type: AutomationStepPreviewActionType,
     #[serde(default)]
     pub attachments: Vec<File>,
@@ -23,7 +23,7 @@ pub struct AutomationStepPreview {
     /// The email's subject. `null` unless an `email` step sends.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
-    /// The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
+    /// The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
 }

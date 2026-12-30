@@ -9,6 +9,8 @@ pub enum AutomationStepConfig {
 
     AutomationStepMessageConfig(AutomationStepMessageConfig),
 
+    AutomationStepHandwrittenCardConfig(AutomationStepHandwrittenCardConfig),
+
     AutomationStepBranchConfig(AutomationStepBranchConfig),
 }
 
@@ -23,6 +25,10 @@ impl AutomationStepConfig {
 
     pub fn is_automation_step_message_config(&self) -> bool {
         matches!(self, Self::AutomationStepMessageConfig(_))
+    }
+
+    pub fn is_automation_step_handwritten_card_config(&self) -> bool {
+        matches!(self, Self::AutomationStepHandwrittenCardConfig(_))
     }
 
     pub fn is_automation_step_branch_config(&self) -> bool {
@@ -71,6 +77,24 @@ impl AutomationStepConfig {
         }
     }
 
+    pub fn as_automation_step_handwritten_card_config(
+        &self,
+    ) -> Option<&AutomationStepHandwrittenCardConfig> {
+        match self {
+            Self::AutomationStepHandwrittenCardConfig(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_automation_step_handwritten_card_config(
+        self,
+    ) -> Option<AutomationStepHandwrittenCardConfig> {
+        match self {
+            Self::AutomationStepHandwrittenCardConfig(value) => Some(value),
+            _ => None,
+        }
+    }
+
     pub fn as_automation_step_branch_config(&self) -> Option<&AutomationStepBranchConfig> {
         match self {
             Self::AutomationStepBranchConfig(value) => Some(value),
@@ -100,6 +124,11 @@ impl fmt::Display for AutomationStepConfig {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::AutomationStepMessageConfig(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::AutomationStepHandwrittenCardConfig(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

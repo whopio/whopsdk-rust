@@ -17,6 +17,9 @@ pub struct CreateMessagesRequest {
     /// Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email_address: Option<String>,
+    /// Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub external_message: Option<CreateMessagesRequestExternalMessage>,
     /// Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gifs: Option<Vec<CreateMessagesRequestGifsItem>>,
@@ -47,6 +50,7 @@ pub struct CreateMessagesRequestBuilder {
     channel_id: Option<String>,
     content: Option<String>,
     email_address: Option<String>,
+    external_message: Option<CreateMessagesRequestExternalMessage>,
     gifs: Option<Vec<CreateMessagesRequestGifsItem>>,
     id: Option<String>,
     link_previews: Option<Vec<CreateMessagesRequestLinkPreviewsItem>>,
@@ -77,6 +81,11 @@ impl CreateMessagesRequestBuilder {
 
     pub fn email_address(mut self, value: impl Into<String>) -> Self {
         self.email_address = Some(value.into());
+        self
+    }
+
+    pub fn external_message(mut self, value: CreateMessagesRequestExternalMessage) -> Self {
+        self.external_message = Some(value);
         self
     }
 
@@ -120,6 +129,7 @@ impl CreateMessagesRequestBuilder {
                 .content
                 .ok_or_else(|| BuildError::missing_field("content"))?,
             email_address: self.email_address,
+            external_message: self.external_message,
             gifs: self.gifs,
             id: self.id,
             link_previews: self.link_previews,

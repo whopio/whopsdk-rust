@@ -91,7 +91,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -252,6 +252,7 @@ impl MessagesClient {
     ///                 attachments: None,
     ///                 auto_detect_links: None,
     ///                 email_address: None,
+    ///                 external_message: None,
     ///                 gifs: None,
     ///                 id: None,
     ///                 link_previews: None,
@@ -272,7 +273,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -364,7 +365,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -524,7 +525,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -579,7 +580,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -643,7 +644,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -697,7 +698,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -761,7 +762,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -830,7 +831,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -960,7 +961,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -1024,7 +1025,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -1088,7 +1089,7 @@ impl MessagesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self

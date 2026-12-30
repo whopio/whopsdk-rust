@@ -72,6 +72,10 @@ pub struct UpdateAccountPreferencesRequest {
     /// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub feedback_options: Option<Vec<UpdatePreferencesRequestFeedbackOptionsItem>>,
+    /// How the account pays for handwritten cards, replaced as a whole.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub handwritten_cards_payment_method:
+        Option<UpdatePreferencesRequestHandwrittenCardsPaymentMethod>,
     /// Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub invoice_reminder_emails: Option<bool>,
@@ -137,6 +141,7 @@ pub struct UpdateAccountPreferencesRequestBuilder {
         Option<UpdatePreferencesRequestEconomicIntelligenceDurationKey>,
     failed_payment_emails: Option<bool>,
     feedback_options: Option<Vec<UpdatePreferencesRequestFeedbackOptionsItem>>,
+    handwritten_cards_payment_method: Option<UpdatePreferencesRequestHandwrittenCardsPaymentMethod>,
     invoice_reminder_emails: Option<bool>,
     merchant_of_record: Option<UpdatePreferencesRequestMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
@@ -280,6 +285,14 @@ impl UpdateAccountPreferencesRequestBuilder {
         self
     }
 
+    pub fn handwritten_cards_payment_method(
+        mut self,
+        value: UpdatePreferencesRequestHandwrittenCardsPaymentMethod,
+    ) -> Self {
+        self.handwritten_cards_payment_method = Some(value);
+        self
+    }
+
     pub fn invoice_reminder_emails(mut self, value: bool) -> Self {
         self.invoice_reminder_emails = Some(value);
         self
@@ -362,6 +375,7 @@ impl UpdateAccountPreferencesRequestBuilder {
             economic_intelligence_duration_key: self.economic_intelligence_duration_key,
             failed_payment_emails: self.failed_payment_emails,
             feedback_options: self.feedback_options,
+            handwritten_cards_payment_method: self.handwritten_cards_payment_method,
             invoice_reminder_emails: self.invoice_reminder_emails,
             merchant_of_record: self.merchant_of_record,
             off_session_payment_rules: self.off_session_payment_rules,

@@ -99,6 +99,10 @@ pub struct RetrievePreferencesResponse {
     /// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
     #[serde(default)]
     pub feedback_options: Vec<RetrievePreferencesResponseFeedbackOptionsItem>,
+    /// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub handwritten_cards_payment_method:
+        Option<RetrievePreferencesResponseHandwrittenCardsPaymentMethod>,
     /// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
     #[serde(default)]
     pub invoice_reminder_emails: bool,
@@ -177,6 +181,8 @@ pub struct RetrievePreferencesResponseBuilder {
         Option<RetrievePreferencesResponseEconomicIntelligencePreviousPeriod>,
     failed_payment_emails: Option<bool>,
     feedback_options: Option<Vec<RetrievePreferencesResponseFeedbackOptionsItem>>,
+    handwritten_cards_payment_method:
+        Option<RetrievePreferencesResponseHandwrittenCardsPaymentMethod>,
     invoice_reminder_emails: Option<bool>,
     merchant_of_record: Option<RetrievePreferencesResponseMerchantOfRecord>,
     off_session_payment_rules: Option<bool>,
@@ -372,6 +378,14 @@ impl RetrievePreferencesResponseBuilder {
         self
     }
 
+    pub fn handwritten_cards_payment_method(
+        mut self,
+        value: RetrievePreferencesResponseHandwrittenCardsPaymentMethod,
+    ) -> Self {
+        self.handwritten_cards_payment_method = Some(value);
+        self
+    }
+
     pub fn invoice_reminder_emails(mut self, value: bool) -> Self {
         self.invoice_reminder_emails = Some(value);
         self
@@ -550,6 +564,7 @@ impl RetrievePreferencesResponseBuilder {
             feedback_options: self
                 .feedback_options
                 .ok_or_else(|| BuildError::missing_field("feedback_options"))?,
+            handwritten_cards_payment_method: self.handwritten_cards_payment_method,
             invoice_reminder_emails: self
                 .invoice_reminder_emails
                 .ok_or_else(|| BuildError::missing_field("invoice_reminder_emails"))?,

@@ -61,7 +61,7 @@ impl AuthorizedRolesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -199,7 +199,7 @@ impl AuthorizedRolesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -256,7 +256,7 @@ impl AuthorizedRolesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -313,7 +313,7 @@ impl AuthorizedRolesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
@@ -377,7 +377,7 @@ impl AuthorizedRolesClient {
             let mut o = options.unwrap_or_default();
             o.additional_headers
                 .entry("Api-Version-Date".to_string())
-                .or_insert_with(|| "2026-12-23".to_string());
+                .or_insert_with(|| "2026-12-25".to_string());
             Some(o)
         };
         let base_url = self
