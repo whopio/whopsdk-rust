@@ -152,4 +152,72 @@ impl MailingAddressesClient {
             None, // Start with no cursor
         )
     }
+
+    /// Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use whop_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Whop::new(config).expect("Failed to build client");
+    ///     client
+    ///         .mailing_addresses
+    ///         .create(
+    ///             &CreateMailingAddressesRequest {
+    ///                 city: "San Francisco".to_string(),
+    ///                 country: "US".to_string(),
+    ///                 line1: "500 Howard St".to_string(),
+    ///                 member_id: "mber_xxxxxxxxxxxxx".to_string(),
+    ///                 line2: None,
+    ///                 name: None,
+    ///                 postal_code: None,
+    ///                 state: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create(
+        &self,
+        request: &CreateMailingAddressesRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<MailingAddress, ApiError> {
+        let options = {
+            let mut o = options.unwrap_or_default();
+            o.additional_headers
+                .entry("Api-Version-Date".to_string())
+                .or_insert_with(|| "2026-12-30".to_string());
+            Some(o)
+        };
+        let base_url = self
+            .http_client
+            .config()
+            .service_url(|environment| environment.api_url());
+        self.http_client
+            .execute_request_with_base_url(
+                base_url,
+                Method::POST,
+                "mailing_addresses",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
 }

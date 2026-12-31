@@ -31834,6 +31834,141 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.mailing_addresses.<a href="/src/api/resources/mailing_addresses/client.rs">create</a>(request: CreateMailingAddressesRequest) -> Result&lt;MailingAddress, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .mailing_addresses
+        .create(
+            &CreateMailingAddressesRequest {
+                city: "San Francisco".to_string(),
+                country: "US".to_string(),
+                line1: "500 Howard St".to_string(),
+                member_id: "mber_xxxxxxxxxxxxx".to_string(),
+                line2: None,
+                name: None,
+                postal_code: None,
+                state: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**city:** `String` — City name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**country:** `String` — ISO 3166-1 alpha-2 country code, such as `US`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line1:** `String` — First line of the street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line2:** `Option<Option<String>>` — Second line of the street address, such as an apartment or suite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**member_id:** `String` — The member the address is for, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Option<Option<String>>` — The recipient's full name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postal_code:** `Option<Option<String>>` — Postal or ZIP code. Required in countries that use one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state:** `Option<Option<String>>` — State, province, or region code, such as `CA`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.<a href="/src/api/resources/media/client.rs">generate</a>(request: GenerateMediaRequest) -> Result&lt;MediaAsset, ApiError&gt;</code></summary>
 <dl>
