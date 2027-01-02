@@ -19,6 +19,9 @@ pub struct AdStat {
     /// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
     #[serde(default)]
     pub clicks: i64,
+    /// Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.
+    #[serde(default)]
+    pub comments: i64,
     /// The cost cap the runner last reported for the ad. `null` when it reported none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cost_cap: Option<Money>,
@@ -28,6 +31,12 @@ pub struct AdStat {
     /// The ad's impressions in the hour.
     #[serde(default)]
     pub impressions: i64,
+    /// Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.
+    #[serde(default)]
+    pub likes: i64,
+    /// Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.
+    #[serde(default)]
+    pub shares: i64,
     /// The spend recorded for the ad in the hour, exactly as reported.
     #[serde(default)]
     pub spend: Money,
@@ -48,9 +57,12 @@ pub struct AdStatBuilder {
     bid_cap: Option<Money>,
     breakdowns: Option<Vec<AdStatBreakdown>>,
     clicks: Option<i64>,
+    comments: Option<i64>,
     cost_cap: Option<Money>,
     hour_started_at: Option<String>,
     impressions: Option<i64>,
+    likes: Option<i64>,
+    shares: Option<i64>,
     spend: Option<Money>,
 }
 
@@ -85,6 +97,11 @@ impl AdStatBuilder {
         self
     }
 
+    pub fn comments(mut self, value: i64) -> Self {
+        self.comments = Some(value);
+        self
+    }
+
     pub fn cost_cap(mut self, value: Money) -> Self {
         self.cost_cap = Some(value);
         self
@@ -100,6 +117,16 @@ impl AdStatBuilder {
         self
     }
 
+    pub fn likes(mut self, value: i64) -> Self {
+        self.likes = Some(value);
+        self
+    }
+
+    pub fn shares(mut self, value: i64) -> Self {
+        self.shares = Some(value);
+        self
+    }
+
     pub fn spend(mut self, value: Money) -> Self {
         self.spend = Some(value);
         self
@@ -112,8 +139,11 @@ impl AdStatBuilder {
     /// - [`ad_id`](AdStatBuilder::ad_id)
     /// - [`breakdowns`](AdStatBuilder::breakdowns)
     /// - [`clicks`](AdStatBuilder::clicks)
+    /// - [`comments`](AdStatBuilder::comments)
     /// - [`hour_started_at`](AdStatBuilder::hour_started_at)
     /// - [`impressions`](AdStatBuilder::impressions)
+    /// - [`likes`](AdStatBuilder::likes)
+    /// - [`shares`](AdStatBuilder::shares)
     /// - [`spend`](AdStatBuilder::spend)
     pub fn build(self) -> Result<AdStat, BuildError> {
         Ok(AdStat {
@@ -133,6 +163,9 @@ impl AdStatBuilder {
             clicks: self
                 .clicks
                 .ok_or_else(|| BuildError::missing_field("clicks"))?,
+            comments: self
+                .comments
+                .ok_or_else(|| BuildError::missing_field("comments"))?,
             cost_cap: self.cost_cap,
             hour_started_at: self
                 .hour_started_at
@@ -140,6 +173,12 @@ impl AdStatBuilder {
             impressions: self
                 .impressions
                 .ok_or_else(|| BuildError::missing_field("impressions"))?,
+            likes: self
+                .likes
+                .ok_or_else(|| BuildError::missing_field("likes"))?,
+            shares: self
+                .shares
+                .ok_or_else(|| BuildError::missing_field("shares"))?,
             spend: self
                 .spend
                 .ok_or_else(|| BuildError::missing_field("spend"))?,

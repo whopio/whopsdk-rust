@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct AccountPartner {
     #[serde(default)]
     pub badges: Vec<UserBadge>,
-    /// Email address for contacting the partner. Null when the partner has not added their own email address.
+    /// Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
     /// User ID, prefixed `user_`.
@@ -16,7 +16,7 @@ pub struct AccountPartner {
     /// Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
     #[serde(default)]
     pub profile_picture: UserProfilePicture,
-    /// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.
+    /// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub referring_account: Option<AccountSummary>,
     /// Public username.

@@ -619,6 +619,8 @@ src/api/types/accounts_update_accounts_request_payment_controls_reserve_amount.r
 src/api/types/accounts_update_accounts_request_payment_controls_reserve_amount_currency.rs
 src/api/types/accounts_update_accounts_request_payment_controls_reserve_set_by.rs
 src/api/types/accounts_update_accounts_request_payment_controls_resolution_center_auto_refund.rs
+src/api/types/accounts_update_accounts_request_payment_controls_withdrawal_schedule.rs
+src/api/types/accounts_update_accounts_request_payment_controls_withdrawal_schedule_frequency.rs
 src/api/types/accounts_update_accounts_request_privacy_policy.rs
 src/api/types/accounts_update_accounts_request_return_policy.rs
 src/api/types/accounts_update_accounts_request_shipping_policy.rs
@@ -870,8 +872,11 @@ src/api/types/ads_report_stats_ads_request_breakdowns_item.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_dimension.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_impressions.rs
 src/api/types/ads_report_stats_ads_request_breakdowns_item_spend.rs
+src/api/types/ads_report_stats_ads_request_comments.rs
 src/api/types/ads_report_stats_ads_request_cost_cap.rs
 src/api/types/ads_report_stats_ads_request_impressions.rs
+src/api/types/ads_report_stats_ads_request_likes.rs
+src/api/types/ads_report_stats_ads_request_shares.rs
 src/api/types/ads_report_stats_ads_request_spend.rs
 src/api/types/ads_retrieve_ads_request_attribution_model.rs
 src/api/types/ads_retrieve_query_request.rs
@@ -2541,6 +2546,7 @@ src/api/types/member_user.rs
 src/api/types/members_ban_members_request_reason.rs
 src/api/types/members_list_members_request_access_level.rs
 src/api/types/members_list_members_request_direction.rs
+src/api/types/members_list_members_request_invoice_statuses_item.rs
 src/api/types/members_list_members_request_membership_status.rs
 src/api/types/members_list_members_request_most_recent_actions_item.rs
 src/api/types/members_list_members_request_order.rs
@@ -3022,6 +3028,7 @@ src/api/types/payment_pdf.rs
 src/api/types/payment_processing_details.rs
 src/api/types/payment_providers.rs
 src/api/types/payment_qr.rs
+src/api/types/payment_qr_qr_format.rs
 src/api/types/payment_quote.rs
 src/api/types/payment_quote_line_item.rs
 src/api/types/payment_quote_located_by.rs

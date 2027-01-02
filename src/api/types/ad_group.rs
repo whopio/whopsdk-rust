@@ -43,6 +43,10 @@ pub struct AdGroup {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub clicks: f64,
+    /// Comments on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub comments: f64,
     /// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -179,6 +183,10 @@ pub struct AdGroup {
     /// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub learning_progress: Option<AdGroupLearningProgress>,
+    /// Likes on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub likes: f64,
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -227,6 +235,10 @@ pub struct AdGroup {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub schedules: f64,
+    /// Shares of the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub shares: f64,
     /// The amount charged, in spend_currency.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -292,6 +304,7 @@ pub struct AdGroupBuilder {
     budget_type: Option<AdGroupBudgetType>,
     click_through_rate: Option<f64>,
     clicks: Option<f64>,
+    comments: Option<f64>,
     completed_registration_value: Option<f64>,
     completed_registrations: Option<f64>,
     contact_value: Option<f64>,
@@ -328,6 +341,7 @@ pub struct AdGroupBuilder {
     lead_value: Option<f64>,
     leads: Option<f64>,
     learning_progress: Option<AdGroupLearningProgress>,
+    likes: Option<f64>,
     link_clicks: Option<f64>,
     medium: Option<AdGroupMedium>,
     next_schedule_change_at: Option<String>,
@@ -341,6 +355,7 @@ pub struct AdGroupBuilder {
     return_on_ad_spend: Option<f64>,
     schedule_value: Option<f64>,
     schedules: Option<f64>,
+    shares: Option<f64>,
     spend: Option<f64>,
     spend_currency: Option<String>,
     starts_at: Option<String>,
@@ -408,6 +423,11 @@ impl AdGroupBuilder {
 
     pub fn clicks(mut self, value: f64) -> Self {
         self.clicks = Some(value);
+        self
+    }
+
+    pub fn comments(mut self, value: f64) -> Self {
+        self.comments = Some(value);
         self
     }
 
@@ -591,6 +611,11 @@ impl AdGroupBuilder {
         self
     }
 
+    pub fn likes(mut self, value: f64) -> Self {
+        self.likes = Some(value);
+        self
+    }
+
     pub fn link_clicks(mut self, value: f64) -> Self {
         self.link_clicks = Some(value);
         self
@@ -653,6 +678,11 @@ impl AdGroupBuilder {
 
     pub fn schedules(mut self, value: f64) -> Self {
         self.schedules = Some(value);
+        self
+    }
+
+    pub fn shares(mut self, value: f64) -> Self {
+        self.shares = Some(value);
         self
     }
 
@@ -725,6 +755,7 @@ impl AdGroupBuilder {
     /// - [`budget_currency`](AdGroupBuilder::budget_currency)
     /// - [`click_through_rate`](AdGroupBuilder::click_through_rate)
     /// - [`clicks`](AdGroupBuilder::clicks)
+    /// - [`comments`](AdGroupBuilder::comments)
     /// - [`completed_registration_value`](AdGroupBuilder::completed_registration_value)
     /// - [`completed_registrations`](AdGroupBuilder::completed_registrations)
     /// - [`contact_value`](AdGroupBuilder::contact_value)
@@ -744,6 +775,7 @@ impl AdGroupBuilder {
     /// - [`languages`](AdGroupBuilder::languages)
     /// - [`lead_value`](AdGroupBuilder::lead_value)
     /// - [`leads`](AdGroupBuilder::leads)
+    /// - [`likes`](AdGroupBuilder::likes)
     /// - [`link_clicks`](AdGroupBuilder::link_clicks)
     /// - [`purchase_value`](AdGroupBuilder::purchase_value)
     /// - [`purchases`](AdGroupBuilder::purchases)
@@ -752,6 +784,7 @@ impl AdGroupBuilder {
     /// - [`return_on_ad_spend`](AdGroupBuilder::return_on_ad_spend)
     /// - [`schedule_value`](AdGroupBuilder::schedule_value)
     /// - [`schedules`](AdGroupBuilder::schedules)
+    /// - [`shares`](AdGroupBuilder::shares)
     /// - [`spend`](AdGroupBuilder::spend)
     /// - [`status`](AdGroupBuilder::status)
     /// - [`submitted_application_value`](AdGroupBuilder::submitted_application_value)
@@ -787,6 +820,9 @@ impl AdGroupBuilder {
             clicks: self
                 .clicks
                 .ok_or_else(|| BuildError::missing_field("clicks"))?,
+            comments: self
+                .comments
+                .ok_or_else(|| BuildError::missing_field("comments"))?,
             completed_registration_value: self
                 .completed_registration_value
                 .ok_or_else(|| BuildError::missing_field("completed_registration_value"))?,
@@ -859,6 +895,9 @@ impl AdGroupBuilder {
                 .leads
                 .ok_or_else(|| BuildError::missing_field("leads"))?,
             learning_progress: self.learning_progress,
+            likes: self
+                .likes
+                .ok_or_else(|| BuildError::missing_field("likes"))?,
             link_clicks: self
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
@@ -888,6 +927,9 @@ impl AdGroupBuilder {
             schedules: self
                 .schedules
                 .ok_or_else(|| BuildError::missing_field("schedules"))?,
+            shares: self
+                .shares
+                .ok_or_else(|| BuildError::missing_field("shares"))?,
             spend: self
                 .spend
                 .ok_or_else(|| BuildError::missing_field("spend"))?,

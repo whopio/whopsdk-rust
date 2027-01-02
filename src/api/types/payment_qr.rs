@@ -17,12 +17,12 @@ pub struct PaymentQr {
     /// An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
-    /// The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.
+    /// The QR code to show the buyer. `qr_format` says how to show it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub qr_code: Option<String>,
-    /// How `qr_code` is encoded.
+    /// How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub qr_format: Option<String>,
+    pub qr_format: Option<PaymentQrQrFormat>,
 }
 
 impl PaymentQr {
@@ -40,7 +40,7 @@ pub struct PaymentQrBuilder {
     expires_at: Option<String>,
     key: Option<String>,
     qr_code: Option<String>,
-    qr_format: Option<String>,
+    qr_format: Option<PaymentQrQrFormat>,
 }
 
 impl PaymentQrBuilder {
@@ -74,8 +74,8 @@ impl PaymentQrBuilder {
         self
     }
 
-    pub fn qr_format(mut self, value: impl Into<String>) -> Self {
-        self.qr_format = Some(value.into());
+    pub fn qr_format(mut self, value: PaymentQrQrFormat) -> Self {
+        self.qr_format = Some(value);
         self
     }
 

@@ -39,6 +39,7 @@ impl MembersClient {
     /// * `usd_total_spent_min` - Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     /// * `usd_total_spent_max` - Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     /// * `most_recent_actions` - Only return members whose `most_recent_action` is one of these values.
+    /// * `invoice_statuses` - Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
     /// * `membership_status` - `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     /// * `product_ids` - Only return members holding a membership to one of these products, prefixed `prod_`. Unknown IDs match nothing.
     /// * `variant_ids` - Only return members holding a membership on one of these variants, prefixed `plan_`. Unknown IDs match nothing.
@@ -48,7 +49,7 @@ impl MembersClient {
     /// * `metadata` - JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
     /// * `support_status` - Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
     /// * `banned` - `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
-    /// * `query` - Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+    /// * `query` - Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
     /// * `created_after` - Only members who joined after this ISO 8601 timestamp.
     /// * `created_before` - Only members who joined before this ISO 8601 timestamp.
     /// * `order` - Sort field. `most_recent_action_at` and `last_activity_at` place members without one first when ascending and last when descending. `needs_reply` lists customers awaiting a support reply first, ordered by their latest qualifying message. Other members follow in last-activity order. Direction applies within each group. Requires `support_chat:read`.
@@ -98,6 +99,7 @@ impl MembersClient {
     ///                 access_level: None,
     ///                 status: None,
     ///                 most_recent_actions: vec![],
+    ///                 invoice_statuses: vec![],
     ///                 membership_status: None,
     ///                 metadata: None,
     ///                 support_status: None,
@@ -154,6 +156,7 @@ impl MembersClient {
                     .float("usd_total_spent_min", request.usd_total_spent_min.clone())
                     .float("usd_total_spent_max", request.usd_total_spent_max.clone())
                     .serialize_array("most_recent_actions", request.most_recent_actions.clone())
+                    .serialize_array("invoice_statuses", request.invoice_statuses.clone())
                     .serialize("membership_status", request.membership_status.clone())
                     .string_array("product_ids", request.product_ids.clone())
                     .string_array("variant_ids", request.variant_ids.clone())
@@ -199,6 +202,7 @@ impl MembersClient {
             .float("usd_total_spent_min", request.usd_total_spent_min.clone())
             .float("usd_total_spent_max", request.usd_total_spent_max.clone())
             .serialize_array("most_recent_actions", request.most_recent_actions.clone())
+            .serialize_array("invoice_statuses", request.invoice_statuses.clone())
             .serialize("membership_status", request.membership_status.clone())
             .string_array("product_ids", request.product_ids.clone())
             .string_array("variant_ids", request.variant_ids.clone())

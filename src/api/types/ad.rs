@@ -30,6 +30,10 @@ pub struct Ad {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub clicks: f64,
+    /// Comments on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub comments: f64,
     /// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -155,10 +159,17 @@ pub struct Ad {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub leads: f64,
+    /// Likes on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub likes: f64,
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub link_clicks: f64,
+    /// An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub post_url: Option<String>,
     #[serde(default)]
     pub primary_texts: Vec<AdText>,
     /// USD value of pixel-attributed purchases.
@@ -198,6 +209,10 @@ pub struct Ad {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub schedules: f64,
+    /// Shares of the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub shares: f64,
     /// The amount charged, in spend_currency.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -263,6 +278,7 @@ pub struct AdBuilder {
     call_to_action: Option<AdCallToAction>,
     click_through_rate: Option<f64>,
     clicks: Option<f64>,
+    comments: Option<f64>,
     completed_registration_value: Option<f64>,
     completed_registrations: Option<f64>,
     contact_value: Option<f64>,
@@ -296,7 +312,9 @@ pub struct AdBuilder {
     issues: Option<Vec<AdPlatformIssue>>,
     lead_value: Option<f64>,
     leads: Option<f64>,
+    likes: Option<f64>,
     link_clicks: Option<f64>,
+    post_url: Option<String>,
     primary_texts: Option<Vec<AdText>>,
     purchase_value: Option<f64>,
     purchases: Option<f64>,
@@ -308,6 +326,7 @@ pub struct AdBuilder {
     return_on_ad_spend: Option<f64>,
     schedule_value: Option<f64>,
     schedules: Option<f64>,
+    shares: Option<f64>,
     spend: Option<f64>,
     spend_currency: Option<String>,
     status: Option<AdStatus>,
@@ -361,6 +380,11 @@ impl AdBuilder {
 
     pub fn clicks(mut self, value: f64) -> Self {
         self.clicks = Some(value);
+        self
+    }
+
+    pub fn comments(mut self, value: f64) -> Self {
+        self.comments = Some(value);
         self
     }
 
@@ -529,8 +553,18 @@ impl AdBuilder {
         self
     }
 
+    pub fn likes(mut self, value: f64) -> Self {
+        self.likes = Some(value);
+        self
+    }
+
     pub fn link_clicks(mut self, value: f64) -> Self {
         self.link_clicks = Some(value);
+        self
+    }
+
+    pub fn post_url(mut self, value: impl Into<String>) -> Self {
+        self.post_url = Some(value.into());
         self
     }
 
@@ -586,6 +620,11 @@ impl AdBuilder {
 
     pub fn schedules(mut self, value: f64) -> Self {
         self.schedules = Some(value);
+        self
+    }
+
+    pub fn shares(mut self, value: f64) -> Self {
+        self.shares = Some(value);
         self
     }
 
@@ -662,6 +701,7 @@ impl AdBuilder {
     /// - [`added_to_carts`](AdBuilder::added_to_carts)
     /// - [`click_through_rate`](AdBuilder::click_through_rate)
     /// - [`clicks`](AdBuilder::clicks)
+    /// - [`comments`](AdBuilder::comments)
     /// - [`completed_registration_value`](AdBuilder::completed_registration_value)
     /// - [`completed_registrations`](AdBuilder::completed_registrations)
     /// - [`contact_value`](AdBuilder::contact_value)
@@ -682,6 +722,7 @@ impl AdBuilder {
     /// - [`issues`](AdBuilder::issues)
     /// - [`lead_value`](AdBuilder::lead_value)
     /// - [`leads`](AdBuilder::leads)
+    /// - [`likes`](AdBuilder::likes)
     /// - [`link_clicks`](AdBuilder::link_clicks)
     /// - [`primary_texts`](AdBuilder::primary_texts)
     /// - [`purchase_value`](AdBuilder::purchase_value)
@@ -691,6 +732,7 @@ impl AdBuilder {
     /// - [`return_on_ad_spend`](AdBuilder::return_on_ad_spend)
     /// - [`schedule_value`](AdBuilder::schedule_value)
     /// - [`schedules`](AdBuilder::schedules)
+    /// - [`shares`](AdBuilder::shares)
     /// - [`spend`](AdBuilder::spend)
     /// - [`status`](AdBuilder::status)
     /// - [`submitted_application_value`](AdBuilder::submitted_application_value)
@@ -722,6 +764,9 @@ impl AdBuilder {
             clicks: self
                 .clicks
                 .ok_or_else(|| BuildError::missing_field("clicks"))?,
+            comments: self
+                .comments
+                .ok_or_else(|| BuildError::missing_field("comments"))?,
             completed_registration_value: self
                 .completed_registration_value
                 .ok_or_else(|| BuildError::missing_field("completed_registration_value"))?,
@@ -793,9 +838,13 @@ impl AdBuilder {
             leads: self
                 .leads
                 .ok_or_else(|| BuildError::missing_field("leads"))?,
+            likes: self
+                .likes
+                .ok_or_else(|| BuildError::missing_field("likes"))?,
             link_clicks: self
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
+            post_url: self.post_url,
             primary_texts: self
                 .primary_texts
                 .ok_or_else(|| BuildError::missing_field("primary_texts"))?,
@@ -823,6 +872,9 @@ impl AdBuilder {
             schedules: self
                 .schedules
                 .ok_or_else(|| BuildError::missing_field("schedules"))?,
+            shares: self
+                .shares
+                .ok_or_else(|| BuildError::missing_field("shares"))?,
             spend: self
                 .spend
                 .ok_or_else(|| BuildError::missing_field("spend"))?,

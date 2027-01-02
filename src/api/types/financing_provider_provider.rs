@@ -16,7 +16,6 @@ pub enum FinancingProviderProvider {
     Alma,
     Splitit,
     Claritypay,
-    FlexPay,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -37,7 +36,6 @@ impl Serialize for FinancingProviderProvider {
             Self::Alma => serializer.serialize_str("alma"),
             Self::Splitit => serializer.serialize_str("splitit"),
             Self::Claritypay => serializer.serialize_str("claritypay"),
-            Self::FlexPay => serializer.serialize_str("flex_pay"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -59,7 +57,6 @@ impl<'de> Deserialize<'de> for FinancingProviderProvider {
             "alma" => Ok(Self::Alma),
             "splitit" => Ok(Self::Splitit),
             "claritypay" => Ok(Self::Claritypay),
-            "flex_pay" => Ok(Self::FlexPay),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -80,7 +77,6 @@ impl fmt::Display for FinancingProviderProvider {
             Self::Alma => write!(f, "alma"),
             Self::Splitit => write!(f, "splitit"),
             Self::Claritypay => write!(f, "claritypay"),
-            Self::FlexPay => write!(f, "flex_pay"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

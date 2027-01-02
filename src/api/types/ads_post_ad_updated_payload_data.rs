@@ -38,6 +38,9 @@ pub struct PostAdUpdatedPayloadData {
     pub id: String,
     #[serde(default)]
     pub issues: Vec<AdPlatformIssue>,
+    /// An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub post_url: Option<String>,
     #[serde(default)]
     pub primary_texts: Vec<AdText>,
     #[serde(default)]
@@ -81,6 +84,7 @@ pub struct PostAdUpdatedPayloadDataBuilder {
     headlines: Option<Vec<AdText>>,
     id: Option<String>,
     issues: Option<Vec<AdPlatformIssue>>,
+    post_url: Option<String>,
     primary_texts: Option<Vec<AdText>>,
     reference_files: Option<Vec<File>>,
     status: Option<PostAdUpdatedPayloadDataStatus>,
@@ -158,6 +162,11 @@ impl PostAdUpdatedPayloadDataBuilder {
 
     pub fn issues(mut self, value: Vec<AdPlatformIssue>) -> Self {
         self.issues = Some(value);
+        self
+    }
+
+    pub fn post_url(mut self, value: impl Into<String>) -> Self {
+        self.post_url = Some(value.into());
         self
     }
 
@@ -247,6 +256,7 @@ impl PostAdUpdatedPayloadDataBuilder {
             issues: self
                 .issues
                 .ok_or_else(|| BuildError::missing_field("issues"))?,
+            post_url: self.post_url,
             primary_texts: self
                 .primary_texts
                 .ok_or_else(|| BuildError::missing_field("primary_texts"))?,

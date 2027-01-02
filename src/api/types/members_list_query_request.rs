@@ -48,6 +48,9 @@ pub struct MembersListQueryRequest {
     /// Only return members whose `most_recent_action` is one of these values.
     #[serde(default)]
     pub most_recent_actions: Vec<Option<ListMembersRequestMostRecentActionsItem>>,
+    /// Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+    #[serde(default)]
+    pub invoice_statuses: Vec<Option<ListMembersRequestInvoiceStatusesItem>>,
     /// `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub membership_status: Option<ListMembersRequestMembershipStatus>,
@@ -75,7 +78,7 @@ pub struct MembersListQueryRequest {
     /// `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub banned: Option<bool>,
-    /// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+    /// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
     /// Only members who joined after this ISO 8601 timestamp.
@@ -129,6 +132,7 @@ pub struct MembersListQueryRequestBuilder {
     usd_total_spent_min: Option<f64>,
     usd_total_spent_max: Option<f64>,
     most_recent_actions: Option<Vec<Option<ListMembersRequestMostRecentActionsItem>>>,
+    invoice_statuses: Option<Vec<Option<ListMembersRequestInvoiceStatusesItem>>>,
     membership_status: Option<ListMembersRequestMembershipStatus>,
     product_ids: Option<Vec<Option<String>>>,
     variant_ids: Option<Vec<Option<String>>>,
@@ -216,6 +220,14 @@ impl MembersListQueryRequestBuilder {
         value: Vec<Option<ListMembersRequestMostRecentActionsItem>>,
     ) -> Self {
         self.most_recent_actions = Some(value);
+        self
+    }
+
+    pub fn invoice_statuses(
+        mut self,
+        value: Vec<Option<ListMembersRequestInvoiceStatusesItem>>,
+    ) -> Self {
+        self.invoice_statuses = Some(value);
         self
     }
 
@@ -321,6 +333,7 @@ impl MembersListQueryRequestBuilder {
     /// - [`states`](MembersListQueryRequestBuilder::states)
     /// - [`cities`](MembersListQueryRequestBuilder::cities)
     /// - [`most_recent_actions`](MembersListQueryRequestBuilder::most_recent_actions)
+    /// - [`invoice_statuses`](MembersListQueryRequestBuilder::invoice_statuses)
     /// - [`product_ids`](MembersListQueryRequestBuilder::product_ids)
     /// - [`variant_ids`](MembersListQueryRequestBuilder::variant_ids)
     /// - [`promo_code_ids`](MembersListQueryRequestBuilder::promo_code_ids)
@@ -350,6 +363,9 @@ impl MembersListQueryRequestBuilder {
             most_recent_actions: self
                 .most_recent_actions
                 .ok_or_else(|| BuildError::missing_field("most_recent_actions"))?,
+            invoice_statuses: self
+                .invoice_statuses
+                .ok_or_else(|| BuildError::missing_field("invoice_statuses"))?,
             membership_status: self.membership_status,
             product_ids: self
                 .product_ids

@@ -50,6 +50,10 @@ pub struct AdCampaign {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub clicks: f64,
+    /// Comments on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub comments: f64,
     /// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -175,6 +179,10 @@ pub struct AdCampaign {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub leads: f64,
+    /// Likes on the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub likes: f64,
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
@@ -220,6 +228,10 @@ pub struct AdCampaign {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub schedules: f64,
+    /// Shares of the ad in this period, as reported. Zero when none were reported.
+    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub shares: f64,
     #[serde(default)]
     pub special_ad_categories: Vec<AdCampaignSpecialAdCategoriesItem>,
     /// The amount charged, in spend_currency.
@@ -298,6 +310,7 @@ pub struct AdCampaignBuilder {
     campaign_type: Option<AdCampaignCampaignType>,
     click_through_rate: Option<f64>,
     clicks: Option<f64>,
+    comments: Option<f64>,
     completed_registration_value: Option<f64>,
     completed_registrations: Option<f64>,
     contact_value: Option<f64>,
@@ -329,6 +342,7 @@ pub struct AdCampaignBuilder {
     issues: Option<Vec<AdPlatformIssue>>,
     lead_value: Option<f64>,
     leads: Option<f64>,
+    likes: Option<f64>,
     link_clicks: Option<f64>,
     next_schedule_change_at: Option<String>,
     objective: Option<AdCampaignObjective>,
@@ -341,6 +355,7 @@ pub struct AdCampaignBuilder {
     return_on_ad_spend: Option<f64>,
     schedule_value: Option<f64>,
     schedules: Option<f64>,
+    shares: Option<f64>,
     special_ad_categories: Option<Vec<AdCampaignSpecialAdCategoriesItem>>,
     spend: Option<f64>,
     spend_currency: Option<String>,
@@ -426,6 +441,11 @@ impl AdCampaignBuilder {
 
     pub fn clicks(mut self, value: f64) -> Self {
         self.clicks = Some(value);
+        self
+    }
+
+    pub fn comments(mut self, value: f64) -> Self {
+        self.comments = Some(value);
         self
     }
 
@@ -584,6 +604,11 @@ impl AdCampaignBuilder {
         self
     }
 
+    pub fn likes(mut self, value: f64) -> Self {
+        self.likes = Some(value);
+        self
+    }
+
     pub fn link_clicks(mut self, value: f64) -> Self {
         self.link_clicks = Some(value);
         self
@@ -641,6 +666,11 @@ impl AdCampaignBuilder {
 
     pub fn schedules(mut self, value: f64) -> Self {
         self.schedules = Some(value);
+        self
+    }
+
+    pub fn shares(mut self, value: f64) -> Self {
+        self.shares = Some(value);
         self
     }
 
@@ -729,6 +759,7 @@ impl AdCampaignBuilder {
     /// - [`campaign_type`](AdCampaignBuilder::campaign_type)
     /// - [`click_through_rate`](AdCampaignBuilder::click_through_rate)
     /// - [`clicks`](AdCampaignBuilder::clicks)
+    /// - [`comments`](AdCampaignBuilder::comments)
     /// - [`completed_registration_value`](AdCampaignBuilder::completed_registration_value)
     /// - [`completed_registrations`](AdCampaignBuilder::completed_registrations)
     /// - [`contact_value`](AdCampaignBuilder::contact_value)
@@ -745,6 +776,7 @@ impl AdCampaignBuilder {
     /// - [`issues`](AdCampaignBuilder::issues)
     /// - [`lead_value`](AdCampaignBuilder::lead_value)
     /// - [`leads`](AdCampaignBuilder::leads)
+    /// - [`likes`](AdCampaignBuilder::likes)
     /// - [`link_clicks`](AdCampaignBuilder::link_clicks)
     /// - [`purchase_value`](AdCampaignBuilder::purchase_value)
     /// - [`purchases`](AdCampaignBuilder::purchases)
@@ -752,6 +784,7 @@ impl AdCampaignBuilder {
     /// - [`return_on_ad_spend`](AdCampaignBuilder::return_on_ad_spend)
     /// - [`schedule_value`](AdCampaignBuilder::schedule_value)
     /// - [`schedules`](AdCampaignBuilder::schedules)
+    /// - [`shares`](AdCampaignBuilder::shares)
     /// - [`special_ad_categories`](AdCampaignBuilder::special_ad_categories)
     /// - [`spend`](AdCampaignBuilder::spend)
     /// - [`status`](AdCampaignBuilder::status)
@@ -794,6 +827,9 @@ impl AdCampaignBuilder {
             clicks: self
                 .clicks
                 .ok_or_else(|| BuildError::missing_field("clicks"))?,
+            comments: self
+                .comments
+                .ok_or_else(|| BuildError::missing_field("comments"))?,
             completed_registration_value: self
                 .completed_registration_value
                 .ok_or_else(|| BuildError::missing_field("completed_registration_value"))?,
@@ -855,6 +891,9 @@ impl AdCampaignBuilder {
             leads: self
                 .leads
                 .ok_or_else(|| BuildError::missing_field("leads"))?,
+            likes: self
+                .likes
+                .ok_or_else(|| BuildError::missing_field("likes"))?,
             link_clicks: self
                 .link_clicks
                 .ok_or_else(|| BuildError::missing_field("link_clicks"))?,
@@ -881,6 +920,9 @@ impl AdCampaignBuilder {
             schedules: self
                 .schedules
                 .ok_or_else(|| BuildError::missing_field("schedules"))?,
+            shares: self
+                .shares
+                .ok_or_else(|| BuildError::missing_field("shares"))?,
             special_ad_categories: self
                 .special_ad_categories
                 .ok_or_else(|| BuildError::missing_field("special_ad_categories"))?,

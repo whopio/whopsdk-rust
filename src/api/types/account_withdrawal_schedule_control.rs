@@ -10,6 +10,9 @@ pub struct AccountWithdrawalScheduleControl {
     /// Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date. `null` for `manual` and `daily`, where no single next date applies.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub next_payout_date: Option<String>,
+    /// Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payout_method_id: Option<String>,
 }
 
 impl AccountWithdrawalScheduleControl {
@@ -24,6 +27,7 @@ pub struct AccountWithdrawalScheduleControlBuilder {
     day: Option<i64>,
     frequency: Option<AccountWithdrawalScheduleControlFrequency>,
     next_payout_date: Option<String>,
+    payout_method_id: Option<String>,
 }
 
 impl AccountWithdrawalScheduleControlBuilder {
@@ -42,6 +46,11 @@ impl AccountWithdrawalScheduleControlBuilder {
         self
     }
 
+    pub fn payout_method_id(mut self, value: impl Into<String>) -> Self {
+        self.payout_method_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`AccountWithdrawalScheduleControl`].
     /// This method will fail if any of the following fields are not set:
     /// - [`frequency`](AccountWithdrawalScheduleControlBuilder::frequency)
@@ -52,6 +61,7 @@ impl AccountWithdrawalScheduleControlBuilder {
                 .frequency
                 .ok_or_else(|| BuildError::missing_field("frequency"))?,
             next_payout_date: self.next_payout_date,
+            payout_method_id: self.payout_method_id,
         })
     }
 }

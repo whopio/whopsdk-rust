@@ -23,6 +23,9 @@ pub struct CreateAdsRequest {
     /// The headline shown on the ad.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub headlines: Option<Vec<CreateAdsRequestHeadlinesItem>>,
+    /// An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub post_url: Option<String>,
     /// The primary text shown in the ad body. Several entries make text variations.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub primary_texts: Option<Vec<CreateAdsRequestPrimaryTextsItem>>,
@@ -56,6 +59,7 @@ pub struct CreateAdsRequestBuilder {
     creatives: Option<Vec<CreateAdsRequestCreativesItem>>,
     descriptions: Option<Vec<CreateAdsRequestDescriptionsItem>>,
     headlines: Option<Vec<CreateAdsRequestHeadlinesItem>>,
+    post_url: Option<String>,
     primary_texts: Option<Vec<CreateAdsRequestPrimaryTextsItem>>,
     reference_files: Option<Vec<CreateAdsRequestReferenceFilesItem>>,
     title: Option<String>,
@@ -99,6 +103,11 @@ impl CreateAdsRequestBuilder {
         self
     }
 
+    pub fn post_url(mut self, value: impl Into<String>) -> Self {
+        self.post_url = Some(value.into());
+        self
+    }
+
     pub fn primary_texts(mut self, value: Vec<CreateAdsRequestPrimaryTextsItem>) -> Self {
         self.primary_texts = Some(value);
         self
@@ -134,6 +143,7 @@ impl CreateAdsRequestBuilder {
             creatives: self.creatives,
             descriptions: self.descriptions,
             headlines: self.headlines,
+            post_url: self.post_url,
             primary_texts: self.primary_texts,
             reference_files: self.reference_files,
             title: self.title,
