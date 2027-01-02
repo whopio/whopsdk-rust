@@ -36350,6 +36350,630 @@ async fn main() {
 </dl>
 </details>
 
+## OIDC Trusts
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;, order: Option&lt;Option&lt;ListOidcTrustsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListOidcTrustsRequestDirection&gt;&gt;) -> Result&lt;ListOidcTrustsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists OIDC trusts, newest first. An API key that omits `account_id` lists its own account's trusts. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .oidc_trusts
+        .list(
+            &OidcTrustsListQueryRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `Option<String>` — Only trusts owned by this account, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Option<i64>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Option<ListOidcTrustsRequestOrder>` — The field to sort by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Option<ListOidcTrustsRequestDirection>` — The sort direction.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">create</a>(request: CreateOidcTrustsRequest) -> Result&lt;OidcTrust, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an OIDC trust on an account, linking the roles a matching workload may assume when it exchanges a provider token. You need permission to grant every role you link. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .oidc_trusts
+        .create(
+            &CreateOidcTrustsRequest {
+                account_id: "biz_xxxxxxxxxxxxxx".to_string(),
+                assumable_role_ids: vec!["aurl_xxxxxxxxxxxxxx".to_string()],
+                audience: "https://api.whop.com".to_string(),
+                issuer: "https://token.actions.githubusercontent.com".to_string(),
+                subject_patterns: vec![CreateOidcTrustsRequestSubjectPatternsItem {
+                    r#match: CreateOidcTrustsRequestSubjectPatternsItemMatch::Exact,
+                    value: "repo:shinetime/deploy:ref:refs/tags/v?*".to_string(),
+                }],
+                claim_conditions: None,
+                ip_allowlist: None,
+                name: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account that owns the trust, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assumable_role_ids:** `Vec<String>` — Roles an exchanged token may assume, prefixed `aurl_`. You need permission to grant every role you link.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audience:** `String` — The `aud` an exchanged token must carry, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_conditions:** `Option<Vec<CreateOidcTrustsRequestClaimConditionsItem>>` — Other claims the token must carry. Every condition must match. Each claim can appear once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ip_allowlist:** `Option<Option<Vec<String>>>` — IPv4/IPv6 CIDR ranges a token exchange must come from, for example `["203.0.113.0/24"]`. Empty or `null` accepts any IP.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `String` — The identity provider's OIDC issuer URL, for example `https://token.actions.githubusercontent.com`. Exchanged tokens must carry exactly this `iss`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Option<String>` — Human-readable name identifying the trust.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject_patterns:** `Vec<CreateOidcTrustsRequestSubjectPatternsItem>` — Subjects a token may carry. The token's `sub` must match at least one. A wildcard pattern must hold at least one literal character, so `*` alone is refused. Scope it to the workload you mean to trust.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">list_assumable_roles</a>(account_id: Option&lt;String&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListAssumableRolesOidcTrustsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the account's roles you can grant, plus any role its trusts already link, oldest first. The `grantable` field tells them apart. Link a role to a trust through `assumable_role_ids`, and name it as `role_id` when exchanging a token. Linking a role requires permission to grant it. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .oidc_trusts
+        .list_assumable_roles(
+            &ListAssumableRolesQueryRequest {
+                account_id: "account_id".to_string(),
+                first: None,
+                after: None,
+                last: None,
+                before: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account whose roles to list, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Option<i64>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Option<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Option<i64>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Option<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">retrieve</a>(id: String) -> Result&lt;OidcTrust, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves an OIDC trust. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.oidc_trusts.retrieve(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">delete</a>(id: String) -> Result&lt;DeleteOidcTrustsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an OIDC trust. Access tokens it issued stop authenticating immediately. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client.oidc_trusts.delete(&"id".to_string(), None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidc_trusts.<a href="/src/api/resources/oidc_trusts/client.rs">update</a>(id: String, request: UpdateOidcTrustsRequest) -> Result&lt;OidcTrust, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the fields you send and leaves the rest unchanged. Changing `assumable_role_ids` replaces the linked roles, and you need permission to grant any role you add. Changing `issuer`, `audience`, `subject_patterns`, `claim_conditions`, or `ip_allowlist` requires permission to grant every linked role. Changing any of those fields, or removing a role, revokes every access token the trust issued. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use whop_sdk::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = Whop::new(config).expect("Failed to build client");
+    client
+        .oidc_trusts
+        .update(
+            &"id".to_string(),
+            &UpdateOidcTrustsRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assumable_role_ids:** `Option<Vec<String>>` — Roles an exchanged token may assume, prefixed `aurl_`. You need permission to grant every role you link.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audience:** `Option<String>` — The `aud` an exchanged token must carry, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_conditions:** `Option<Vec<UpdateOidcTrustsRequestClaimConditionsItem>>` — Other claims the token must carry. Every condition must match. Each claim can appear once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ip_allowlist:** `Option<Option<Vec<String>>>` — IPv4/IPv6 CIDR ranges a token exchange must come from, for example `["203.0.113.0/24"]`. Empty or `null` accepts any IP.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `Option<String>` — The identity provider's OIDC issuer URL, for example `https://token.actions.githubusercontent.com`. Exchanged tokens must carry exactly this `iss`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Option<Option<String>>` — Human-readable name identifying the trust.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subject_patterns:** `Option<Vec<UpdateOidcTrustsRequestSubjectPatternsItem>>` — Subjects a token may carry. The token's `sub` must match at least one. A wildcard pattern must hold at least one literal character, so `*` alone is refused. Scope it to the workload you mean to trust.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Partner Referral Requests
 <details><summary><code>client.partner_referral_requests.<a href="/src/api/resources/partner_referral_requests/client.rs">list</a>(account_id: Option&lt;Option&lt;String&gt;&gt;, target_user_id: Option&lt;Option&lt;String&gt;&gt;, partner_id: Option&lt;Option&lt;String&gt;&gt;, referring_account_id: Option&lt;Option&lt;String&gt;&gt;, status: Option&lt;Option&lt;ListPartnerReferralRequestsRequestStatus&gt;&gt;, request_type: Option&lt;Option&lt;ListPartnerReferralRequestsRequestRequestType&gt;&gt;, authorized_user_id: Option&lt;Option&lt;String&gt;&gt;, member_id: Option&lt;Option&lt;String&gt;&gt;, personal: Option&lt;Option&lt;bool&gt;&gt;, include_last_message: Option&lt;Option&lt;bool&gt;&gt;, order: Option&lt;Option&lt;ListPartnerReferralRequestsRequestOrder&gt;&gt;, direction: Option&lt;Option&lt;ListPartnerReferralRequestsRequestDirection&gt;&gt;, first: Option&lt;Option&lt;i64&gt;&gt;, after: Option&lt;Option&lt;String&gt;&gt;, last: Option&lt;Option&lt;i64&gt;&gt;, before: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;ListPartnerReferralRequestsResponse, ApiError&gt;</code></summary>
 <dl>
@@ -36435,7 +37059,7 @@ async fn main() {
 <dl>
 <dd>
 
-**referring_account_id:** `Option<String>` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+**referring_account_id:** `Option<String>` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     
 </dd>
 </dl>

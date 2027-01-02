@@ -21,7 +21,7 @@ impl PartnerReferralRequestsClient {
     /// * `account_id` - Only requests for this business ID, prefixed `biz_`.
     /// * `target_user_id` - Deprecated: requests to a user have ended. Returns no requests.
     /// * `partner_id` - Only requests sent by this partner's user ID, prefixed `user_`.
-    /// * `referring_account_id` - Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+    /// * `referring_account_id` - Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     /// * `status` - Only requests with this approval status.
     /// * `request_type` - Only requests initiated in this way.
     /// * `authorized_user_id` - Only requests created for this team membership, prefixed `ausr_`.

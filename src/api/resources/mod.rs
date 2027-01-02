@@ -70,6 +70,7 @@
 //! - **Memberships**
 //! - **Messages**
 //! - **Notifications**
+//! - **OIDC Trusts**
 //! - **Partner Referral Requests**
 //! - **Partners**
 //! - **Payment Method Domains**
@@ -183,6 +184,7 @@ pub mod members;
 pub mod memberships;
 pub mod messages;
 pub mod notifications;
+pub mod oidc_trusts;
 pub mod partner_referral_requests;
 pub mod partners;
 pub mod payment_method_domains;
@@ -291,6 +293,7 @@ pub struct Whop {
     pub memberships: MembershipsClient,
     pub messages: MessagesClient,
     pub notifications: NotificationsClient,
+    pub oidc_trusts: OidcTrustsClient,
     pub partner_referral_requests: PartnerReferralRequestsClient,
     pub partners: PartnersClient,
     pub payment_method_domains: PaymentMethodDomainsClient,
@@ -811,6 +814,13 @@ impl Whop {
                     .to_string();
                 NotificationsClient::new(cfg)?
             },
+            oidc_trusts: {
+                let mut cfg = config.clone();
+                cfg.base_url = cfg
+                    .service_url(|environment| environment.api_url())
+                    .to_string();
+                OidcTrustsClient::new(cfg)?
+            },
             partner_referral_requests: {
                 let mut cfg = config.clone();
                 cfg.base_url = cfg
@@ -1151,6 +1161,7 @@ pub use members::MembersClient;
 pub use memberships::MembershipsClient;
 pub use messages::MessagesClient;
 pub use notifications::NotificationsClient;
+pub use oidc_trusts::OidcTrustsClient;
 pub use partner_referral_requests::PartnerReferralRequestsClient;
 pub use partners::PartnersClient;
 pub use payment_method_domains::PaymentMethodDomainsClient;

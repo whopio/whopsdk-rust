@@ -27,7 +27,7 @@ pub use resources::{
     FilesClient, FinancialActivityClient, FinancialReportsClient, FinancingApplicationsClient,
     ForumPostsClient, ForumsClient, IdentityProfilesClient, ImportsClient, InvoicesClient,
     LedgerAccountsClient, LedgersClient, LivestreamsClient, MailingAddressesClient, MediaClient,
-    MembersClient, MembershipsClient, MessagesClient, NotificationsClient,
+    MembersClient, MembershipsClient, MessagesClient, NotificationsClient, OidcTrustsClient,
     PartnerReferralRequestsClient, PartnersClient, PaymentMethodDomainsClient,
     PaymentMethodTypesClient, PaymentMethodsClient, PaymentQuotesClient, PaymentRulesClient,
     PaymentsClient, PayoutAccountsClient, PayoutMethodsClient, PayoutsClient, PeopleClient,

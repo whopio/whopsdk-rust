@@ -12,7 +12,7 @@ pub struct PartnerReferralRequestsListQueryRequest {
     /// Only requests sent by this partner's user ID, prefixed `user_`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub partner_id: Option<String>,
-    /// Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+    /// Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub referring_account_id: Option<String>,
     /// Only requests with this approval status.
